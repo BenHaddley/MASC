@@ -321,6 +321,9 @@ export function AudioPanel({
         Read from current step
       </button>
       <button onClick={explain}>Explain selected code</button>
+      <p className="reading">
+        {narrationSteps(ctx)[ctx.p.instruction?.[ctx.c.cruise ? 'cruise' : ctx.p.id] || 0]}
+      </p>
       <p />
       <button onClick={() => s.pause()}>Pause narration</button>
       <button onClick={() => s.resume()}>Resume narration</button>
@@ -339,7 +342,7 @@ export function AudioPanel({
       <label>
         Playback speed
         <select value={settings.rate} onChange={(e) => pref({ rate: Number(e.target.value) })}>
-          {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map((n) => (
+          {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.5].map((n) => (
             <option key={n} value={n}>
               {n}×
             </option>

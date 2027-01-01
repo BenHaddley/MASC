@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useSyncExternalStore } from 'react'
 import { Volume2 } from 'lucide-react'
 import { pronounce, splitText } from '../ui/Player'
 import { get } from '../store'
@@ -13,40 +13,126 @@ import { walkthrough } from './practicum'
 import { sequence } from './missions'
 
 let epoch = 0
+let voiceTimeout = 0
+let utterance: SpeechSynthesisUtterance | undefined
+let status = ''
+const subscriptions = new Set<() => void>()
+function announce(next: string) {
+  if (next !== status) {
+    status = next
+    for (const fn of subscriptions) fn()
+  }
+}
+function subscribe(fn: () => void) {
+  subscriptions.add(fn)
+  return () => {
+    subscriptions.delete(fn)
+  }
+}
+export function VoiceStatus({ open }: { open: () => void }) {
+  const message = useSyncExternalStore(subscribe, () => status)
+  return message ? (
+    <button className="voiceStatus" role="status" onClick={open} title={message}>
+      {message}
+    </button>
+  ) : null
+}
+function release() {
+  clearTimeout(voiceTimeout)
+  if (utterance) {
+    utterance.onend = utterance.onerror = utterance.onboundary = utterance.onstart = null
+    utterance = undefined
+  }
+}
 export function quiet() {
   epoch++
+  release()
+  announce('')
   window.speechSynthesis?.cancel()
   if (window.speechSynthesis?.paused) window.speechSynthesis.resume()
 }
-export function speak(text: string, done = () => {}) {
+export function speak(text: string, done = () => {}, failed = () => {}) {
   quiet()
   const token = epoch,
-    s = window.speechSynthesis,
-    p = get().pref
+    s = window.speechSynthesis
+  function stopAtStep() {
+    announce('Voice stalled · Choose a voice and resume this step')
+    failed()
+  }
   if (!s || !window.SpeechSynthesisUtterance) {
-    done()
+    stopAtStep()
     return
   }
   const chunks = splitText(pronounce(text))
-  function next() {
+  let previous = ''
+  function play(retry = false) {
     if (token !== epoch) return
-    const words = chunks.shift()
+    const words = chunks[0]
     if (!words) {
+      announce('')
       done()
       return
     }
-    const u = new SpeechSynthesisUtterance(words)
-    u.voice = s.getVoices().find((v) => v.voiceURI === p.voice) || null
+    const p = get().pref,
+      voices = s.getVoices()
+    const preferred = voices.find((v) => v.voiceURI === p.voice)
+    const backup = voices.find(
+      (v) => v.localService && v.lang.startsWith('en') && v.voiceURI !== previous && !v.default,
+    )
+    const u = (utterance = new SpeechSynthesisUtterance(words))
+    u.voice = retry ? (backup ?? preferred ?? null) : (preferred ?? null)
+    u.lang = u.voice?.lang || 'en-NZ'
+    previous = u.voice?.voiceURI || voices.find((v) => v.default)?.voiceURI || ''
     u.rate = p.rate
     u.pitch = p.pitch
     u.volume = p.volume
-    u.onend = next
-    u.onerror = () => {
-      if (token === epoch) done()
+    const current = () => token === epoch && u === utterance
+    const budget = Math.max(14000, (words.split(/\s+/).length * 900 + 3500) / p.rate)
+    let left = budget,
+      last = performance.now()
+    const progress = () => {
+      if (!current()) return
+      left = budget
+      last = performance.now()
+      announce('')
     }
-    s.speak(u)
+    const recover = () => {
+      if (!current()) return
+      release()
+      s.cancel()
+      if (retry) {
+        stopAtStep()
+        return
+      }
+      announce('Retrying this passage…')
+      voiceTimeout = window.setTimeout(() => play(true), 250)
+    }
+    function check() {
+      if (!current()) return
+      const now = performance.now()
+      if (!s.paused) left -= now - last
+      last = now
+      if (left <= 0) recover()
+      else voiceTimeout = window.setTimeout(check, 500)
+    }
+    u.onstart = progress
+    u.onboundary = progress
+    u.onerror = recover
+    u.onend = () => {
+      if (!current()) return
+      release()
+      chunks.shift()
+      play()
+    }
+    voiceTimeout = window.setTimeout(check, 500)
+    try {
+      s.resume?.()
+      s.speak(u)
+    } catch {
+      recover()
+    }
   }
-  next()
+  play()
 }
 export function explain(line: string) {
   const getMethod = line.match(/\.(\w+)\s*\(/)?.[1] || ''
@@ -194,10 +280,14 @@ export function Guide(ctx: Context) {
   function play(n: number) {
     read(n)
     listen(true)
-    speak((n === 0 ? t.goal + ' ' : '') + steps[n], () => {
-      if (n < steps.length - 1 && get().pref.auto) play(n + 1)
-      else listen(false)
-    })
+    speak(
+      (n === 0 ? t.goal + ' ' : '') + steps[n],
+      () => {
+        if (n < steps.length - 1 && get().pref.auto) play(n + 1)
+        else listen(false)
+      },
+      () => listen(false),
+    )
   }
   function apply() {
     edit({
@@ -220,8 +310,8 @@ export function Guide(ctx: Context) {
         <details>
           <summary>Earlier files to check · {missing.length}</summary>
           <p>
-            These checks have no passing record on this branch. Open the first unfinished exercise if the
-            vehicle stays still or a report is missing. Returning here keeps your files.
+            These checks have no passing record on this branch. Open the first unfinished exercise if
+            the vehicle stays still or a report is missing. Returning here keeps your files.
           </p>
           {missing.map((k) => (
             <button key={k} onClick={() => choose(k)}>

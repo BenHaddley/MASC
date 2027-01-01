@@ -9,7 +9,7 @@ import Editor from './Editor'
 import Chart from './Chart'
 import { type Project, type RecordRun } from './storage'
 import { type Context } from './types'
-import { Guide, Inspection, guidance, explain, speak, quiet } from './Guide'
+import { Guide, VoiceStatus, Inspection, guidance, explain, speak, quiet } from './Guide'
 import { profile, sequence } from './missions'
 import { defaults } from './model'
 import { Graph, Settings, Instruments } from './Instruments'
@@ -1342,12 +1342,30 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                   >
                     API and equations ↗
                   </a>
-                  <p>
-                    Δt = 0.05 s. Surge acceleration = (150 η motor − 24 u |u|) / (1.1 mass). Turn rate
-                    approaches 42 × rudder × min(1, u²/1.6) °/s. Net down force = 85 thrust − 9.81 trim
-                    − 88 w − 20 w |w|. Energy in Wh adds watts × Δt / 3600. Position integrates ground
-                    velocity including current.
-                  </p>
+                  <a
+                    href="https://github.com/BenHaddley/MASC/blob/main/docs/CPP_RUNTIME.md"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Engineering lab guide ↗
+                  </a>
+                  <a href="./licenses/MASC-notices.txt" target="_blank" rel="noreferrer">
+                    Software credits ↗
+                  </a>
+                  {c.engineering ? (
+                    <p>
+                      Engineering advances body motion at 100 Hz with a {c.controlHz} Hz controller.
+                      Compare with Python in Run and debug to inspect the error for each physical
+                      quantity.
+                    </p>
+                  ) : (
+                    <p>
+                      Beginner mode uses Δt = 0.05 s. Surge acceleration = (150 η motor − 24 u |u|) /
+                      (1.1 mass). Turn rate approaches 42 × rudder × min(1, u²/1.6) °/s. Net down force
+                      = 85 thrust − 9.81 trim − 88 w − 20 w |w|. Energy in Wh adds watts × Δt / 3600.
+                      Position integrates ground velocity including current.
+                    </p>
+                  )}
                 </>
               )}
             </div>
@@ -1374,6 +1392,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
           </button>
         )}
         {tank.status === 'Paused' && <span>Paused</span>}
+        <VoiceStatus open={() => open('Listen')} />
         {hidden && <button onClick={() => hide(false)}>Show console</button>}
         <div className="dspace" />
         <div className="separator" />
