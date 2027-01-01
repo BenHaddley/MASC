@@ -343,7 +343,7 @@ test.describe('190-lesson path', () => {
     await stub(page)
     for (const [w, h] of [[1672, 941], [820, 1100], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h })
-      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/learn/masc-030', '#/learn/masc-036', '#/learn/f1', '#/learn/masc-002', '#/learn/masc-003', '#/learn/masc-010', '#/learn/bench', '#/learn/masc-187', '#/learn/defence', '#/review/l2', '#/review/masc-002']) {
+      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/learn/masc-030', '#/learn/masc-036', '#/learn/f1', '#/learn/masc-002', '#/learn/masc-003', '#/learn/masc-010', '#/learn/bench', '#/learn/masc-187', '#/learn/defence', '#/review/l2', '#/review/masc-086']) {
         await page.goto(at)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), at + ' ' + w).toBeLessThanOrEqual(0)

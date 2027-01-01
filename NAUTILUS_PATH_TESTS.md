@@ -32,6 +32,12 @@ One of these puts a faulty heading controller, written in Module 8, into the fin
 - One test goes from an early controller through all four expedition lessons, the defence and the downloaded project.
 - Lesson, path and review pages pass automatic accessibility checks at 1672, 820 and 390 pixels wide. No one has tried the path with a screen reader.
 
+## Live site
+
+[GitHub run 53146596072](https://github.com/BenHaddley/MASC/actions/runs/53146596072) opened https://benhaddley.github.io/MASC/ after commit b2e1ca6 was published there. It ran the same lesson path tests in Chromium, WebKit and Firefox, and the original course tests in Chromium. All seven parts passed. The laboratory was not tested again on the live site in this round.
+
+YouTube was still a stand-in. Every clip's page was asked whether it allows other sites to show it, and only masc-070 does not.
+
 ## Faults found by these tests and fixed
 
 - A Python lesson failed the second time it was run.

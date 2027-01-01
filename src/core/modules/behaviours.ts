@@ -1087,8 +1087,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-029', 'masc-033', 'masc-034', 'l6'],
     success: 'One vessel never has two behaviours, late reports are ignored, and a vessel that comes back starts fresh.',
-    watch: 'The clip has music and no speech. Can you see the robot meet something in its path, and does it go back to its route afterwards?',
-    after: 'There is no clip on contacts yet. You’ll work with short reports, each with a name, a time and a range, such as Nautilus might get by acoustic modem.',
+    watch: 'Why not delete a track the first time its object is missed?',
+    after: 'The speaker tracks objects that have no names, so he counts hits and misses. Your reports have a name, a time and a range, such as Nautilus might get by acoustic modem. You’ll go by the age of the newest one.',
     explain: [
       'A contact is another vessel that Nautilus knows about from reports. Each contact needs its own behaviour, because each has its own range and its own history.',
       'The name is what links reports together. If the name is already in the list, update that entry. If it is new, add one. Without that check, 30 reports from one boat become 30 behaviours, and all of them vote.',
@@ -1244,8 +1244,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-053', 'masc-054', 'f4', 'masc-099', 'alpha'],
     success: 'The error has the right sign on any line, and Nautilus stays within 10 m in a cross-current.',
-    watch: 'Which questions about waypoints does he say you have to settle when you plan a mission?',
-    after: 'There is no clip on cross-track error yet. You’ll follow one straight leg with a current from the side, using the heading controller you wrote earlier.',
+    watch: 'What is track error, and how does the pilot prevent it?',
+    after: 'The pilot knows the wind and works out a heading before the flight. Nautilus does not know the current. You’ll follow one straight leg with a current from the side, measure how far off the line it is, and steer from that with the heading controller you wrote earlier.',
     explain: [
       'Cross-track error is how far Nautilus is from the planned line, measured straight across it. We count it as positive when Nautilus is to starboard of the line, looking along the way it travels.',
       'If Nautilus holds the heading of the line, a current still carries it sideways. At 0.4 m/s across the track, it is 80 m off after 200 s. The compass shows nothing wrong, because the bow points the right way.',
@@ -1397,8 +1397,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-008', 'masc-025', 'masc-035', 'f4', 'l6', 'l18'],
     success: 'Distance decides when to leave, the decision sticks, and Nautilus gets home at the surface with energy left.',
-    watch: 'There is no clip for this lesson yet. What do you think should bring Nautilus home early?',
-    after: 'There is no clip for this lesson yet. You’ll use the energy rule from the first module, this time in code that runs on the vehicle.',
+    watch: 'At what battery level does the speaker turn for home, and what should happen if the link is lost?',
+    after: 'One fixed number, such as 35%, takes no account of how far away home is. You’ll use the energy rule from the first module, this time in code that runs on the vehicle.',
     explain: [
       'A fixed limit such as 20% is a poor rule. Close to the boat it ends the survey too soon, and far away it is too late. What matters is whether the energy left will get Nautilus home.',
       'In this model Nautilus uses 0.04% of its battery for each metre, and we keep 10% spare. So it must leave when the battery falls to 10 + 0.04 × distance home. At 500 m that is 30%. At 1,000 m it is 50%.',

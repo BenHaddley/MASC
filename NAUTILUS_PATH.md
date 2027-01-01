@@ -44,6 +44,13 @@ If you change the expedition model, or the worked code of f4, l2, f3, masc-052 o
 
 A lesson can name files from earlier lessons. The app fills in the version the student passed with. If there is none, it uses the worked version and says so. The expedition needs the heading, range, bearing and turn code from Modules 2, 4 and 8. `tests/expedition.mjs` puts a faulty early controller into the last expedition and checks that it fails.
 
+## Browser tests on GitHub
+
+Two branches hold one extra workflow file each, so `main` keeps its single deploy workflow.
+
+- Merge your work into `course-190-check` and push. It builds the site and runs every browser test in nine parts.
+- Push to `course-190-live` to run the lesson path and original course tests on the public site.
+
 ## Progress
 
 - New progress is saved under `masc-core-2`. The old record, `masc-progress-1`, is read and never changed. A copy is kept under `masc-progress-1-before-190`.
@@ -59,8 +66,18 @@ A clip counts as verified only after someone marks "It fits" on the review page 
 - MOOS-IvP, Goby and ROS 2 do not run in a browser. Those lessons use small teaching versions with the same function names. Nothing in this path was run on a real MOOS or ROS 2 install.
 - The browser build has no C++ exceptions. The same files build natively with `c++ -std=c++17`.
 - Python needs a download of several megabytes on first use. Then the browser keeps it.
-- 17 lessons have no clip, 18 clips need someone to listen to them, and no clip has been approved by a person. Some clips fit their lesson loosely. The text under each one says what is different.
+- masc-086 has no clip. 18 clips have no usable captions, so someone needs to watch them. No clip has been approved by a person. Some clips fit their lesson loosely. The text under each one says what is different.
 - masc-070 has a clip that its owner does not allow on other sites, so the page shows a link.
 - The 16 short explainers from the `lesson-explainers` branch are in `src/core/explainers.json`. All 16 show on their original lessons. The path shows 13, because l1, l2 and objects now cover a different topic there. They are never counted as clips.
 - YouTube often refuses automated browsers, so the tests use a stand-in player. Real playback has to be checked in a normal browser.
 - The vehicle’s numbers are teaching values. See the physics page.
+
+## What is left
+
+All 190 lessons are written, tested and published. These are the open jobs, in order.
+
+1. Find a clip for masc-086, a running MOOS community with a sensor fault.
+2. Watch the 18 clips without captions on their review pages: f1, masc-064, masc-072, masc-101, masc-106, masc-108, masc-111, masc-112, l6, masc-134, l13, policy, l9, replan, masc-167, adapt, masc-186, masc-187.
+3. Watch the other 171 and mark each one. Only then can a clip be called verified.
+4. Replace the clips that fit loosely. The text under each clip says what is different.
+5. Ask a student to work through Module 0 and time it.

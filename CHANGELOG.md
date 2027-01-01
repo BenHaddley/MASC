@@ -7,7 +7,7 @@
 - The final expedition runs the student’s own heading, range, bearing and turn code. They compare a fixed survey with an adaptive one, analyse the logs, answer a surprise fault and download the whole project.
 - Brought the 16 short explainers into the lesson pages, with a question each.
 - Fixed a fault that stopped a Python lesson from running a second time.
-- Added source, physics and test records. 17 lessons still have no clip, and no clip has been approved by a person.
+- Added source, physics and test records. Found clips for 16 of the 17 lessons that had none. Only masc-086 is left. No clip has been approved by a person.
 
 ## Nautilus path, C++ module
 
