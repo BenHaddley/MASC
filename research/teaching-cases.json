@@ -1,0 +1,1566 @@
+{
+  "l2": {
+    "answer": "50 m direct. The 70 m path follows both axes.",
+    "model": [
+      "East 3 m, north 4 m.",
+      "3² + 4² = 25 m².",
+      "√25 = 5 m. Complete return std::hypot(east, north) in the editor."
+    ],
+    "symptom": "Log E = −3, N = +4. Range output 7 m.",
+    "repair": "Use the norm of both offsets",
+    "wrong": "Add both absolute offsets",
+    "variants": [
+      [
+        "East −6 m, north 8 m. Direct range?",
+        "10",
+        "#m"
+      ],
+      [
+        "East −6 m, north 8 m. Direct range?",
+        "10",
+        "#m"
+      ]
+    ]
+  },
+  "masc-052": {
+    "answer": "Clockwise through north, +2°.",
+    "model": [
+      "Draw 350° → 10°.",
+      "Raw subtraction gives −340°.",
+      "Add 360° to get +20°. Keep the raw sign at ±180°."
+    ],
+    "symptom": "359° → 1° logs −358°. The track crosses south.",
+    "repair": "Remove the extra revolution",
+    "wrong": "Keep raw target minus heading",
+    "variants": [
+      [
+        "5° → 355°, signed turn?",
+        "−10",
+        "#°"
+      ],
+      [
+        "5° → 355°, signed turn?",
+        "−10",
+        "#°"
+      ]
+    ]
+  },
+  "f4": {
+    "answer": "No. New error is +6°, down from +20°.",
+    "model": [
+      "Target 60°, read 40° then 50°.",
+      "Errors +20° then +10°.",
+      "At 0.6 the rudder drops from 12° to 6°."
+    ],
+    "symptom": "Compass 70°, 84°. Both logged errors are 20°.",
+    "repair": "Read the compass inside each tick",
+    "wrong": "Freeze the initial measurement",
+    "variants": [
+      [
+        "Gust takes heading to 93° for 90°. Error?",
+        "-3",
+        "#°"
+      ],
+      [
+        "Gust takes heading to 93° for 90°. Error?",
+        "-3",
+        "#°"
+      ]
+    ]
+  },
+  "masc-098": {
+    "answer": "Yes. Equal headings stay at zero.",
+    "model": [
+      "Target 7°, reading 355°.",
+      "7 − 355 = −348°.",
+      "Add 360° to get +12°. Reverse for −12°."
+    ],
+    "symptom": "Compass 358°, target 3°. Helm reports −5°.",
+    "repair": "Subtract measured from target, then wrap",
+    "wrong": "Subtract target from measured, then wrap",
+    "variants": [
+      [
+        "From 20° to 200° with the raw sign at a tie?",
+        "180",
+        "#°"
+      ],
+      [
+        "From 20° to 200° with the raw sign at a tie?",
+        "180",
+        "#°"
+      ]
+    ]
+  },
+  "masc-099": {
+    "answer": "Zero gain means zero demand for finite error.",
+    "model": [
+      "Measure 350°, command 2°.",
+      "Wrap to +12°. At gain 0.25 that gives 3°.",
+      "Clamp only after scaling."
+    ],
+    "symptom": "Gain 0, target 5°, reading 355°, demand 5°.",
+    "repair": "Multiply wrapped error by the active gain",
+    "wrong": "Keep the previous fixed command",
+    "variants": [
+      [
+        "Target shifts to 345° at 355°. Gain 0.5. Demand?",
+        "-5",
+        "#°"
+      ],
+      [
+        "Target shifts to 345° at 355°. Gain 0.5. Demand?",
+        "-5",
+        "#°"
+      ]
+    ]
+  },
+  "masc-115": {
+    "answer": "No. At 1,500 m/s an immediate one-second round trip covers 750 m each way.",
+    "model": [
+      "A 1.6 s return includes 0.4 s turnaround.",
+      "Water time is 1.2 s.",
+      "1,500 × 1.2 ÷ 2 gives 900 m."
+    ],
+    "symptom": "Total 1.2 s, wait 0.2 s. At 1,500 m/s the log gives 825 m.",
+    "repair": "Subtract the whole wait before halving",
+    "wrong": "Subtract half the wait before halving",
+    "variants": [
+      [
+        "One-way at 1,500 m/s for 1 s. Range?",
+        "1500",
+        "#m"
+      ],
+      [
+        "One-way at 1,500 m/s for 1 s. Range?",
+        "1500",
+        "#m"
+      ]
+    ]
+  },
+  "l21": {
+    "answer": "Neither sign changes magnitude. Both can change direction.",
+    "model": [
+      "East speed 2 m/s for 5 s from origin predicts 10 m east.",
+      "Actual fix (13, 4) leaves (3, 4).",
+      "The residual norm is 5 m."
+    ],
+    "symptom": "Last fix (0,0), predicted (6,0), actual (6,8). Residual 10 m.",
+    "repair": "Subtract the prediction before finding range",
+    "wrong": "Measure from the last fix",
+    "variants": [
+      [
+        "Current adds 3 m east and 4 m north. Miss distance?",
+        "5",
+        "#m"
+      ],
+      [
+        "Current adds 3 m east and 4 m north. Miss distance?",
+        "5",
+        "#m"
+      ]
+    ]
+  },
+  "l16": {
+    "answer": "0° wins. Its gap is 1°, then 3° for 358° and 11° for 12°.",
+    "model": [
+      "Aim at 5°, test 359° and 15°.",
+      "Absolute wrapped gaps are 6° and 10°.",
+      "With 180 minus gap, scores are 174 and 170."
+    ],
+    "symptom": "Peak 1°. Candidate 358° shows a gap of 357°.",
+    "repair": "Take magnitude after wrapping",
+    "wrong": "Use absolute raw difference",
+    "variants": [
+      [
+        "Peak 359°. Choose 358°, 0° or 12°.",
+        "358",
+        "#°"
+      ],
+      [
+        "Peak 359°. Choose 358°, 0° or 12°.",
+        "358",
+        "#°"
+      ]
+    ]
+  },
+  "l12": {
+    "answer": "At 4.75 s. The first reply bit arrives at 4.25 s.",
+    "model": [
+      "At 750 m, sound takes 0.5 s each way.",
+      "At 200 bit/s, send 100 bits and receive 50 in 0.75 s total.",
+      "Add 0.1 s turnaround to get 1.85 s."
+    ],
+    "symptom": "800 bits out, 200 back at 400 bit/s, 1 s each way plus 0.25 s. Complete flagged at 4.25 s.",
+    "repair": "Wait for 200 reply bits to arrive",
+    "wrong": "Stop the clock at the first bit",
+    "variants": [
+      [
+        "Same link at 800 bit/s. Completion?",
+        "3.5",
+        "#s"
+      ],
+      [
+        "Same link at 800 bit/s. Completion?",
+        "3.5",
+        "#s"
+      ]
+    ]
+  },
+  "goby": {
+    "answer": "Yes. Different delays move both reception windows.",
+    "model": [
+      "Propagation 0.2 s and 0.6 s. Sends start at 0 and 0.5 s.",
+      "One-second receptions are [0.2,1.2) and [1.1,2.1).",
+      "Common time is 0.1 s."
+    ],
+    "symptom": "Adjacent one-second sends at 0 and 1 s. Receiver logs both signals at 1.7 s. Scheduler says clear.",
+    "repair": "Compare arrival windows after travel",
+    "wrong": "Check only the gap between sends",
+    "variants": [
+      [
+        "A ends at 2 s. B travels 0.5 s. Earliest start with 0.25 s guard?",
+        "1.75",
+        "#s"
+      ],
+      [
+        "A ends at 2 s. B travels 0.5 s. Earliest start with 0.25 s guard?",
+        "1.75",
+        "#s"
+      ]
+    ]
+  },
+  "f1": {
+    "answer": "Log underwater, then upload on surfacing.",
+    "model": [
+      "A surface craft maps a shallow bay.",
+      "A probe reaches its 1 m target.",
+      "Send the readings over surface radio."
+    ],
+    "symptom": "Depth 20 m, untethered. Live radio stream ends at dive.",
+    "repair": "Buffer onboard and upload at surface",
+    "wrong": "Increase Wi-Fi polling rate",
+    "variants": [
+      [
+        "A tether carries live video. Select platform and return path.",
+        "ROV + tether",
+        "AUV + stored log"
+      ],
+      [
+        "A tether carries live sonar. Select platform and return path.",
+        "ROV + tether",
+        "AUV + stored log"
+      ]
+    ]
+  },
+  "masc-002": {
+    "answer": "Stern planes change pitch.",
+    "model": [
+      "Select the propeller.",
+      "Watch shaft speed.",
+      "Forward thrust changes before speed settles."
+    ],
+    "symptom": "Mesh rudder selected. Temperature channel lights up.",
+    "repair": "Bind rudder to yaw control",
+    "wrong": "Bind rudder to conductivity",
+    "variants": [
+      [
+        "At speed a positive yaw pulse appears. Inspect which surface?",
+        "Rudder",
+        "Stern planes"
+      ],
+      [
+        "At speed a negative yaw pulse appears. Inspect which surface?",
+        "Rudder",
+        "Stern planes"
+      ]
+    ]
+  },
+  "masc-003": {
+    "answer": "More ballast at fixed volume makes Nautilus sink.",
+    "model": [
+      "Start neutrally buoyant.",
+      "Add 0.1 kg with volume fixed.",
+      "Weight rises by about 0.98 N."
+    ],
+    "symptom": "Mass increases, displaced water stays fixed, hull rises.",
+    "repair": "Subtract weight from upward buoyancy",
+    "wrong": "Add weight to upward force",
+    "variants": [
+      [
+        "Remove 0.2 kg from neutral at fixed volume. Initial motion?",
+        "Up",
+        "Down"
+      ],
+      [
+        "Remove 0.3 kg from neutral at fixed volume. Initial motion?",
+        "Up",
+        "Down"
+      ]
+    ]
+  },
+  "masc-004": {
+    "answer": "Drag rises until it balances thrust.",
+    "model": [
+      "Use drag 2v² N.",
+      "Apply 8 N.",
+      "At 2 m/s the net force is zero."
+    ],
+    "symptom": "At 3 m/s, thrust 8 N, drag 18 N, net +26 N forward.",
+    "repair": "Oppose relative motion with drag",
+    "wrong": "Add drag to thrust",
+    "variants": [
+      [
+        "Thrust 16 N. Increase drag to 4v² N. Terminal speed in m/s?",
+        "2",
+        "#m/s"
+      ],
+      [
+        "Thrust 16 N. Increase drag to 16v² N. Terminal speed in m/s?",
+        "1",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-005": {
+    "answer": "With no prop wash, yaw responds when water flows past the rudder.",
+    "model": [
+      "Set 1 m/s.",
+      "Apply a short positive pulse.",
+      "Compare the heading change against a centred rudder."
+    ],
+    "symptom": "Stationary water, stopped propeller. Deflecting rudder rotates hull.",
+    "repair": "Use flow speed in the moment model",
+    "wrong": "Give a constant turn for any deflection",
+    "variants": [
+      [
+        "Reverse a starboard pulse at 2 m/s. Direction?",
+        "Port",
+        "Starboard"
+      ],
+      [
+        "Reverse a port pulse at 2 m/s. Direction?",
+        "Starboard",
+        "Port"
+      ]
+    ]
+  },
+  "f2": {
+    "answer": "Yes. Error shrinks from 20° to 6°.",
+    "model": [
+      "Set target 60°.",
+      "Read 40° then 50°.",
+      "Gain 0.5 calls for 10° then 5°."
+    ],
+    "symptom": "Headings 70°, 84°. Both error records say +20°.",
+    "repair": "Refresh the compass before subtraction",
+    "wrong": "Retain the launch reading",
+    "variants": [
+      [
+        "Target 90°, measured 105°. Signed error?",
+        "-15",
+        "#°"
+      ],
+      [
+        "Target 90°, measured 115°. Signed error?",
+        "-25",
+        "#°"
+      ]
+    ]
+  },
+  "masc-007": {
+    "answer": "The acoustic fix can update. GNSS needs a surface antenna.",
+    "model": [
+      "Descend at 4 s.",
+      "Inspect the GNSS sample acquired at 3 s.",
+      "At 9 s its age is 6 s."
+    ],
+    "symptom": "GNSS reception stops at dive but each tick reports age zero.",
+    "repair": "Keep the acquisition timestamp",
+    "wrong": "Stamp the old fix on display",
+    "variants": [
+      [
+        "Last fix at 6 s. Surface at 20 s and wait 3 s for a new one. Age just before receipt?",
+        "17",
+        "#s"
+      ],
+      [
+        "Last fix at 6 s. Surface at 20 s and wait 7 s for a new one. Age just before receipt?",
+        "21",
+        "#s"
+      ]
+    ]
+  },
+  "masc-008": {
+    "answer": "Two hours. Set aside 20 Wh before dividing by 40 W.",
+    "model": [
+      "Start with 75 Wh.",
+      "Protect 15 Wh.",
+      "At 30 W the remaining 60 Wh buys 2 h."
+    ],
+    "symptom": "Planned endurance 2.5 h at 40 W. Landing energy 0 Wh.",
+    "repair": "Subtract reserve before estimating time",
+    "wrong": "Plan to battery exhaustion",
+    "variants": [
+      [
+        "100 Wh pack, 20 Wh reserve. At 80 W, usable hours?",
+        "1",
+        "#h"
+      ],
+      [
+        "100 Wh pack, 20 Wh reserve. At 160 W, usable hours?",
+        "0.5",
+        "#h"
+      ]
+    ]
+  },
+  "masc-009": {
+    "answer": "No. Arrive at the site before sampling.",
+    "model": [
+      "Start in transit.",
+      "Enter the arrival circle.",
+      "Enable the sampler only in the sampling phase."
+    ],
+    "symptom": "Low-energy return completes. The sampler restarts at the dock.",
+    "repair": "Latch recovery until reset",
+    "wrong": "Route recovery to sampling",
+    "variants": [
+      [
+        "Reserve breached halfway out. Next phase?",
+        "Recovery",
+        "Sample"
+      ],
+      [
+        "Reserve breached before the first waypoint. Next phase?",
+        "Recovery",
+        "Sample"
+      ]
+    ]
+  },
+  "masc-010": {
+    "answer": "Gate A must be crossed before B.",
+    "model": [
+      "Trace B, A, B.",
+      "Ignore the premature B.",
+      "Count A then B and surface."
+    ],
+    "symptom": "Replay B, B reaches the finish without A.",
+    "repair": "Advance only on the expected gate",
+    "wrong": "Increment on every crossing",
+    "variants": [
+      [
+        "B shifts east. Route crosses A then the old B position. Next action?",
+        "Steer to the moved B",
+        "Surface as complete"
+      ],
+      [
+        "B shifts west. Route crosses A then the old B position. Next action?",
+        "Steer to the moved B",
+        "Surface as complete"
+      ]
+    ]
+  },
+  "l1": {
+    "answer": "Build and run a small executable and check its exit status.",
+    "model": [
+      "Check the compiler banner.",
+      "Build a program returning zero.",
+      "Run it and inspect the status."
+    ],
+    "symptom": "Compiler prints a version. No executable exists. Probe reports ready.",
+    "repair": "Require compile and run success",
+    "wrong": "Accept a version string",
+    "variants": [
+      [
+        "CMake absent. A direct compiler probe exits zero. What works?",
+        "Direct build only",
+        "Both builds"
+      ],
+      [
+        "CMake absent. A direct compiler probe fails to link. What works?",
+        "Neither build",
+        "Direct build only"
+      ]
+    ]
+  },
+  "f5": {
+    "answer": "Use pwd and list the directory containing tank.moos.",
+    "model": [
+      "From project root enter run.",
+      "Stage run.ini by name.",
+      "Check the staged diff before committing."
+    ],
+    "symptom": "Snapshot includes tank.moos and 19 temporary logs.",
+    "repair": "Stage only the intended file",
+    "wrong": "Stage the entire tree",
+    "variants": [
+      [
+        "From missions/test, stage missions/tank.moos.",
+        "git add ../tank.moos",
+        "git add tank.moos"
+      ],
+      [
+        "From missions/test/deep, stage missions/tank.moos.",
+        "git add ../../tank.moos",
+        "git add tank.moos"
+      ]
+    ]
+  },
+  "masc-013": {
+    "answer": "No. Match the event field exactly.",
+    "model": [
+      "Compare WARN and WARN_END.",
+      "Select exact WARN.",
+      "Count one event."
+    ],
+    "symptom": "INFO text contains DEPTH_WARN and one true DEPTH_WARN event. Counter shows 2.",
+    "repair": "Filter by event column",
+    "wrong": "Search anywhere in each line",
+    "variants": [
+      [
+        "Events are INFO and DEPTH_OK. Count exact DEPTH_WARN events.",
+        "0",
+        "#events"
+      ],
+      [
+        "Events are INFO and WARN_END. Count exact DEPTH_WARN events.",
+        "0",
+        "#events"
+      ]
+    ]
+  },
+  "masc-014": {
+    "answer": "Resolve from the mission file’s directory.",
+    "model": [
+      "Start in runs/a.",
+      "Climb twice to project root.",
+      "Append data/test.csv."
+    ],
+    "symptom": "Same mission opens from root but fails from /tmp.",
+    "repair": "Anchor to the mission directory",
+    "wrong": "Anchor to the shell directory",
+    "variants": [
+      [
+        "From missions/tank/a, locate configs/base.ini at root.",
+        "../../../configs/base.ini",
+        "../../configs/base.ini"
+      ],
+      [
+        "From missions/tank/a/b, locate configs/base.ini at root.",
+        "../../../../configs/base.ini",
+        "../../configs/base.ini"
+      ]
+    ]
+  },
+  "masc-015": {
+    "answer": "No. Keep generated logs out of the gain change.",
+    "model": [
+      "Edit rate and notes.",
+      "Stage rate only.",
+      "Inspect git diff --cached before committing."
+    ],
+    "symptom": "Committed files include gain.ini and run.log.",
+    "repair": "Stage gain.ini explicitly",
+    "wrong": "Stage every modified file",
+    "variants": [
+      [
+        "Two settings changed in separate files. Stage only gain.",
+        "Name its file",
+        "Stage both settings"
+      ],
+      [
+        "Two settings changed in one file, separate hunks. Stage only gain.",
+        "Select the gain hunk",
+        "Stage both settings"
+      ]
+    ]
+  },
+  "bench": {
+    "answer": "A missing include stops compilation before the linker runs.",
+    "model": [
+      "Compile main.cpp with a declaration.",
+      "Omit the implementation object.",
+      "The linker reports an unresolved symbol."
+    ],
+    "symptom": "Object built. Undefined reference to depth() appears under missing include.",
+    "repair": "Check linked definitions",
+    "wrong": "Search the header path first",
+    "variants": [
+      [
+        "Only the definition is absent. First failing phase?",
+        "Link",
+        "Compile"
+      ],
+      [
+        "Only the declaration is absent. First failing phase?",
+        "Compile",
+        "Link"
+      ]
+    ]
+  },
+  "masc-017": {
+    "answer": "Look in the configured build tree.",
+    "model": [
+      "Configure with -B out.",
+      "Build with cmake --build out.",
+      "Check out/tank."
+    ],
+    "symptom": "Incremental build links. Empty build tree lacks depth.o.",
+    "repair": "List both sources on the target",
+    "wrong": "Copy yesterday’s object into the build",
+    "variants": [
+      [
+        "Configure -B fresh. Which command builds this tree?",
+        "cmake --build fresh",
+        "cmake --build build"
+      ],
+      [
+        "Configure -B build2. Which command builds this tree?",
+        "cmake --build build2",
+        "cmake --build build"
+      ]
+    ]
+  },
+  "masc-018": {
+    "answer": "Restoring one path leaves other files alone.",
+    "model": [
+      "Find the passing commit.",
+      "Read its pilot.cpp into scratch.",
+      "Compare before replacing the draft."
+    ],
+    "symptom": "After recovery the controller and a later mission log both roll back.",
+    "repair": "Recover the named path only",
+    "wrong": "Replace the whole workspace",
+    "variants": [
+      [
+        "Old name fin.cpp, commit good. Inspect without overwriting.",
+        "git show good:fin.cpp",
+        "Restore every tracked file"
+      ],
+      [
+        "Old name helm.cpp, commit good. Inspect without overwriting.",
+        "git show good:helm.cpp",
+        "Restore every tracked file"
+      ]
+    ]
+  },
+  "masc-019": {
+    "answer": "Print the supplied vehicle identifier.",
+    "model": [
+      "Read M02.",
+      "Append a space and the current state.",
+      "Output M02 READY."
+    ],
+    "symptom": "Inputs M01 and M09 both print M01 READY.",
+    "repair": "Stream the ID variable",
+    "wrong": "Print the first identifier literally",
+    "variants": [
+      [
+        "Paused vehicle N7. Select output.",
+        "N7 HOLD",
+        "N7 READY"
+      ],
+      [
+        "Paused vehicle Q4. Select output.",
+        "Q4 HOLD",
+        "Q4 READY"
+      ]
+    ]
+  },
+  "masc-020": {
+    "answer": "An integer truncates 2.75 to 2.",
+    "model": [
+      "Store 1.25 in a double.",
+      "Print the variable.",
+      "Add m to label metres."
+    ],
+    "symptom": "Depth 2.75 enters the display as 2 m.",
+    "repair": "Use floating point before assignment",
+    "wrong": "Convert the truncated integer later",
+    "variants": [
+      [
+        "Preserve the fractional depth 0.125 m. Display value?",
+        "0.125",
+        "#m"
+      ],
+      [
+        "Preserve the fractional depth 0.375 m. Display value?",
+        "0.375",
+        "#m"
+      ]
+    ]
+  },
+  "masc-021": {
+    "answer": "The time step remains constant.",
+    "model": [
+      "Fix dt at 0.2 s.",
+      "Advance three ticks.",
+      "Elapsed time is 0.6 s."
+    ],
+    "symptom": "Depth 4 m arrives. Next dt is 4 s.",
+    "repair": "Separate constant interval and mutable depth",
+    "wrong": "Reuse one variable for both",
+    "variants": [
+      [
+        "At dt = 0.1 s how long do 4 ticks take?",
+        "0.4",
+        "#s"
+      ],
+      [
+        "At dt = 0.1 s how long do 7 ticks take?",
+        "0.7",
+        "#s"
+      ]
+    ]
+  },
+  "masc-022": {
+    "answer": "Two integer operands give 3. Convert before dividing for 3.5.",
+    "model": [
+      "Use 5 m in 2 s.",
+      "Convert 5 to double.",
+      "Now division gives 2.5 m/s."
+    ],
+    "symptom": "7 m over 2 s displays 3.0 m/s.",
+    "repair": "Promote one operand first",
+    "wrong": "Convert only the quotient",
+    "variants": [
+      [
+        "Speed over 1 m in 4 s?",
+        "0.25",
+        "#m/s"
+      ],
+      [
+        "Speed over 3 m in 4 s?",
+        "0.75",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-023": {
+    "answer": "Reject the sample. Speed is undefined for zero elapsed time.",
+    "model": [
+      "Read 6 and 3.",
+      "Confirm parsing and positive time.",
+      "Divide to get 2 m/s."
+    ],
+    "symptom": "Elapsed 0 s reaches division and yields infinity.",
+    "repair": "Check extraction and time first",
+    "wrong": "Divide before checking validity",
+    "variants": [
+      [
+        "Input stream contains nothing. Response?",
+        "Reject sample",
+        "Assume zero speed"
+      ],
+      [
+        "Input stream contains only distance. Response?",
+        "Reject sample",
+        "Assume zero speed"
+      ]
+    ]
+  },
+  "masc-025": {
+    "answer": "No. The warning includes the threshold.",
+    "model": [
+      "Limit 30 percent.",
+      "Compare charge 29 against 30.",
+      "Low energy is true."
+    ],
+    "symptom": "20 percent remaining, limit 20, warning off.",
+    "repair": "Use less than or equal",
+    "wrong": "Use strictly less",
+    "variants": [
+      [
+        "Threshold 15 percent, charge 15 percent. Warning?",
+        "On",
+        "Off"
+      ],
+      [
+        "Threshold 15 percent, charge 16 percent. Warning?",
+        "Off",
+        "On"
+      ]
+    ]
+  },
+  "masc-026": {
+    "answer": "No. Both freshness and bounds must pass.",
+    "model": [
+      "Depth 12 m.",
+      "Age 1.5 s is under 2.",
+      "Depth lies in 0 to 50 m so accept."
+    ],
+    "symptom": "Depth 8 m, age 6 s, status valid.",
+    "repair": "Require both age and range",
+    "wrong": "Accept either test",
+    "variants": [
+      [
+        "Depth 50 m, age 1 s. Require age under 2 s and inclusive 0–50 m.",
+        "Valid",
+        "Invalid"
+      ],
+      [
+        "Depth 50 m, age 2 s. Require age under 2 s and inclusive 0–50 m.",
+        "Invalid",
+        "Valid"
+      ]
+    ]
+  },
+  "masc-027": {
+    "answer": "Send unknown states to a safe fallback.",
+    "model": [
+      "Start in Transit.",
+      "Arrival selects Sample.",
+      "Break before the next case."
+    ],
+    "symptom": "One arrival jumps Transit → Sample → Return.",
+    "repair": "Exit each case after one transition",
+    "wrong": "Allow fall-through",
+    "variants": [
+      [
+        "Arrival repeats during Sample with no completion. Next mode?",
+        "Sample",
+        "Return"
+      ],
+      [
+        "Arrival repeats during Sample with no new data. Next mode?",
+        "Sample",
+        "Return"
+      ]
+    ]
+  },
+  "masc-028": {
+    "answer": "Zero iterations.",
+    "model": [
+      "Start i at zero.",
+      "Continue while i is below 3.",
+      "Visit 0, 1 and 2."
+    ],
+    "symptom": "Batch of three shows ticks 0, 1, 2, 3.",
+    "repair": "Use i less than N",
+    "wrong": "Include i equal to N",
+    "variants": [
+      [
+        "For 17 zero-based ticks, last index?",
+        "16",
+        "#index"
+      ],
+      [
+        "For 21 zero-based ticks, last index?",
+        "20",
+        "#index"
+      ]
+    ]
+  },
+  "masc-029": {
+    "answer": "Check empty before reading the first element.",
+    "model": [
+      "Load IDs 4, 9.",
+      "Confirm size two.",
+      "Return 4 from front()."
+    ],
+    "symptom": "Empty vector triggers an invalid read in preview.",
+    "repair": "Check empty first",
+    "wrong": "Call front unconditionally",
+    "variants": [
+      [
+        "IDs 7,7,9. First ID?",
+        "7",
+        "#ID"
+      ],
+      [
+        "IDs 3,4,3. First ID?",
+        "3",
+        "#ID"
+      ]
+    ]
+  },
+  "masc-030": {
+    "answer": "Equality is excluded by greater than.",
+    "model": [
+      "Read 13, 16, 18°C.",
+      "Test each against 15°C.",
+      "Stop at zero-based index 1."
+    ],
+    "symptom": "16, 17, 10°C returns index 1.",
+    "repair": "Return at the first exceedance",
+    "wrong": "Replace the saved index on every match",
+    "variants": [
+      [
+        "Temperatures 12,15,16°C. First zero-based index above 15°C?",
+        "2",
+        "#index"
+      ],
+      [
+        "Temperatures 10,14,15,16°C. First zero-based index above 15°C?",
+        "3",
+        "#index"
+      ]
+    ]
+  },
+  "masc-031": {
+    "answer": "Return supplies the caller with a value. Printing only displays it.",
+    "model": [
+      "Offsets 5 and 12 m.",
+      "Compute hypot(5,12).",
+      "Return 13 to the caller."
+    ],
+    "symptom": "Console prints 5 m but caller receives 0.",
+    "repair": "Return the computed range",
+    "wrong": "Only print the computed range",
+    "variants": [
+      [
+        "From (2,3) to (5,7) in metres. Range?",
+        "5",
+        "#m"
+      ],
+      [
+        "From (2,3) to (8,11) in metres. Range?",
+        "10",
+        "#m"
+      ]
+    ]
+  },
+  "masc-032": {
+    "answer": "Each vehicle owns its own counter.",
+    "model": [
+      "Tick A twice, B once.",
+      "Store counts on each object.",
+      "They read 2 and 1."
+    ],
+    "symptom": "Reset B. A unexpectedly falls from 4 to 0.",
+    "repair": "Keep state on each instance",
+    "wrong": "Use a shared static counter",
+    "variants": [
+      [
+        "A has 5 ticks. Reset only B then tick A once. A count?",
+        "6",
+        "#ticks"
+      ],
+      [
+        "A has 7 ticks. Reset only B then tick A once. A count?",
+        "8",
+        "#ticks"
+      ]
+    ]
+  },
+  "masc-033": {
+    "answer": "A copy changed inside the function. Update the caller’s object.",
+    "model": [
+      "Start fin at 2°.",
+      "Pass by reference and add 1°.",
+      "Caller now reads 3°."
+    ],
+    "symptom": "Local demand 6°, caller still 0°.",
+    "repair": "Pass the command by reference",
+    "wrong": "Edit a temporary copy",
+    "variants": [
+      [
+        "Throttle 0.2 plus 0.1 by reference. Caller sees?",
+        "0.3",
+        "#fraction"
+      ],
+      [
+        "Throttle 0.4 plus 0.1 by reference. Caller sees?",
+        "0.5",
+        "#fraction"
+      ]
+    ]
+  },
+  "masc-034": {
+    "answer": "Yes. Time and position identify the measurement.",
+    "model": [
+      "Read 5 m at t = 1.",
+      "Carry position and timestamp beside depth.",
+      "Sending at t = 3 keeps time 1."
+    ],
+    "symptom": "Acquired at 7 s, sent at 11 s, record stamped 11 s.",
+    "repair": "Preserve acquisition time",
+    "wrong": "Use transmit time",
+    "variants": [
+      [
+        "Round trip a 0 m sample acquired at 4 s and sent at 9 s. Time field?",
+        "4",
+        "#s"
+      ],
+      [
+        "Round trip a 0 m sample acquired at 7 s and sent at 9 s. Time field?",
+        "7",
+        "#s"
+      ]
+    ]
+  },
+  "masc-035": {
+    "answer": "No. Store bias per probe.",
+    "model": [
+      "Probe A reads 8 with bias 2.",
+      "Subtract A’s bias.",
+      "Corrected value is 6."
+    ],
+    "symptom": "Both probes read 10. Biases 1 and 2. Both output 8.",
+    "repair": "Read the current probe’s bias",
+    "wrong": "Read the last global bias",
+    "variants": [
+      [
+        "Raw 10°C, bias −1°C. Corrected value?",
+        "11",
+        "#°C"
+      ],
+      [
+        "Raw 10°C, bias −2°C. Corrected value?",
+        "12",
+        "#°C"
+      ]
+    ]
+  },
+  "masc-036": {
+    "answer": "A declared function can lack a matching linked definition.",
+    "model": [
+      "Declare speed(double).",
+      "Define the identical signature once.",
+      "Link both callers to that object."
+    ],
+    "symptom": "Linker wants depth(double). Object lists depth(int).",
+    "repair": "Match the signature in both files",
+    "wrong": "Repeat the declaration alone",
+    "variants": [
+      [
+        "Two clients include a header and call range. Where does its ordinary non-inline definition go?",
+        "One implementation file",
+        "Each client header"
+      ],
+      [
+        "Two clients include a header and call depth. Where does its ordinary non-inline definition go?",
+        "One implementation file",
+        "Each client header"
+      ]
+    ]
+  },
+  "objects": {
+    "answer": "The stored member persists after return.",
+    "model": [
+      "Store demand 4.",
+      "Add 2 in tick one.",
+      "Tick two starts at 6."
+    ],
+    "symptom": "Method prints 7. Next call starts with member 0.",
+    "repair": "Assign the member",
+    "wrong": "Declare a same-named local",
+    "variants": [
+      [
+        "Reset demand to zero after 4 ticks. Add 2 next tick. Result?",
+        "2",
+        "#units"
+      ],
+      [
+        "Reset demand to zero after 9 ticks. Add 3 next tick. Result?",
+        "3",
+        "#units"
+      ]
+    ]
+  },
+  "masc-038": {
+    "answer": "Reject older timestamps even when values are valid.",
+    "model": [
+      "Accept t = 4.",
+      "Inspect a valid t = 2.",
+      "Keep the newer record."
+    ],
+    "symptom": "After t = 9, an arrival at t = 5 rolls state back.",
+    "repair": "Require a newer valid timestamp",
+    "wrong": "Accept every valid arrival",
+    "variants": [
+      [
+        "First wins ties. Depths 3 then 5 m at t = 7. Retain?",
+        "3",
+        "#m"
+      ],
+      [
+        "First wins ties. Depths 6 then 2 m at t = 7. Retain?",
+        "6",
+        "#m"
+      ]
+    ]
+  },
+  "masc-039": {
+    "answer": "The final pair in increasing time order.",
+    "model": [
+      "Log 3 W then 4 V.",
+      "Read the last pair together.",
+      "Print 4 V."
+    ],
+    "symptom": "Latest is 12°C. Display shows 12 m.",
+    "repair": "Extract value and unit together",
+    "wrong": "Use the first unit",
+    "variants": [
+      [
+        "Depth 4 m then temperature 9°C. Print latest.",
+        "9 °C",
+        "9 m"
+      ],
+      [
+        "Depth 4 m then temperature 11°C. Print latest.",
+        "11 °C",
+        "11 m"
+      ]
+    ]
+  },
+  "masc-040": {
+    "answer": "Yes. Filter valid samples before keeping the tail.",
+    "model": [
+      "Read 2, gap, 4.",
+      "Remove the gap.",
+      "Last two valid values are 2 and 4."
+    ],
+    "symptom": "Six readings include a gap in the last five. Only four values returned.",
+    "repair": "Filter first, then slice",
+    "wrong": "Slice five records first",
+    "variants": [
+      [
+        "Read 1,2,3,4,5,gap,6. Oldest of last five valid values?",
+        "2",
+        "#value"
+      ],
+      [
+        "Read 1,2,3,gap,4,5. Oldest of last five valid values?",
+        "1",
+        "#value"
+      ]
+    ]
+  },
+  "masc-041": {
+    "answer": "Zero is a measurement. Missing is a separate state.",
+    "model": [
+      "Read depth 0.",
+      "Check key presence.",
+      "Keep the surface reading."
+    ],
+    "symptom": "Surface samples vanish only when depth equals zero.",
+    "repair": "Test presence explicitly",
+    "wrong": "Keep only truthy depths",
+    "variants": [
+      [
+        "Record has time only. Report depth as?",
+        "Missing",
+        "0 m"
+      ],
+      [
+        "Record has temperature only. Report depth as?",
+        "Missing",
+        "0 m"
+      ]
+    ]
+  },
+  "masc-042": {
+    "answer": "Yes. It is above absolute zero.",
+    "model": [
+      "Convert 5°C.",
+      "Add 273.15.",
+      "Accept 278.15 K."
+    ],
+    "symptom": "−10°C flagged below absolute zero.",
+    "repair": "Reject below −273.15°C",
+    "wrong": "Reject below 0°C",
+    "variants": [
+      [
+        "Temperature −273.15°C. Kelvin?",
+        "0",
+        "#K"
+      ],
+      [
+        "Temperature −272.15°C. Kelvin?",
+        "1",
+        "#K"
+      ]
+    ]
+  },
+  "masc-043": {
+    "answer": "No. Parse seconds as numbers before sorting.",
+    "model": [
+      "Read strings 12 and 3.",
+      "Convert both to numbers.",
+      "Order 3 before 12."
+    ],
+    "symptom": "CSV times sorted 1, 10, 2.",
+    "repair": "Sort parsed numeric times",
+    "wrong": "Sort raw text",
+    "variants": [
+      [
+        "Row 4,\"east,bank\",9. Number of CSV fields?",
+        "3",
+        "#fields"
+      ],
+      [
+        "Row 8,\"east,bank\",9. Number of CSV fields?",
+        "3",
+        "#fields"
+      ]
+    ]
+  },
+  "masc-044": {
+    "answer": "No. Compare sensor ID as well as time.",
+    "model": [
+      "Two probes report at t = 8.",
+      "Key by probe and time.",
+      "Keep both originals unchanged."
+    ],
+    "symptom": "Cleaning removes rows from the raw archive.",
+    "repair": "Build a cleaned copy",
+    "wrong": "Delete elements from the input",
+    "variants": [
+      [
+        "Same sensor and time. Readings missing then 4 m. Prefer complete record. Keep?",
+        "4",
+        "#m"
+      ],
+      [
+        "Same sensor and time. Readings 9 then missing m. Prefer complete record. Keep?",
+        "9",
+        "#m"
+      ]
+    ]
+  },
+  "masc-045": {
+    "answer": "No. Use cumulative distance for horizontal position.",
+    "model": [
+      "Legs 3 and 5 m.",
+      "Add lengths successively.",
+      "Plot at 0, 3 and 8 m."
+    ],
+    "symptom": "2 m and 7 m gaps have equal chart widths.",
+    "repair": "Plot against cumulative metres",
+    "wrong": "Plot against array index",
+    "variants": [
+      [
+        "Travel 10 m out then 4 m back. Cumulative distance?",
+        "14",
+        "#m"
+      ],
+      [
+        "Travel 10 m out then 8 m back. Cumulative distance?",
+        "18",
+        "#m"
+      ]
+    ]
+  },
+  "masc-046": {
+    "answer": "A trailing three-sample window fills two samples after a sustained step.",
+    "model": [
+      "Step to 9.",
+      "First full-history mean is 3.",
+      "Then 6 and 9 as old zeros leave."
+    ],
+    "symptom": "Display starts rising before the sensor steps.",
+    "repair": "Use a trailing window",
+    "wrong": "Centre on the current sample",
+    "variants": [
+      [
+        "Window of five. Step at tick 6. First full-height tick?",
+        "10",
+        "#tick"
+      ],
+      [
+        "Window of five. Step at tick 11. First full-height tick?",
+        "15",
+        "#tick"
+      ]
+    ]
+  },
+  "masc-047": {
+    "answer": "Compare energy per distance, then use the original cost as denominator.",
+    "model": [
+      "Start at 6 Wh per 60 m.",
+      "New cost 4.8 Wh per 60 m.",
+      "Saving 1.2 ÷ 6 gives 20 percent."
+    ],
+    "symptom": "Cost 10 to 8 Wh/km reported as 25 percent lower.",
+    "repair": "Divide the saving by baseline cost",
+    "wrong": "Divide by the new cost",
+    "variants": [
+      [
+        "Same route, 20 Wh down to 15 Wh. Reduction?",
+        "25",
+        "#%"
+      ],
+      [
+        "Same route, 20 Wh down to 12 Wh. Reduction?",
+        "40",
+        "#%"
+      ]
+    ]
+  },
+  "masc-048": {
+    "answer": "All charts derived from the file must use the selected input.",
+    "model": [
+      "Choose run B.",
+      "Recompute the time series.",
+      "Match its final row to the chart."
+    ],
+    "symptom": "Run C has 8 rows. Chart still shows run B with 20.",
+    "repair": "Pass the chosen file through each step",
+    "wrong": "Reuse the last cached series",
+    "variants": [
+      [
+        "Append 3 valid rows to a 10-row log. New count?",
+        "13",
+        "#rows"
+      ],
+      [
+        "Append 7 valid rows to a 10-row log. New count?",
+        "17",
+        "#rows"
+      ]
+    ]
+  },
+  "masc-049": {
+    "answer": "No. One knot is 1852 m per hour, about 0.5144 m/s.",
+    "model": [
+      "Take 4 knots.",
+      "Multiply by 1852.",
+      "Divide by 3600 for 2.058 m/s."
+    ],
+    "symptom": "One knot displays 0.278 m/s.",
+    "repair": "Use 1852 metres per nautical mile",
+    "wrong": "Use 1000 metres per nautical mile",
+    "variants": [
+      [
+        "Convert 2 m/s to knots and back without rounding. Final m/s?",
+        "2",
+        "#m/s"
+      ],
+      [
+        "Convert 3 m/s to knots and back without rounding. Final m/s?",
+        "3",
+        "#m/s"
+      ]
+    ]
+  },
+  "f3": {
+    "answer": "Bearing starts at north and increases clockwise.",
+    "model": [
+      "Move south 6 m.",
+      "Bearing is 180°.",
+      "Three seconds gives 2 m/s."
+    ],
+    "symptom": "East is shown as 0°.",
+    "repair": "Measure clockwise from north",
+    "wrong": "Measure anticlockwise from east",
+    "variants": [
+      [
+        "Bearing for due west?",
+        "270°",
+        "90°"
+      ],
+      [
+        "Bearing for zero displacement?",
+        "Undefined",
+        "0°"
+      ]
+    ]
+  },
+  "masc-051": {
+    "answer": "North vanishes at 90°.",
+    "model": [
+      "Face 180°.",
+      "Convert once to π radians.",
+      "East is zero and north is −1."
+    ],
+    "symptom": "90° produces east 0.027 instead of 1.",
+    "repair": "Convert degrees to radians once",
+    "wrong": "Convert twice",
+    "variants": [
+      [
+        "Unit heading 270°. East component?",
+        "-1",
+        "#fraction"
+      ],
+      [
+        "Unit heading 90°. East component?",
+        "1",
+        "#fraction"
+      ]
+    ]
+  },
+  "masc-053": {
+    "answer": "No. Add east and north separately.",
+    "model": [
+      "Through water 3 north.",
+      "Current 4 east.",
+      "Ground speed is 5 m/s."
+    ],
+    "symptom": "East current 1 and north velocity 2 display north 3.",
+    "repair": "Add matching axes",
+    "wrong": "Add both to north",
+    "variants": [
+      [
+        "Current 1 m/s north and equal speed south. Ground speed?",
+        "0",
+        "#m/s"
+      ],
+      [
+        "Current 2 m/s north and equal speed south. Ground speed?",
+        "0",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-054": {
+    "answer": "North is negative at 180°.",
+    "model": [
+      "Face east at 3 m/s.",
+      "Multiply by sine for east.",
+      "Cosine gives zero north."
+    ],
+    "symptom": "Heading zero maps all forward speed east.",
+    "repair": "Use cosine for north",
+    "wrong": "Use sine for north",
+    "variants": [
+      [
+        "At 45°, speed 2 m/s. North component?",
+        "1.414",
+        "#m/s"
+      ],
+      [
+        "At 45°, speed 4 m/s. North component?",
+        "2.828",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-055": {
+    "answer": "Zero gauge pressure corresponds to zero depth.",
+    "model": [
+      "Use 49.05 kPa.",
+      "Convert to 49,050 Pa.",
+      "Divide by 1000 × 9.81 for 5 m."
+    ],
+    "symptom": "98.1 kPa shows 0.01 m in fresh water.",
+    "repair": "Multiply kPa by 1000 first",
+    "wrong": "Read kPa digits as Pa",
+    "variants": [
+      [
+        "Density 1025 kg/m³, gravity 9.81 m/s², gauge 10055.25 Pa. Depth?",
+        "1",
+        "#m"
+      ],
+      [
+        "Density 1025 kg/m³, gravity 9.81 m/s², gauge 20110.5 Pa. Depth?",
+        "2",
+        "#m"
+      ]
+    ]
+  },
+  "masc-056": {
+    "answer": "Yes. Opposing drag may exceed thrust.",
+    "model": [
+      "Take 20 N forward.",
+      "Subtract 5 N of drag.",
+      "Divide by 5 kg for 3 m/s²."
+    ],
+    "symptom": "10 N thrust and 4 N opposing drag yield 14 N forward.",
+    "repair": "Subtract drag magnitude",
+    "wrong": "Add opposing force magnitudes",
+    "variants": [
+      [
+        "20 kg vehicle. 10 N thrust, 20 N opposing drag. Acceleration?",
+        "-0.5",
+        "#m/s²"
+      ],
+      [
+        "20 kg vehicle. 10 N thrust, 30 N opposing drag. Acceleration?",
+        "-1",
+        "#m/s²"
+      ]
+    ]
+  },
+  "masc-057": {
+    "answer": "For constant acceleration, final velocity agrees over equal time.",
+    "model": [
+      "Use 2 m/s² for 1 s.",
+      "Take four 0.25 s steps.",
+      "Speed rises by 2 m/s."
+    ],
+    "symptom": "Halving dt reduces run duration from 2 s to 1 s.",
+    "repair": "Double the number of steps",
+    "wrong": "Keep the step count",
+    "variants": [
+      [
+        "Run 2 s at dt 0.25 s. Steps?",
+        "8",
+        "#steps"
+      ],
+      [
+        "Run 2 s at dt 0.125 s. Steps?",
+        "16",
+        "#steps"
+      ]
+    ]
+  },
+  "masc-058": {
+    "answer": "Equal energy. Each interval consumes 30 Wh.",
+    "model": [
+      "Use 20 W for 900 s.",
+      "Convert duration to 0.25 h.",
+      "Multiply for 5 Wh."
+    ],
+    "symptom": "60 W for 60 s reported as 3600 Wh.",
+    "repair": "Convert seconds to hours",
+    "wrong": "Multiply watts by raw seconds",
+    "variants": [
+      [
+        "After 10 Wh insert 30 min drift at 0 W. New total?",
+        "10",
+        "#Wh"
+      ],
+      [
+        "After 12 Wh insert 30 min drift at 0 W. New total?",
+        "12",
+        "#Wh"
+      ]
+    ]
+  },
+  "masc-059": {
+    "answer": "The same transverse force reverses its moment aft of the pivot.",
+    "model": [
+      "Use 4 N at +2 m.",
+      "Multiply by signed arm.",
+      "Moving to −2 m gives −8 N m."
+    ],
+    "symptom": "Arms ±0.5 m both give +5 N m.",
+    "repair": "Keep the lever arm signed",
+    "wrong": "Take its absolute value",
+    "variants": [
+      [
+        "Apply 10 N through the pivot. Moment?",
+        "0",
+        "#N m"
+      ],
+      [
+        "Apply 25 N through the pivot. Moment?",
+        "0",
+        "#N m"
+      ]
+    ]
+  },
+  "masc-060": {
+    "answer": "Check convergence at equal end times. Smaller steps usually reduce integration error.",
+    "model": [
+      "Use constant acceleration 1 m/s² from rest.",
+      "At 1 s exact travel is 0.5 m.",
+      "Euler with dt 0.5 gives 0.25 m."
+    ],
+    "symptom": "Reference starts at t = 0. Simulation first reports t = dt as zero.",
+    "repair": "Align starts before comparing",
+    "wrong": "Shift only reference labels",
+    "variants": [
+      [
+        "Initial 2 m/s, acceleration 1 m/s² for 2 s. Exact distance?",
+        "6",
+        "#m"
+      ],
+      [
+        "Initial 4 m/s, acceleration 1 m/s² for 2 s. Exact distance?",
+        "10",
+        "#m"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,4752 @@
+[
+  {
+    "lessonId": "f1",
+    "number": 1,
+    "module": 0,
+    "skill": "Choose an AUV, ROV or USV",
+    "mission": "Choose a platform for a temperature section at depth and justify how it returns data.",
+    "challenge": "Set platform and dataReturn fields for an untethered 20 m temperature run.",
+    "watch": "How will readings reach shore?",
+    "hints": [
+      "Check tether availability.",
+      "Rule out surface-only sampling.",
+      "Store onboard until surfacing."
+    ],
+    "evidence": "AUV logs at depth and uploads on return.",
+    "fault": "The plan requires continuous Wi-Fi at 20 m.",
+    "variant": "Configure a tethered live inspection instead.",
+    "transfer": "Lesson 7 · Surface and submerged links (masc-007).",
+    "destination": "masc-007",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-002",
+    "number": 2,
+    "module": 0,
+    "skill": "Inspect Nautilus",
+    "mission": "Locate the pressure housing, propeller, rudder, stern planes and CTD in the 3D inspector.",
+    "challenge": "Map five clickable mesh IDs to functions in parts.json.",
+    "watch": "Which surface changes pitch?",
+    "hints": [
+      "Look aft.",
+      "Separate horizontal and vertical fins.",
+      "Connect horizontal planes to pitch."
+    ],
+    "evidence": "All five highlights match functions including CTD sampling.",
+    "fault": "Clicking the rudder highlights the CTD.",
+    "variant": "Identify the actuator from a yaw trace.",
+    "transfer": "Lesson 61 · Six degrees of freedom (masc-061).",
+    "destination": "masc-061",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-003",
+    "number": 3,
+    "module": 0,
+    "skill": "Buoyancy in the tank",
+    "mission": "Change ballast and predict the sign of vertical acceleration.",
+    "challenge": "Fill a mass slider rule for fixed displacement.",
+    "watch": "Which direction follows added ballast?",
+    "hints": [
+      "Compare opposing forces.",
+      "Only weight changes.",
+      "Positive down means heavier sinks."
+    ],
+    "evidence": "Neutral stays level and excess mass accelerates down.",
+    "fault": "Added ballast makes the vehicle accelerate upward.",
+    "variant": "Remove 0.2 kg from neutral.",
+    "transfer": "Lesson 62 · Displacement and trim (masc-062).",
+    "destination": "masc-062",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-004",
+    "number": 4,
+    "module": 0,
+    "skill": "Propulsion and drag",
+    "mission": "Run two thrust settings and identify which reaches a higher steady speed.",
+    "challenge": "Set two positive thrust presets and record terminal speeds.",
+    "watch": "Why does acceleration fade?",
+    "hints": [
+      "Look at speed slope.",
+      "Drag grows with speed.",
+      "Find thrust matching drag."
+    ],
+    "evidence": "Stronger preset reaches higher steady speed with near-zero net force.",
+    "fault": "The faster run has drag pushing forward.",
+    "variant": "Increase drag at fixed thrust.",
+    "transfer": "Lesson 65 · Quadratic drag (masc-065).",
+    "destination": "masc-065",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-005",
+    "number": 5,
+    "module": 0,
+    "skill": "Steering surfaces",
+    "mission": "Compare a rudder command at rest and while moving.",
+    "challenge": "Script equal rudder pulses at 0 and 2 m/s with no prop wash.",
+    "watch": "When does yaw change?",
+    "hints": [
+      "Inspect water flow.",
+      "Keep angle fixed.",
+      "Compare heading slopes."
+    ],
+    "evidence": "Only moving run turns appreciably.",
+    "fault": "The rudder turns the stationary hull with no water flow.",
+    "variant": "Reverse the rudder angle.",
+    "transfer": "Lesson 67 · Rudder authority (masc-067).",
+    "destination": "masc-067",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "f2",
+    "number": 6,
+    "module": 0,
+    "skill": "Sense, decide, act",
+    "mission": "Trace one compass reading through the controller to the next measured heading.",
+    "challenge": "Wire compass, error and rudder blocks for a 90° target.",
+    "watch": "Will demand shrink as heading rises from 70° to 84°?",
+    "hints": [
+      "Find measured input.",
+      "Subtract from target.",
+      "Feed the new reading back."
+    ],
+    "evidence": "Trace changes from +20° to +6°.",
+    "fault": "The second tick reads the original compass value.",
+    "variant": "Start at 105° and predict sign.",
+    "transfer": "Lesson 97 · Close the feedback loop (f4).",
+    "destination": "f4",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-007",
+    "number": 7,
+    "module": 0,
+    "skill": "Surface and submerged links",
+    "mission": "Dive the vehicle and explain which measurements become unavailable.",
+    "challenge": "Toggle GNSS and acoustic availability on a dive timeline.",
+    "watch": "Which fix survives submergence?",
+    "hints": [
+      "Separate navigation from messaging.",
+      "Inspect antenna state.",
+      "Expire GNSS on dive."
+    ],
+    "evidence": "No new GNSS fix below surface and modelled acoustic link remains available.",
+    "fault": "A submerged fix gets a new timestamp every tick.",
+    "variant": "Surface with a delayed first fix.",
+    "transfer": "Lesson 109 · Surface fixes (masc-109).",
+    "destination": "masc-109",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-008",
+    "number": 8,
+    "module": 0,
+    "skill": "Energy and endurance",
+    "mission": "Choose a survey time that leaves a stated recovery reserve.",
+    "challenge": "Complete budget cells for 100 Wh, 20 Wh reserve and 40 W load.",
+    "watch": "How long can the survey run?",
+    "hints": [
+      "Keep reserve separate.",
+      "Subtract it first.",
+      "Divide usable Wh by W."
+    ],
+    "evidence": "Maximum 2 h with reserve intact.",
+    "fault": "The planner spends all 100 Wh.",
+    "variant": "Double the load.",
+    "transfer": "Lesson 58 · Work and power (masc-058).",
+    "destination": "masc-058",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-009",
+    "number": 9,
+    "module": 0,
+    "skill": "Mission phases",
+    "mission": "Arrange launch, transit, sample, return and recovery with valid transitions.",
+    "challenge": "Connect phase blocks and add a low-energy exit.",
+    "watch": "Can sampling start before transit?",
+    "hints": [
+      "Mark entry state.",
+      "Follow normal edges.",
+      "Route early exit through return."
+    ],
+    "evidence": "Normal order completes and low energy skips remaining samples.",
+    "fault": "Recovery goes straight back to sampling.",
+    "variant": "Trigger an exit during transit.",
+    "transfer": "Lesson 132 · Recovery behaviour (recovery).",
+    "destination": "recovery",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-010",
+    "number": 10,
+    "module": 0,
+    "skill": "First tank mission",
+    "mission": "Pilot through two gates, surface and save a replay with the original vehicle ID.",
+    "challenge": "Save a gate sequence with depth and surface actions.",
+    "watch": "Which crossing counts first?",
+    "hints": [
+      "Read gate IDs.",
+      "Check crossing order.",
+      "Surface after gate B."
+    ],
+    "evidence": "Replay shows A then B then surface with same ID.",
+    "fault": "The replay accepts gate B twice instead of A then B.",
+    "variant": "Move gate B sideways and repeat.",
+    "transfer": "Lesson 134 · Autonomy integration (masc-134).",
+    "destination": "masc-134",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l1",
+    "number": 11,
+    "module": 1,
+    "skill": "Choose a development environment",
+    "mission": "Check a native or browser toolchain and record which commands it supports.",
+    "challenge": "Write a capability probe for compiler, Git and CMake in the training shell.",
+    "watch": "What proves compilation works?",
+    "hints": [
+      "Check versions.",
+      "Build a supplied program.",
+      "Run the generated binary."
+    ],
+    "evidence": "Report distinguishes unsupported, emulated and successful tools.",
+    "fault": "A version banner counts as a successful build.",
+    "variant": "Repeat with CMake unavailable.",
+    "transfer": "Lesson 17 · Automate a build (masc-017).",
+    "destination": "masc-017",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "f5",
+    "number": 12,
+    "module": 1,
+    "skill": "Navigate a shell and start a repository",
+    "mission": "Find the mission file, inspect its path and record the first Git snapshot.",
+    "challenge": "Use pwd, cd, git add and git commit to snapshot tank.moos in a sandbox.",
+    "watch": "Which directory owns the file?",
+    "hints": [
+      "Print location.",
+      "List hidden entries.",
+      "Inspect staged paths before commit."
+    ],
+    "evidence": "First commit contains only tank.moos.",
+    "fault": "The first snapshot includes the whole workspace.",
+    "variant": "Repeat from a nested directory.",
+    "transfer": "Lesson 15 · Track a change in Git (masc-015).",
+    "destination": "masc-015",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-013",
+    "number": 13,
+    "module": 1,
+    "skill": "Read a mission log",
+    "mission": "Pipe sample data through a filter and count depth warnings.",
+    "challenge": "Pipe log lines through a filter for DEPTH_WARN and count matching records.",
+    "watch": "Will INFO text mentioning WARN count?",
+    "hints": [
+      "Inspect fields.",
+      "Match the event column.",
+      "Count filtered lines."
+    ],
+    "evidence": "Two real warnings survive one decoy.",
+    "fault": "An INFO description triggers a warning count.",
+    "variant": "Count zero matching events.",
+    "transfer": "Lesson 85 · Monitor community health (masc-085).",
+    "destination": "masc-085",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-014",
+    "number": 14,
+    "module": 1,
+    "skill": "Reproduce a configuration",
+    "mission": "Repair a broken relative path and check the resolved configuration.",
+    "challenge": "Repair the config reference from missions/tank to configs/base.ini at project root.",
+    "watch": "Where does resolution start?",
+    "hints": [
+      "Inspect loader base.",
+      "Count parent directories.",
+      "Ascend twice before configs."
+    ],
+    "evidence": "Same file loads from two launch directories.",
+    "fault": "The loader resolves relative to the terminal directory.",
+    "variant": "Move mission one level deeper.",
+    "transfer": "Lesson 84 · Mission configuration (masc-084).",
+    "destination": "masc-084",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-015",
+    "number": 15,
+    "module": 1,
+    "skill": "Track a change in Git",
+    "mission": "Commit a gain change and inspect its diff without touching the real course repository.",
+    "challenge": "Stage only a gain edit and print the committed diff.",
+    "watch": "Does a changed log belong in the commit?",
+    "hints": [
+      "Inspect status.",
+      "Stage one file.",
+      "Compare staged and working trees."
+    ],
+    "evidence": "Gain changes once and raw log stays unstaged.",
+    "fault": "The gain commit includes a generated log.",
+    "variant": "Commit one of two config edits.",
+    "transfer": "Lesson 185 · Build the research mission (l26).",
+    "destination": "l26",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "bench",
+    "number": 16,
+    "module": 1,
+    "skill": "Compile and link",
+    "mission": "Diagnose a missing header and a missing definition separately.",
+    "challenge": "Build a two-file depth display and repair two injected failures.",
+    "watch": "Which error comes first?",
+    "hints": [
+      "Read the first diagnostic.",
+      "Resolve include path.",
+      "Link the implementation object."
+    ],
+    "evidence": "Compile and link succeed separately and display runs.",
+    "fault": "A missing definition is reported as a missing header.",
+    "variant": "Remove only the definition.",
+    "transfer": "Lesson 36 · Headers and source files (masc-036).",
+    "destination": "masc-036",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-017",
+    "number": 17,
+    "module": 1,
+    "skill": "Automate a build",
+    "mission": "Configure a small CMake project and locate the executable.",
+    "challenge": "Add a tank executable target and build out of tree.",
+    "watch": "Where should the binary appear?",
+    "hints": [
+      "Separate source and build folders.",
+      "List both source files.",
+      "Build the configured target."
+    ],
+    "evidence": "Clean rebuild prints the supplied vehicle ID.",
+    "fault": "The clean build relies on an old object file.",
+    "variant": "Rename build directory and repeat.",
+    "transfer": "Lesson 88 · Build a package (masc-088).",
+    "destination": "masc-088",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-018",
+    "number": 18,
+    "module": 1,
+    "skill": "Recover a working version",
+    "mission": "Restore a known-good controller in a disposable workspace and rerun the same test.",
+    "challenge": "Restore one controller file from a passing sandbox commit.",
+    "watch": "Will this erase the mission log?",
+    "hints": [
+      "Identify good revision.",
+      "Limit restore path.",
+      "Rerun identical fixture."
+    ],
+    "evidence": "Passing trace restored and unrelated edit retained.",
+    "fault": "Recovery replaces every file in the sandbox.",
+    "variant": "Recover a previously renamed file into a scratch copy.",
+    "transfer": "Lesson 184 · Reconstruct a failed run (logs).",
+    "destination": "logs",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-019",
+    "number": 19,
+    "module": 2,
+    "skill": "First console program",
+    "mission": "Print vehicle ID and mission status using a real build.",
+    "challenge": "Complete C++ main to print supplied vehicle ID and READY.",
+    "watch": "Which text must change with the vehicle?",
+    "hints": [
+      "Find ID variable.",
+      "Insert it in output stream.",
+      "Append status and newline."
+    ],
+    "evidence": "Two fixture IDs print correctly.",
+    "fault": "Every vehicle prints the first vehicle’s ID.",
+    "variant": "Print HOLD for a supplied paused status.",
+    "transfer": "Lesson 38 · C++ integration challenge (masc-038).",
+    "destination": "masc-038",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-020",
+    "number": 20,
+    "module": 2,
+    "skill": "Variables and units",
+    "mission": "Store a fractional depth and label the output in metres.",
+    "challenge": "Declare depth_m and print 2.75 with its unit.",
+    "watch": "What happens with an integer?",
+    "hints": [
+      "Inspect fractional part.",
+      "Use floating point.",
+      "Keep unit outside the number."
+    ],
+    "evidence": "2.75 m survives output.",
+    "fault": "The display truncates 2.75 m to 2 m.",
+    "variant": "Preserve 0.125 m.",
+    "transfer": "Lesson 55 · Depth and pressure (masc-055).",
+    "destination": "masc-055",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-021",
+    "number": 21,
+    "module": 2,
+    "skill": "Constants and types",
+    "mission": "Represent a fixed sample period and mutable reading with suitable types.",
+    "challenge": "Declare a fixed 0.05 s interval and update depth twice.",
+    "watch": "Which value must stay fixed?",
+    "hints": [
+      "Separate settings from data.",
+      "Use a const interval.",
+      "Reassign only the reading."
+    ],
+    "evidence": "Depth changes and interval remains immutable.",
+    "fault": "The new reading overwrites the tick interval.",
+    "variant": "Switch to a fixed 0.1 s build.",
+    "transfer": "Lesson 82 · Separate mail and iteration (masc-082).",
+    "destination": "masc-082",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-022",
+    "number": 22,
+    "module": 2,
+    "skill": "Arithmetic and conversion",
+    "mission": "Fix a truncated average speed calculation.",
+    "challenge": "Calculate average speed from integer metres and seconds.",
+    "watch": "What does 7 divided by 2 produce in C++?",
+    "hints": [
+      "Check operand types.",
+      "Convert before dividing.",
+      "Promote one operand to double."
+    ],
+    "evidence": "7 m in 2 s yields 3.5 m/s.",
+    "fault": "The cast happens after integer division.",
+    "variant": "Compute 1 m in 4 s.",
+    "transfer": "Lesson 107 · Speed controller (masc-107).",
+    "destination": "masc-107",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-023",
+    "number": 23,
+    "module": 2,
+    "skill": "Input and validation",
+    "mission": "Reject a negative elapsed time without dividing by zero.",
+    "challenge": "Guard speed input against bad text and nonpositive time.",
+    "watch": "Should zero seconds yield zero speed?",
+    "hints": [
+      "Check stream state.",
+      "Test time before division.",
+      "Exit invalid branch early."
+    ],
+    "evidence": "Text, zero and negatives produce errors without division.",
+    "fault": "Zero seconds reaches the division expression.",
+    "variant": "Try an empty stream.",
+    "transfer": "Lesson 84 · Mission configuration (masc-084).",
+    "destination": "masc-084",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l2",
+    "number": 24,
+    "module": 2,
+    "skill": "Range to a waypoint",
+    "mission": "Calculate distance from signed east and north offsets.",
+    "challenge": "Fill the range expression in a supplied C++ function using signed offsets.",
+    "watch": "Is 30 east and 40 north a 50 or 70 m route?",
+    "hints": [
+      "Sketch a triangle.",
+      "Square both legs.",
+      "Use hypot or square root of sum."
+    ],
+    "evidence": "50 m for either sign and zero at origin.",
+    "fault": "The function adds absolute axis distances.",
+    "variant": "Test −6 east and +8 north.",
+    "transfer": "Lesson 116 · Dead reckoning between fixes (l21).",
+    "destination": "l21",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-025",
+    "number": 25,
+    "module": 2,
+    "skill": "Branching",
+    "mission": "Set a low-energy warning and test equality at the threshold.",
+    "challenge": "Set lowEnergy when charge is at or below 20 percent.",
+    "watch": "Is 20 safe to spend?",
+    "hints": [
+      "Read boundary wording.",
+      "Test three adjacent values.",
+      "Include equality."
+    ],
+    "evidence": "19 and 20 warn while 21 clears.",
+    "fault": "Exactly 20 percent clears the warning.",
+    "variant": "Move threshold to 15.",
+    "transfer": "Lesson 132 · Recovery behaviour (recovery).",
+    "destination": "recovery",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-026",
+    "number": 26,
+    "module": 2,
+    "skill": "Boolean logic",
+    "mission": "Accept only fresh readings inside the configured range.",
+    "challenge": "Write validDepth for age under 2 s and depth in [0,50].",
+    "watch": "Is a fresh negative reading valid?",
+    "hints": [
+      "Check both ranges.",
+      "Exclude negative age.",
+      "Join conditions with AND."
+    ],
+    "evidence": "Reject age 2 and depth −1 but accept fresh zero.",
+    "fault": "A stale in-range reading passes validation.",
+    "variant": "Test fresh depth exactly 50.",
+    "transfer": "Lesson 182 · Sensor outage (l24).",
+    "destination": "l24",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-027",
+    "number": 27,
+    "module": 2,
+    "skill": "Mission states",
+    "mission": "Use an enum and switch to select a transition and handle invalid input.",
+    "challenge": "Complete an enum switch for Transit, Sample and Return with invalid-state fallback.",
+    "watch": "What follows an unknown state?",
+    "hints": [
+      "List legal events.",
+      "Prevent fall-through.",
+      "Send invalid input to Hold."
+    ],
+    "evidence": "Each event produces exactly one legal transition.",
+    "fault": "One event advances through two switch cases.",
+    "variant": "Repeat arrival while already sampling.",
+    "transfer": "Lesson 127 · Loiter and surface (bravo).",
+    "destination": "bravo",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-028",
+    "number": 28,
+    "module": 2,
+    "skill": "Bounded iteration",
+    "mission": "Process exactly one batch of samples with a termination condition.",
+    "challenge": "Write a counted loop over N simulated sensor ticks.",
+    "watch": "How many ticks for N zero?",
+    "hints": [
+      "Start at zero.",
+      "Stop before N.",
+      "Advance once per tick."
+    ],
+    "evidence": "N=0,1,5 produce exactly 0,1,5 events.",
+    "fault": "The loop visits tick N as well as tick zero.",
+    "variant": "Change batch to 17.",
+    "transfer": "Lesson 172 · Manage a classifier backlog (queue).",
+    "destination": "queue",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-029",
+    "number": 29,
+    "module": 2,
+    "skill": "Arrays and vectors",
+    "mission": "Store a route and safely handle an empty route.",
+    "challenge": "Store waypoint IDs in a vector and return the first when available.",
+    "watch": "What happens with an empty route?",
+    "hints": [
+      "Inspect size.",
+      "Guard empty input.",
+      "Access front only after guard."
+    ],
+    "evidence": "Empty returns no waypoint and singleton returns its ID.",
+    "fault": "The route preview reads front before checking size.",
+    "variant": "Load a route with repeated IDs.",
+    "transfer": "Lesson 161 · Assign survey points (paths).",
+    "destination": "paths",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-030",
+    "number": 30,
+    "module": 2,
+    "skill": "Loop over a transect",
+    "mission": "Find the first reading over a limit without reading beyond the vector.",
+    "challenge": "Return the first index with temperature above 15°C.",
+    "watch": "Does equality count?",
+    "hints": [
+      "Scan in order.",
+      "Use strict comparison.",
+      "Return a distinct missing result."
+    ],
+    "evidence": "[15,16,18] gives index 1 and empty gives none.",
+    "fault": "A later exceedance overwrites the first index.",
+    "variant": "Put the sole exceedance last.",
+    "transfer": "Lesson 168 · Locate an ocean front (l19).",
+    "destination": "l19",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-031",
+    "number": 31,
+    "module": 2,
+    "skill": "Functions and return values",
+    "mission": "Extract a distance function and test it on three triangles.",
+    "challenge": "Extract reusable range_m(e,n) and test three triangles.",
+    "watch": "Does returning differ from printing?",
+    "hints": [
+      "Declare the output type.",
+      "Return the computed value.",
+      "Call with swapped legs."
+    ],
+    "evidence": "Leg pairs (3,4), (5,12) and (8,15) yield 5,13,17.",
+    "fault": "The helper prints the range but returns zero.",
+    "variant": "Compute range from two nonzero positions.",
+    "transfer": "Lesson 115 · Acoustic ranging (masc-115).",
+    "destination": "masc-115",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-032",
+    "number": 32,
+    "module": 2,
+    "skill": "Scope and lifetime",
+    "mission": "Keep one controller’s state independent of another vehicle.",
+    "challenge": "Remove a shared counter from two controller instances.",
+    "watch": "Which vehicle owns each count?",
+    "hints": [
+      "Find shared storage.",
+      "Pass per-vehicle state.",
+      "Keep counters across ticks."
+    ],
+    "evidence": "A,B,A produces counts A2 B1.",
+    "fault": "Resetting B clears the state of A.",
+    "variant": "Reset only B halfway.",
+    "transfer": "Lesson 157 · Connect two communities (l7).",
+    "destination": "l7",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-033",
+    "number": 33,
+    "module": 2,
+    "skill": "References and copying",
+    "mission": "Fix a command that updates a temporary copy of Nautilus.",
+    "challenge": "Repair update(Command&) so rudder demand reaches the caller.",
+    "watch": "Why does the log change but the fin stays still?",
+    "hints": [
+      "Inspect caller after return.",
+      "Compare object identities.",
+      "Mutate by reference."
+    ],
+    "evidence": "Caller receives new demand and other commands stay intact.",
+    "fault": "The caller sees an unchanged command after return.",
+    "variant": "Apply the same fix to throttle.",
+    "transfer": "Lesson 99 · Proportional control (masc-099).",
+    "destination": "masc-099",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-034",
+    "number": 34,
+    "module": 2,
+    "skill": "Structs and timestamps",
+    "mission": "Group sensor time, position, unit and value into a sample.",
+    "challenge": "Define Sample with time, position, value and unit and serialise a record.",
+    "watch": "Can two equal depths be distinct samples?",
+    "hints": [
+      "Use acquisition time.",
+      "Keep coordinates together.",
+      "Export unit alongside value."
+    ],
+    "evidence": "Two readings retain distinct timestamps and positions.",
+    "fault": "Transmission time replaces sample time.",
+    "variant": "Round-trip a zero reading.",
+    "transfer": "Lesson 150 · Encode a CTD sample (l13).",
+    "destination": "l13",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-035",
+    "number": 35,
+    "module": 2,
+    "skill": "Classes and constructors",
+    "mission": "Construct two sensors with separate calibration offsets.",
+    "challenge": "Construct two calibrated pressure sensors with different offsets.",
+    "watch": "Will calibrating A change B?",
+    "hints": [
+      "Inspect instance fields.",
+      "Initialise per object.",
+      "Subtract each stored bias."
+    ],
+    "evidence": "Raw 10 with offsets 1 and 2 yields 9 and 8.",
+    "fault": "Both probes share the most recently assigned bias.",
+    "variant": "Use a negative offset.",
+    "transfer": "Lesson 113 · Pressure sensor calibration (masc-113).",
+    "destination": "masc-113",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-036",
+    "number": 36,
+    "module": 2,
+    "skill": "Headers and source files",
+    "mission": "Split the controller across files and repair a linkage error.",
+    "challenge": "Split heading declaration and definition into header and source.",
+    "watch": "Why can linking fail after compilation?",
+    "hints": [
+      "Compare signatures.",
+      "Keep one definition.",
+      "Add source to build target."
+    ],
+    "evidence": "Two translation units call one implementation.",
+    "fault": "The declaration takes a double and the definition takes an int.",
+    "variant": "Include the header from two clients.",
+    "transfer": "Lesson 81 · Write a MOOS application (l4).",
+    "destination": "l4",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "objects",
+    "number": 37,
+    "module": 2,
+    "skill": "Debug a controller class",
+    "mission": "Trace a failing function through an object and correct its state update.",
+    "challenge": "Debug a member hidden by a local demand variable.",
+    "watch": "Which value survives the method call?",
+    "hints": [
+      "Break before assignment.",
+      "Watch both variables.",
+      "Update the member explicitly."
+    ],
+    "evidence": "Second tick reads first tick demand.",
+    "fault": "A local variable hides the saved member.",
+    "variant": "Trace a reset between ticks.",
+    "transfer": "Lesson 103 · Actuator limits and windup (masc-103).",
+    "destination": "masc-103",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-038",
+    "number": 38,
+    "module": 2,
+    "skill": "C++ integration challenge",
+    "mission": "Build a reusable sample monitor, export its source and run hidden boundary cases.",
+    "challenge": "Build a timestamped sample monitor with range and freshness checks.",
+    "watch": "Can a stale reading overwrite a good one?",
+    "hints": [
+      "Reuse validDepth.",
+      "Keep last accepted sample.",
+      "Reject out-of-order updates."
+    ],
+    "evidence": "Latest valid record survives invalid, old and empty batches.",
+    "fault": "An old but valid record replaces a newer one.",
+    "variant": "Inject two records sharing one timestamp under a stated tie policy.",
+    "transfer": "Lesson 86 · Community integration (masc-086).",
+    "destination": "masc-086",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-039",
+    "number": 39,
+    "module": 3,
+    "skill": "Python console and values",
+    "mission": "Print the last reading and its unit.",
+    "challenge": "Print the final Python (value, unit) pair from the C++ export.",
+    "watch": "Which reading is newest in a time-sorted log?",
+    "hints": [
+      "Inspect the last tuple.",
+      "Use negative indexing.",
+      "Unpack value and unit."
+    ],
+    "evidence": "Output matches last pair including its unit.",
+    "fault": "The console pairs the newest value with the first unit.",
+    "variant": "Switch from depth to temperature.",
+    "transfer": "Lesson 43 · CSV and time series (masc-043).",
+    "destination": "masc-043",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-040",
+    "number": 40,
+    "module": 3,
+    "skill": "Lists and slicing",
+    "mission": "Select the last five valid samples or fewer when the log is short.",
+    "challenge": "Slice the last five readings after excluding None.",
+    "watch": "Will slicing first lose a good sample?",
+    "hints": [
+      "Remove missing entries.",
+      "Preserve zeros.",
+      "Take the final five valid items."
+    ],
+    "evidence": "Short logs return all valid values in order.",
+    "fault": "Slicing before filtering hides a valid sixth entry.",
+    "variant": "Insert gaps among the last five.",
+    "transfer": "Lesson 46 · Windowed statistics (masc-046).",
+    "destination": "masc-046",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-041",
+    "number": 41,
+    "module": 3,
+    "skill": "Dictionaries and missing keys",
+    "mission": "Read two sensor types without treating missing data as zero.",
+    "challenge": "Read depth and temperature keys with explicit missing markers.",
+    "watch": "Is zero missing?",
+    "hints": [
+      "Inspect available keys.",
+      "Use get with None.",
+      "Test identity with None."
+    ],
+    "evidence": "Zero survives and absent keys stay missing.",
+    "fault": "A truthiness check discards a valid zero.",
+    "variant": "Omit the depth key instead.",
+    "transfer": "Lesson 182 · Sensor outage (l24).",
+    "destination": "l24",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-042",
+    "number": 42,
+    "module": 3,
+    "skill": "Functions and tests",
+    "mission": "Test a conversion on normal and invalid inputs.",
+    "challenge": "Write Celsius-to-Kelvin conversion and tests for impossible inputs.",
+    "watch": "Can −10°C be valid?",
+    "hints": [
+      "Find absolute zero.",
+      "Add 273.15.",
+      "Reject below −273.15°C."
+    ],
+    "evidence": "0 gives 273.15 K and −300 raises a clear error.",
+    "fault": "Every negative Celsius value is rejected.",
+    "variant": "Test absolute zero exactly.",
+    "transfer": "Lesson 167 · CTD measurements (masc-167).",
+    "destination": "masc-167",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-043",
+    "number": 43,
+    "module": 3,
+    "skill": "CSV and time series",
+    "mission": "Parse a saved Nautilus log and preserve timestamps.",
+    "challenge": "Parse CSV timestamps and depth using Python csv.",
+    "watch": "Should 10 precede 2?",
+    "hints": [
+      "Check string sorting.",
+      "Parse numeric time.",
+      "Keep original time field."
+    ],
+    "evidence": "2 s precedes 10 s and fractional times survive.",
+    "fault": "The CSV reader sorts timestamps as strings.",
+    "variant": "Read a quoted field containing a comma.",
+    "transfer": "Lesson 181 · First river transect (l23).",
+    "destination": "l23",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-044",
+    "number": 44,
+    "module": 3,
+    "skill": "Cleaning measurements",
+    "mission": "Mark duplicate and missing records without destroying the raw log.",
+    "challenge": "Annotate duplicate sensor-time keys and missing values on a copy.",
+    "watch": "Do matching times imply duplicates?",
+    "hints": [
+      "Include sensor ID.",
+      "Track seen keys.",
+      "Create separate flags."
+    ],
+    "evidence": "Same time on two sensors survives and raw input is unchanged.",
+    "fault": "The cleaner edits the original records in place.",
+    "variant": "Mark a duplicate with a missing value.",
+    "transfer": "Lesson 164 · Share observations (share).",
+    "destination": "share",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-045",
+    "number": 45,
+    "module": 3,
+    "skill": "Plot a transect",
+    "mission": "Graph temperature against distance with labelled axes.",
+    "challenge": "Plot CTD temperature versus cumulative distance.",
+    "watch": "Does index represent distance?",
+    "hints": [
+      "Inspect unequal spacing.",
+      "Accumulate leg lengths.",
+      "Label metres and °C."
+    ],
+    "evidence": "Points at 0,2,9 m retain unequal spacing.",
+    "fault": "A 7 m gap appears as wide as a 2 m gap.",
+    "variant": "Plot a return leg without decreasing total distance.",
+    "transfer": "Lesson 168 · Locate an ocean front (l19).",
+    "destination": "l19",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-046",
+    "number": 46,
+    "module": 3,
+    "skill": "Windowed statistics",
+    "mission": "Compare raw readings with a moving mean and measure lag.",
+    "challenge": "Implement a trailing three-sample mean on a step trace.",
+    "watch": "When does the smoothed step reach full height?",
+    "hints": [
+      "Use current and past only.",
+      "Mark incomplete windows.",
+      "Compare first full plateau indices."
+    ],
+    "evidence": "A sustained step reaches full level two samples later.",
+    "fault": "The displayed live average reads future samples.",
+    "variant": "Use window five and measure lag.",
+    "transfer": "Lesson 170 · Filter and fit (l20).",
+    "destination": "l20",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-047",
+    "number": 47,
+    "module": 3,
+    "skill": "Compare two mission runs",
+    "mission": "Compute the change in energy per surveyed metre.",
+    "challenge": "Compute Wh per metre and relative change between two surveys.",
+    "watch": "Is lower total energy always better?",
+    "hints": [
+      "Normalise by distance.",
+      "Use baseline denominator.",
+      "Guard zero distance."
+    ],
+    "evidence": "10 Wh/100 m to 12 Wh/150 m gives 20 percent reduction.",
+    "fault": "The report divides the change by the new cost.",
+    "variant": "Compare equal distance runs.",
+    "transfer": "Lesson 189 · Scientific analysis (masc-189).",
+    "destination": "masc-189",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-048",
+    "number": 48,
+    "module": 3,
+    "skill": "Reproducible science report",
+    "mission": "Rerun an analysis script on a new log and export findings.",
+    "challenge": "Parameterise a report script by log path and output folder.",
+    "watch": "Which chart depends on the filename?",
+    "hints": [
+      "Remove hardcoded paths.",
+      "Save run metadata.",
+      "Recompute summaries from input."
+    ],
+    "evidence": "Two logs produce distinct reproducible summaries.",
+    "fault": "A new input path still plots the previous log.",
+    "variant": "Rerun after changing sample count.",
+    "transfer": "Lesson 189 · Scientific analysis (masc-189).",
+    "destination": "masc-189",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-049",
+    "number": 49,
+    "module": 4,
+    "skill": "SI units and scale",
+    "mission": "Convert knots to metres per second and verify a known case.",
+    "challenge": "Write knots_to_mps using 1852 m per nautical mile.",
+    "watch": "Should one knot exceed 1 m/s?",
+    "hints": [
+      "Convert miles to metres.",
+      "Convert hours to seconds.",
+      "Divide 1852 by 3600."
+    ],
+    "evidence": "10 knots gives about 5.1444 m/s.",
+    "fault": "The conversion treats a nautical mile as 1000 m.",
+    "variant": "Round-trip a 2 m/s speed.",
+    "transfer": "Lesson 107 · Speed controller (masc-107).",
+    "destination": "masc-107",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "f3",
+    "number": 50,
+    "module": 4,
+    "skill": "Local charts and bearings",
+    "mission": "Convert east and north offsets to a compass bearing and velocity.",
+    "challenge": "Compute compass bearing and speed from east and north displacements over time.",
+    "watch": "Where is zero bearing?",
+    "hints": [
+      "Draw north up.",
+      "Use atan2(east,north).",
+      "Normalise degrees into [0,360)."
+    ],
+    "evidence": "East 10 m in 5 s gives 90° at 2 m/s.",
+    "fault": "Due east is labelled zero degrees.",
+    "variant": "Try due west and zero displacement.",
+    "transfer": "Lesson 116 · Dead reckoning between fixes (l21).",
+    "destination": "l21",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-051",
+    "number": 51,
+    "module": 4,
+    "skill": "Degrees and radians",
+    "mission": "Fix a trigonometry error in a heading indicator.",
+    "challenge": "Fix a heading display passing degrees to trig functions.",
+    "watch": "Which component vanishes at 90°?",
+    "hints": [
+      "Check trig input units.",
+      "Convert once at boundary.",
+      "Use cosine for north."
+    ],
+    "evidence": "90° yields north near zero and east +1.",
+    "fault": "The indicator converts radians twice.",
+    "variant": "Test 270°.",
+    "transfer": "Lesson 54 · Body and world coordinates (masc-054).",
+    "destination": "masc-054",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-052",
+    "number": 52,
+    "module": 4,
+    "skill": "Angle wrapping",
+    "mission": "Test the shortest turn across north in both directions.",
+    "challenge": "Implement signed shortest_turn(target,heading) with clockwise positive.",
+    "watch": "Which way from 359° to 1°?",
+    "hints": [
+      "Mark north crossing.",
+      "Wrap the difference.",
+      "Choose a consistent half-turn tie."
+    ],
+    "evidence": "Both directions give +2° and −2° and equal headings give zero.",
+    "fault": "The command takes a 358° detour through south.",
+    "variant": "Turn from 5° to 355°.",
+    "transfer": "Lesson 98 · Setpoints and signed error (masc-098).",
+    "destination": "masc-098",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-053",
+    "number": 53,
+    "module": 4,
+    "skill": "Vectors and currents",
+    "mission": "Add vehicle velocity to current and predict ground track.",
+    "challenge": "Add current and through-water velocities componentwise.",
+    "watch": "Does east current change north speed?",
+    "hints": [
+      "Label both vectors.",
+      "Align coordinate frames.",
+      "Sum each axis separately."
+    ],
+    "evidence": "North 2 plus east 1 gives speed √5 m/s.",
+    "fault": "The track adds both current components to north.",
+    "variant": "Cancel a northward current exactly.",
+    "transfer": "Lesson 69 · Cross-current drift (masc-069).",
+    "destination": "masc-069",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-054",
+    "number": 54,
+    "module": 4,
+    "skill": "Body and world coordinates",
+    "mission": "Rotate a forward velocity into north and east components.",
+    "challenge": "Rotate forward speed into east and north using compass heading.",
+    "watch": "At 180° which component is negative?",
+    "hints": [
+      "Draw body axis.",
+      "Project east with sine.",
+      "Project north with cosine."
+    ],
+    "evidence": "2 m/s at 180° gives north −2 and east near zero.",
+    "fault": "A north-facing hull moves east.",
+    "variant": "Rotate at 45°.",
+    "transfer": "Lesson 114 · Doppler velocity logs (masc-114).",
+    "destination": "masc-114",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-055",
+    "number": 55,
+    "module": 4,
+    "skill": "Depth and pressure",
+    "mission": "Convert gauge pressure into approximate depth with stated density.",
+    "challenge": "Convert gauge pressure using density 1000 and g=9.81 in SI.",
+    "watch": "Should zero gauge pressure show a depth?",
+    "hints": [
+      "Identify gauge pressure.",
+      "Convert kPa to Pa.",
+      "Divide by density times gravity."
+    ],
+    "evidence": "98.1 kPa gives 10 m.",
+    "fault": "The equation reads kPa as Pa.",
+    "variant": "Change density to 1025.",
+    "transfer": "Lesson 113 · Pressure sensor calibration (masc-113).",
+    "destination": "masc-113",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-056",
+    "number": 56,
+    "module": 4,
+    "skill": "Force and acceleration",
+    "mission": "Predict acceleration from net force and mass.",
+    "challenge": "Code net acceleration from thrust, opposing drag and mass.",
+    "watch": "Can positive thrust coexist with slowing?",
+    "hints": [
+      "Draw signed forces.",
+      "Subtract opposing magnitude.",
+      "Divide net force by mass."
+    ],
+    "evidence": "30 N thrust and 10 N drag on 20 kg gives 1 m/s².",
+    "fault": "Drag increases the forward net force.",
+    "variant": "Set drag above thrust.",
+    "transfer": "Lesson 64 · Added mass (masc-064).",
+    "destination": "masc-064",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-057",
+    "number": 57,
+    "module": 4,
+    "skill": "Time integration",
+    "mission": "Compare a constant-acceleration run at two step sizes.",
+    "challenge": "Integrate from rest with explicit Euler for 2 s at 1 m/s².",
+    "watch": "Does a smaller step change final velocity?",
+    "hints": [
+      "Use old speed for position.",
+      "Keep total time fixed.",
+      "Compare against half acceleration times time squared."
+    ],
+    "evidence": "Steps 1 and 0.5 s yield positions 1 and 1.5 m with speed 2.",
+    "fault": "The smaller step runs for half the simulated time.",
+    "variant": "Halve the step again.",
+    "transfer": "Lesson 60 · Model validation (masc-060).",
+    "destination": "masc-060",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-058",
+    "number": 58,
+    "module": 4,
+    "skill": "Work and power",
+    "mission": "Reconcile battery energy with a variable power trace.",
+    "challenge": "Integrate piecewise power into Wh.",
+    "watch": "Which interval uses more energy?",
+    "hints": [
+      "Convert seconds to hours.",
+      "Multiply each load by its duration.",
+      "Sum intervals."
+    ],
+    "evidence": "60 W for 30 min plus 30 W for 1 h gives 60 Wh.",
+    "fault": "The energy total treats seconds as hours.",
+    "variant": "Insert zero-power drift.",
+    "transfer": "Lesson 186 · Preflight review (masc-186).",
+    "destination": "masc-186",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-059",
+    "number": 59,
+    "module": 4,
+    "skill": "Moments and lever arms",
+    "mission": "Move the point of application of a force and predict yaw.",
+    "challenge": "Compute yaw moment from lateral force at a signed forward arm.",
+    "watch": "What happens aft of centre?",
+    "hints": [
+      "Locate pivot.",
+      "Use perpendicular distance.",
+      "Multiply signed arm by force."
+    ],
+    "evidence": "10 N at ±0.5 m gives opposite 5 N m moments.",
+    "fault": "Moving a force behind the pivot leaves torque sign unchanged.",
+    "variant": "Apply force at the pivot.",
+    "transfer": "Lesson 67 · Rudder authority (masc-067).",
+    "destination": "masc-067",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-060",
+    "number": 60,
+    "module": 4,
+    "skill": "Model validation",
+    "mission": "Compare analytical and simulated trajectories and explain residual error.",
+    "challenge": "Write a trajectory residual report for constant acceleration.",
+    "watch": "Will halving step reduce numerical error?",
+    "hints": [
+      "Match initial state.",
+      "Align comparison times.",
+      "Compute absolute endpoint residual."
+    ],
+    "evidence": "Show convergence across three step sizes and name a model limit.",
+    "fault": "The reference and simulated starts differ by one tick.",
+    "variant": "Start with nonzero speed.",
+    "transfer": "Lesson 72 · Reference-model comparison (masc-072).",
+    "destination": "masc-072",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-061",
+    "number": 61,
+    "module": 5,
+    "skill": "Six degrees of freedom",
+    "mission": "Isolate surge, sway, heave, roll, pitch and yaw in the inspector.",
+    "challenge": "Map six one-axis commands to body motion indicators in a test rig.",
+    "watch": "Which rotation lifts the nose?",
+    "hints": [
+      "Separate translation and rotation.",
+      "Name the axis.",
+      "Pitch rotates about the lateral axis."
+    ],
+    "evidence": "Each isolated pulse highlights its intended degree of freedom.",
+    "fault": "A yaw pulse moves the model sideways without rotating.",
+    "variant": "Distinguish sideways drift from yaw.",
+    "transfer": "Lesson 68 · Stern planes and pitch (masc-068).",
+    "destination": "masc-068",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-062",
+    "number": 62,
+    "module": 5,
+    "skill": "Displacement and trim",
+    "mission": "Balance mass against displaced water in a documented training model.",
+    "challenge": "Calculate trim ballast for 0.05 m³ displacement in fresh water.",
+    "watch": "Does a 48 kg hull rise?",
+    "hints": [
+      "Compute displaced mass.",
+      "Compare total masses.",
+      "Add only the difference."
+    ],
+    "evidence": "2 kg added gives neutral buoyancy at 1000 kg/m³.",
+    "fault": "Freshwater displacement is multiplied by seawater density.",
+    "variant": "Repeat in denser water.",
+    "transfer": "Lesson 106 · Depth controller (masc-106).",
+    "destination": "masc-106",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-063",
+    "number": 63,
+    "module": 5,
+    "skill": "Restoring moments",
+    "mission": "Change the centre of buoyancy and measure recovery after a pitch disturbance.",
+    "challenge": "Vary vertical buoyancy-centre offset in a damped pitch test.",
+    "watch": "Which arrangement restores level attitude?",
+    "hints": [
+      "Mark gravity centre.",
+      "Observe torque sign.",
+      "Place buoyancy centre above gravity centre."
+    ],
+    "evidence": "Positive separation drives pitch back towards level and zero removes restoring torque.",
+    "fault": "A small tilt grows despite a stable restoring arrangement.",
+    "variant": "Reverse initial pitch sign.",
+    "transfer": "Lesson 68 · Stern planes and pitch (masc-068).",
+    "destination": "masc-068",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-064",
+    "number": 64,
+    "module": 5,
+    "skill": "Added mass",
+    "mission": "Compare initial acceleration with and without an added mass term.",
+    "challenge": "Add effective surge inertia to the force model.",
+    "watch": "Will steady speed also halve?",
+    "hints": [
+      "Separate inertia from drag.",
+      "Add masses in denominator.",
+      "Compare initial slopes."
+    ],
+    "evidence": "20 N on 20 kg gives 1 m/s² and adding 20 kg gives 0.5.",
+    "fault": "Added mass also changes the static weight in the test.",
+    "variant": "Remove added mass while coasting.",
+    "transfer": "Lesson 72 · Reference-model comparison (masc-072).",
+    "destination": "masc-072",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-065",
+    "number": 65,
+    "module": 5,
+    "skill": "Quadratic drag",
+    "mission": "Predict the drag ratio after doubling speed.",
+    "challenge": "Implement drag opposite velocity with quadratic magnitude.",
+    "watch": "Does doubling speed double drag?",
+    "hints": [
+      "Use speed magnitude.",
+      "Multiply velocity by its absolute value.",
+      "Negate the product for positive coefficient."
+    ],
+    "evidence": "Double speed gives fourfold magnitude and reversing speed reverses force.",
+    "fault": "Drag accelerates a reversing vehicle backwards.",
+    "variant": "Test zero crossing.",
+    "transfer": "Lesson 71 · Coast-down test (masc-071).",
+    "destination": "masc-071",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-066",
+    "number": 66,
+    "module": 5,
+    "skill": "Propeller response",
+    "mission": "Measure time to reach a commanded shaft speed.",
+    "challenge": "Measure time to 63.2 percent of a first-order shaft step.",
+    "watch": "Is commanded RPM instantaneous?",
+    "hints": [
+      "Subtract initial RPM.",
+      "Find threshold crossing.",
+      "Interpolate adjacent times."
+    ],
+    "evidence": "Measured response agrees with configured time constant within one tick.",
+    "fault": "The response threshold assumes the shaft began at zero.",
+    "variant": "Start at nonzero RPM.",
+    "transfer": "Lesson 107 · Speed controller (masc-107).",
+    "destination": "masc-107",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-067",
+    "number": 67,
+    "module": 5,
+    "skill": "Rudder authority",
+    "mission": "Plot turn rate against forward speed at fixed rudder angle.",
+    "challenge": "Sweep forward speed at fixed rudder and plot steady yaw rate.",
+    "watch": "Can a stationary fin turn the hull?",
+    "hints": [
+      "Disable prop wash.",
+      "Keep angle constant.",
+      "Compare equal settled windows."
+    ],
+    "evidence": "Zero-flow response is negligible and forward-flow response changes with speed.",
+    "fault": "The apparent speed effect comes from changing fin angle.",
+    "variant": "Reverse fin angle at fixed speed.",
+    "transfer": "Lesson 131 · Route following in current (masc-131).",
+    "destination": "masc-131",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-068",
+    "number": 68,
+    "module": 5,
+    "skill": "Stern planes and pitch",
+    "mission": "Compare depth response at two forward speeds.",
+    "challenge": "Pulse stern planes at two speeds and log pitch before depth.",
+    "watch": "Which trace responds first?",
+    "hints": [
+      "Identify plane force.",
+      "Compare pitch onset.",
+      "Measure depth after equal time."
+    ],
+    "evidence": "Show both signed traces and explain the speed effect.",
+    "fault": "The slow run is sampled twice as late as the fast one.",
+    "variant": "Repeat with opposite plane sign.",
+    "transfer": "Lesson 106 · Depth controller (masc-106).",
+    "destination": "masc-106",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-069",
+    "number": 69,
+    "module": 5,
+    "skill": "Cross-current drift",
+    "mission": "Distinguish water-relative velocity from ground velocity.",
+    "challenge": "Integrate drift over a 60 s northward leg with 0.5 m/s east current.",
+    "watch": "Does the compass reveal drift?",
+    "hints": [
+      "Separate water and ground tracks.",
+      "Project across route.",
+      "Multiply current by elapsed time."
+    ],
+    "evidence": "East displacement is 30 m despite north heading.",
+    "fault": "The estimator adds the same current twice.",
+    "variant": "Reverse current midway.",
+    "transfer": "Lesson 131 · Route following in current (masc-131).",
+    "destination": "masc-131",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-070",
+    "number": 70,
+    "module": 5,
+    "skill": "Turning circle",
+    "mission": "Estimate turning diameter from a recorded test.",
+    "challenge": "Estimate steady turn diameter from a logged complete circle.",
+    "watch": "Will the entry transient bias the radius?",
+    "hints": [
+      "Discard approach segment.",
+      "Find centre of steady arc.",
+      "Double median radial distance."
+    ],
+    "evidence": "Synthetic radius 12 m returns 24 m diameter.",
+    "fault": "The straight approach inflates the measured circle.",
+    "variant": "Estimate from a noisy clockwise turn.",
+    "transfer": "Lesson 163 · Plan a coverage pattern (l10).",
+    "destination": "l10",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-071",
+    "number": 71,
+    "module": 5,
+    "skill": "Coast-down test",
+    "mission": "Estimate a drag coefficient using logged deceleration.",
+    "challenge": "Fit quadratic drag from unpowered positive-speed decay.",
+    "watch": "Why avoid near-zero speeds?",
+    "hints": [
+      "Use effective mass.",
+      "Estimate acceleration from timestamps.",
+      "Divide negative mass times acceleration by speed squared."
+    ],
+    "evidence": "20 kg at 2 m/s and −0.4 m/s² gives coefficient 2 kg/m.",
+    "fault": "A near-zero speed produces an infinite fitted coefficient.",
+    "variant": "Fit several speeds and compare residuals.",
+    "transfer": "Lesson 72 · Reference-model comparison (masc-072).",
+    "destination": "masc-072",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-072",
+    "number": 72,
+    "module": 5,
+    "skill": "Reference-model comparison",
+    "mission": "Match parameters to a reference run and report numeric error and limitations.",
+    "challenge": "Compare reduced Nautilus model to a matched reference trace.",
+    "watch": "Can one tuned run validate every speed?",
+    "hints": [
+      "Align units and clocks.",
+      "Fit drag on one run.",
+      "Compute held-out speed RMSE."
+    ],
+    "evidence": "Report numeric error on a separate run and one omitted effect.",
+    "fault": "The validation run is also used for fitting.",
+    "variant": "Change added mass without refitting drag.",
+    "transfer": "Lesson 187 · Baseline expedition (masc-187).",
+    "destination": "masc-187",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l3",
+    "number": 73,
+    "module": 6,
+    "skill": "A vehicle made of processes",
+    "mission": "Draw and inspect the message path between a sensor and a helm.",
+    "challenge": "Build a message graph from simulated NAV_DEPTH publications and subscriptions.",
+    "watch": "Who produces the reading?",
+    "hints": [
+      "Inspect source field.",
+      "Trace via MOOSDB.",
+      "Follow registered consumers."
+    ],
+    "evidence": "Sensor reaches helm through database and disconnect breaks path.",
+    "fault": "The graph attributes every observation to the database.",
+    "variant": "Add a passive logger.",
+    "transfer": "Lesson 87 · Nodes and graphs (masc-087).",
+    "destination": "masc-087",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "b1",
+    "number": 74,
+    "module": 6,
+    "skill": "Launch MOOSDB",
+    "mission": "Check host, port and community by connecting a client.",
+    "challenge": "Configure a local MOOSDB community and connect a scope client.",
+    "watch": "Can a correct host with wrong port connect?",
+    "hints": [
+      "Check launch file.",
+      "Match host and port.",
+      "Confirm community name separately."
+    ],
+    "evidence": "Client reports expected community and wrong port fails visibly.",
+    "fault": "The scope connects to the neighbouring sandbox community.",
+    "variant": "Move both ends to another sandbox port.",
+    "transfer": "Lesson 158 · Distribute a simulation (l8).",
+    "destination": "l8",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "b2",
+    "number": 75,
+    "module": 6,
+    "skill": "Scope variables",
+    "mission": "Use uXMS or uMS to identify a changing value and its source.",
+    "challenge": "Scope NAV_DEPTH and NAV_SPEED with uXMS or uMS.",
+    "watch": "Which publisher changed depth?",
+    "hints": [
+      "Filter variable names.",
+      "Watch update times.",
+      "Read source beside changing value."
+    ],
+    "evidence": "Identify actual source and two successive depth values.",
+    "fault": "The display reports the observer as the publisher.",
+    "variant": "Freeze only speed publication.",
+    "transfer": "Lesson 85 · Monitor community health (masc-085).",
+    "destination": "masc-085",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "b3",
+    "number": 76,
+    "module": 6,
+    "skill": "Inject a test value",
+    "mission": "Publish a simulated value with uPokeDB and verify delivery.",
+    "challenge": "Publish a synthetic TEST_DEPTH value through uPokeDB.",
+    "watch": "Does publishing prove a consumer received it?",
+    "hints": [
+      "Use sandbox key.",
+      "Observe database value.",
+      "Check subscriber log independently."
+    ],
+    "evidence": "7.5 appears at subscriber with matching key and source.",
+    "fault": "The injected key differs from the monitored key.",
+    "variant": "Send zero after a positive depth.",
+    "transfer": "Lesson 159 · Deliver a message (l9).",
+    "destination": "l9",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "b4",
+    "number": 77,
+    "module": 6,
+    "skill": "Launch with pAntler",
+    "mission": "Start a small community and confirm each process connects.",
+    "challenge": "Write a pAntler launch block for database, simulator and monitor.",
+    "watch": "Does starting a process imply connection?",
+    "hints": [
+      "List required processes.",
+      "Check configuration names.",
+      "Compare database clients to expected list."
+    ],
+    "evidence": "Both clients connect and an omitted monitor is detected.",
+    "fault": "A running process has no database connection.",
+    "variant": "Delay monitor startup.",
+    "transfer": "Lesson 86 · Community integration (masc-086).",
+    "destination": "masc-086",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "b5",
+    "number": 78,
+    "module": 6,
+    "skill": "Timed messages and history",
+    "mission": "Schedule updates and reconstruct their order from logs.",
+    "challenge": "Schedule three test messages and reconstruct their time order.",
+    "watch": "Does arrival order always match source time?",
+    "hints": [
+      "Keep both clocks.",
+      "Sort on acquisition time.",
+      "Use sequence ID for ties."
+    ],
+    "evidence": "A shuffled log reconstructs the original sequence.",
+    "fault": "Log order follows network delivery rather than acquisition.",
+    "variant": "Give two messages equal source times.",
+    "transfer": "Lesson 117 · Sensor time alignment (masc-117).",
+    "destination": "masc-117",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "b6",
+    "number": 79,
+    "module": 6,
+    "skill": "Diagnose pXRelay",
+    "mission": "Break a simulated relay stalemate and explain the initiating message.",
+    "challenge": "Seed a stalled pair of pXRelay processes in a bounded sandbox.",
+    "watch": "Which publication starts the exchange?",
+    "hints": [
+      "Draw mutual dependencies.",
+      "Identify the empty input.",
+      "Inject a single starting value."
+    ],
+    "evidence": "Trace shows first sender and two relays before harness stops.",
+    "fault": "Both relays wait for an initial message.",
+    "variant": "Seed the other side instead.",
+    "transfer": "Lesson 160 · Diagnose a silent bridge (bridge).",
+    "destination": "bridge",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-080",
+    "number": 80,
+    "module": 6,
+    "skill": "Register a subscription",
+    "mission": "Handle reconnects without losing a variable.",
+    "challenge": "Register a depth subscription on server connection in a C++ app.",
+    "watch": "What disappears after a reconnect?",
+    "hints": [
+      "Track connection callbacks.",
+      "Register on each successful connection.",
+      "Count delivered sequence IDs."
+    ],
+    "evidence": "Post-reconnect sample arrives once.",
+    "fault": "The subscription works only before the first restart.",
+    "variant": "Restart database twice.",
+    "transfer": "Lesson 91 · Write a subscriber (masc-091).",
+    "destination": "masc-091",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l4",
+    "number": 81,
+    "module": 6,
+    "skill": "Write a MOOS application",
+    "mission": "Process received mail and publish a derived quantity.",
+    "challenge": "Write a MOOS mail handler publishing depth error against 8 m.",
+    "watch": "What sign means too shallow in positive-down depth?",
+    "hints": [
+      "Check message key.",
+      "Read numeric depth.",
+      "Notify target minus measurement."
+    ],
+    "evidence": "Depth 5 publishes +3 and unrelated mail produces no output.",
+    "fault": "An unrelated temperature update generates a depth command.",
+    "variant": "Change desired depth through config.",
+    "transfer": "Lesson 106 · Depth controller (masc-106).",
+    "destination": "masc-106",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-082",
+    "number": 82,
+    "module": 6,
+    "skill": "Separate mail and iteration",
+    "mission": "Trace what happens when message and application rates differ.",
+    "challenge": "Cache latest mail and publish at Iterate ticks.",
+    "watch": "How many outputs follow five arrivals before one tick?",
+    "hints": [
+      "Mark arrival times.",
+      "Update cached value.",
+      "Publish once per tick when valid."
+    ],
+    "evidence": "Five arrivals before one tick yield latest value once.",
+    "fault": "Every mail callback publishes instead of caching.",
+    "variant": "Run two ticks without new mail and expose age.",
+    "transfer": "Lesson 83 · Test timing and output (tester).",
+    "destination": "tester",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "tester",
+    "number": 83,
+    "module": 6,
+    "skill": "Test timing and output",
+    "mission": "Detect stale input and measure a tick budget.",
+    "challenge": "Measure data age and execution time at 20 Hz.",
+    "watch": "Is a 60 ms callback late?",
+    "hints": [
+      "Compute tick duration.",
+      "Compare work with 50 ms.",
+      "Separate sample age from runtime."
+    ],
+    "evidence": "60 ms flags overrun and age above 2 s flags stale independently.",
+    "fault": "A slow computation is labelled as an old sensor reading.",
+    "variant": "Use a fast callback reading old data.",
+    "transfer": "Lesson 186 · Preflight review (masc-186).",
+    "destination": "masc-186",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-084",
+    "number": 84,
+    "module": 6,
+    "skill": "Mission configuration",
+    "mission": "Move a configurable threshold out of source and test malformed input.",
+    "challenge": "Load MAX_DEPTH from a mission file with validation.",
+    "watch": "Should malformed input silently become zero?",
+    "hints": [
+      "Read raw field.",
+      "Require complete numeric parse.",
+      "Check finite positive range."
+    ],
+    "evidence": "Valid change works without rebuild and bad input blocks launch.",
+    "fault": "The parser accepts 5metres as a complete number.",
+    "variant": "Inject a missing key.",
+    "transfer": "Lesson 180 · Survey limits and abort plan (region).",
+    "destination": "region",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-085",
+    "number": 85,
+    "module": 6,
+    "skill": "Monitor community health",
+    "mission": "Identify a stopped publisher from timestamps.",
+    "challenge": "Flag missing publishers from per-source update histories.",
+    "watch": "Does constant depth mean the sensor stopped?",
+    "hints": [
+      "Compare timestamps.",
+      "Track age per source.",
+      "Distinguish repeated value from no message."
+    ],
+    "evidence": "Live constant depth stays healthy and paused source expires.",
+    "fault": "Constant fresh readings trigger a stopped-sensor alarm.",
+    "variant": "Stop only the temperature publisher.",
+    "transfer": "Lesson 182 · Sensor outage (l24).",
+    "destination": "l24",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-086",
+    "number": 86,
+    "module": 6,
+    "skill": "Community integration",
+    "mission": "Launch the student application with the simulator and replay a sensor fault.",
+    "challenge": "Launch monitor with Nautilus and replay a three-second dropout.",
+    "watch": "Which output should stop during the gap?",
+    "hints": [
+      "Trace input age.",
+      "Apply freshness threshold.",
+      "Resume only after new valid mail."
+    ],
+    "evidence": "Stale flag appears and clears without fabricating depth.",
+    "fault": "Recovery reuses an expired cached sample.",
+    "variant": "Reconnect during dropout.",
+    "transfer": "Lesson 96 · Bridge the same sensor (masc-096).",
+    "destination": "masc-096",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-087",
+    "number": 87,
+    "module": 7,
+    "skill": "Nodes and graphs",
+    "mission": "Identify the publishers and consumers of depth in a node graph.",
+    "challenge": "Build a ROS graph view linking the depth topic to consumers.",
+    "watch": "Which node owns the measurement?",
+    "hints": [
+      "Inspect topic info.",
+      "Separate publishers from subscribers.",
+      "Draw directed edges."
+    ],
+    "evidence": "One publisher reaches plotter and logger.",
+    "fault": "The graph reverses publisher and subscriber arrows.",
+    "variant": "Remove plotter and check remaining route.",
+    "transfer": "Lesson 96 · Bridge the same sensor (masc-096).",
+    "destination": "masc-096",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-088",
+    "number": 88,
+    "module": 7,
+    "skill": "Build a package",
+    "mission": "Build a minimal training package and identify its executable.",
+    "challenge": "Configure and build a minimal ROS 2 depth package.",
+    "watch": "How is the executable discovered?",
+    "hints": [
+      "Check package metadata.",
+      "Install target or entry point.",
+      "Source workspace in native mode."
+    ],
+    "evidence": "Package listing exposes executable and node starts.",
+    "fault": "Build succeeds but the executable is absent after install.",
+    "variant": "Rename executable and update launch call.",
+    "transfer": "Lesson 94 · Launch files and parameters (masc-094).",
+    "destination": "masc-094",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-089",
+    "number": 89,
+    "module": 7,
+    "skill": "Topics and message types",
+    "mission": "Match a measurement to a timestamped message schema.",
+    "challenge": "Populate a timestamped fluid-pressure message from a simulated sensor.",
+    "watch": "Can metres go into the pressure field?",
+    "hints": [
+      "Read schema units.",
+      "Convert sensor values to Pa.",
+      "Attach acquisition time and frame."
+    ],
+    "evidence": "101.325 kPa maps to 101325 Pa with original stamp.",
+    "fault": "The message reports kilopascals in a pascal field.",
+    "variant": "Change frame and check subscriber metadata.",
+    "transfer": "Lesson 117 · Sensor time alignment (masc-117).",
+    "destination": "masc-117",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-090",
+    "number": 90,
+    "module": 7,
+    "skill": "Write a publisher",
+    "mission": "Publish simulated depth at a fixed interval.",
+    "challenge": "Implement a timer publishing depth every 0.2 simulated seconds.",
+    "watch": "How many messages in (0,2] seconds?",
+    "hints": [
+      "Convert period to rate.",
+      "Schedule first at 0.2.",
+      "Use simulation clock."
+    ],
+    "evidence": "Ten stamps spaced by 0.2 s survive playback speed changes.",
+    "fault": "Wall-clock timing changes simulated sample count.",
+    "variant": "Halve the period.",
+    "transfer": "Lesson 95 · Record and replay a bag (masc-095).",
+    "destination": "masc-095",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-091",
+    "number": 91,
+    "module": 7,
+    "skill": "Write a subscriber",
+    "mission": "Plot the latest reading and report stale data.",
+    "challenge": "Code a subscriber that marks readings stale after 1 s.",
+    "watch": "Can a delayed packet replace a newer one?",
+    "hints": [
+      "Compare source stamps.",
+      "Reject older readings.",
+      "Expire on separate clock tick."
+    ],
+    "evidence": "Frozen feed becomes stale and late packet cannot rewind chart.",
+    "fault": "An old packet rewinds the displayed trace.",
+    "variant": "Restart publisher with a fresh stamp.",
+    "transfer": "Lesson 182 · Sensor outage (l24).",
+    "destination": "l24",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-092",
+    "number": 92,
+    "module": 7,
+    "skill": "Services and actions",
+    "mission": "Select a service for a snapshot and an action for a cancellable survey.",
+    "challenge": "Expose a snapshot service and cancellable survey action.",
+    "watch": "Which job needs progress updates?",
+    "hints": [
+      "Separate one reply from ongoing work.",
+      "Publish action feedback.",
+      "Handle cancellation before next leg."
+    ],
+    "evidence": "Snapshot returns once and cancelled survey schedules no new leg.",
+    "fault": "A cancelled action schedules another survey leg.",
+    "variant": "Cancel just before the final waypoint.",
+    "transfer": "Lesson 132 · Recovery behaviour (recovery).",
+    "destination": "recovery",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-093",
+    "number": 93,
+    "module": 7,
+    "skill": "Quality of service",
+    "mission": "Reproduce and repair incompatible publisher and subscriber settings.",
+    "challenge": "Repair best-effort publisher and reliable subscriber incompatibility.",
+    "watch": "Why is an existing topic silent?",
+    "hints": [
+      "Inspect both QoS profiles.",
+      "Compare offered and requested reliability.",
+      "Make publisher reliable in fixture."
+    ],
+    "evidence": "Incompatible pair delivers none and repaired pair delivers samples.",
+    "fault": "The reader demands reliability the sender cannot offer.",
+    "variant": "Keep publisher fixed and change subscriber instead.",
+    "transfer": "Lesson 160 · Diagnose a silent bridge (bridge).",
+    "destination": "bridge",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-094",
+    "number": 94,
+    "module": 7,
+    "skill": "Launch files and parameters",
+    "mission": "Start a reproducible graph and change a sample period without editing code.",
+    "challenge": "Pass sample_period through a launch parameter.",
+    "watch": "Does changing launch config require recompiling?",
+    "hints": [
+      "Declare the parameter.",
+      "Bind it to timer creation.",
+      "Validate positive duration."
+    ],
+    "evidence": "0.1 to 0.2 s halves scheduled rate.",
+    "fault": "The launch parameter changes but the timer stays fixed.",
+    "variant": "Reject zero period.",
+    "transfer": "Lesson 186 · Preflight review (masc-186).",
+    "destination": "masc-186",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-095",
+    "number": 95,
+    "module": 7,
+    "skill": "Record and replay a bag",
+    "mission": "Replay a sensor dropout and compare the reconstructed time series with the original.",
+    "challenge": "Record depth with a missing interval and reconstruct via bag replay.",
+    "watch": "Will double-speed replay erase the gap?",
+    "hints": [
+      "Compare recorded sensor stamps with their replayed counterparts.",
+      "Preserve missing interval.",
+      "Align relative times."
+    ],
+    "evidence": "IDs and acquisition gaps match original at two replay rates.",
+    "fault": "Replay compresses the missing interval.",
+    "variant": "Replay from midway through the gap.",
+    "transfer": "Lesson 184 · Reconstruct a failed run (logs).",
+    "destination": "logs",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-096",
+    "number": 96,
+    "module": 7,
+    "skill": "Bridge the same sensor",
+    "mission": "Compare equivalent ROS 2 and MOOS observations from Nautilus without running two controllers.",
+    "challenge": "Bridge one synthetic measurement to MOOS and ROS 2 in read-only mode.",
+    "watch": "Who may send actuator commands?",
+    "hints": [
+      "Choose a single command owner.",
+      "Match observations by sequence.",
+      "Normalise units before comparison."
+    ],
+    "evidence": "Both logs agree and only one controller can actuate.",
+    "fault": "The bridge enables a second actuator publisher.",
+    "variant": "Introduce a one-channel unit mismatch.",
+    "transfer": "Lesson 157 · Connect two communities (l7).",
+    "destination": "l7",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "f4",
+    "number": 97,
+    "module": 8,
+    "skill": "Close the feedback loop",
+    "mission": "Compare an open-loop steering pulse with repeated compass feedback.",
+    "challenge": "Compare fixed rudder pulse with recalculated heading correction.",
+    "watch": "Should the same demand persist at 84° approaching 90°?",
+    "hints": [
+      "Read latest heading.",
+      "Recompute signed error.",
+      "Compare feedback and frozen command."
+    ],
+    "evidence": "Errors fall from 20° to 6° and only feedback changes demand.",
+    "fault": "The controller ignores the second compass reading.",
+    "variant": "Introduce a gust after the first sample.",
+    "transfer": "Lesson 99 · Proportional control (masc-099).",
+    "destination": "masc-099",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-098",
+    "number": 98,
+    "module": 8,
+    "skill": "Setpoints and signed error",
+    "mission": "Check the sign of the correction for headings on both sides of north.",
+    "challenge": "Call shortest_turn inside the helm for targets across north.",
+    "watch": "Does reversing target and reading reverse error?",
+    "hints": [
+      "Label argument roles.",
+      "Compute target relative to measurement.",
+      "Wrap before choosing direction."
+    ],
+    "evidence": "358° to 3° gives +5° and reverse gives −5°.",
+    "fault": "Swapped arguments reverse the correction sign.",
+    "variant": "Test a half-turn tie.",
+    "transfer": "Lesson 124 · Heading preferences (l16).",
+    "destination": "l16",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-099",
+    "number": 99,
+    "module": 8,
+    "skill": "Proportional control",
+    "mission": "Implement rudder demand from heading error and observe convergence.",
+    "challenge": "Implement rudder demand as gain times wrapped heading error.",
+    "watch": "What happens with zero gain?",
+    "hints": [
+      "Use signed error.",
+      "Multiply once.",
+      "Respect actuator bounds."
+    ],
+    "evidence": "Gain 0.5 on ±10° gives ±5° before limits and zero gain gives zero.",
+    "fault": "A hardcoded demand remains when gain is zero.",
+    "variant": "Change target during steady motion.",
+    "transfer": "Lesson 131 · Route following in current (masc-131).",
+    "destination": "masc-131",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-100",
+    "number": 100,
+    "module": 8,
+    "skill": "Gain and overshoot",
+    "mission": "Compare two gains on identical initial states.",
+    "challenge": "Sweep two gains on identical heading steps and measure peak overshoot.",
+    "watch": "Does faster arrival guarantee less overshoot?",
+    "hints": [
+      "Freeze speed and seed.",
+      "Measure beyond target.",
+      "Compare settling under one tolerance."
+    ],
+    "evidence": "Both traces report peak and settling or explicitly unsettled.",
+    "fault": "The peak finder counts error before crossing the target.",
+    "variant": "Double the step size.",
+    "transfer": "Lesson 104 · Derivative damping (masc-104).",
+    "destination": "masc-104",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-101",
+    "number": 101,
+    "module": 8,
+    "skill": "Steady disturbances",
+    "mission": "Measure residual error under a constant simulated bias.",
+    "challenge": "Estimate residual error under fixed bias with proportional steering.",
+    "watch": "Why can steady steering need nonzero error?",
+    "hints": [
+      "Wait for transient decay.",
+      "Compare late means.",
+      "Relate persistent bias to command."
+    ],
+    "evidence": "Report signed mean for bias on and off over identical windows.",
+    "fault": "The steady error includes the initial turn.",
+    "variant": "Reverse bias direction.",
+    "transfer": "Lesson 102 · Integral action (masc-102).",
+    "destination": "masc-102",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-102",
+    "number": 102,
+    "module": 8,
+    "skill": "Integral action",
+    "mission": "Reduce persistent offset and explain the new transient.",
+    "challenge": "Accumulate error times dt and add integral correction.",
+    "watch": "Will doubling tick rate double accumulated error?",
+    "hints": [
+      "Track elapsed time.",
+      "Sum error times step.",
+      "Reset on new trial."
+    ],
+    "evidence": "Constant 2° for 3 s gives 6 degree-seconds at both rates.",
+    "fault": "Doubling update rate doubles integral action.",
+    "variant": "Remove bias after settling.",
+    "transfer": "Lesson 103 · Actuator limits and windup (masc-103).",
+    "destination": "masc-103",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-103",
+    "number": 103,
+    "module": 8,
+    "skill": "Actuator limits and windup",
+    "mission": "Clamp output and demonstrate recovery after saturation.",
+    "challenge": "Clamp rudder and inhibit integral growth deeper into saturation.",
+    "watch": "Why might the turn continue after target reversal?",
+    "hints": [
+      "Plot raw and limited demand.",
+      "Check error direction at limit.",
+      "Allow integration back towards range."
+    ],
+    "evidence": "Output remains bounded and integral can unwind on reversal.",
+    "fault": "The clamp freezes the integral even when error reverses.",
+    "variant": "Hold the opposite limit for longer.",
+    "transfer": "Lesson 108 · Integrated controller trial (masc-108).",
+    "destination": "masc-108",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-104",
+    "number": 104,
+    "module": 8,
+    "skill": "Derivative damping",
+    "mission": "Compare overshoot with and without a derivative term.",
+    "challenge": "Add derivative damping from measured yaw rate.",
+    "watch": "Does a target step alone change measured rate?",
+    "hints": [
+      "Differentiate unwrapped measurement.",
+      "Divide by dt.",
+      "Oppose measured turning."
+    ],
+    "evidence": "Constant heading produces zero damping and positive yaw gets opposing term.",
+    "fault": "A target step creates damping despite stationary heading.",
+    "variant": "Cross north without generating a derivative spike.",
+    "transfer": "Lesson 105 · Noisy measurements (masc-105).",
+    "destination": "masc-105",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-105",
+    "number": 105,
+    "module": 8,
+    "skill": "Noisy measurements",
+    "mission": "Filter a noisy derivative and measure the delay introduced.",
+    "challenge": "Low-pass the derivative estimate and plot response lag.",
+    "watch": "What does smoothing cost?",
+    "hints": [
+      "Reuse one noisy trace.",
+      "Compare command variation.",
+      "Measure delay at a shared crossing."
+    ],
+    "evidence": "Report jitter and delay for two smoothing strengths.",
+    "fault": "The smoother reduces jitter by delaying the command indefinitely.",
+    "variant": "Double sensor noise with same seed.",
+    "transfer": "Lesson 106 · Depth controller (masc-106).",
+    "destination": "masc-106",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-106",
+    "number": 106,
+    "module": 8,
+    "skill": "Depth controller",
+    "mission": "Track a requested depth using the vehicle’s available actuators.",
+    "challenge": "Implement depth hold using planes at forward speed and positive-down depth.",
+    "watch": "Which command should reverse below target?",
+    "hints": [
+      "Calibrate plane sign.",
+      "Compute depth error.",
+      "Limit pitch and plane demand."
+    ],
+    "evidence": "Hold 5 m within the declared band after settling and recover from a disturbance.",
+    "fault": "The planes drive deeper after passing the target.",
+    "variant": "Request 7 m with reduced forward flow.",
+    "transfer": "Lesson 134 · Autonomy integration (masc-134).",
+    "destination": "masc-134",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-107",
+    "number": 107,
+    "module": 8,
+    "skill": "Speed controller",
+    "mission": "Maintain speed through a drag change within power limits.",
+    "challenge": "Regulate through-water speed with bounded throttle.",
+    "watch": "Which speed belongs in feedback during a current?",
+    "hints": [
+      "Inspect sensor frame.",
+      "Subtract measured water speed.",
+      "Account for shaft lag."
+    ],
+    "evidence": "Tracks two attainable setpoints within published tolerance without excessive demand.",
+    "fault": "A following current causes a false through-water overspeed.",
+    "variant": "Add following current without changing target.",
+    "transfer": "Lesson 134 · Autonomy integration (masc-134).",
+    "destination": "masc-134",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-108",
+    "number": 108,
+    "module": 8,
+    "skill": "Integrated controller trial",
+    "mission": "Hold heading, depth and speed together and report settling time and energy.",
+    "challenge": "Run heading, speed and depth loops together under a seeded disturbance.",
+    "watch": "Which loop saturates first?",
+    "hints": [
+      "Plot commands together.",
+      "Mark saturation times.",
+      "Compare against single-loop trials."
+    ],
+    "evidence": "All limits respected and recovery time reported per loop.",
+    "fault": "Two loops overwrite the same actuator command.",
+    "variant": "Add a temporary speed reduction during a turn.",
+    "transfer": "Lesson 186 · Preflight review (masc-186).",
+    "destination": "masc-186",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-109",
+    "number": 109,
+    "module": 9,
+    "skill": "Surface fixes",
+    "mission": "Compare geographic fixes with the local chart origin.",
+    "challenge": "Accept a surface position only when valid and current.",
+    "watch": "Can a cached fix prove present position?",
+    "hints": [
+      "Read fix status.",
+      "Check age.",
+      "Mark submerged estimate separately."
+    ],
+    "evidence": "Dive preserves last fix time and resurfacing accepts only fresh fix.",
+    "fault": "The last fix is timestamped again during the dive.",
+    "variant": "Delay GNSS after surfacing.",
+    "transfer": "Lesson 116 · Dead reckoning between fixes (l21).",
+    "destination": "l21",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-110",
+    "number": 110,
+    "module": 9,
+    "skill": "Compass calibration",
+    "mission": "Estimate a heading offset from known orientations.",
+    "challenge": "Calibrate a constant compass bias from known bearings.",
+    "watch": "Is 2° measured against 358° a huge error?",
+    "hints": [
+      "Wrap each residual.",
+      "Estimate common small bias.",
+      "Subtract and wrap."
+    ],
+    "evidence": "Known +4° offset corrected across north on held-out heading.",
+    "fault": "A north crossing creates an apparent 356° bias.",
+    "variant": "Apply a negative bias.",
+    "transfer": "Lesson 124 · Heading preferences (l16).",
+    "destination": "l16",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-111",
+    "number": 111,
+    "module": 9,
+    "skill": "Angular rate and drift",
+    "mission": "Integrate a gyro reading and measure drift from bias.",
+    "challenge": "Integrate gyro rate and remove stationary bias.",
+    "watch": "How much drift from 0.2°/s for 60 s?",
+    "hints": [
+      "Measure stationary mean.",
+      "Subtract before integration.",
+      "Multiply by each elapsed interval."
+    ],
+    "evidence": "Uncorrected drift 12° and ideal corrected drift zero.",
+    "fault": "The estimator adds bias instead of removing it.",
+    "variant": "Use irregular sample intervals.",
+    "transfer": "Lesson 122 · Navigation trial (masc-122).",
+    "destination": "masc-122",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-112",
+    "number": 112,
+    "module": 9,
+    "skill": "Acceleration and velocity",
+    "mission": "Demonstrate the effect of a bias on integrated displacement.",
+    "challenge": "Integrate gravity-corrected acceleration into velocity.",
+    "watch": "Will a tiny constant offset disappear?",
+    "hints": [
+      "Confirm acceleration frame.",
+      "Include initial velocity.",
+      "Sum acceleration times dt."
+    ],
+    "evidence": "0.1 m/s² for 20 s adds 2 m/s.",
+    "fault": "Acceleration is accumulated without elapsed time.",
+    "variant": "Subtract a measured static bias first.",
+    "transfer": "Lesson 116 · Dead reckoning between fixes (l21).",
+    "destination": "l21",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-113",
+    "number": 113,
+    "module": 9,
+    "skill": "Pressure sensor calibration",
+    "mission": "Remove surface offset before estimating depth.",
+    "challenge": "Zero a pressure sensor at surface and estimate depth.",
+    "watch": "Why does an absolute sensor show pressure at zero depth?",
+    "hints": [
+      "Record surface reading.",
+      "Subtract baseline.",
+      "Convert gauge pressure using density."
+    ],
+    "evidence": "Surface returns zero and a known pressure step matches reference.",
+    "fault": "The surface baseline is subtracted twice.",
+    "variant": "Repeat under a changed surface pressure.",
+    "transfer": "Lesson 167 · CTD measurements (masc-167).",
+    "destination": "masc-167",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-114",
+    "number": 114,
+    "module": 9,
+    "skill": "Doppler velocity logs",
+    "mission": "Recognise a bottom-lock dropout in a simulated log.",
+    "challenge": "Select bottom-track velocity only while lock is valid.",
+    "watch": "Is missing bottom lock evidence of zero speed?",
+    "hints": [
+      "Read mode flag.",
+      "Keep water-track separate.",
+      "Mark unavailable bottom estimate."
+    ],
+    "evidence": "No synthetic stop during lost lock and valid bottom data resumes.",
+    "fault": "Lost bottom lock becomes a measured stop.",
+    "variant": "Switch to water track in current.",
+    "transfer": "Lesson 122 · Navigation trial (masc-122).",
+    "destination": "masc-122",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-115",
+    "number": 115,
+    "module": 9,
+    "skill": "Acoustic ranging",
+    "mission": "Distinguish one-way from round-trip distance with known delay.",
+    "challenge": "Compute range using timed acoustic returns and turnaround delay.",
+    "watch": "Does one second of round trip mean 1500 m?",
+    "hints": [
+      "Remove known reply delay.",
+      "Count travel legs.",
+      "Divide corrected distance by two."
+    ],
+    "evidence": "1.2 s total minus 0.2 s delay at 1500 m/s gives 750 m.",
+    "fault": "The turnaround delay is halved before subtraction from total time.",
+    "variant": "Use a synchronised one-way measurement instead.",
+    "transfer": "Lesson 147 · Budget an acoustic link (l12).",
+    "destination": "l12",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l21",
+    "number": 116,
+    "module": 9,
+    "skill": "Dead reckoning between fixes",
+    "mission": "Predict position through a submerged leg and compare the next fix.",
+    "challenge": "Propagate position between fixes and compute surfacing residual.",
+    "watch": "Which coordinate signs affect residual magnitude?",
+    "hints": [
+      "Integrate ground velocity.",
+      "Subtract predicted position.",
+      "Reuse range_m."
+    ],
+    "evidence": "−6 m east and +8 m north error gives 10 m.",
+    "fault": "The residual is computed from the last fix instead of the propagated position.",
+    "variant": "Insert an unmodelled current.",
+    "transfer": "Lesson 122 · Navigation trial (masc-122).",
+    "destination": "masc-122",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-117",
+    "number": 117,
+    "module": 9,
+    "skill": "Sensor time alignment",
+    "mission": "Align a delayed measurement before using it in a track.",
+    "challenge": "Interpolate position at CTD acquisition time.",
+    "watch": "Should you use packet arrival time?",
+    "hints": [
+      "Bracket source time.",
+      "Compute fractional interval.",
+      "Reject unbracketed extrapolation."
+    ],
+    "evidence": "Positions 0 and 10 m at 0 and 2 s yield 5 m at 1 s.",
+    "fault": "The interpolator uses receive time.",
+    "variant": "Deliver the packet three seconds late.",
+    "transfer": "Lesson 181 · First river transect (l23).",
+    "destination": "l23",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-118",
+    "number": 118,
+    "module": 9,
+    "skill": "Uncertainty",
+    "mission": "Show the spread of repeated tracks under noise.",
+    "challenge": "Propagate scalar position variance with independent process noise.",
+    "watch": "Does standard deviation grow linearly?",
+    "hints": [
+      "Identify variance units.",
+      "Add variances.",
+      "Take square root for display."
+    ],
+    "evidence": "4 m² plus 5 m² yields 3 m standard deviation.",
+    "fault": "The display adds standard deviations as if they were variances.",
+    "variant": "Repeat with zero added noise.",
+    "transfer": "Lesson 120 · Scalar Kalman update (masc-120).",
+    "destination": "masc-120",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-119",
+    "number": 119,
+    "module": 9,
+    "skill": "Weighted sensor fusion",
+    "mission": "Weight two independent measurements using their variances.",
+    "challenge": "Combine independent scalar readings using inverse variance.",
+    "watch": "Which reading should dominate?",
+    "hints": [
+      "Invert positive variances.",
+      "Normalise the weights.",
+      "Multiply then sum."
+    ],
+    "evidence": "10 and 20 with variances 1 and 4 give 12.",
+    "fault": "The noisier sensor receives more weight.",
+    "variant": "Swap variances.",
+    "transfer": "Lesson 176 · Combine reports (fuse).",
+    "destination": "fuse",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-120",
+    "number": 120,
+    "module": 9,
+    "skill": "Scalar Kalman update",
+    "mission": "Run a prediction and correction and inspect the gain.",
+    "challenge": "Code scalar Kalman correction for direct observation.",
+    "watch": "How far should an uncertain prior move?",
+    "hints": [
+      "Compute gain P/(P+R).",
+      "Multiply innovation by gain.",
+      "Reduce variance by factor 1−gain."
+    ],
+    "evidence": "Prior 10 with P=4 and observation 15 with R=1 yield 14 and variance 0.8.",
+    "fault": "The updated variance exceeds the prior in a pure measurement correction.",
+    "variant": "Increase measurement variance to 16.",
+    "transfer": "Lesson 122 · Navigation trial (masc-122).",
+    "destination": "masc-122",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-121",
+    "number": 121,
+    "module": 9,
+    "skill": "Outlier handling",
+    "mission": "Reject an implausible position jump and retain a valid later fix.",
+    "challenge": "Gate extreme innovations using predicted and measurement variance.",
+    "watch": "Is a 5 m residual always bad?",
+    "hints": [
+      "Compute innovation.",
+      "Scale by square root of P+R.",
+      "Reject above three standard deviations."
+    ],
+    "evidence": "At unit combined deviation 3 passes and 4 is flagged.",
+    "fault": "A fixed metre threshold ignores increasing uncertainty.",
+    "variant": "Raise variance and retest the same residual.",
+    "transfer": "Lesson 176 · Combine reports (fuse).",
+    "destination": "fuse",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-122",
+    "number": 122,
+    "module": 9,
+    "skill": "Navigation trial",
+    "mission": "Compare fused and dead-reckoned position against withheld ground truth.",
+    "challenge": "Compare fused navigation and dead reckoning during a fix outage.",
+    "watch": "Can fusion guarantee improvement?",
+    "hints": [
+      "Run matched tracks.",
+      "Hide truth until scoring.",
+      "Compute position RMSE and final error."
+    ],
+    "evidence": "Both estimates scored against same times with gap marked.",
+    "fault": "The estimator reads simulator truth during the outage.",
+    "variant": "Add gyro bias to a second seed.",
+    "transfer": "Lesson 187 · Baseline expedition (masc-187).",
+    "destination": "masc-187",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l6",
+    "number": 123,
+    "module": 10,
+    "skill": "How the IvP Helm decides",
+    "mission": "Trace behaviour activation through a selected command.",
+    "challenge": "Score candidate helm actions from active behaviour utilities in a teaching model.",
+    "watch": "Can an inactive behaviour change the winner?",
+    "hints": [
+      "Filter inactive behaviours.",
+      "Apply weights.",
+      "Choose highest feasible total."
+    ],
+    "evidence": "Changing inactive scores leaves winner unchanged and execution trace explains choice.",
+    "fault": "An inactive objective still contributes points.",
+    "variant": "Disable the winning behaviour.",
+    "transfer": "Lesson 125 · Conflicting objectives (l15).",
+    "destination": "l15",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l16",
+    "number": 124,
+    "module": 10,
+    "skill": "Heading preferences",
+    "mission": "Plot a circular preference and test it across north.",
+    "challenge": "Build a circular heading utility peaked at 1°.",
+    "watch": "Which is closest among 358°, 0° and 12°?",
+    "hints": [
+      "Use shortest signed turn.",
+      "Take magnitude.",
+      "Decrease utility with distance."
+    ],
+    "evidence": "0° ranks ahead of 358° then 12°.",
+    "fault": "Headings near 360° score poorly beside a 1° peak.",
+    "variant": "Shift peak to 359°.",
+    "transfer": "Lesson 131 · Route following in current (masc-131).",
+    "destination": "masc-131",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l15",
+    "number": 125,
+    "module": 10,
+    "skill": "Conflicting objectives",
+    "mission": "Change weights and predict a change in selected heading.",
+    "challenge": "Combine track and sampling utilities with adjustable weights.",
+    "watch": "Can a low priority sample win?",
+    "hints": [
+      "Put scores on common scale.",
+      "Multiply before summing.",
+      "Check ties deterministically."
+    ],
+    "evidence": "For A=(8,2) and B=(3,9), weights 2,1 pick A and 1,2 pick B.",
+    "fault": "The selector compares raw utilities before weighting.",
+    "variant": "Give both candidates identical totals.",
+    "transfer": "Lesson 178 · Adapt a transect (adapt).",
+    "destination": "adapt",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "alpha",
+    "number": 126,
+    "module": 10,
+    "skill": "Modify Alpha",
+    "mission": "Edit a waypoint circuit and verify the new visitation order.",
+    "challenge": "Edit one Alpha waypoint and overlay old and new paths.",
+    "watch": "Which legs should move?",
+    "hints": [
+      "Locate waypoint list.",
+      "Change only middle coordinate.",
+      "Compare adjacent planned segments."
+    ],
+    "evidence": "Endpoints stay fixed and revised waypoint is visited.",
+    "fault": "The mission editor silently shifts the end waypoint.",
+    "variant": "Reverse the route order.",
+    "transfer": "Lesson 163 · Plan a coverage pattern (l10).",
+    "destination": "l10",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "bravo",
+    "number": 127,
+    "module": 10,
+    "skill": "Loiter and surface",
+    "mission": "Implement timed loiter, dive and resurface transitions.",
+    "challenge": "Implement Bravo loiter, dive and resurface with state-entry timers.",
+    "watch": "When should the timer restart?",
+    "hints": [
+      "Track entry time.",
+      "Compare elapsed simulation time.",
+      "Reset on transition only."
+    ],
+    "evidence": "Each phase starts once and final surface event is logged.",
+    "fault": "Every update restarts the loiter timer.",
+    "variant": "Pause simulation during loiter.",
+    "transfer": "Lesson 134 · Autonomy integration (masc-134).",
+    "destination": "masc-134",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l18",
+    "number": 128,
+    "module": 10,
+    "skill": "Waypoint events",
+    "mission": "Trigger a single event on entry into the arrival radius.",
+    "challenge": "Emit one waypoint event per arrival using a radius latch.",
+    "watch": "Will ten ticks inside cause ten visits?",
+    "hints": [
+      "Track previous inside state.",
+      "Fire on entry.",
+      "Rearm for a new waypoint."
+    ],
+    "evidence": "Ten inside ticks give one event and next waypoint still triggers.",
+    "fault": "One visit produces a message on every tick.",
+    "variant": "Jitter around the radius with hysteresis.",
+    "transfer": "Lesson 162 · Reassign missed visits (replan).",
+    "destination": "replan",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "zig",
+    "number": 129,
+    "module": 10,
+    "skill": "ZigLeg behaviour",
+    "mission": "Start a timed course offset from an event and return to the base route.",
+    "challenge": "Start a timed ZigLeg offset after a waypoint event.",
+    "watch": "Will repeated mail extend the zig?",
+    "hints": [
+      "Save original course.",
+      "Store one deadline.",
+      "Restore original course on expiry."
+    ],
+    "evidence": "One +20° offset for 5 s then original wrapped course.",
+    "fault": "Repeated mail continually postpones the end of the zig.",
+    "variant": "Use a negative offset across north.",
+    "transfer": "Lesson 134 · Autonomy integration (masc-134).",
+    "destination": "masc-134",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l11",
+    "number": 130,
+    "module": 10,
+    "skill": "Contact life cycles",
+    "mission": "Create and retire a simulated contact behaviour without stale state.",
+    "challenge": "Expire stale peer contacts while preserving track identity.",
+    "watch": "Can an old report revive a contact?",
+    "hints": [
+      "Key by vehicle ID.",
+      "Reject decreasing timestamps.",
+      "Check age before reactivation."
+    ],
+    "evidence": "Late report ignored and fresh report reactivates one track.",
+    "fault": "An expired peer returns after a delayed old packet.",
+    "variant": "Lose one of two peers.",
+    "transfer": "Lesson 165 · Coordinate recovery (masc-165).",
+    "destination": "masc-165",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-131",
+    "number": 131,
+    "module": 10,
+    "skill": "Route following in current",
+    "mission": "Measure cross-track error and test a correction.",
+    "challenge": "Add signed cross-track correction on a straight survey line.",
+    "watch": "Which side should correction oppose?",
+    "hints": [
+      "Choose line direction.",
+      "Project signed lateral error.",
+      "Steer back toward line."
+    ],
+    "evidence": "Reduced RMS cross-track error versus uncorrected seeded run.",
+    "fault": "Cross-track correction pushes the vehicle farther from the line.",
+    "variant": "Reverse current and repeat.",
+    "transfer": "Lesson 181 · First river transect (l23).",
+    "destination": "l23",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "recovery",
+    "number": 132,
+    "module": 10,
+    "skill": "Recovery behaviour",
+    "mission": "Trigger a simulated return state and verify it overrides the survey.",
+    "challenge": "Give simulated recovery priority over sampling on reserve breach.",
+    "watch": "Can a new sample request cancel recovery?",
+    "hints": [
+      "Check priority before scoring.",
+      "Latch return state.",
+      "Release only at recovery completion."
+    ],
+    "evidence": "Return overrides simultaneous sample and remains active.",
+    "fault": "A pending sample overrides a latched return.",
+    "variant": "Trigger recovery during loiter.",
+    "transfer": "Lesson 180 · Survey limits and abort plan (region).",
+    "destination": "region",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-133",
+    "number": 133,
+    "module": 10,
+    "skill": "Custom behaviour",
+    "mission": "Implement, load and test a new scientific sampling behaviour.",
+    "challenge": "Write a sample behaviour with entry, run and exit events.",
+    "watch": "What prevents duplicate bottles at one station?",
+    "hints": [
+      "Gate on active state.",
+      "Remember station ID.",
+      "Clear resources on exit."
+    ],
+    "evidence": "One sample per requested station and none while disabled.",
+    "fault": "Re-entering the station collects a duplicate sample.",
+    "variant": "Interrupt and re-enter the same station.",
+    "transfer": "Lesson 178 · Adapt a transect (adapt).",
+    "destination": "adapt",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-134",
+    "number": 134,
+    "module": 10,
+    "skill": "Autonomy integration",
+    "mission": "Run transit, loiter, sampling and recovery with the student controllers.",
+    "challenge": "Connect helm phases to saved depth and speed controllers.",
+    "watch": "Who owns commands during transition?",
+    "hints": [
+      "List active behaviour per phase.",
+      "Log selected commands.",
+      "Check recovery precedence."
+    ],
+    "evidence": "Transit, loiter, sample and recovery occur in order with one command owner.",
+    "fault": "The previous phase keeps sending steering commands.",
+    "variant": "Inject a return request before sample.",
+    "transfer": "Lesson 187 · Baseline expedition (masc-187).",
+    "destination": "masc-187",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-135",
+    "number": 135,
+    "module": 11,
+    "skill": "Sound in seawater",
+    "mission": "Compare travel time through water and air at stated speeds.",
+    "challenge": "Compute propagation over 1500 m using 1500 and 343 m/s.",
+    "watch": "Which pulse arrives first?",
+    "hints": [
+      "Keep range fixed.",
+      "Divide by medium speed.",
+      "Compare seconds."
+    ],
+    "evidence": "Water 1 s and air about 4.37 s under given assumptions.",
+    "fault": "The water path is divided by the air speed.",
+    "variant": "Halve range.",
+    "transfer": "Lesson 147 · Budget an acoustic link (l12).",
+    "destination": "l12",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-136",
+    "number": 136,
+    "module": 11,
+    "skill": "Frequency and wavelength",
+    "mission": "Compute wavelength for two source frequencies.",
+    "challenge": "Calculate wavelength at 1 and 10 kHz with c=1500 m/s.",
+    "watch": "Does pitch increase wavelength?",
+    "hints": [
+      "Convert kHz to Hz.",
+      "Use speed divided by frequency.",
+      "Compare ratio."
+    ],
+    "evidence": "1.5 m and 0.15 m.",
+    "fault": "The calculator treats kilohertz as hertz.",
+    "variant": "Use a different sound speed.",
+    "transfer": "Lesson 141 · Absorption (masc-141).",
+    "destination": "masc-141",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-137",
+    "number": 137,
+    "module": 11,
+    "skill": "Pressure and decibels",
+    "mission": "Identify the reference quantity and compare pressure ratios correctly.",
+    "challenge": "Calculate pressure level relative to 1 µPa for positive RMS inputs.",
+    "watch": "What change follows doubled pressure?",
+    "hints": [
+      "Check reference units.",
+      "Use base-ten log.",
+      "Multiply pressure log ratio by 20."
+    ],
+    "evidence": "Doubling adds about 6.02 dB and nonpositive input is handled.",
+    "fault": "The pressure calculator uses a power ratio multiplier.",
+    "variant": "Halve pressure instead.",
+    "transfer": "Lesson 139 · Ambient noise (masc-139).",
+    "destination": "masc-139",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-138",
+    "number": 138,
+    "module": 11,
+    "skill": "Hydrophones",
+    "mission": "Inspect a waveform and associate its axes with measured pressure and time.",
+    "challenge": "Convert hydrophone voltage samples to pressure and time.",
+    "watch": "What units should the axes show?",
+    "hints": [
+      "Read V/Pa sensitivity.",
+      "Divide voltage by sensitivity.",
+      "Use index divided by sample rate."
+    ],
+    "evidence": "0.2 V at 0.1 V/Pa gives 2 Pa and time spacing matches rate.",
+    "fault": "The calibration multiplies by V/Pa instead of dividing.",
+    "variant": "Double sampling frequency.",
+    "transfer": "Lesson 146 · Acoustic measurement practical (masc-146).",
+    "destination": "masc-146",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-139",
+    "number": 139,
+    "module": 11,
+    "skill": "Ambient noise",
+    "mission": "Compare the same signal in two noise conditions.",
+    "challenge": "Compare signal and noise RMS in two recorded windows.",
+    "watch": "What changes if noise amplitude doubles?",
+    "hints": [
+      "Keep signal fixed.",
+      "Compute RMS separately.",
+      "Use pressure ratio in dB."
+    ],
+    "evidence": "Doubling noise drops SNR by about 6.02 dB.",
+    "fault": "Both noise conditions use the same cached RMS.",
+    "variant": "Scale both signal and noise equally.",
+    "transfer": "Lesson 156 · Link integration trial (masc-156).",
+    "destination": "masc-156",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-140",
+    "number": 140,
+    "module": 11,
+    "skill": "Geometric spreading",
+    "mission": "Plot an idealised spreading loss against range.",
+    "challenge": "Plot spherical spreading loss relative to 1 m.",
+    "watch": "What is loss at reference distance?",
+    "hints": [
+      "Use range ratio.",
+      "Take log base ten.",
+      "Scale by 20."
+    ],
+    "evidence": "1,10,100 m return 0,20,40 dB.",
+    "fault": "The plot takes a logarithm at zero range.",
+    "variant": "Change reference to 10 m.",
+    "transfer": "Lesson 141 · Absorption (masc-141).",
+    "destination": "masc-141",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-141",
+    "number": 141,
+    "module": 11,
+    "skill": "Absorption",
+    "mission": "Compare attenuation under two frequency assumptions.",
+    "challenge": "Add absorption in dB/km to spreading for two preset frequencies.",
+    "watch": "Does absorption double when range doubles?",
+    "hints": [
+      "Separate mechanisms.",
+      "Convert range to km.",
+      "Multiply coefficient by distance."
+    ],
+    "evidence": "At 2 km coefficients 1 and 4 differ by 6 dB total loss.",
+    "fault": "Absorption per kilometre is applied to metres.",
+    "variant": "Repeat at 500 m.",
+    "transfer": "Lesson 155 · Choose a sensor pair and link policy (policy).",
+    "destination": "policy",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-142",
+    "number": 142,
+    "module": 11,
+    "skill": "Sound-speed profiles",
+    "mission": "Explain how depth, temperature and salinity change a modelled profile.",
+    "challenge": "Generate depth profiles from a supplied sound-speed function.",
+    "watch": "Which variable causes the observed difference?",
+    "hints": [
+      "Fix depth grid.",
+      "Change one input at a time.",
+      "Plot speed against positive-down depth."
+    ],
+    "evidence": "Report separate temperature, salinity and depth effects within stated model.",
+    "fault": "Temperature and salinity both change in a single-factor test.",
+    "variant": "Insert a warm surface layer.",
+    "transfer": "Lesson 143 · Rays in a layered ocean (l5).",
+    "destination": "l5",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l5",
+    "number": 143,
+    "module": 11,
+    "skill": "Rays in a layered ocean",
+    "mission": "Predict how a sound path bends between modelled layers.",
+    "challenge": "Trace a ray across two horizontal layers using angles from the normal.",
+    "watch": "Does a faster layer bend toward the normal?",
+    "hints": [
+      "Mark interface normal.",
+      "Conserve sine of angle divided by speed.",
+      "Check inverse-sine domain."
+    ],
+    "evidence": "Oblique ray bends away from normal in faster transmitted layer and normal ray stays straight.",
+    "fault": "The angle is measured from the interface instead of its normal.",
+    "variant": "Reverse the speed gradient.",
+    "transfer": "Lesson 145 · Multipath arrivals (masc-145).",
+    "destination": "masc-145",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "ray",
+    "number": 144,
+    "module": 11,
+    "skill": "Direct arrival",
+    "mission": "Calculate an arrival angle for a known source and receiver geometry.",
+    "challenge": "Calculate direct arrival elevation from vertical separation and horizontal range.",
+    "watch": "What sign denotes a deeper receiver?",
+    "hints": [
+      "Declare positive-down angle.",
+      "Subtract source depth.",
+      "Use atan2 with horizontal distance."
+    ],
+    "evidence": "Equal depths give zero and 10 m down over 10 m gives +45°.",
+    "fault": "Swapping source and receiver leaves elevation sign unchanged.",
+    "variant": "Place receiver directly overhead.",
+    "transfer": "Lesson 146 · Acoustic measurement practical (masc-146).",
+    "destination": "masc-146",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-145",
+    "number": 145,
+    "module": 11,
+    "skill": "Multipath arrivals",
+    "mission": "Distinguish an echo from a second transmission on a timeline.",
+    "challenge": "Match delayed arrivals to a common ping using predicted path lengths.",
+    "watch": "Can two peaks come from one send?",
+    "hints": [
+      "Read transmission ID.",
+      "Compare excess path length.",
+      "Divide excess by sound speed."
+    ],
+    "evidence": "150 m extra path at 1500 m/s yields 0.1 s echo delay.",
+    "fault": "The reflected arrival increments the transmission count.",
+    "variant": "Add a second ping with distinct ID.",
+    "transfer": "Lesson 153 · Loss and retries (masc-153).",
+    "destination": "masc-153",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-146",
+    "number": 146,
+    "module": 11,
+    "skill": "Acoustic measurement practical",
+    "mission": "Compare measured and predicted travel times and explain discrepancies.",
+    "challenge": "Estimate time of flight from transmitted and received pulse traces.",
+    "watch": "Does the tallest peak always arrive first?",
+    "hints": [
+      "Align sample clocks.",
+      "Locate first credible arrival.",
+      "Convert index difference to seconds."
+    ],
+    "evidence": "At 10 kHz a 200-sample lag gives 20 ms and residual is reported.",
+    "fault": "The detector chooses a stronger late reflection.",
+    "variant": "Inject a known clock offset.",
+    "transfer": "Lesson 147 · Budget an acoustic link (l12).",
+    "destination": "l12",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l12",
+    "number": 147,
+    "module": 12,
+    "skill": "Budget an acoustic link",
+    "mission": "Separate propagation delay, airtime and round-trip time.",
+    "challenge": "Build a request and reply timeline for the 1500 m link.",
+    "watch": "When is the last reply bit available?",
+    "hints": [
+      "Count both propagation legs.",
+      "Add 800 and 200 bits at 400 bit/s.",
+      "Include 0.25 s processing."
+    ],
+    "evidence": "First reply bit at 4.25 s and last at 4.75 s.",
+    "fault": "The reported completion time omits reply airtime.",
+    "variant": "Double bitrate without changing range.",
+    "transfer": "Lesson 152 · Schedule delayed traffic (goby).",
+    "destination": "goby",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-148",
+    "number": 148,
+    "module": 12,
+    "skill": "Payload and overhead",
+    "mission": "Compare useful data rate for two packet formats.",
+    "challenge": "Compute useful rate with a header on every frame.",
+    "watch": "Does raw bitrate equal payload rate?",
+    "hints": [
+      "Count payload and overhead bits.",
+      "Find full frame duration.",
+      "Divide payload by duration."
+    ],
+    "evidence": "80 payload and 20 header bits at 500 bit/s yield 400 useful bit/s with no gaps.",
+    "fault": "The header is counted as useful science data.",
+    "variant": "Split payload into two equal frames.",
+    "transfer": "Lesson 155 · Choose a sensor pair and link policy (policy).",
+    "destination": "policy",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "modem",
+    "number": 149,
+    "module": 12,
+    "skill": "Follow a Goby packet",
+    "mission": "Trace a sample from message to simulated transmission and receipt.",
+    "challenge": "Instrument one simulated Goby observation from publish to decode.",
+    "watch": "Which timestamp measures the queue?",
+    "hints": [
+      "Carry a unique sample ID.",
+      "Log enqueue and transmit separately.",
+      "Match receipt by ID."
+    ],
+    "evidence": "One sample trace includes queue, send, arrival and decoded value.",
+    "fault": "A relay assigns a new observation ID at every hop.",
+    "variant": "Delay transmission without changing acquisition time.",
+    "transfer": "Lesson 159 · Deliver a message (l9).",
+    "destination": "l9",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l13",
+    "number": 150,
+    "module": 12,
+    "skill": "Encode a CTD sample",
+    "mission": "Round-trip a bounded record and measure precision lost.",
+    "challenge": "Pack temperature 0–40°C into tenths and decode it.",
+    "watch": "How many bits cover 401 distinct values?",
+    "hints": [
+      "Scale by ten.",
+      "Round to nearest integer.",
+      "Compare 256 with 512 codes."
+    ],
+    "evidence": "Nine bits suffice and absolute error stays within 0.05°C plus tolerance.",
+    "fault": "The encoder allocates eight bits to 401 levels.",
+    "variant": "Reject a negative input without wrapping.",
+    "transfer": "Lesson 156 · Link integration trial (masc-156).",
+    "destination": "masc-156",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "codec",
+    "number": 151,
+    "module": 12,
+    "skill": "Efficient coding",
+    "mission": "Compare encoded lengths for common and uncommon values.",
+    "challenge": "Implement a prefix decoder for A=0, B=10, C=11.",
+    "watch": "Why does the most common symbol matter?",
+    "hints": [
+      "Walk one bit at a time.",
+      "Stop at a complete symbol.",
+      "Count all emitted bits."
+    ],
+    "evidence": "AAABC uses 7 bits and round-trips exactly.",
+    "fault": "The decoder silently accepts a trailing incomplete prefix.",
+    "variant": "Make C the common symbol and compare.",
+    "transfer": "Lesson 156 · Link integration trial (masc-156).",
+    "destination": "masc-156",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "goby",
+    "number": 152,
+    "module": 12,
+    "skill": "Schedule delayed traffic",
+    "mission": "Build a timing diagram and identify overlapping arrivals.",
+    "challenge": "Write a receiver-time collision checker for two one-second packets.",
+    "watch": "Can separated sends overlap at shore?",
+    "hints": [
+      "Add distance over sound speed.",
+      "Use half-open intervals.",
+      "Intersect reception windows."
+    ],
+    "evidence": "Starts 0 and 1 s at 1500 and 750 m overlap by 0.5 s at 1500 m/s.",
+    "fault": "The scheduler checks transmitter windows only.",
+    "variant": "Insert a 0.2 s guard after first reception.",
+    "transfer": "Lesson 166 · Paired survey trial (competition).",
+    "destination": "competition",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-153",
+    "number": 153,
+    "module": 12,
+    "skill": "Loss and retries",
+    "mission": "Avoid premature retries on a delayed scientific link.",
+    "challenge": "Set retry deadline from predicted complete acknowledgement time.",
+    "watch": "Will a 2 s timer misfire on a 4.75 s link?",
+    "hints": [
+      "Use full packet time.",
+      "Include processing.",
+      "Bound retries and deduplicate IDs."
+    ],
+    "evidence": "Normal reply causes no retry and one dropped reply triggers bounded retry.",
+    "fault": "An early timeout resends a report still in flight.",
+    "variant": "Deliver duplicate acknowledgement late.",
+    "transfer": "Lesson 156 · Link integration trial (masc-156).",
+    "destination": "masc-156",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-154",
+    "number": 154,
+    "module": 12,
+    "skill": "Queues and freshness",
+    "mission": "Prioritise recent observations over stale telemetry under load.",
+    "challenge": "Implement latest-per-sensor buffering with expiry.",
+    "watch": "Should a new arrival always replace the old one?",
+    "hints": [
+      "Compare sample times.",
+      "Key by sensor.",
+      "Evict expired observations before sending."
+    ],
+    "evidence": "Delayed old sample cannot replace a newer value and expired data stays unsent.",
+    "fault": "A delayed report evicts a fresher one.",
+    "variant": "Flood temperature while pressure updates slowly.",
+    "transfer": "Lesson 172 · Manage a classifier backlog (queue).",
+    "destination": "queue",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "policy",
+    "number": 155,
+    "module": 12,
+    "skill": "Choose a sensor pair and link policy",
+    "mission": "Compare measurement value and delivery delay at fixed capacity.",
+    "challenge": "Select two sensor streams within a 100 bit/s budget using priorities.",
+    "watch": "Which pair fits after headers?",
+    "hints": [
+      "Calculate bits per update.",
+      "Multiply by rate.",
+      "Compare value among feasible pairs."
+    ],
+    "evidence": "With rates 60,50,40 and values 5,4,2 choose 60+40 and report delay.",
+    "fault": "Packet overhead is excluded from the capacity test.",
+    "variant": "Reduce capacity to 90 bit/s.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-156",
+    "number": 156,
+    "module": 12,
+    "skill": "Link integration trial",
+    "mission": "Deliver a set of scientific observations under repeatable loss and delay.",
+    "challenge": "Run a fixed-seed channel with loss, delay and duplicates.",
+    "watch": "Does packet count equal delivered observations?",
+    "hints": [
+      "Track original IDs.",
+      "Deduplicate at receiver.",
+      "Measure age from sample time."
+    ],
+    "evidence": "Sent unique IDs reconcile with received, outstanding and lost after timeout.",
+    "fault": "Duplicates inflate successful deliveries above the sent count.",
+    "variant": "Repeat with burst loss.",
+    "transfer": "Lesson 166 · Paired survey trial (competition).",
+    "destination": "competition",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l7",
+    "number": 157,
+    "module": 13,
+    "skill": "Connect two communities",
+    "mission": "Preserve vehicle identities in shore reports.",
+    "challenge": "Configure Nautilus and a partner with separate community IDs.",
+    "watch": "Can identical variable names coexist?",
+    "hints": [
+      "Check source community.",
+      "Namespace shore records.",
+      "Preserve original IDs."
+    ],
+    "evidence": "Both depth streams remain distinct at shore.",
+    "fault": "The second community overwrites the first depth stream.",
+    "variant": "Inject a duplicate vehicle name and reject launch.",
+    "transfer": "Lesson 164 · Share observations (share).",
+    "destination": "share",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l8",
+    "number": 158,
+    "module": 13,
+    "skill": "Distribute a simulation",
+    "mission": "Trace host and port configuration across two simulated machines.",
+    "challenge": "Build a two-host endpoint map in the simulated network.",
+    "watch": "Why can localhost point to the wrong database?",
+    "hints": [
+      "Label host context.",
+      "Pair destination host and port.",
+      "Check return path separately."
+    ],
+    "evidence": "Each sandbox client reaches its intended community and wrong host fails.",
+    "fault": "A remote client points to its own localhost.",
+    "variant": "Swap one sandbox port.",
+    "transfer": "Lesson 160 · Diagnose a silent bridge (bridge).",
+    "destination": "bridge",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l9",
+    "number": 159,
+    "module": 13,
+    "skill": "Deliver a message",
+    "mission": "Trace a report across the uField community boundary.",
+    "challenge": "Trace a tagged report through uField to shore.",
+    "watch": "Which boundary loses the message?",
+    "hints": [
+      "Log local publication.",
+      "Match bridge route.",
+      "Find corresponding shore receipt."
+    ],
+    "evidence": "Same payload ID reaches intended destination once.",
+    "fault": "A report arrives at every community instead of its addressee.",
+    "variant": "Send a report addressed to partner instead.",
+    "transfer": "Lesson 164 · Share observations (share).",
+    "destination": "share",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "bridge",
+    "number": 160,
+    "module": 13,
+    "skill": "Diagnose a silent bridge",
+    "mission": "Find a missing route or mismatched variable using message history.",
+    "challenge": "Repair a mismatched bridge key from recorded histories.",
+    "watch": "Is a silent destination proof of a dead sensor?",
+    "hints": [
+      "Find last visible sample.",
+      "Compare source and route names.",
+      "Repair only broken mapping."
+    ],
+    "evidence": "Publication remains unchanged and destination resumes receiving.",
+    "fault": "The source and destination differ by one underscore.",
+    "variant": "Disable the reverse route only.",
+    "transfer": "Lesson 166 · Paired survey trial (competition).",
+    "destination": "competition",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "paths",
+    "number": 161,
+    "module": 13,
+    "skill": "Assign survey points",
+    "mission": "Separate assigning points from ordering a vehicle’s visits.",
+    "challenge": "Assign stations by nearest vehicle then order each list separately.",
+    "watch": "Does assignment determine visit order?",
+    "hints": [
+      "Create ownership map.",
+      "Break ties by ID.",
+      "Optimise order within each set."
+    ],
+    "evidence": "Each station has one owner and reordering preserves ownership.",
+    "fault": "A route optimiser silently changes station ownership.",
+    "variant": "Add an equidistant station.",
+    "transfer": "Lesson 162 · Reassign missed visits (replan).",
+    "destination": "replan",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "replan",
+    "number": 162,
+    "module": 13,
+    "skill": "Reassign missed visits",
+    "mission": "Use actual visit logs to redistribute remaining work.",
+    "challenge": "Subtract confirmed visits and reassign remaining stations.",
+    "watch": "Does a dispatched instruction count as arrival?",
+    "hints": [
+      "Read arrival log.",
+      "Use sets of confirmed IDs.",
+      "Transfer only outstanding points."
+    ],
+    "evidence": "Visited A and C in A–D leave B and D exactly once.",
+    "fault": "Dispatched stations are marked visited before arrival.",
+    "variant": "Duplicate a visit report.",
+    "transfer": "Lesson 165 · Coordinate recovery (masc-165).",
+    "destination": "masc-165",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l10",
+    "number": 163,
+    "module": 13,
+    "skill": "Plan a coverage pattern",
+    "mission": "Design track spacing from sensor footprint and desired overlap.",
+    "challenge": "Generate parallel survey legs from footprint and overlap.",
+    "watch": "Does greater overlap increase spacing?",
+    "hints": [
+      "Convert percentage to fraction.",
+      "Use uncovered fraction.",
+      "Check edge swaths."
+    ],
+    "evidence": "20 m footprint with 25 percent overlap gives 15 m spacing.",
+    "fault": "The planner uses the overlap fraction as the spacing fraction.",
+    "variant": "Change overlap to 50 percent.",
+    "transfer": "Lesson 187 · Baseline expedition (masc-187).",
+    "destination": "masc-187",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "share",
+    "number": 164,
+    "module": 13,
+    "skill": "Share observations",
+    "mission": "Combine two logs without double-counting repeated reports.",
+    "challenge": "Merge boat and submarine logs by origin and sample ID.",
+    "watch": "Can two vehicles both send sample 7?",
+    "hints": [
+      "Preserve sender.",
+      "Use a composite key.",
+      "Keep one copy per origin and sequence."
+    ],
+    "evidence": "Two distinct origins survive while a retransmission collapses.",
+    "fault": "Both vehicles lose sample 7 through global deduplication.",
+    "variant": "Shuffle arrival order.",
+    "transfer": "Lesson 176 · Combine reports (fuse).",
+    "destination": "fuse",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-165",
+    "number": 165,
+    "module": 13,
+    "skill": "Coordinate recovery",
+    "mission": "Reallocate incomplete tracks when one vehicle returns early.",
+    "challenge": "Reallocate unfinished tracks when one partner returns early.",
+    "watch": "Can the survivor finish within reserve?",
+    "hints": [
+      "Remove completed work.",
+      "Estimate remaining route cost.",
+      "Leave infeasible tasks unassigned and reported."
+    ],
+    "evidence": "Returning boat gets no new tasks and reserve stays protected.",
+    "fault": "The reassignment leaves no return reserve.",
+    "variant": "Force both vehicles to return.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "competition",
+    "number": 166,
+    "module": 13,
+    "skill": "Paired survey trial",
+    "mission": "Score two strategies under matching seeds, energy and survey boundaries.",
+    "challenge": "Compare fixed and reallocated surveys under identical seeded conditions.",
+    "watch": "Which advantage might come from a larger budget?",
+    "hints": [
+      "Freeze field and fleet.",
+      "Count unique visited stations.",
+      "Report energy and coverage together."
+    ],
+    "evidence": "Paired reports include both recoveries and any missed stations.",
+    "fault": "The comparison changes both policy and survey boundary.",
+    "variant": "Repeat under a different matched seed.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-167",
+    "number": 167,
+    "module": 14,
+    "skill": "CTD measurements",
+    "mission": "Distinguish measured conductivity, temperature and pressure from derived quantities.",
+    "challenge": "Write a CTD parser preserving conductivity, temperature and pressure separately from derived salinity.",
+    "watch": "Which fields came directly from instruments?",
+    "hints": [
+      "Inspect input units.",
+      "Label measured columns.",
+      "Use supplied calibration for derived values."
+    ],
+    "evidence": "Raw values stay unchanged and missing conductivity suppresses derived salinity.",
+    "fault": "Derived salinity is labelled as a direct measurement.",
+    "variant": "Remove pressure and check dependent outputs.",
+    "transfer": "Lesson 181 · First river transect (l23).",
+    "destination": "l23",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l19",
+    "number": 168,
+    "module": 14,
+    "skill": "Locate an ocean front",
+    "mission": "Find the largest spatial temperature gradient using uneven sample spacing.",
+    "challenge": "Locate maximum absolute temperature gradient on uneven stations.",
+    "watch": "Is the largest temperature jump the steepest slope?",
+    "hints": [
+      "Sort by along-track distance.",
+      "Divide change by spacing.",
+      "Handle duplicate positions."
+    ],
+    "evidence": "At 0,1,11 m with 10,12,15°C the first segment wins.",
+    "fault": "The largest jump wins despite a much larger spacing.",
+    "variant": "Reverse sampling direction.",
+    "transfer": "Lesson 178 · Adapt a transect (adapt).",
+    "destination": "adapt",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "field",
+    "number": 169,
+    "module": 14,
+    "skill": "Model a moving front",
+    "mission": "Compare two transects collected at different times.",
+    "challenge": "Estimate front speed from two time-stamped crossings.",
+    "watch": "Can displacement alone give speed?",
+    "hints": [
+      "Align coordinate direction.",
+      "Subtract crossing positions.",
+      "Divide by elapsed time."
+    ],
+    "evidence": "100 to 160 m over 30 s gives +2 m/s.",
+    "fault": "The second transect uses reversed coordinates.",
+    "variant": "Reverse the front motion.",
+    "transfer": "Lesson 183 · Evaluate the estimate (l25).",
+    "destination": "l25",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l20",
+    "number": 170,
+    "module": 14,
+    "skill": "Filter and fit",
+    "mission": "Quantify how smoothing changes an estimated boundary and its fit.",
+    "challenge": "Fit a boundary to raw and smoothed samples and compare residuals.",
+    "watch": "Can smoothing move the apparent front?",
+    "hints": [
+      "Use same positions.",
+      "Apply a declared window.",
+      "Evaluate both fits on common raw observations."
+    ],
+    "evidence": "Report both positions, shift and held-out residual error.",
+    "fault": "The smoother is scored only against its own output.",
+    "variant": "Double smoothing width with a defined alignment.",
+    "transfer": "Lesson 183 · Evaluate the estimate (l25).",
+    "destination": "l25",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l14",
+    "number": 171,
+    "module": 14,
+    "skill": "Detection and classification",
+    "mission": "Separate flagging a candidate environmental feature from identifying it.",
+    "challenge": "Build a two-stage flag then classify pipeline for simulated features.",
+    "watch": "Can an unusual reading remain unidentified?",
+    "hints": [
+      "Separate detection score.",
+      "Classify only flagged cases.",
+      "Permit unknown label."
+    ],
+    "evidence": "Below-threshold case bypasses classifier and ambiguous case stays unknown.",
+    "fault": "An ambiguous feature is forced into a known class.",
+    "variant": "Insert a strong but unfamiliar feature.",
+    "transfer": "Lesson 173 · Detection trade-offs (roc).",
+    "destination": "roc",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "queue",
+    "number": 172,
+    "module": 14,
+    "skill": "Manage a classifier backlog",
+    "mission": "Measure waiting time under changing observation rates.",
+    "challenge": "Simulate FIFO classification with one completion per second.",
+    "watch": "What happens when two samples arrive each second?",
+    "hints": [
+      "Record enqueue time.",
+      "Track service start.",
+      "Subtract arrival from start."
+    ],
+    "evidence": "Simultaneous arrivals at zero start at 0 and 1 s on idle server.",
+    "fault": "The queue reports service time as waiting time.",
+    "variant": "Add a temporary burst then measure drain time.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "roc",
+    "number": 173,
+    "module": 14,
+    "skill": "Detection trade-offs",
+    "mission": "Plot detection against false alarms across a threshold sweep.",
+    "challenge": "Sweep a score threshold and plot true and false positive rates.",
+    "watch": "Will a lower threshold miss more positives?",
+    "hints": [
+      "Split by true label.",
+      "Count hits and false alarms.",
+      "Divide by corresponding class totals."
+    ],
+    "evidence": "Positives .9,.6 and negatives .7,.1 at ≥.65 yield both rates .5.",
+    "fault": "False alarms are divided by all samples.",
+    "variant": "Add a case exactly at threshold.",
+    "transfer": "Lesson 174 · Decision costs (threshold).",
+    "destination": "threshold",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "threshold",
+    "number": 174,
+    "module": 14,
+    "skill": "Decision costs",
+    "mission": "Choose a threshold from stated rewards and penalties and test equality.",
+    "challenge": "Minimise loss using 5 per missed front and 1 per false alert.",
+    "watch": "Which error is more expensive?",
+    "hints": [
+      "Count errors separately.",
+      "Multiply by costs.",
+      "Compare totals with explicit tie rule."
+    ],
+    "evidence": "One miss costs more than four false alarms and equality policy is tested.",
+    "fault": "The score counts misses and false alarms equally.",
+    "variant": "Reverse the penalties.",
+    "transfer": "Lesson 178 · Adapt a transect (adapt).",
+    "destination": "adapt",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l17",
+    "number": 175,
+    "module": 14,
+    "skill": "Object resemblance",
+    "mission": "Compare labelled synthetic survey objects using normalised features.",
+    "challenge": "Rank candidate features by normalised distance from labelled examples.",
+    "watch": "Will metres overwhelm degrees?",
+    "hints": [
+      "Fit scales on training data.",
+      "Handle constant columns.",
+      "Compare distances after scaling."
+    ],
+    "evidence": "Converting metres to centimetres with refitted scales preserves rankings.",
+    "fault": "Changing the length unit changes the nearest label.",
+    "variant": "Insert a zero-variance feature.",
+    "transfer": "Lesson 176 · Combine reports (fuse).",
+    "destination": "fuse",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "fuse",
+    "number": 176,
+    "module": 14,
+    "skill": "Combine reports",
+    "mission": "Merge uncertain duplicate observations and score the merged result.",
+    "challenge": "Group duplicate reports and combine independent estimates with uncertainty.",
+    "watch": "Should a retransmission improve confidence?",
+    "hints": [
+      "Remove duplicate IDs.",
+      "Check independence.",
+      "Weight remaining estimates by precision."
+    ],
+    "evidence": "Clone leaves uncertainty unchanged and two independent equal variances halve variance.",
+    "fault": "Repeated delivery halves the reported uncertainty.",
+    "variant": "Mark a pair as correlated and avoid independent weighting.",
+    "transfer": "Lesson 189 · Scientific analysis (masc-189).",
+    "destination": "masc-189",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "anneal",
+    "number": 177,
+    "module": 15,
+    "skill": "Fit a front by annealing",
+    "mission": "Compare cooling schedules against a fixed baseline.",
+    "challenge": "Implement seeded simulated annealing for a front with a fixed evaluation budget.",
+    "watch": "Why accept a worse fit sometimes?",
+    "hints": [
+      "Track current and best separately.",
+      "Scale uphill acceptance by temperature.",
+      "Cool after each proposal."
+    ],
+    "evidence": "Two schedules and fixed baseline report best error under equal budgets.",
+    "fault": "The hottest schedule gets twice as many proposals.",
+    "variant": "Repeat with a displaced starting estimate.",
+    "transfer": "Lesson 183 · Evaluate the estimate (l25).",
+    "destination": "l25",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "adapt",
+    "number": 178,
+    "module": 15,
+    "skill": "Adapt a transect",
+    "mission": "Place the next sample using observations instead of hidden truth.",
+    "challenge": "Select next station from observed gradient and remaining range.",
+    "watch": "What can the vehicle know before sampling?",
+    "hints": [
+      "Read accepted samples only.",
+      "Rank candidate intervals.",
+      "Reject choices outside remaining budget."
+    ],
+    "evidence": "Identical observation histories produce identical choices under fixed seed despite different hidden fields.",
+    "fault": "The sampler reads the hidden front before choosing a station.",
+    "variant": "Remove one bracketing observation.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l22",
+    "number": 179,
+    "module": 15,
+    "skill": "Brief a simulated river mission",
+    "mission": "Turn the Charles River brief into measurable scientific objectives.",
+    "challenge": "Encode a Charles River survey brief in a mission specification.",
+    "watch": "What would make the survey inconclusive?",
+    "hints": [
+      "Define target variable.",
+      "Set units and coverage limit.",
+      "Declare success before running."
+    ],
+    "evidence": "Parser checks region, measurable objective, time limit and recovery criterion.",
+    "fault": "The success criterion is chosen after seeing the data.",
+    "variant": "Halve the available mission duration.",
+    "transfer": "Lesson 185 · Build the research mission (l26).",
+    "destination": "l26",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "region",
+    "number": 180,
+    "module": 15,
+    "skill": "Survey limits and abort plan",
+    "mission": "Test a boundary and a recovery decision before the run.",
+    "challenge": "Implement a region check and reserve-triggered abort in simulation.",
+    "watch": "What happens exactly on the boundary?",
+    "hints": [
+      "Declare edge convention.",
+      "Check next proposed leg.",
+      "Latch return on reserve threshold."
+    ],
+    "evidence": "Boundary case follows policy and outside leg is blocked even with energy remaining.",
+    "fault": "The check validates only the current position.",
+    "variant": "Trigger reserve and edge violations together.",
+    "transfer": "Lesson 186 · Preflight review (masc-186).",
+    "destination": "masc-186",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l23",
+    "number": 181,
+    "module": 15,
+    "skill": "First river transect",
+    "mission": "Record position, time, temperature and quality flags.",
+    "challenge": "Log a river crossing with position, CTD time and quality flags.",
+    "watch": "Which location belongs to a delayed sample?",
+    "hints": [
+      "Find the CTD acquisition time before locating the crossing.",
+      "Interpolate position.",
+      "Retain raw quality flag."
+    ],
+    "evidence": "Every sample has a provenance record and invalid values remain marked.",
+    "fault": "A delayed sample is pinned to the latest vehicle position.",
+    "variant": "Reverse transect with irregular spacing.",
+    "transfer": "Lesson 187 · Baseline expedition (masc-187).",
+    "destination": "masc-187",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l24",
+    "number": 182,
+    "module": 15,
+    "skill": "Sensor outage",
+    "mission": "Handle a missing measurement without substituting a false zero.",
+    "challenge": "Handle a CTD outage by suspending updates and flagging uncertainty.",
+    "watch": "Will inserting zeros invent a front?",
+    "hints": [
+      "Separate validity from value.",
+      "Hold last estimate with age.",
+      "Resume on fresh accepted data."
+    ],
+    "evidence": "No synthetic zero gradient and replay shows gap and recovery.",
+    "fault": "The missing interval creates an artificial zero-temperature front.",
+    "variant": "Extend outage beyond declared abort threshold.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l25",
+    "number": 183,
+    "module": 15,
+    "skill": "Evaluate the estimate",
+    "mission": "Compare front position error, energy and coverage under matched conditions.",
+    "challenge": "Score estimated front position against held-out truth after completion.",
+    "watch": "Can lower error hide poor coverage?",
+    "hints": [
+      "Match timestamps.",
+      "Compute absolute position errors.",
+      "Report coverage and energy alongside."
+    ],
+    "evidence": "Errors −3 and +5 m give MAE 4 m with missing estimates counted separately.",
+    "fault": "A run with missing estimates appears perfect after silent exclusions.",
+    "variant": "Rescore with one estimate unavailable.",
+    "transfer": "Lesson 189 · Scientific analysis (masc-189).",
+    "destination": "masc-189",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "logs",
+    "number": 184,
+    "module": 15,
+    "skill": "Reconstruct a failed run",
+    "mission": "Find the earliest divergence in a saved replay and test a correction.",
+    "challenge": "Locate the first divergent tick between saved and faulty replays.",
+    "watch": "Is the last warning the first cause?",
+    "hints": [
+      "Match seed and revision.",
+      "Compare inputs before outputs.",
+      "Replay from prior checkpoint."
+    ],
+    "evidence": "Report first differing variable and show corrected run removes divergence.",
+    "fault": "The diagnostic picks the final alarm instead of the first divergence.",
+    "variant": "Inject timestamp skew instead of sensor loss.",
+    "transfer": "Lesson 190 · Defend the mission (defence).",
+    "destination": "defence",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "l26",
+    "number": 185,
+    "module": 16,
+    "skill": "Build the research mission",
+    "mission": "Freeze a traceable student software revision, plan the survey and define a baseline.",
+    "challenge": "Generate a revision manifest with route, seed, calibration and fixed baseline.",
+    "watch": "Can a teammate reconstruct this run?",
+    "hints": [
+      "Freeze code snapshot.",
+      "Record all mutable settings.",
+      "Validate every referenced file."
+    ],
+    "evidence": "Clean import reconstructs the same initial state and mission plan.",
+    "fault": "The exported plan points to a mutable latest revision.",
+    "variant": "Change one calibration and detect mismatch.",
+    "transfer": "Lesson 187 · Baseline expedition (masc-187).",
+    "destination": "masc-187",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-186",
+    "number": 186,
+    "module": 16,
+    "skill": "Preflight review",
+    "mission": "Verify calibration, timing, power reserve and recovery from a seeded fault.",
+    "challenge": "Write a preflight gate for calibration, clock, energy and simulated recovery.",
+    "watch": "Which single failed check blocks launch?",
+    "hints": [
+      "Test subsystems independently.",
+      "List every failed condition.",
+      "Exercise abort in dry run."
+    ],
+    "evidence": "Each seeded fault blocks launch and corrected configuration passes.",
+    "fault": "A passing energy check overwrites a failed calibration.",
+    "variant": "Inject simultaneous clock and reserve faults.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-187",
+    "number": 187,
+    "module": 16,
+    "skill": "Baseline expedition",
+    "mission": "Run the fixed-route survey and export the raw observations.",
+    "challenge": "Run the fixed-route expedition and export an immutable observation bundle.",
+    "watch": "Which inputs must stay fixed for comparison?",
+    "hints": [
+      "Disable adaptation.",
+      "Record both vehicles and budgets.",
+      "Save raw logs before scoring."
+    ],
+    "evidence": "Repeat seed reproduces route and sample IDs with reserve and coverage reported.",
+    "fault": "The baseline accidentally enables adaptive routing.",
+    "variant": "Repeat baseline with a second recorded seed.",
+    "transfer": "Lesson 188 · Adaptive expedition (masc-188).",
+    "destination": "masc-188",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-188",
+    "number": 188,
+    "module": 16,
+    "skill": "Adaptive expedition",
+    "mission": "Repeat under matched conditions with adaptive sampling and a collaborating vehicle.",
+    "challenge": "Enable cooperative adaptive sampling with the baseline fleet and budget.",
+    "watch": "Can changing fleet size explain an apparent gain?",
+    "hints": [
+      "Reuse baseline manifest.",
+      "Change only policy.",
+      "Audit decision inputs against observed history."
+    ],
+    "evidence": "Matched pair includes decisions, missed stations and recovery regardless of winner.",
+    "fault": "An extra vehicle appears only in the adaptive trial.",
+    "variant": "Disable one link midway in both runs.",
+    "transfer": "Lesson 189 · Scientific analysis (masc-189).",
+    "destination": "masc-189",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "masc-189",
+    "number": 189,
+    "module": 16,
+    "skill": "Scientific analysis",
+    "mission": "Compare error, uncertainty, energy and coverage and reproduce the charts from raw logs.",
+    "challenge": "Write a Python report rebuilding paired charts from raw expedition bundles.",
+    "watch": "Does the apparent gain persist across seeds?",
+    "hints": [
+      "Pair by seed.",
+      "Compute within-pair differences.",
+      "Show spread and number of runs."
+    ],
+    "evidence": "Clean rerun reproduces error, energy, uncertainty and coverage with unmatched runs identified.",
+    "fault": "The script pairs runs by file order instead of seed.",
+    "variant": "Remove one pair and examine sensitivity.",
+    "transfer": "Lesson 190 · Defend the mission (defence).",
+    "destination": "defence",
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  },
+  {
+    "lessonId": "defence",
+    "number": 190,
+    "module": 16,
+    "skill": "Defend the mission",
+    "mission": "Explain a decision, diagnose a surprise replay and submit the runnable project and report.",
+    "challenge": "Package a replay command and defend one decision using recorded telemetry.",
+    "watch": "What evidence would change your conclusion?",
+    "hints": [
+      "State a falsifiable claim.",
+      "Link a specific trace event.",
+      "Rerun a counterfactual and name a limitation."
+    ],
+    "evidence": "Clean import runs and oral or written defence cites a decision, surprise and limitation.",
+    "fault": "A replay command relies on an unexported local file.",
+    "variant": "Diagnose a held-back replay with a different fault.",
+    "transfer": "Post-course replay · defend a second unseen mission.",
+    "destination": null,
+    "days": [
+      1,
+      3,
+      7,
+      21
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
+import {plan} from './calendar'
 import { clip } from './catalogue'
 import type { CoreLesson } from './lessons'
 import { intros, originals, specialist } from './videos'
@@ -33,6 +34,7 @@ export function Introduction({ l, advance }: { l: CoreLesson; advance: () => voi
   return (
     <section className="intro" aria-label="Video introduction">
       <h2>Video introduction</h2>
+      <div className="watchLog"><b>Paused · MASC-01</b> {plan(l.id).mission}<br/>{plan(l.id).watch}</div>
       <p className="watch">
         <strong>{local ? 'Look for' : 'Watch for'} </strong>
         {(local && !['masc-086', 'f4'].includes(l.id) ? specialist[l.id] || l.predict.ask : l.watch).replaceAll('`', '')}

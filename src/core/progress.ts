@@ -1,10 +1,12 @@
 // Progress for the 190-lesson path. It sits beside the original save and never edits it.
+import { dateNumber, validPractice, type Practice } from './calendar.ts'
 import { validPlan, type RecoveryPlan } from './recoveryMission.ts'
-export type Pass = { at: string; revision: string; evidence: string[]; tested?: string; inputs?: Record<string, string> }
+export type Pass = { day?: number; at: string; revision: string; evidence: string[]; tested?: string; inputs?: Record<string, string> }
 export type Revision = Pass & { files: Record<string, string>; name: string }
 type RecordedTrial = { at: string; lesson: string; settings: Record<string, string>; result: string; log: string[] }
 export type Core = {
   version: 2
+  practice?: Practice
   riverCode?: string
   studies?: Record<string, RecordedTrial & { previous?: RecordedTrial }>
   project?: { id: string; edition: 3 }
@@ -64,6 +66,7 @@ export function decode(text: string): Core {
   const o = JSON.parse(text)
   const ok =
     o?.version === 2 &&
+    (o.practice === undefined || validPractice(o.practice)) &&
     (o.riverCode === undefined || typeof o.riverCode === 'string') &&
     Array.isArray(o.credited) &&
     o.credited.every((x: unknown) => typeof x === 'string') &&
@@ -152,7 +155,7 @@ export function award(core: Core, id: string, pass: Pass, files: Record<string, 
         [id]: [{ ...prev, files: checkpoint.files, name: 'Pass ' + (saved.length + 1) }, ...saved],
       },
     }),
-    passed: { ...core.passed, [id]: { ...pass, at: prev?.at ?? pass.at, tested: pass.at } },
+    passed: { ...core.passed, [id]: { ...pass, day: prev?.day ?? dateNumber(new Date(prev?.at ?? pass.at)), at: prev?.at ?? pass.at, tested: pass.at } },
     checkpoints: Object.keys(files).length
       ? { ...core.checkpoints, [id]: { revision: pass.revision, files } }
       : core.checkpoints,

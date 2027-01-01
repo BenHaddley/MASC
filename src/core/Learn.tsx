@@ -3,6 +3,9 @@ import { strToU8, zipSync } from 'fflate'
 import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-react'
 import { row, rows, strands } from './catalogue'
 import { authored, lesson, original, program, solutions, starters, type CoreLesson, type Files } from './lessons'
+import { Mission, ReviewDesk } from './Practice'
+import { guess, help, observe } from './teaching'
+import { plan } from './calendar'
 import { Introduction, Further } from './Introduction'
 import { sentences } from './audio'
 import { streak, study } from './study'
@@ -82,6 +85,7 @@ function Index() {
           ))}
         </nav>
       ) : null}
+      <ReviewDesk />
       <h2>Modules</h2>
       {strands.map((m) => {
         const list = rows.filter((r) => r.mod === m.i)
@@ -129,7 +133,8 @@ function Lesson({ l }: { l: CoreLesson }) {
   const [report, show] = useState<Report>()
   const [checks, grade] = useState<Check[]>()
   const [tried, attempt] = useState(0)
-  const [hint, reveal] = useState(0)
+  const [hint, setHint] = useState(0)
+  const reveal=(n:number)=>{save(c=>help(c,l.id));setHint(n)}
   const [pick, choose] = useState<number>()
   const [mode, changeMode] = useState<'Guided' | 'Video' | 'Focus' | 'Laboratory'>('Guided')
   const [loaded, mount] = useState(false)
@@ -204,6 +209,8 @@ function Lesson({ l }: { l: CoreLesson }) {
           .then(() => status('Saved to Nautilus lab versions. Open a copy to test it in 3D.'))
           .catch(() => status('Course checkpoint saved. Lab storage unavailable.'))
     }
+    const observation=list.find(c=>!c.ok)||list[0]
+    if(observation)save(c=>observe(c,l.id,observation.name+' · '+observation.detail+(observation.ok?'':' · '+observation.advice)))
     grade(list)
     attempt((n) => n + 1)
     const inputs = Object.fromEntries(Object.keys(kept).map((id) => [id, core.checkpoints[id]?.revision ?? 'reference']))
@@ -230,9 +237,11 @@ function Lesson({ l }: { l: CoreLesson }) {
       // A failed build leaves the last checkpoint alone and never scores an older program.
       show(undefined)
       tell(result.log)
+      save(c=>observe(c,l.id,(result.kind==='compile'?'Build error · ':'Execution stopped · ')+result.log))
     } else {
       show(result.report)
       tell(result.log)
+      if (mode === 'run') save(c=>observe(c,l.id,result.report.say||result.report.text||JSON.stringify(result.report.values)))
       if (mode === 'submit') {
         const output = { ...source, ...result.report.files }
         settle(result.report.checks, await fingerprint(output), output)
@@ -371,6 +380,48 @@ function Lesson({ l }: { l: CoreLesson }) {
                 {message}
               </p>
             )}
+            <h2 data-stop="">Predict</h2>
+            <p data-narrate="question">
+              <Prose text={l.predict.ask} />
+            </p>
+            <div className="stack">
+              {l.predict.choices.map((o, i) => (
+                <button
+                  key={o.text}
+                  data-narrate="question"
+                  aria-pressed={pick === i}
+                  className={'choice ' + (pick === i ? (o.right ? 'right' : 'wrong') : '')}
+                  onClick={() => {
+                    choose(i)
+                    setReady(!!o.right)
+                    save((s) => ({
+                      ...guess(s,l.id,i,!!o.right),
+                      reviewed: { ...s.reviewed, [l.id]: !!o.right },
+                      guesses: s.guesses[l.id] ? s.guesses : { ...s.guesses, [l.id]: { first: i, right: !!o.right } },
+                    }))
+                  }}
+                >
+                  <Prose text={o.text} />
+                </button>
+              ))}
+            </div>
+            {pick !== undefined && (
+              <p role="status" className={l.predict.choices[pick].right ? 'yes' : 'no'}>
+                <Prose text={l.predict.choices[pick].why} />
+              </p>
+            )}
+            {pick !== undefined && (
+              <button
+                onClick={() => {
+                  if (mode === 'Video') changeMode('Guided')
+                  view('work')
+                  requestAnimationFrame(() => controls.current?.scrollIntoView({ block: 'start' }))
+                }}
+              >
+                Open assignment →
+              </button>
+            )}
+            <Mission id={l.id} />
             {l.explain.map((p) => (
               <p key={p} data-read="prose">
                 {sentences(p).map((line, i) => (
@@ -404,47 +455,6 @@ function Lesson({ l }: { l: CoreLesson }) {
             </details>
             {(l.id === 'f2' || l.id === 'f4') && <FreshReading intro={l.id === 'f2'} report={report} />}
             {['paths', 'masc-165', 'competition'].includes(l.id) && <RecoveryMission />}
-            <h2 data-stop="">Predict</h2>
-            <p data-narrate="question">
-              <Prose text={l.predict.ask} />
-            </p>
-            <div className="stack">
-              {l.predict.choices.map((o, i) => (
-                <button
-                  key={o.text}
-                  data-narrate="question"
-                  aria-pressed={pick === i}
-                  className={'choice ' + (pick === i ? (o.right ? 'right' : 'wrong') : '')}
-                  onClick={() => {
-                    choose(i)
-                    setReady(!!o.right)
-                    save((s) => ({
-                      ...s,
-                      reviewed: { ...s.reviewed, [l.id]: !!o.right },
-                      guesses: s.guesses[l.id] ? s.guesses : { ...s.guesses, [l.id]: { first: i, right: !!o.right } },
-                    }))
-                  }}
-                >
-                  <Prose text={o.text} />
-                </button>
-              ))}
-            </div>
-            {pick !== undefined && (
-              <p role="status" className={l.predict.choices[pick].right ? 'yes' : 'no'}>
-                <Prose text={l.predict.choices[pick].why} />
-              </p>
-            )}
-            {pick !== undefined && (
-              <button
-                onClick={() => {
-                  if (mode === 'Video') changeMode('Guided')
-                  view('work')
-                  requestAnimationFrame(() => controls.current?.scrollIntoView({ block: 'start' }))
-                }}
-              >
-                Open assignment →
-              </button>
-            )}
             <h2 ref={assignment} tabIndex={-1} data-stop="">
               {t.kind === 'code' ? 'Build it' : 'Try it'}
             </h2>
@@ -456,6 +466,7 @@ function Lesson({ l }: { l: CoreLesson }) {
                 </li>
               ))}
             </ol>
+            {plan(l.id).hints.slice(0,hint).map((h,i)=><p key={i}><strong>Mission clue {i+1}</strong> · {h}</p>)}
             {l.hints.slice(0, hint).map((h, i) => (
               <p key={h} className="hint">
                 <strong>Hint {i + 1}.</strong> <Prose text={h} />
@@ -468,6 +479,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             ) : (
               t.kind === 'shell' && <Worked t={t} />
             )}
+            {hint>=l.hints.length&&<Mission id={l.id} />}
             <details>
               <summary>Optional challenge</summary>
               <p>

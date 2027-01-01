@@ -53,7 +53,10 @@ export function Listen({ root, l, next, passed }: Props) {
     selection: '',
     index: 0,
   }).current
-  const parts = () => Array.from(root.current?.querySelectorAll<HTMLElement>('[data-narrate]') || [])
+  // The prediction now appears before the worked example. Keep the original
+  // audio order so bookmarks and continuous playback still point at the same line.
+  const parts = () => ['lesson','question','assignment'].flatMap(kind =>
+    Array.from(root.current?.querySelectorAll<HTMLElement>('[data-narrate="'+kind+'"]') || []))
   const latest = useRef({ passed, next })
   latest.current = { passed, next }
   function halt() {

@@ -1,0 +1,72 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {plans,plan,standard,dateNumber,due,offers,stats,connection,validDays} from '../src/core/calendar.ts'
+import {assess,exchange,flight,ranking,signedTurn,windows} from '../src/core/flight.ts'
+import {begin,record,practiceTrial,example,remember} from '../src/core/teaching.ts'
+import {award,blank,decode} from '../src/core/progress.ts'
+import {rows} from '../src/core/rows.ts'
+import {assignments} from '../src/core/assignments.ts'
+const day=new Date(2026,8,25,23,50),start=dateNumber(day)
+function passed(numbers){
+ return numbers.reduce((c,n)=>award(c,plans[n-1].lessonId,{at:day.toISOString(),evidence:['trial'],revision:'1'},{'controller.cpp':'last pass'}),blank())
+}
+test('pilot sequences • short arc, signed residual, old measurement and delayed packets',()=>{
+ for(const [a,b,v] of [[359,1,2],[1,359,-2],[2,2,0],[0,180,180],[180,0,-180],[350,10,20]])assert.equal(signedTurn(b,a),v)
+ assert.deepEqual(ranking(1).map(r=>r.heading),[0,358,12])
+ assert.equal(flight(116).answer,10)
+ assert.match(assess(flight(24),'70 m').clue,/legs/)
+ assert.match(assess(flight(24),'2500').clue,/square metres/)
+ assert.equal(assess(flight(116),'10 m²').ok,false)
+ assert.match(assess(flight(97),'20').clue,/old measurement/)
+ assert.equal(exchange().received,3)
+ assert.equal(exchange().first,4.25)
+ assert.equal(exchange().last,4.75)
+ assert.equal(exchange(800).last,3.5)
+ assert.equal(windows().overlap,.5)
+ assert.equal(windows(1.5).overlap,0)
+ assert.equal(windows(1.5,.25).earliest,1.75)
+})
+test('local calendar • missing week, timezone, rotation and cap survive reload',()=>{
+ let c=passed([24,52,97,98,99,115,116,124,147,152])
+ assert.deepEqual(due(c,start),[])
+ assert.ok(validDays(standard))
+ assert.ok(!validDays([1,3,3,5]))
+ const list=offers(c,start+8)
+ assert.equal(list.length,3)
+ assert.equal(new Set(list.map(r=>plan(r.id).module)).size,3)
+ assert.ok(list.every(r=>r.stage==='change'))
+ c.practice={offers:{day:start+8,list}}
+ const before=process.env.TZ
+ try{
+   process.env.TZ='Pacific/Honolulu'
+   c=decode(JSON.stringify(c))
+   assert.deepEqual(offers(c,start+8),list)
+   assert.equal(due(c,start+1)[0].stage,'memory')
+   assert.equal(due(c,start+3)[0].stage,'repair')
+ }finally{if(before===undefined)delete process.env.TZ;else process.env.TZ=before}
+ c.practice.later={[list[0].id]:start+9}
+ assert.equal(offers(c,start+8).length,2)
+ assert.equal(offers(c,start+9).length,3)
+ c.practice.disabled=true
+ assert.equal(offers(c,start+8).length,0)
+})
+test('independent and assisted attempts, early transfer and late connection are separate from credit',()=>{
+ let c=passed([24])
+ const before=JSON.stringify(c.checkpoints)
+ let draft=begin({},due(c,start+7)[0])
+ c.practice=record(c,{...draft,answer:'10'},true,'metres',undefined,new Date(2026,9,2))
+ assert.deepEqual(due(c,start+7),[])
+ const transfer=due(c,start+21)[0]
+ assert.equal(transfer.target,undefined)
+ draft=begin(c.practice,transfer)
+ assert.notEqual(practiceTrial(draft,draft.seed).query,practiceTrial(draft,0).query)
+ c.practice=record(c,{...draft,answer:'25',hints:1},true,'metres',undefined,new Date(2026,9,16))
+ assert.equal(connection(c,'l21').id,'l2')
+ assert.deepEqual(stats(c),{first:1,changed:1,delayed:1,seen:1,helped:1,attempts:2,missing:0,passed:1})
+ assert.equal(JSON.stringify(c.checkpoints),before)
+ assert.equal(c.xp,10)
+ const replay=due(passed([24,116]),start+21).find(t=>t.id==='l2')
+ assert.equal(replay.target,'l21')
+ assert.equal(practiceTrial(replay,1).answer,10)
+ assert.deepEqual(decode(JSON.stringify(c)).practice.runs.length,2)
+})
