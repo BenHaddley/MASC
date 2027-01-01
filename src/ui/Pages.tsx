@@ -18,7 +18,6 @@ import {
   Thermometer,
   Waves,
   Layers,
-  FlaskConical,
   Headphones,
   Search,
   CheckCircle2,
@@ -33,6 +32,8 @@ import {
 import { sims, lessons, modules, href, pad, unit, simsList, type Lesson, type Sim } from '../course'
 import { library, terms, github, ocw, upstream } from '../content/resources'
 import { download, go, save, restore, suggested, useStudent, results, signal } from '../store'
+import { rows, strands } from '../core/rows'
+import { usePath } from '../core/shelf'
 import { CourseCredit, Meaning } from './Lesson'
 import { playLesson } from './Player'
 import { Code, Equation, External, Modal } from './common'
@@ -104,6 +105,7 @@ export function SimLinks() {
 }
 export function Home() {
   const user = useStudent(),
+    path = usePath(),
     next = suggested(),
     started =
       user.done.length ||
@@ -127,38 +129,51 @@ export function Home() {
         <div className="row facts">
           <span>
             <Layers />
-            10 modules
+            {strands.length} modules
           </span>
           <span>
             <BookOpen />
-            {lessons.length} lessons
+            {rows.length} lessons
           </span>
           <span>
-            <FlaskConical />
-            26 labs
+            <CheckCircle2 />
+            {path.done.size} complete
           </span>
         </div>
         <div className="row">
-          <a href={href(next)} className="primary button">
-            {started ? 'Continue learning' : 'Start learning'}
+          <a href={'#/learn/' + path.next.id} className="primary button">
+            {path.done.size ? 'Continue' : 'Start'} the Nautilus path
             <ArrowRight />
           </a>
-          <button onClick={() => playLesson(next)}>
-            <Headphones />
-            Listen
-          </button>
+          <a href="#/learn" className="button">
+            All lessons
+          </a>
         </div>
       </div>
       <div className="homeGrid">
         <section>
           <div className="row spread sectionHeading">
-            <h2>Course modules</h2>
+            <h2>Original course</h2>
             <button
               className="link"
               onClick={() => set(opened.length === 10 ? [] : modules.map((m) => m.i))}
             >
               {opened.length === 10 ? 'Collapse' : 'Expand'} all
               <ChevronDown size={15} />
+            </button>
+          </div>
+          <p className="muted">
+            {modules.length} modules, {lessons.length} lessons and 26 labs that follow the MIT classes. Lessons you finish here count
+            towards the Nautilus path.
+          </p>
+          <div className="row originalStart">
+            <a href={href(next)} className="button">
+              {started ? 'Continue learning' : 'Start learning'}
+              <ArrowRight />
+            </a>
+            <button onClick={() => playLesson(next)}>
+              <Headphones />
+              Listen
             </button>
           </div>
           <div className="modules">
@@ -283,6 +298,7 @@ export function Progress() {
   }, [])
 
   const s = useStudent(),
+    path = usePath(),
     r = results(),
     l = unit(s.current),
     next = suggested(),
@@ -294,12 +310,12 @@ export function Progress() {
       <h1>My progress</h1>
       <div className="metrics">
         {[
-          ['Course complete', r.complete + '%'],
-          ['Completed lessons', s.done.length + ' / ' + lessons.length],
+          ['Nautilus path', path.done.size + ' / ' + rows.length],
+          ['Original lessons', s.done.length + ' / ' + lessons.length],
           ['Completed labs', r.labs.length + ' / 26'],
           ['Correct now', q.filter((x) => x.ok).length + ' / ' + q.length],
           ['Study time', Math.floor(s.seconds / 60) + 'm ' + (s.seconds % 60) + 's'],
-          ['Modules', r.mods + ' / 10'],
+          ['Original modules', r.mods + ' / 10'],
         ].map(([t, v]) => (
           <div className="panel" key={t}>
             <small>{t}</small>
@@ -629,6 +645,7 @@ export function SearchModal({ close }: { close: () => void }) {
       .toLowerCase()
       .includes(s),
   )
+  const fresh = s ? rows.filter((r) => (r.title + ' ' + r.evidence + ' ' + strands[r.mod].title).toLowerCase().includes(s)) : []
   const glossary = Object.keys(terms).filter((k) => s && (k + ' ' + terms[k]).toLowerCase().includes(s))
   return (
     <Modal title="Search MASC" close={close}>
@@ -641,9 +658,10 @@ export function SearchModal({ close }: { close: () => void }) {
           placeholder="Search lessons, terms, code and labs"
           onChange={(e) => set(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && matches.length) {
+            const to = fresh.length ? '#/learn/' + fresh[0].id : matches.length && href(matches[0])
+            if (e.key === 'Enter' && to) {
               close()
-              go(href(matches[0]))
+              go(to)
             }
           }}
         />
@@ -671,7 +689,24 @@ export function SearchModal({ close }: { close: () => void }) {
           ))}
         </div>
       )}
-      <p>{s ? matches.length + ' lessons' : 'Start exploring'}</p>
+      {fresh.length > 0 && (
+        <>
+          <p>Nautilus path · {fresh.length} {fresh.length === 1 ? 'lesson' : 'lessons'}</p>
+          <div className="linklist">
+            {fresh.map((r) => (
+              <a href={'#/learn/' + r.id} key={r.id} onClick={close}>
+                <div>
+                  {r.title}
+                  <br />
+                  <small>{strands[r.mod].title}</small>
+                </div>
+                <ChevronRight />
+              </a>
+            ))}
+          </div>
+        </>
+      )}
+      <p>{s ? 'Original course · ' + matches.length + (matches.length === 1 ? ' lesson' : ' lessons') : 'Start exploring'}</p>
       <div className="linklist">
         {matches.slice(0, s ? 64 : 6).map((l) => (
           <a href={href(l)} key={l.id} onClick={close}>

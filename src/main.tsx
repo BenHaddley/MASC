@@ -20,7 +20,8 @@ import {
 } from 'lucide-react'
 import { modules, pad, unit, simsList } from './course'
 import { terms } from './content/resources'
-import { get, save, useStudent, volatile, results, suggested } from './store'
+import { get, save, useStudent, volatile, suggested } from './store'
+import { usePath } from './core/shelf'
 import { Progress, Home, SimsPage, Resources, Cards, Units, SearchModal, Ring } from './ui/Pages'
 import { LessonPage, Exam } from './ui/Lesson'
 import Player from './ui/Player'
@@ -46,7 +47,8 @@ function App() {
     [focus, zen] = useState(false),
     [search, find] = useState(false),
     [term, define] = useState('')
-  const s = useStudent()
+  const s = useStudent(),
+    path = usePath()
   const [, page = '', id = ''] = hash.split('/')
   const inside = page === 'lesson',
     l = inside ? unit(id) : suggested()
@@ -176,7 +178,7 @@ function App() {
                 {path === 'lab' && <ArrowUpRight size={15} />}
               </a>
             ))}
-            <div className="currLabel">Curriculum</div>
+            <div className="currLabel">Original course</div>
             {modules.map(({ i, title }) => {
               const active = list.includes(i)
               return (
@@ -222,8 +224,8 @@ function App() {
             </button>
             <div className="topRight row">
               <a href="#/progress">
-                <Ring n={results().complete} />
-                <strong>{results().complete}%</strong>
+                <Ring n={path.percent} />
+                <strong>{path.percent}%</strong>
                 <span> complete</span>
               </a>
               <button

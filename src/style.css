@@ -582,14 +582,19 @@ kbd {
 .ide .primary:hover {
   background: #84f4e2;
 }
-.hero button {
+.hero button,
+.hero .button:not(.primary) {
   color: white;
   background: #ffffff0b;
   border-color: #bbd6e680;
   backdrop-filter: blur(5px);
 }
-.hero button:hover {
+.hero button:hover,
+.hero .button:not(.primary):hover {
   background: #ffffff25;
+}
+.originalStart {
+  margin: 12px 0 16px;
 }
 .homeGrid {
   display: grid;

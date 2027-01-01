@@ -34,9 +34,27 @@ One of these puts a faulty heading controller, written in Module 8, into the fin
 
 ## Live site
 
-[GitHub run 53146596072](https://github.com/BenHaddley/MASC/actions/runs/53146596072) opened https://benhaddley.github.io/MASC/ after commit b2e1ca6 was published there. It ran the same lesson path tests in Chromium, WebKit and Firefox, and the original course tests in Chromium. All seven parts passed. The laboratory was not tested again on the live site in this round.
+| Run | Published commit | Result |
+|---|---|---|
+| [53146596072](https://github.com/BenHaddley/MASC/actions/runs/53146596072) | b2e1ca6 | All seven parts passed |
+| [53152443068](https://github.com/BenHaddley/MASC/actions/runs/53152443068) | 694cc71, with 16 more clips | All seven parts passed |
 
-YouTube was still a stand-in. Every clip's page was asked whether it allows other sites to show it, and only masc-070 does not.
+Both opened https://benhaddley.github.io/MASC/ and ran the lesson path tests in Chromium (59), WebKit (31) and Firefox (31), and the original course tests in Chromium (12). The laboratory tests were not run on the live site.
+
+After an update, a browser that has used the course before can show the old version once. The next load shows the new one.
+
+### Real YouTube playback
+
+The tests use a stand-in for YouTube. These clips were played for real on the live review page, in Chrome on a Mac, and recorded as complete:
+
+| Clip | From | To | Watched |
+|---|---|---|---|
+| l12 | 0.1 s | 61.9 s | 62 s |
+| masc-019 | 628.2 s | 735.8 s | 108 s |
+| masc-131 | 6.2 s | 125.4 s, where the video ends | 119 s |
+| masc-002 | 152.2 s | 272.9 s | 121 s |
+
+Each played once. Two full plays and a person's approval are needed before a clip counts as verified, so none do. Every clip's page was asked whether other sites may show it, and only masc-070 says no.
 
 ## Faults found by these tests and fixed
 
@@ -48,7 +66,7 @@ YouTube was still a stand-in. Every clip's page was asked whether it allows othe
 
 ## Not tested
 
-- No person has watched and approved any clip. YouTube playback in the tests is a stand-in.
+- No person has watched and approved any clip. Only the four in the table above were played for real in this record.
 - No student has worked through the whole path. Lesson times are estimates.
 - Nothing ran on a real MOOS, Goby or ROS 2 install, or on a vehicle.
 - Safari and phones were not used. WebKit is Safari's engine, not Safari itself.
