@@ -1,0 +1,27 @@
+yowasp-llvm: fetched 0% (0 / 104146055)
+yowasp-llvm: fetched 28% (29634560 / 104146055)
+yowasp-llvm: fetched 100% (104102184 / 104146055)
+yowasp-llvm: fetched 100% (104139810 / 104146055)
+yowasp-llvm: fetched 100% (104145268 / 104146055)
+yowasp-llvm: fetched 100% (104146055 / 104146055)
+Clang first build ms 1043
+{
+  id: 'expedition',
+  boats: 1,
+  seconds: 1800,
+  elapsedMs: 982,
+  warp: 1832,
+  rows: 7200,
+  heapMiB: 45,
+  rssMiB: 350
+}
+{
+  id: 'collaboration',
+  boats: 2,
+  seconds: 1800,
+  elapsedMs: 1065,
+  warp: 1690,
+  rows: 7200,
+  heapMiB: 84,
+  rssMiB: 383
+}

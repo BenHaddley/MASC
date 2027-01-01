@@ -4,6 +4,8 @@ These are observed runs. “Verified” applies to the named configuration and a
 
 ## Publication
 
+The latest [Virtual Robotics Lab checks](docs/VirtualLab/FUNCTIONAL_TESTS.md) cover the full-screen C++ workstation, heading trials and project export. See the [visual review](docs/VirtualLab/VISUAL_COMPARISON.md) and [performance results](docs/VirtualLab/PERFORMANCE_RESULTS.md). The earlier course runs below retain their original test counts.
+
 - [First deployment](https://github.com/BenHaddley/MASC/actions/runs/53113897156) succeeded. Fresh browsers loaded the public overview, mobile view, first lesson, front simulator and WebGL lab. A fast test engine exposed a scroll race when opening a video in WebKit. The fixes defer automatic tracking during manual interaction, stop speech on video pointer-down and test playback at less artificial timing.
 - [Expanded course deployment](https://github.com/BenHaddley/MASC/actions/runs/53115833371) succeeded. The public HTML named the locally built entry asset. The complete browser suite on Pages passed 30 checks in 51.7 seconds. Six extra browser/fixture combinations were deliberately skipped because the full route sweep, automated accessibility scan and offline test each run once in Chromium.
 - The workflow uses Node 24 for the build. GitHub reported warnings about the runtime declarations in its Pages actions. The hosted runner executed them successfully. Vite warns about the main content and lazy 3D bundles exceeding 500 kB before compression.

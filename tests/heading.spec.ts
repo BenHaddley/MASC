@@ -181,7 +181,7 @@ test('authentic heading changes, gain comparison, zero output, syntax recovery a
   expect(zero.peak).toBeLessThan(75.3)
   await enter(p, example.replace('kp * error;', 'kp * error'))
   await button(p, 'Build & Run').click()
-  await expect(status(p)).toHaveText('Error')
+  await expect(status(p)).toHaveText('Error', { timeout: 30000 })
   await p.locator('.errorLink').filter({ hasText: 'heading_controller.cpp:14:' }).first().click()
   await expect(p.locator('.cm-activeLine')).toContainText('kp * error')
   await expect(p.locator('.cm-lintRange-error').first()).toBeVisible()

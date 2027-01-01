@@ -1,0 +1,9 @@
+Playwright on https://benhaddley.github.io/MASC/ at aab2322
+Running 2 tests using 1 worker
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+  ✓  1 [firefox] › tests/heading.spec.ts:162:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (42.7s)
+  ✓  2 [firefox] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (23.7s)
+  2 passed (1.1m)

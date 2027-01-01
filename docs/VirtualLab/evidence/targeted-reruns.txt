@@ -1,0 +1,27 @@
+Running 12 tests using 2 workers
+  ✓   2 [chromium] › tests/core.spec.ts:21:3 › 190-lesson path › range lesson compiles real C++, rejects wrong and broken code, and keeps the pass (8.1s)
+  ✓   1 [chromium] › tests/heading.spec.ts:50:1 › workstation geometry, live steering, controls, optics, pause, restart, marine sensors and route edits (13.2s)
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+  ✓   3 [chromium] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (15.0s)
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+  ✓   5 [webkit] › tests/core.spec.ts:21:3 › 190-lesson path › range lesson compiles real C++, rejects wrong and broken code, and keeps the pass (6.9s)
+  -   6 [webkit] › tests/heading.spec.ts:50:1 › workstation geometry, live steering, controls, optics, pause, restart, marine sensors and route edits
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+  ✓   4 [chromium] › tests/heading.spec.ts:146:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (29.4s)
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+  ✓   8 [webkit] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (16.4s)
+  ✓   7 [webkit] › tests/heading.spec.ts:146:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (30.2s)
+  -  10 [firefox] › tests/heading.spec.ts:50:1 › workstation geometry, live steering, controls, optics, pause, restart, marine sensors and route edits
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+  ✓   9 [firefox] › tests/core.spec.ts:21:3 › 190-lesson path › range lesson compiles real C++, rejects wrong and broken code, and keeps the pass (11.9s)
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+  ✓  12 [firefox] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (20.3s)
+  ✓  11 [firefox] › tests/heading.spec.ts:146:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (32.1s)
+  2 skipped
+  10 passed (1.6m)

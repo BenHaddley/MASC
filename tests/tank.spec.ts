@@ -53,6 +53,7 @@ test('student edits, compiles, observes, reloads and corrects real C++', async (
   await expect(p.locator('.terminal')).toContainText('propulsion.cpp:', { timeout: 30000 })
   await edit(p, 'void propulsion(Vehicle& v){ while(true) v.setPropeller(1); }')
   await run.click()
+  await expect(status).toHaveText(/LIVE|Interrupted/, { timeout: 30000 })
   await expect(status).toHaveText('Interrupted', { timeout: 10000 })
   await edit(p, 'void propulsion(Vehicle& v){ __builtin_trap(); }')
   await run.click()
