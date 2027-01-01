@@ -146,7 +146,7 @@ for lod,suffix,N in [(0,'-low',28),(1,'-medium',48),(2,'',88)]:
     revolve([(-.52,.147),(.75,.147)],black)
     for lo,hi in [(-.47,-.245),(.245,.486),(.53,.708)]:
         revolve([(lo,.147),(lo+.004,.15),(hi-.003,.15),(hi,.147)],yellow)
-        if lod: 
+        if lod:
             for a in [0,pi]:panels((lo+hi)/2,hi-lo-.017,a+.19,.36)
     for x,w,r,mat in [(-.615,.021,.132,black),(-.49,.024,.15,black),(-.245,.012,.15,steel),(.245,.012,.15,steel),(.508,.048,.15,black),(.704,.004,.15,steel)]:
         revolve([(x-w/2,r-.008),(x-w/2,r),(x-w/2+.002,r+.002),(x+w/2-.002,r+.002),(x+w/2,r),(x+w/2,r-.008)],mat)

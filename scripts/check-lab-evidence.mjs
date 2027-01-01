@@ -7,6 +7,26 @@ const json = (name) => JSON.parse(file(name))
 const run = json('observations.json')
 assert.deepEqual(run.errors, [])
 const byName = new Map(run.captures.map((c) => [c.label, c]))
+const sizes = [
+  '1280x720',
+  '1366x768',
+  '1440x900',
+  '1512x982',
+  '1672x941',
+  '1920x1080',
+  '2560x1440',
+  '3840x2160',
+]
+const cameras = ['orbit', 'inspection', 'above', 'side']
+for (const size of sizes) assert.equal(byName.get(size)?.screen.join('x'), size)
+for (const label of ['workstation', 'chart', 'sensors', 'diagnostic', ...cameras]) {
+  assert.ok(byName.has(label), 'Missing browser capture ' + label)
+}
+assert.deepEqual(
+  run.timings.map((t) => t.q),
+  ['Low', 'Medium', 'High', 'Ultra'],
+)
+for (const t of run.timings) assert.ok(t.fps.length === 3 && t.fps.every((n) => n > 0))
 const layout = byName.get('1672x941').panels
 assert.deepEqual(layout.dview, [602, 106, 1070, 480])
 assert.deepEqual(layout.meters, [602, 586, 1070, 49])
@@ -16,7 +36,7 @@ for (const c of run.captures) {
   const png = file(c.label + '.png')
   assert.equal(png.toString('ascii', 1, 4), 'PNG')
   const size = [png.readUInt32BE(16), png.readUInt32BE(20)]
-  const camera = ['orbit', 'inspection', 'above', 'side'].includes(c.label)
+  const camera = cameras.includes(c.label)
   assert.deepEqual(size, camera ? c.panels.dview.slice(2) : c.screen, c.label)
   assert.deepEqual(c.page, c.screen, c.label)
   if (camera || /^\d+x\d+$/.test(c.label)) {
@@ -52,8 +72,12 @@ for (const name of ['baseline', 'south', 'lower-gain', 'zero']) {
 const narration = json('narration.json')
 assert.ok(narration.paused && narration.starts > 0 && narration.starts === narration.ends)
 assert.deepEqual(narration.errors, [])
-for (const name of ['stability.json', 'stability-long.json']) {
+for (const [name, count] of [
+  ['stability.json', 16],
+  ['stability-long.json', 64],
+]) {
   const log = json(name)
+  assert.equal(log.samples.length, count)
   assert.deepEqual(log.errors, [])
   assert.equal(log.afterStop, 0)
   assert.ok(log.samples.every((s) => s.workers === 1 && s.canvases === 1))

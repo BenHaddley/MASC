@@ -18,4 +18,3 @@ Open [Heading control](https://benhaddley.github.io/MASC/#/lab/heading). A new p
 The root grid fills the dynamic viewport height. Widths use 58/1672 and 544/1672 of the page. The console and graph use 222/834 and 255/834 of workspace height. Toolbar, footer, tab and instrument heights scale against 941. The smaller of the horizontal and vertical scales governs normal text. The editor font is local JetBrains Mono. The page uses the local Inter variable face.
 
 Separators accept pointer drag, arrow keys, double-click and Home. Run and debug → Restore default layout resets panel proportions and source size together. Up to 740 CSS px wide the source sits above the viewport. Narrow readouts and the graph menu have compact styles.
-

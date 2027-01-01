@@ -16,4 +16,3 @@ One tick is 0.05 s. The worker samples the instruments, delivers due measurement
 The chart uses east x and north y in metres. Depth z is positive down. North-east-down order is (y, x, z). Heading is clockwise from north. The hull’s forward water velocity contributes u sin ψ east and u cos ψ north for level motion. Current adds ground drift. Blender uses forward +X and up +Z. After glTF conversion Three.js places the origin at (north, −depth, −east) with bow +X, up +Y and starboard −Z. Propeller rotation is about local X, rudder about Y, planes about Z.
 
 The reduced-order terms deliberately separate axes. The training seabed and bathymetry are synthetic. The display does not establish hydrodynamic accuracy, safe manoeuvring or field suitability.
-

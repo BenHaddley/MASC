@@ -15,4 +15,3 @@ The lathed bow, aft taper and duct are separate from the carbon rotor. The white
 The glTF root is `MASC_01_ROOT`. Hull groups Nose, EquipmentHousing and NavigationLights. Motor carries PropellerShroud. Cameras groups CameraLens and Headlight. Radio carries Antenna. Modem carries SensorDome. The upper and lower rudder meshes have local hinges inside Rudder. The two dive planes pivot independently inside Planes. Propeller turns around the physical shaft. This grouping keeps all 15 inspection categories accessible.
 
 The live viewport, written geometry requirements and the visible section of the supplied interface established the design. A dedicated model sheet was unavailable for independent dimensional comparison. The model is educational geometry, unsuitable for fabrication or pressure calculations.
-

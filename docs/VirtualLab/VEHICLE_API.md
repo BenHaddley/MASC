@@ -30,4 +30,3 @@ double error = std::remainder(
 From 359° to 1°, the raw error is −358°. The nearest full turn is −360°. Removing it gives +2°, so a gain of 0.6 requests +1.2° or 0.04 of full travel. To diagnose a wrong turn, compare the requested angle, actual angle and yaw rate. A reversed servo can produce the right software command and the wrong physical sign.
 
 See [full teaching API](../../PROGRAMMING_API.md) and [sensor assumptions](../../SENSOR_MODELS.md). The live vehicle.hpp tab shows the generic interface. The main.cpp tab shows the special steering adapter.
-
