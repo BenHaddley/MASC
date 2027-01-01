@@ -15,7 +15,7 @@ import {
   toRecord,
   type ReviewNote as Entry,
 } from './assignments'
-import { originals } from './videos'
+import { originals, intros } from './videos'
 import { lesson } from './lessons'
 import { faults, passed, sourceUrl, stamp, type Play, type Clip } from './segment'
 import { ClipPlayer } from './ClipPlayer'
@@ -61,7 +61,7 @@ function exportReviews(log: Log, id?: string) {
       watchPrompt: entry.question?.trim() || null,
       fit: entry.verdict ?? null,
       notes: entry.notes ?? null,
-      plays: entry.plays.map((p) => ({ ...p, complete: passed(interval, p) })),
+      plays: entry.plays.map((p) => ({ ...p, complete: !p.rateChanged && passed(interval, p) })),
     }
   })
   return {
@@ -95,6 +95,8 @@ export default function Review({ id }: { id: string }) {
   const production = released[i]
   const releasedVideo = !originals[c.id]
   const other = evidenceKey(production) !== evidenceKey(normal)
+  const comparing = releasedVideo && other && k === evidenceKey(production)
+  const compareErrors = releasedVideo && other ? previewErrors(production) : []
   const pos = reviewOrder.indexOf(normal)
   const flags = c.v === normal.v ? assignmentChecks(normal) : []
   const siblings = assignments.filter((v) => v.v === c.v && v.id !== c.id)
@@ -126,14 +128,14 @@ export default function Review({ id }: { id: string }) {
     Assigned: assignments.length,
     Reviewed: assignments.filter((x) => editorial(selected(x))).length,
     'Complete plays here': assignments.filter((x) =>
-      selected(x)?.plays.some((p) => p.origin === location.origin && passed(x, p)),
+      selected(x)?.plays.some((p) => p.origin === location.origin && !p.rateChanged && passed(x, p)),
     ).length,
     'Verified here': assignments.filter((x) => verified(x, selected(x))).length,
     'Autoplay blocked': Object.values(log).filter((x) => x.plays.some((p) => p.autoplayBlocked)).length,
     'Sign-in reported': Object.values(log).filter((x) => x.plays.some((p) => p.signInReported)).length,
   }
   const note = noteFor(c)
-  const prompt = e.question || note?.question || c.watch || task.predict.ask
+  const prompt = e.question || note?.question || (comparing ? intros[c.id].watchFor : c.watch) || task.predict.ask
   return (
     <div className="sheet review queueReview">
       <div className="reviewTop">
@@ -253,12 +255,15 @@ export default function Review({ id }: { id: string }) {
           </div>
           {c !== normal && (
             <strong>
-              Manual preview · {stamp(c.start)} to {stamp(c.end)} · {c.end - c.start} s
+              {comparing ? 'Current student clip' : 'Manual preview'} · {stamp(c.start)} to {stamp(c.end)} ·{' '}
+              {c.end - c.start} s
             </strong>
           )}
           <p>
             <strong>
-              {e.question || c.watch || note?.basis === 'cue samples' ? 'Watch for' : 'Exercise question'}{' '}
+              {e.question || comparing || c.watch || note?.basis === 'cue samples'
+                ? 'Watch for'
+                : 'Exercise question'}{' '}
             </strong>
             {prompt.replaceAll('`', '')}
           </p>
@@ -345,6 +350,21 @@ export default function Review({ id }: { id: string }) {
               : 'The lesson uses a local demonstration.'}{' '}
             Reviewing a cut leaves the lesson unchanged.
           </p>
+          {releasedVideo &&
+            other &&
+            !comparing &&
+            (compareErrors.length ? (
+              <p>Keep the student clip separate. {compareErrors.join(' ')}</p>
+            ) : (
+              <button
+                onClick={() => {
+                  tell('')
+                  setManual(production)
+                }}
+              >
+                Compare current lesson clip
+              </button>
+            ))}
           {siblings.length > 0 && (
             <details>
               <summary>
@@ -424,7 +444,13 @@ export default function Review({ id }: { id: string }) {
                   <td>
                     {p.autoplayBlocked ? 'Autoplay blocked · ' : ''}
                     {p.replayOf ? 'Replay · ' : ''}
-                    {passed(c, p) ? 'Complete' : p.stop === 'end' ? 'Evidence incomplete' : (p.error ?? 'Left early')}
+                    {p.errorCode ? 'Error ' + p.errorCode + ' · ' : ''}
+                    {p.rateChanged ? 'Speed changed · ' : ''}
+                    {!p.rateChanged && passed(c, p)
+                      ? 'Complete'
+                      : p.stop === 'end'
+                        ? 'Evidence incomplete'
+                        : (p.error ?? 'Left early')}
                   </td>
                 </tr>
               ))}

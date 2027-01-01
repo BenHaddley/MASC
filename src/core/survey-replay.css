@@ -1,0 +1,36 @@
+.surveyReplay {
+  margin: 0.65rem 0;
+}
+.surveyReplay svg {
+  display: block;
+  width: 100%;
+  fill: #f2f8ff;
+  margin: 0.5rem auto;
+  max-width: 620px;
+}
+.surveyReplay .replayHeader,
+.surveyReadings {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.surveyReplay input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+  margin: 0;
+  accent-color: #59e6cf;
+  cursor: pointer;
+}
+.surveyReplay small {
+  margin: 0.5rem 0;
+}
+.surveyReplay .row {
+  gap: 6px;
+}
+.surveyReplay button[aria-pressed='true'] {
+  outline: 2px solid #eba3ff;
+}

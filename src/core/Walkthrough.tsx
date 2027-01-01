@@ -1,3 +1,5 @@
+import { SurveyReplay } from './SurveyReplay'
+import { isSurvey } from './surveyTrace'
 import { track } from './speechPlan'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
@@ -48,6 +50,102 @@ function SceneView({ lesson: l, phase: p }: { lesson: CoreLesson; phase: number 
     n = row(l.id)!.n
   const phase = Math.min(2, Math.floor(p * 3)),
     local = p * 3 - phase
+  if (l.id === 'masc-049') {
+    const speed = ((phase === 0 ? 1 : 4) * 1852) / 3600
+    const duration = phase === 0 ? 3600 : phase === 1 ? 1 : 60
+    const elapsed = Math.round(duration * local * 10) / 10
+    const pos = 40 + 320 * local
+    return (
+      <>
+        <text x={24} y={28} fill={teal} fontWeight={600}>
+          {phase === 0 ? '1 knot · one hour' : phase === 1 ? '4 knots · one second' : '4 knots · one minute'}
+        </text>
+        <text x={24} y={55}>
+          {phase === 0
+            ? '1 nautical mile = 1,852 m'
+            : phase === 1
+              ? '4 × 1,852 ÷ 3,600 = 2.058 m/s'
+              : '60 s × 2.058 m/s ≈ 123.5 m'}
+        </text>
+        <path d="M40 110H360" stroke="#6f9dad" strokeWidth={2} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <path key={i} d={'M' + (40 + 80 * i) + ' 104v13'} stroke="white" />
+        ))}
+        <path d={'M40 110H' + pos} stroke={teal} strokeWidth={4} />
+        <Sub x={pos} y={90} scale={0.65} />
+        <text x={39} y={138}>
+          0 m
+        </text>
+        <text x={360} y={138} textAnchor="end">
+          {(speed * duration).toFixed(phase === 0 ? 0 : phase === 1 ? 3 : 1)} m
+        </text>
+        <text x={200} y={174} textAnchor="middle" fill={gold}>
+          {elapsed} s · {(elapsed * speed).toFixed(2)} m
+        </text>
+      </>
+    )
+  }
+  if (l.id === 'masc-070') {
+    // In this reference turn the tangent starts at 280 degrees clockwise from north.
+    const degrees = phase === 0 ? 360 * local : phase === 1 ? 300 * local : 300
+    const theta = ((100 + degrees) * Math.PI) / 180
+    const x = 87 + 60 * Math.cos(theta),
+      y = 99 + 60 * Math.sin(theta)
+    return (
+      <>
+        <circle cx="87" cy="99" r="60" stroke="#608598" strokeDasharray="3 4" fill="none" />
+        <circle
+          cx="87"
+          cy="99"
+          r="60"
+          stroke={teal}
+          pathLength="360"
+          strokeDasharray={degrees + ' 361'}
+          strokeWidth="3"
+          transform="rotate(100 87 99)"
+          fill="none"
+        />
+        <path d={'M87 99L' + x + ' ' + y} stroke={gold} strokeWidth={1.5} />
+        <Sub x={x} y={y} scale={0.43} angle={190 + degrees} />
+        <text x="87" y="187" textAnchor="middle">
+          Equal axes
+        </text>
+        <text x="172" y="26" fontWeight="600" fill={teal}>
+          {phase === 0 ? 'Steady starboard turn' : phase === 1 ? 'Measure the arc' : 'Same track, two scales'}
+        </text>
+        {phase < 2 ? (
+          <>
+            <text x="172" y="58">
+              Heading {Math.round(280 + degrees) % 360}°
+            </text>
+            <text x="172" y="84">
+              Turn {Math.round(degrees)}°
+            </text>
+            <text x="172" y="110" fill={gold}>
+              {(degrees / 15).toFixed(1)} s at 1.5 m/s
+            </text>
+            <text x="172" y="136">
+              Arc {(degrees / 10).toFixed(1)} m
+            </text>
+            <text x="172" y="166">
+              {phase === 1 ? '300° = 5.236 rad' : 'Turn rate 15°/s'}
+            </text>
+          </>
+        ) : (
+          <>
+            <ellipse cx="274" cy="77" rx="94" ry="33" stroke={teal} strokeWidth="2.5" fill="none" />
+            <path d="M180 77h188" stroke={gold} strokeDasharray="4 4" />
+            <text x="172" y="137">
+              D = 2 × 30 m ÷ 5.236
+            </text>
+            <text x="172" y="165" fill={gold}>
+              Diameter ≈ 11.5 m
+            </text>
+          </>
+        )}
+      </>
+    )
+  }
   if (l.id === 'l2') {
     const x = phase === 2 ? 200 + 84 * Math.cos(Math.PI * Math.min(1, local * 3)) : 284
     const radius = 126 + 28 * Math.max(0, local * 2 - 1)
@@ -55,7 +153,13 @@ function SceneView({ lesson: l, phase: p }: { lesson: CoreLesson; phase: number 
       <>
         <path d={`M200 158H${x}V46`} stroke={gold} strokeDasharray="5 3" strokeWidth="3" fill="none" />
         {phase === 2 && <circle cx={x} cy="46" r={radius} fill="#37e1c115" stroke={teal} />}
-        <path d={`M200 158L${x} 46`} stroke={teal} pathLength="1" strokeDasharray={`${Math.min(1, p * 2)} 1`} strokeWidth="3" />
+        <path
+          d={`M200 158L${x} 46`}
+          stroke={teal}
+          pathLength="1"
+          strokeDasharray={`${Math.min(1, p * 2)} 1`}
+          strokeWidth="3"
+        />
         <circle cx={x} cy="46" r="6" fill={gold} />
         <text x={x - 30} y="32">
           Waypoint
@@ -90,7 +194,9 @@ function SceneView({ lesson: l, phase: p }: { lesson: CoreLesson; phase: number 
           3,000 m
         </text>
         <text x="200" y="27" textAnchor="middle">
-          {phase === 0 ? '1,500 m/s' : ((phase - 1 + local) * 2).toFixed(1) + ' s · ' + (phase === 1 ? 'Request' : 'Reply')}
+          {phase === 0
+            ? '1,500 m/s'
+            : ((phase - 1 + local) * 2).toFixed(1) + ' s · ' + (phase === 1 ? 'Request' : 'Reply')}
         </text>
         {[5, 14, 25].map((r) => (
           <circle key={r} cx={x} cy="94" r={r} stroke={teal} fill="#34dbbc12" />
@@ -205,7 +311,15 @@ function SceneView({ lesson: l, phase: p }: { lesson: CoreLesson; phase: number 
           .filter((a) => a.trim() && !a.trim().startsWith('//') && !a.startsWith('#include') && a.trim() !== '}')
       : []
   const shell = t.kind === 'shell' ? t.worked.map((z) => (typeof z === 'string' ? '$ ' + z : 'Edit ' + z.file)) : []
-  const lines = shell.length ? shell : record ? (phase === 0 ? code : phase === 1 ? record.output : record.proof) : l.steps
+  const lines = shell.length
+    ? shell
+    : record
+      ? phase === 0
+        ? code
+        : phase === 1
+          ? record.output
+          : record.proof
+      : l.steps
   const printed = lines
     .join('\n')
     .split('\n')
@@ -222,7 +336,14 @@ function SceneView({ lesson: l, phase: p }: { lesson: CoreLesson; phase: number 
             : 'Mission plan'}
       </text>
       {shown.map((text, i) => (
-        <text key={i} x="16" y={52 + i * 23} fontFamily="monospace" fontSize={14} fill={i + 1 === shown.length ? teal : 'white'}>
+        <text
+          key={i}
+          x="16"
+          y={52 + i * 23}
+          fontFamily="monospace"
+          fontSize={14}
+          fill={i + 1 === shown.length ? teal : 'white'}
+        >
           {text}
         </text>
       ))}
@@ -296,16 +417,27 @@ export function Walkthrough({ l, done }: { l: CoreLesson; done: () => void }) {
       <div className="walkTitle">
         MASC original <span>Step {step + 1} / 3</span>
       </div>
-      <svg viewBox="0 0 400 196" role="img" aria-label={specialist[l.id] || row(l.id)!.title}>
-        <defs>
-          <pattern id="coursegrid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M20 0H0V20" fill="none" stroke="#358095" opacity=".23" />
-          </pattern>
-        </defs>
-        <rect width="400" height="196" fill="url(#coursegrid)" />
-        <SceneView lesson={l} phase={at / 3} />
-      </svg>
-      {typeof g === 'object' && g && (
+      {isSurvey(l.id) ? (
+        <SurveyReplay
+          id={l.id}
+          progress={at / 3}
+          seek={(v) => {
+            set(false)
+            jump(3 * v)
+          }}
+        />
+      ) : (
+        <svg viewBox="0 0 400 196" role="img" aria-label={specialist[l.id] || row(l.id)!.title}>
+          <defs>
+            <pattern id="coursegrid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#358095" opacity=".23" />
+            </pattern>
+          </defs>
+          <rect width="400" height="196" fill="url(#coursegrid)" />
+          <SceneView lesson={l} phase={at / 3} />
+        </svg>
+      )}
+      {!isSurvey(l.id) && typeof g === 'object' && g && (
         <small>
           {g.lines.slice(0, 3).map((line, i) => (
             <span key={i} style={{ color: [teal, gold, '#e9b8ff'][i] }}>

@@ -144,3 +144,30 @@ test('defence requires a matching software revision, accepts negative evidence a
   assert.equal(pack['replay.csv'].trim().split('\n').length,122)
   assert(pack['REPORT.md'].includes('Recovery reserve'))
 })
+
+import { plan, surveys, surveyFrame } from '../src/core/surveyTrace.ts'
+test('the replay keeps independent vehicle tracks and explicitly missing samples', () => {
+  assert.equal(plan.length, 11)
+  assert.deepEqual(plan.at(-1),{east:20,north:20})
+  assert.equal(surveys['masc-187'].paths[0].length,247)
+  assert.deepEqual(surveys['masc-188'].paths.map(x=>x.length),[100,99])
+  for(const id of ['masc-187','masc-188']){
+    const {end,paths}=surveys[id]
+    const atEnd=surveyFrame(id,end+5)
+    assert.equal(atEnd.missing,id==='masc-187'?12:8)
+    assert.equal(atEnd.time,end)
+    for(const track of atEnd.tracks) {
+      assert.equal(new Set(track.trail.map(p=>p.vehicle)).size,1)
+      assert(track.trail.every((p,i)=>p.time===i*5))
+    }
+    const gap=surveyFrame(id,54.99)
+    assert.equal(gap.time,50)
+    assert.equal(gap.missing,paths.length)
+    assert(gap.tracks.every(r=>r.fix.temperature===null))
+    assert(surveyFrame(id,60).tracks.every(r=>r.fix.temperature>0))
+    assert.equal(surveyFrame(id,-1).time,0)
+  }
+  const pair=surveyFrame('masc-188',495)
+  assert.deepEqual(pair.tracks.map(t=>t.ended),[false,true])
+  assert.deepEqual(pair.tracks.map(t=>t.fix.time),[495,490])
+})
