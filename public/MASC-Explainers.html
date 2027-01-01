@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en-NZ"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MASC • Before the lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecf7ff;background:#071a2b;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:clamp(14px,4vw,32px)}header,nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}strong,small,a{color:#69ebda}small,strong{font-size:14px;letter-spacing:.035em}button,select{font:inherit;font-size:15px;color:inherit;background:#112e44;border:1px solid #406077;border-radius:8px;padding:10px 14px;cursor:pointer;max-width:100%}select{width:100%}button:hover,select:hover{border-color:#52ebcd}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid gold}button:disabled{opacity:.65;cursor:default}.go,[aria-pressed=true]{background:#53e5cd;color:#041f28;font-weight:700}h1{font-size:clamp(23px,4vw,34px);line-height:1.14;margin:18px 0 12px}p{margin:10px 0 16px}article{padding:15px 0;margin:18px 0;border-block:1px solid #284961}#frame iframe{width:100%;aspect-ratio:16/9;min-height:202px;border:0;margin-top:14px;border-radius:7px}footer{color:#b6cada;font-size:14px;margin-top:15px}#feedback{color:#ffdb82}progress{width:100%;height:6px;accent-color:#53e5cd}body.embed{background:#0b2236}body.embed main{padding:18px}.embed .standalone{display:none}
+</style>
+<main>
+<header><strong>MASC &nbsp; / &nbsp; BEFORE THE LAB</strong><small id="count"></small></header>
+<div class="standalone"><progress max="16" value="0"></progress><select aria-label="Choose an explainer"></select></div>
+<h1></h1>
+<nav><button class="go" id="watch">▶ Watch · up to 2 min</button><button id="listen">Listen</button><button id="skip">Skip to lesson →</button></nav>
+<div id="frame"></div>
+<footer><span id="source"></span> · <a target="_blank" rel="noopener" id="link">Full video ↗</a></footer>
+<article><small>QUICK CHECK</small><p id="question"></p><section></section><div id="feedback" role="status"></div></article>
+<div id="lesson" hidden><small>YOUR NEXT TASK</small><h2></h2><p id="goal"></p><p id="intro"></p></div>
+<button hidden class="go" id="next">Continue →</button>
+</main>
+<script>
+const items=[
+ {
+  "id": "f1",
+  "title": "Choose a vehicle",
+  "video": "i1T70Ev2AYs",
+  "start": 0,
+  "source": "MBARI · Autonomous Underwater Vehicle",
+  "q": "An ROV takes orders through a tether. An AUV carries its instructions on board. Imagine the shore link drops halfway through a dive. Which vehicle can finish a preloaded transect without a pilot?",
+  "answers": [
+   "A tethered ROV under manual control",
+   "An AUV with a stored route"
+  ],
+  "ok": 1,
+  "why": "The AUV can check its own position against each waypoint. In the chart, pause at the first turn and find the next target.",
+  "lesson": [
+   "Introduction to marine robotics",
+   "Choose a vehicle for a water survey and identify the decisions it must make on board.",
+   "A harbour scientist asks you to find where cold river water meets a warmer bay. You have a temperature probe, two hours and a chart. A boat can carry the probe. What makes the boat a robot is the ability to use observations to decide what to do next."
+  ]
+ },
+ {
+  "id": "f2",
+  "title": "Close the control loop",
+  "video": "eiaqoAuq3S4",
+  "start": 0,
+  "source": "MIT Lincoln Laboratory · Underwater robots and divers",
+  "q": "A controller reads a sensor, chooses an action and checks what changed. A compass reports 70° when the desired heading is 90°. What should the controller read after moving the rudder?",
+  "answers": [
+   "The compass again",
+   "The original target alone"
+  ],
+  "ok": 0,
+  "why": "Only a fresh measurement shows how the vehicle responded. Trace one sensor-to-actuator cycle in the lesson.",
+  "lesson": [
+   "Sensors, actuators and the mission loop",
+   "Trace one depth command from a pressure measurement to a physical response.",
+   "A sensor converts something physical into information. An actuator converts a command into physical action. Mixing those roles is like confusing a power meter with the transmitter’s gain control. The distinction matters when a vehicle says it is diving and the depth trace stays flat."
+  ]
+ },
+ {
+  "id": "f4",
+  "title": "Take the shortest turn",
+  "video": "wkfEZmsQqiA",
+  "start": 0,
+  "source": "MATLAB · What is PID control?",
+  "q": "Heading wraps at north. From 355° to 005°, a controller that simply subtracts the angles requests a 350° turn to port. Which command gets there faster at the same turn rate?",
+  "answers": [
+   "350° to port",
+   "10° to starboard"
+  ],
+  "ok": 1,
+  "why": "Five degrees gets you to north and five more reaches the target. Try crossing north in the steering exercise.",
+  "lesson": [
+   "Feedback and steering",
+   "Predict the sign of a steering correction and diagnose a missed turn.",
+   "Imagine steering towards the next buoy while the current changes. A fixed rudder setting soon becomes wrong. Feedback means measuring the result and adjusting the next command. A setpoint is the desired value. Error is the signed difference between desired and measured values."
+  ]
+ },
+ {
+  "id": "l1",
+  "title": "Start a MOOS community",
+  "video": "3KtvntX2FD0",
+  "start": 0,
+  "source": "Douglas Engineer · MOOS-IvP in WSL",
+  "q": "WSL provides a Linux workspace on Windows. On macOS use the course’s native setup instead. A successful build creates programs, but other applications still need a running message database. What confirms the community is available?",
+  "answers": [
+   "A client connects to the running MOOSDB",
+   "A source folder exists"
+  ],
+  "ok": 0,
+  "why": "Files on disk cannot exchange messages. Start the database and verify a client connection.",
+  "lesson": [
+   "Prepare a robotics workstation",
+   "Install a compiler and build a repeatable simulation environment.",
+   "Your first job on a team is to make a colleague’s result reproducible. A compiler translates C++ source files to machine code. A linker resolves calls to code stored elsewhere. CMake writes instructions for a build tool such as Make. A missing header stops compilation. An unresolved function usually stops linking."
+  ]
+ },
+ {
+  "id": "l2",
+  "title": "Store a measurement",
+  "video": "vLnPwxZdW4Y",
+  "start": 1195,
+  "source": "freeCodeCamp · Variables",
+  "q": "A variable gives a measurement a name. Start with double depth = 6.4. After a 2 m descent, what value should depth hold if positive points down?",
+  "answers": [
+   "4.4",
+   "8.4"
+  ],
+  "ok": 1,
+  "why": "Depth increases downwards in this convention. Store both readings and print their difference.",
+  "lesson": [
+   "Write a C++ route calculator",
+   "Use command-line arguments, variables, a branch and a loop to predict travel time.",
+   "A route has several legs. For each leg, divide distance by constant speed and add the results. An integer stores a count. A double stores an approximate real number with a fractional part. A string stores text. Shell arguments arrive as text even when they look numeric."
+  ]
+ },
+ {
+  "id": "objects",
+  "title": "Write a reusable function",
+  "video": "vLnPwxZdW4Y",
+  "start": 4803,
+  "source": "freeCodeCamp · Functions",
+  "q": "A function lets every leg of a route use the same calculation. A distance function receives east and north offsets in metres. What should it return for offsets of 3 and 4?",
+  "answers": [
+   "5 metres",
+   "7 metres"
+  ],
+  "ok": 0,
+  "why": "The offsets form a right triangle. Test the function again with negative offsets.",
+  "lesson": [
+   "Functions, classes and debugging",
+   "Separate a calculation from a vehicle model and step through a fault.",
+   "A function gives an operation a name and a contract. A class groups related operations and state. An object is one instance. A survey boat and a transit boat can supply different speeds to the same time calculation."
+  ]
+ },
+ {
+  "id": "l3",
+  "title": "Follow a message",
+  "video": "DgPKE2d4OVg",
+  "start": 0,
+  "source": "ATON · MOOS-IvP framework",
+  "q": "A compass process publishes NAV_HEADING to MOOSDB. The helm subscribes to that name. If a second display also needs heading, what should you do?",
+  "answers": [
+   "Make the helm forward every reading",
+   "Subscribe the display to NAV_HEADING"
+  ],
+  "ok": 1,
+  "why": "Both clients can receive the same variable independently. Add a second subscriber in the message simulator.",
+  "lesson": [
+   "A vehicle made of processes",
+   "Trace a sensor update through the Mission Oriented Operating Suite, or MOOS.",
+   "Think of an onboard switchboard. Each running program connects as a client to a central process called MOOSDB. Together they form a community. Publishing sends a named value. Subscribing asks for mail when that name changes. This is inter-process communication, the exchange of data between running programs."
+  ]
+ },
+ {
+  "id": "l6",
+  "title": "Recognise overshoot",
+  "video": "sFOEsA0Irjs",
+  "start": 0,
+  "source": "MATLAB · A PID tuning guide",
+  "q": "The helm chooses a target. A lower-level controller steers towards it. If a 90° target produces a peak of 98° before settling at 90°, how much overshoot occurred?",
+  "answers": [
+   "8°",
+   "0°"
+  ],
+  "ok": 0,
+  "why": "Peak error and final error describe different parts of the response. Compare both after changing one gain.",
+  "lesson": [
+   "How the IvP Helm decides",
+   "Follow a helm decision from activation through to motion and distinguish PARK from DRIVE.",
+   "A helm makes decisions about course and speed. A controller turns its requests into rudder and thrust. A simulator acts like the physical boat and reports motion. This separation lets the same decision process run against a simulated vehicle."
+  ]
+ },
+ {
+  "id": "l7",
+  "title": "Coordinate two vehicles",
+  "video": "TGcgLs9Lnls",
+  "start": 0,
+  "source": "Özer Özkahraman · Multi-AUV mission planning",
+  "q": "Two vehicles can each publish NAV_X locally. If both reports arrive ashore under the same name, one can overwrite the other. What preserves identity?",
+  "answers": [
+   "Increase the update rate",
+   "Include the vehicle name in each report"
+  ],
+  "ok": 1,
+  "why": "The shore station needs a source for each observation. Trace one report from each vehicle.",
+  "lesson": [
+   "Connect two vehicle communities",
+   "Sketch the two directions of a shore bridge and keep vehicle control local.",
+   "Putting every application on the same database makes two vehicles fight over NAV_X. Give each its own database. A third community on shore receives named summaries. Think of the bridge as a selective forwarding rule. A report going out does not establish a command route back."
+  ]
+ },
+ {
+  "id": "l10",
+  "title": "Plan overlapping tracks",
+  "video": "X_MnGMMfHtU",
+  "start": 0,
+  "source": "BeeX · Seabed survey and sonar mosaicking",
+  "q": "A sensor sees a 10 m strip centred on its track. You want neighbouring passes to share 2 m of coverage. How far apart should the track centres be?",
+  "answers": [
+   "8 m",
+   "12 m"
+  ],
+  "ok": 0,
+  "why": "Subtract overlap from the full swath width. Draw two passes and check their shared strip.",
+  "lesson": [
+   "Design a coverage pattern",
+   "Turn a rectangular search area and a sensor footprint into parallel survey legs.",
+   "A lawnmower pattern alternates long parallel passes connected at their ends. The sensor sees a strip called a swath. A camera needs light and clear water. Imaging sonar measures sound echoes and can work in turbid water. Either can miss objects between widely spaced tracks."
+  ]
+ },
+ {
+  "id": "l12",
+  "title": "Budget an acoustic link",
+  "video": "m2hFoyinUOA",
+  "start": 0,
+  "source": "Altium · Underwater acoustic navigation and communication",
+  "q": "For this exercise sound travels at 1,500 m/s. A modem sends a short message to a receiver 3 km away. Ignore airtime. How long until the first signal arrives?",
+  "answers": [
+   "4 seconds",
+   "2 seconds"
+  ],
+  "ok": 1,
+  "why": "Divide 3,000 m by 1,500 m/s. Four seconds would cover the return trip too. Double the range in the link simulator.",
+  "lesson": [
+   "Budget an acoustic link",
+   "Separate propagation time, packet airtime and signal loss in a modem exchange.",
+   "A modem converts bits into physical waves and back. On shore you can treat radio propagation over a kilometre as nearly instantaneous for a human conversation. At a nominal 1,500 m/s a sound signal needs two thirds of a second. Lowering the data rate cannot remove that delay."
+  ]
+ },
+ {
+  "id": "threshold",
+  "title": "Turn a rule into code",
+  "video": "vLnPwxZdW4Y",
+  "start": 5722,
+  "source": "freeCodeCamp · If statements",
+  "q": "Suppose a survey flag should be raised at a score of 0.7 or higher. Test the boundary itself. Which condition includes a reading of exactly 0.7?",
+  "answers": [
+   "score >= 0.7",
+   "score > 0.7"
+  ],
+  "ok": 0,
+  "why": "Equality matters at the boundary. Try values just below, at and just above the threshold.",
+  "lesson": [
+   "Choose a decision threshold",
+   "Translate the revised competition penalties into a rule under uncertainty.",
+   "The second competition awards 10 for a real hazard reported, subtracts 50 for a missed hazard and subtracts 25 for a benign object reported as hazardous. Correct benign reports earn nothing. A calibrated probability means a group assigned 0.7 should contain about 70 percent real hazards."
+  ]
+ },
+ {
+  "id": "l19",
+  "title": "Find an ocean front",
+  "video": "wJF_EKTDqiI",
+  "start": 0,
+  "source": "Perspectives on Ocean Science · Fronts and eddies",
+  "q": "A front can appear as a rapid change in temperature over distance. A probe reads 14.0, 14.1 and 16.0 °C at equally spaced points. Which interval deserves another pass?",
+  "answers": [
+   "The second interval",
+   "The first interval"
+  ],
+  "ok": 0,
+  "why": "A rise of 1.9 °C over the same distance is much steeper. Mark the interval and sample across it again.",
+  "lesson": [
+   "Measure an ocean front",
+   "Locate a boundary in noisy observations and choose an appropriate sensor.",
+   "An ocean front is a zone where water properties change sharply across a short distance. A temperature change can suggest mixing or different water masses. Salinity, current and repeat observations help distinguish a front from a temporary surface effect."
+  ]
+ },
+ {
+  "id": "l21",
+  "title": "Navigate between fixes",
+  "video": "6qV3YjFppuc",
+  "start": 0,
+  "source": "MATLAB · What is sensor fusion?",
+  "q": "Between surface fixes, an underwater vehicle estimates movement from speed and direction. If speed reads 0.1 m/s too high for 100 seconds on a straight run, how far ahead is the estimate?",
+  "answers": [
+   "1 m",
+   "10 m"
+  ],
+  "ok": 1,
+  "why": "A small bias accumulates over time. Compare the estimated track with the next position fix.",
+  "lesson": [
+   "Navigate between position fixes",
+   "Estimate the position uncertainty that accompanies a temperature sample.",
+   "An underwater vehicle cannot rely on continuous satellite reception. Dead reckoning integrates estimated velocity from the last trusted position. A Doppler velocity log can estimate motion relative to the bottom when it has bottom lock. An inertial system integrates accelerations and rotations. Both can drift. Acoustic ranges can provide independent constraints."
+  ]
+ },
+ {
+  "id": "adapt",
+  "title": "Adapt a transect",
+  "video": "LQe5giRitgY",
+  "start": 0,
+  "source": "EPFL · Autonomous feature tracing",
+  "q": "When two neighbouring readings straddle a sharp temperature change, a closer sample can narrow the location of the front. Where would you sample next?",
+  "answers": [
+   "Halfway between the two readings",
+   "Back at the launch point"
+  ],
+  "ok": 0,
+  "why": "A midpoint measurement splits the uncertain interval. Compare the new estimate with a fixed survey.",
+  "lesson": [
+   "Adapt a transect to the front",
+   "Design separate discovery and mapping modes and compare them with a fixed survey.",
+   "During discovery sample broadly until you have observations on both sides of a plausible midpoint. During mapping move along the boundary by alternating short cross-front passes. A missing crossing should trigger a wider search. This creates a feedback loop between science and navigation."
+  ]
+ },
+ {
+  "id": "l26",
+  "title": "Prove the mission worked",
+  "video": "Tzgq2-_Yfqo",
+  "start": 0,
+  "source": "ICRA · Adaptive underwater sampling",
+  "q": "A research mission needs evidence that changing course improved its observations. How can you compare adaptive sampling against fixed tracks fairly?",
+  "answers": [
+   "Change the current and battery for the second run",
+   "Use the same field, starting state and energy budget"
+  ],
+  "ok": 1,
+  "why": "Hold the conditions steady. Compare front estimation error and energy use in your mission report.",
+  "lesson": [
+   "Build the research mission",
+   "Implement a paired survey that discovers a boundary, shares evidence and returns under a fault.",
+   "The capstone is an independent extension of the Pavilion assignment. Your scientific question is where water passes through 16°C and how reliably two vehicles can estimate that boundary. The starter is an executable Python baseline. Change one policy at a time and preserve each version in Git."
+  ]
+ }
+];
+const $=s=>document.querySelector(s);
+const requested=new URLSearchParams(location.search).get('lesson');
+const embedded=self!==top && items.some(x=>x.id===requested);
+const send=type=>{if(embedded)parent.postMessage({type:'masc-'+type,id:requested,height:$('main').offsetHeight},location.origin)};
+if(embedded){document.body.className='embed';new ResizeObserver(()=>send('height')).observe($('main'))}
+const select=$('select');
+items.forEach((e,i)=>select.add(new Option((i+1)+'  /  '+e.title,e.id)));
+let timer,spoken,entry;
+function stop(){
+ clearTimeout(timer);$('#frame').replaceChildren(); $('#watch').textContent='▶ Watch · up to 2 min';
+ if(spoken){spoken=null;speechSynthesis.cancel()} $('#listen').textContent='Listen';
+}
+function openLesson(){
+ stop(); if(embedded){send('continue');return}
+ $('#lesson').hidden=false;$('#next').hidden=false;$('#skip').hidden=true;
+ $('#lesson').scrollIntoView({block:'nearest'});
+}
+function show(id){
+ stop();entry=items.find(e=>e.id===id)||items[0];const e=entry,i=items.indexOf(e);
+ select.value=e.id;$('#count').textContent=embedded?'QUICK START':(i+1)+' / '+items.length;
+ $('progress').value=i+1;$('h1').textContent=e.title;$('#question').textContent=e.q;
+ $('#source').textContent=e.source;$('#link').href='https://www.youtube.com/watch?v='+e.video+'&t='+e.start+'s';
+ $('#feedback').textContent='';$('#skip').hidden=false;$('#lesson').hidden=$('#next').hidden=true;
+ $('h2').textContent=e.lesson[0];$('#goal').textContent=e.lesson[1];$('#intro').textContent=e.lesson[2];
+ $('#next').textContent=embedded?'Continue to lesson →':i===items.length-1?'Back to start':'Next explainer →';
+ $('section').replaceChildren();
+ e.answers.forEach((answer,n)=>{
+ const b=document.createElement('button');b.textContent=answer;
+ b.onclick=()=>{
+ stop();const right=n===e.ok;
+ $('#feedback').textContent=right?'Correct. '+e.why:'Try again. '+e.why.split('. ')[0]+'.';
+ b.disabled=true;
+ if(right){b.setAttribute('aria-pressed','true');$('section').querySelectorAll('button').forEach(x=>x.disabled=true);$('#skip').hidden=true;if(embedded)$('#next').hidden=false;else openLesson()}
+ };$('section').append(b);
+ });
+}
+$('#watch').onclick=()=>{
+ const playing=!!$('#frame iframe');stop();if(playing)return;
+ send('pause');const f=document.createElement('iframe');f.title=entry.source;
+ f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src='https://www.youtube-nocookie.com/embed/'+entry.video+'?autoplay=1&playsinline=1&start='+entry.start+'&end='+(entry.start+120);
+ $('#frame').append(f);$('#watch').textContent='Close clip';
+ const note=document.createElement('footer');note.textContent='Two-minute preview. If playback is unavailable, use Listen or read the question below.';$('#frame').append(note);
+ timer=setTimeout(stop,120000);
+};
+$('#listen').hidden= !('speechSynthesis' in window);
+$('#listen').onclick=()=>{
+ const active=spoken;stop();if(active)return;send('pause');
+ const u=new SpeechSynthesisUtterance(entry.q);u.lang='en-NZ';spoken=u;
+ u.onend=u.onerror=()=>{if(spoken===u){spoken=null;$('#listen').textContent='Listen'}};
+ $('#listen').textContent='Stop reading';speechSynthesis.speak(u);
+};
+$('#skip').onclick=openLesson;
+$('#next').onclick=()=>{if(embedded)return openLesson();show(items[(items.indexOf(entry)+1)%items.length].id);scrollTo(0,0)};
+select.onchange=()=>show(select.value);
+addEventListener('pagehide',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+show(requested);
+</script></html>
