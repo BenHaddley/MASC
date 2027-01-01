@@ -1,4 +1,5 @@
 {
+ "base": "https://benhaddley.github.io/MASC/",
  "desktop": [
   "f1",
   "masc-002",

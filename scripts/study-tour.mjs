@@ -34,6 +34,11 @@ page.setDefaultTimeout(40000)
 try {
   await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 90000 })
   await page.locator('.coursePanel').waitFor()
+  await page.waitForFunction(() => {
+    const goals = document.querySelector('.coursePanel .today')
+    const capability = document.querySelector('.coursePanel .systems a')
+    return goals && capability && getComputedStyle(goals).display === 'grid' && getComputedStyle(capability).display === 'flex'
+  })
   await capture('01-dashboard')
   await page.getByRole('link', { name: 'Continue Learning', exact: true }).click()
   await page.locator('.read h1').waitFor()

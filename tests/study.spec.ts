@@ -81,3 +81,28 @@ test('audio is exclusive and reading and video remember independent positions', 
   await page.waitForTimeout(400)
   await expect(page.locator('.walkthrough progress')).toHaveAttribute('value', t!)
 })
+
+test('a delayed media error cannot replace a completed clip or break replay', async ({ page }) => {
+  await page.route('https://www.youtube.com/**', (r) =>
+    r.fulfill({
+      contentType: 'text/javascript',
+      body: `window.YT={Player:class{
+ constructor(n,o){this.el=n;this.events=o.events;this.state=-1;window.instances=(window.instances||0)+1;setTimeout(()=>this.events.onReady({target:this}),20)}
+ getIframe(){return this.el} getPlayerState(){return this.state} getCurrentTime(){return this.time}
+ loadVideoById(v){this.time=v.startSeconds+.5;this.state=1;this.events.onStateChange({data:1});
+ if(window.instances===1){
+ setTimeout(()=>{this.time=v.endSeconds;this.events.onStateChange({data:0})},80)
+ setTimeout(()=>{this.events.onError({data:5});window.late=true},300)
+ }}
+ pauseVideo(){this.state=2} destroy(){this.el.remove()}
+ }};window.onYouTubeIframeAPIReady()`,
+    }),
+  )
+  await page.goto('#/learn/l2')
+  await page.getByRole('button', { name: 'Play clip' }).click()
+  await page.waitForFunction(() => (window as any).late)
+  await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'ended')
+  await page.getByRole('button', { name: 'Replay segment' }).click()
+  await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'playing')
+  expect(await page.evaluate(() => (window as any).instances)).toBe(2)
+})

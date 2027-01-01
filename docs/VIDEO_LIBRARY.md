@@ -2,26 +2,26 @@
 
 Generated from the current curriculum with `npm run audit:videos -- --write`. Numbers cover the interactive path. The original reader overlaps this catalogue.
 
-| Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed primary tests | Pages passed |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 57 | 57 | 57 | 133 | 96 | 0 |
-| 0 · Marine robotics fundamentals | 10 | 4 | 4 | 4 | 6 | 6 | 0 |
-| 1 · Linux, Git and development tools | 8 | 0 | 0 | 0 | 8 | 8 | 0 |
-| 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 0 |
-| 3 · Python for marine data | 10 | 5 | 5 | 5 | 5 | 5 | 0 |
-| 4 · Physics and mathematics | 12 | 5 | 5 | 5 | 7 | 7 | 0 |
-| 5 · Submarine hydrodynamics | 12 | 3 | 3 | 3 | 9 | 6 | 0 |
-| 6 · MOOS-IvP middleware | 14 | 0 | 0 | 0 | 14 | 2 | 0 |
-| 7 · ROS 2 robotics | 10 | 1 | 1 | 1 | 9 | 9 | 0 |
-| 8 · Feedback and PID control | 12 | 0 | 0 | 0 | 12 | 9 | 0 |
-| 9 · Navigation and sensor fusion | 14 | 1 | 1 | 1 | 13 | 11 | 0 |
-| 10 · Autonomous behaviours | 12 | 0 | 0 | 0 | 12 | 6 | 0 |
-| 11 · Underwater acoustics | 12 | 5 | 5 | 5 | 7 | 7 | 0 |
-| 12 · Underwater communications | 10 | 4 | 4 | 4 | 6 | 2 | 0 |
-| 13 · Multi-vehicle autonomy | 10 | 2 | 2 | 2 | 8 | 4 | 0 |
-| 14 · Oceanographic sensing and decisions | 10 | 5 | 5 | 5 | 5 | 5 | 0 |
-| 15 · Adaptive scientific missions | 8 | 2 | 2 | 2 | 6 | 5 | 0 |
-| 16 · Final Nautilus research expedition | 6 | 3 | 3 | 3 | 3 | 1 | 0 |
+| Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages unresolved among assigned |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| All | 190 | 57 | 57 | 57 | 133 | 96 | 27 | 30 |
+| 0 · Marine robotics fundamentals | 10 | 4 | 4 | 4 | 6 | 6 | 3 | 1 |
+| 1 · Linux, Git and development tools | 8 | 0 | 0 | 0 | 8 | 8 | 0 | 0 |
+| 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 13 | 4 |
+| 3 · Python for marine data | 10 | 5 | 5 | 5 | 5 | 5 | 5 | 0 |
+| 4 · Physics and mathematics | 12 | 5 | 5 | 5 | 7 | 7 | 3 | 2 |
+| 5 · Submarine hydrodynamics | 12 | 3 | 3 | 3 | 9 | 6 | 2 | 1 |
+| 6 · MOOS-IvP middleware | 14 | 0 | 0 | 0 | 14 | 2 | 0 | 0 |
+| 7 · ROS 2 robotics | 10 | 1 | 1 | 1 | 9 | 9 | 1 | 0 |
+| 8 · Feedback and PID control | 12 | 0 | 0 | 0 | 12 | 9 | 0 | 0 |
+| 9 · Navigation and sensor fusion | 14 | 1 | 1 | 1 | 13 | 11 | 0 | 1 |
+| 10 · Autonomous behaviours | 12 | 0 | 0 | 0 | 12 | 6 | 0 | 0 |
+| 11 · Underwater acoustics | 12 | 5 | 5 | 5 | 7 | 7 | 0 | 5 |
+| 12 · Underwater communications | 10 | 4 | 4 | 4 | 6 | 2 | 0 | 4 |
+| 13 · Multi-vehicle autonomy | 10 | 2 | 2 | 2 | 8 | 4 | 0 | 2 |
+| 14 · Oceanographic sensing and decisions | 10 | 5 | 5 | 5 | 5 | 5 | 0 | 5 |
+| 15 · Adaptive scientific missions | 8 | 2 | 2 | 2 | 6 | 5 | 0 | 2 |
+| 16 · Final Nautilus research expedition | 6 | 3 | 3 | 3 | 3 | 1 | 0 | 3 |
 
 A primary clip needs content review, a matching public source with embedding allowed, a full HTTP playback test with pause and replay, and no conflicting use of the excerpt. Pages results are recorded separately. A failed test counts a current excerpt that failed here. A creator block or a missing demonstration can leave a gap without a playback attempt.
 

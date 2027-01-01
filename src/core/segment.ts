@@ -35,7 +35,7 @@ export function faults(c: Pick<Clip, 'v' | 'start' | 'end' | 'runtime'>) {
   if (!Number.isInteger(c.start) || !Number.isInteger(c.end)) out.push('times must be whole seconds')
   if (c.start < 0) out.push('starts before zero')
   if (c.end <= c.start) out.push('zero or negative length')
-  if (c.end - c.start >= LIMIT) out.push('180 seconds or longer')
+  if (c.end - c.start > LIMIT) out.push('longer than 180 seconds')
   if (c.runtime != null && c.end > c.runtime) out.push('ends after the video does')
   return out
 }

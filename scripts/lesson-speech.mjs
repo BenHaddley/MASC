@@ -1,3 +1,4 @@
+import { rows } from '../src/core/catalogue.ts'
 import { chromium } from 'playwright'
 const browser = await chromium.launch({ channel: 'chromium', args: ['--disable-audio-output'] })
 try {
@@ -18,7 +19,12 @@ try {
     window.audioRuns = []
     HTMLMediaElement.prototype.play = function () {
       if (this instanceof HTMLAudioElement) {
-        const run = { from: this.currentTime, at: Date.now(), text: document.querySelector('.speaking')?.textContent?.slice(0, 45) }
+        const run = {
+          id: location.hash.split('/').at(-1),
+          from: this.currentTime,
+          at: Date.now(),
+          text: document.querySelector('.speaking')?.textContent?.slice(0, 45),
+        }
         window.audioRuns.push(run)
         this._run = run
       }
@@ -35,36 +41,76 @@ try {
   await page.goto(base + '#/learn/f1')
   await page.locator('.listen').waitFor()
   const start = Date.now()
-  for (const lesson of ['f1', 'masc-002', 'masc-003', 'l2']) {
-    await page.goto(base + '#/learn/' + lesson)
-    await page.waitForFunction((lesson) => location.hash === '#/learn/' + lesson, lesson)
-    await page.locator('.listen').getByRole('button', { name: 'Listen', exact: true }).click({ timeout: 45000 })
-    await page.waitForFunction(() => document.querySelector('.listen')?.textContent.includes('Your turn'), null, {
-      timeout: 300000,
-    })
-    await page.waitForTimeout(150)
-    const runs = await page.evaluate(() => window.audioRuns.splice(0))
-    console.log(lesson, 'chunks', runs.length, 'moved', runs.filter((r) => r.to > r.from).length, 'tail', runs.at(-1))
-    if (
-      runs.length !== (await page.locator('[data-narrate=lesson]').count()) ||
-      runs.some((r) => !(r.to > r.from + 0.15) || !(r.until > r.at + 100))
-    ) {
-      console.log(runs)
-      throw Error('Incomplete recorded passage')
+  if (process.env.THROUGH) {
+    const ids = rows.filter((r) => r.mod === 0).map((r) => r.id)
+    // A fresh browser with an explicitly synthetic completion history for the
+    // first nine activities. No student save or player events are modified.
+    await page.evaluate((ids) => {
+      const key = 'masc-core-2'
+      const core = JSON.parse(localStorage.getItem(key))
+      for (const id of ids.slice(0, -1)) {
+        core.passed[id] = { at: new Date().toISOString(), revision: 'listening fixture', evidence: [] }
+      }
+      localStorage.setItem(key, JSON.stringify(core))
+    }, ids)
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await page.locator('.listen summary').click()
+    await page.getByLabel('Listen through course').check()
+    await page.getByLabel('Reading speed').selectOption('1.25')
+    await page.locator('.listen summary').click()
+    await page.locator('.listen').getByRole('button', { name: 'Listen', exact: true }).click()
+    let total = 0
+    for (const [i, id] of ids.entries()) {
+      await page.waitForFunction((id) => location.hash === '#/learn/' + id, id, { timeout: 160000 })
+      const count = await page.locator('[data-narrate=lesson]').count()
+      if (i === ids.length - 1)
+        await page.waitForFunction(() => document.querySelector('.listen')?.textContent.includes('Your turn'), null, {
+          timeout: 160000,
+        })
+      else await page.waitForFunction((id) => location.hash !== '#/learn/' + id, id, { timeout: 160000 })
+      const runs = await page.evaluate((id) => window.audioRuns.filter((r) => r.id === id), id)
+      const complete = runs.filter((r) => r.to > r.from + 0.15 && r.until > r.at + 100).length
+      total += complete
+      console.log(id, count, 'expected', complete, 'moved', Math.round((Date.now() - start) / 1000), 's')
+      if (count !== complete || complete < 5) throw Error('Narration gap at ' + id)
     }
+    await page.waitForTimeout(1500)
     console.log(
-      lesson,
-      Math.round((Date.now() - start) / 1000),
-      await page.evaluate(() => ({
-        started: window.events.filter(([t]) => t === 'start').length,
-        ended: window.events.filter(([t]) => t === 'end').length,
-        errors: window.events.filter(([t]) => t === 'error').length,
-        tail: window.events.at(-1),
-        pending: speechSynthesis.pending,
-        playing: speechSynthesis.speaking,
-      })),
+      total,
+      'passages, one Play gesture, stopped for activity',
+      await page.evaluate(() => [location.hash, window.events.length, document.querySelectorAll('.speaking').length]),
     )
-  }
+  } else
+    for (const lesson of ['f1', 'masc-002', 'masc-003', 'l2']) {
+      await page.goto(base + '#/learn/' + lesson)
+      await page.waitForFunction((lesson) => location.hash === '#/learn/' + lesson, lesson)
+      await page.locator('.listen').getByRole('button', { name: 'Listen', exact: true }).click({ timeout: 45000 })
+      await page.waitForFunction(() => document.querySelector('.listen')?.textContent.includes('Your turn'), null, {
+        timeout: 300000,
+      })
+      await page.waitForTimeout(150)
+      const runs = await page.evaluate(() => window.audioRuns.splice(0))
+      console.log(lesson, 'chunks', runs.length, 'moved', runs.filter((r) => r.to > r.from).length, 'tail', runs.at(-1))
+      if (
+        runs.length !== (await page.locator('[data-narrate=lesson]').count()) ||
+        runs.some((r) => !(r.to > r.from + 0.15) || !(r.until > r.at + 100))
+      ) {
+        console.log(runs)
+        throw Error('Incomplete recorded passage')
+      }
+      console.log(
+        lesson,
+        Math.round((Date.now() - start) / 1000),
+        await page.evaluate(() => ({
+          started: window.events.filter(([t]) => t === 'start').length,
+          ended: window.events.filter(([t]) => t === 'end').length,
+          errors: window.events.filter(([t]) => t === 'error').length,
+          tail: window.events.at(-1),
+          pending: speechSynthesis.pending,
+          playing: speechSynthesis.speaking,
+        })),
+      )
+    }
 } finally {
   await browser.close()
 }

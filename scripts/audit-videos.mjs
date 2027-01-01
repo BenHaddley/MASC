@@ -45,7 +45,9 @@ const live = (r) => (exact(clips[r.n - 1], publicTests[r.id]) ? publicTests[r.id
 function verify(c, a, remote = false) {
   assert(exact(c, a), c.id + ' outdated observation')
   const page = new URL(a.url)
-  assert(['http://127.0.0.1', 'http://localhost', 'https://benhaddley.github.io'].includes(page.protocol + '//' + page.hostname))
+  assert(
+    ['http://127.0.0.1', 'http://localhost', 'https://benhaddley.github.io'].includes(page.protocol + '//' + page.hostname),
+  )
   assert(['#/learn/' + c.id, '#/review/' + c.id].includes(page.hash))
   if (remote) assert.equal(a.url, base + '#/learn/' + c.id)
   assert(Number.isFinite(Date.parse(a.date)))
@@ -55,6 +57,10 @@ function verify(c, a, remote = false) {
   assert(Math.abs(a.paused - a.held) <= 0.26, c.id + ' pause')
   assert(Math.abs(a.last - c.end) <= 1.2 && a.replayed > a.replay && Math.abs(a.replay - c.start) <= 2.1, c.id + ' boundary')
   if (page.hash.startsWith('#/learn/')) assert.equal(a.continue, true)
+  if (remote) {
+    assert(a.skip && a.seeks === 0 && a.watched > 0, c.id + ' missing public playback evidence')
+    assert(a.passes > 0 && a.attempts >= a.passes, c.id + ' missing public attempt count')
+  }
   if (a.watched != null) assert(a.watched >= 0.95 * (c.end - c.start) - 1.5)
 }
 assert.equal(ids.length, unique(ids))
@@ -99,7 +105,10 @@ for (const [i, l] of authored.entries()) {
     assert.equal(v.embeddingVerified, !!a?.ok)
     for (const alt of v.alternatives) assert(alt.id !== v.youtubeId && idPattern.test(alt.id) && alt.reason.length > 24, id)
     if (!originals[id])
-      assert(v.status === 'playback-verified' && c.embed && v.contentVerified && v.embeddingVerified && c.end - c.start >= 30, id)
+      assert(
+        v.status === 'playback-verified' && c.embed && v.contentVerified && v.embeddingVerified && c.end - c.start >= 30,
+        id,
+      )
   }
   if (route.desktop?.includes(id) && route.mobile?.includes(id)) checked.add(id)
   const path = 'public/narration/course/' + id
@@ -111,7 +120,9 @@ for (const [i, l] of authored.entries()) {
       // CBR at 32 kbit/s. Check the media length as well as the cue count.
       assert(Math.abs(file.length / 4000 - cue.at(-1)) < 0.3, id + ' length')
       const end = material(l).length - (explainers[id]?.steps.length || 0)
-      const demo = cue.slice(end - 3, end).map((from, index) => Math.max(10, Math.round(10 * (cue[end - 2 + index] - from)) / 10))
+      const demo = cue
+        .slice(end - 3, end)
+        .map((from, index) => Math.max(10, Math.round(10 * (cue[end - 2 + index] - from)) / 10))
       assert(demo.reduce((a, b) => a + b, 0) <= 180, id + ' demo duration')
       timeline[id] = {
         demo,
@@ -148,8 +159,9 @@ const fields = [
   'Unique sources',
   'Distinct verified cuts',
   'MASC first / unresolved',
-  'Failed primary tests',
+  'Failed HTTP candidates',
   'Pages passed',
+  'Pages unresolved among assigned',
 ]
 const group = (name, rr) => {
   const yes = rr.filter((r) => !pending(r)),
@@ -163,6 +175,7 @@ const group = (name, rr) => {
     rr.filter(pending).length,
     rr.filter(failed).length,
     yes.filter((r) => live(r)?.ok).length,
+    yes.filter((r) => !live(r)?.ok).length,
   ]
 }
 const overall = group('All', rows)
@@ -206,7 +219,9 @@ emit('LESSON_COVERAGE', [
     recorded.size +
     ' have a matching recorded track. ' +
     checked.size +
-    ' passed the local desktop and mobile offline route and quiz checks. The practical task earns progress. A row with an open video gap is still usable.',
+    ' passed the desktop and mobile offline route and quiz checks' +
+    (route.base === base ? ' on GitHub Pages' : ' locally') +
+    '. The practical task earns progress. A row with an open video gap is still usable.',
   'The ' +
     rows.filter((r) => original(r.id)).length +
     ' original reading IDs include all 26 MIT sessions. [Original session and source mapping](../COURSE_COVERAGE.md) · [Assignments and first actions](INTERACTIVE_ASSIGNMENTS.md) · [Playback evidence](VIDEO_VERIFICATION.md).',
@@ -272,7 +287,10 @@ emit('VIDEO_VERIFICATION', [
   aggregate,
   'Numbers after a pass are source seconds at first movement, later playback, the pause hold, the endpoint and replay. The offline column requires a fresh installation, offline reload and wrong then correct quiz choices in both viewports. A sampled seek or a simulated player cannot earn a pass.',
   '[HTTP observations](../src/core/verification.json) · [Published observations](checks/production.json) · [Route evidence](checks/routes.json). Run `FULL=1 ROUTE=learn BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs --assigned`. The test uses a fresh context and records results in test-results/results.jsonl.',
-  all('Verified introductions', (r) => !pending(r)),
+  all('HTTP verified introductions', (r) => !pending(r)),
+  all('Pages verified introductions', (r) => !pending(r) && live(r)?.ok),
+  all('Assigned with no complete Pages pass', (r) => !pending(r) && !live(r)?.ok),
+  all('Mixed results on Pages', (r) => live(r)?.ok && live(r).attempts > live(r).passes),
   all('Unresolved YouTube introductions', pending),
   all('Failed primary checks', failed),
   table(
@@ -299,7 +317,7 @@ emit('VIDEO_VERIFICATION', [
         v ? c.end - c.start : '—',
         v?.contentVerified ? 'Caption review' : 'Pending',
         play(records[r.id]),
-        play(live(r)),
+        play(live(r)) + (live(r) ? ' (' + live(r).passes + '/' + live(r).attempts + ' passed)' : ''),
         checked.has(r.id) ? 'Pass' : 'Pending',
         pending(r) ? 'MASC' : 'YouTube',
       ]
@@ -369,6 +387,15 @@ emit('INTERACTIVE_ASSIGNMENTS', [
       'Acceptance criteria',
       'Review after an error',
     ],
-    authored.map((l, i) => [rows[i].mod, link(rows[i]), l.steps[0], l.matters, l.predict.ask, kind(l.task), l.success, l.hints[0]]),
+    authored.map((l, i) => [
+      rows[i].mod,
+      link(rows[i]),
+      l.steps[0],
+      l.matters,
+      l.predict.ask,
+      kind(l.task),
+      l.success,
+      l.hints[0],
+    ]),
   ),
 ])

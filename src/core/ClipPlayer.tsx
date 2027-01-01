@@ -142,6 +142,10 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     s.player?.pauseVideo()
     clearInterval(s.timer)
     close('end')
+    // A paused iframe can buffer the unassigned remainder and emit an error
+    // after the end. Retire this player and its callbacks before offering replay.
+    teardown()
+    mark(false)
     remember(c.start)
     at(c.end)
     set('ended')

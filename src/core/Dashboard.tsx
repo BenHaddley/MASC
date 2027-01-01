@@ -1,3 +1,4 @@
+import './dashboard.css'
 import { ArrowRight, CheckCircle2, Circle } from 'lucide-react'
 import { useCore, usePath } from './shelf'
 import { rows, row, strands } from './catalogue'

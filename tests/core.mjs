@@ -30,7 +30,7 @@ test('17 modules, 190 lessons and every original lesson', () => {
   for (const id of original) assert(rows.some((r) => r.id === id), id)
   for (const r of rows) assert(r.title && r.evidence, r.id)
 })
-test('one clip record per lesson, all under 180 seconds with no shared footage', () => {
+test('one clip record per lesson, all at most 180 seconds with no shared footage', () => {
   assert.deepEqual(clips.map((c) => c.id), rows.map((r) => r.id))
   for (const c of clips.filter(usable)) assert.deepEqual(faults(c), [], c.n + ' ' + c.id)
   assert.deepEqual(overlaps(clips.filter(usable)), [])
@@ -40,7 +40,11 @@ test('one clip record per lesson, all under 180 seconds with no shared footage',
 test('clip rules at their edges', () => {
   const c = { v: 'abcdefghijk', start: 10, end: 189, runtime: 189 }
   assert.deepEqual(faults(c), [])
-  assert.equal(faults({ ...c, end: 190, runtime: 400 }).length, 1)
+  const exact = { ...c, end: 190, runtime: 400 }
+  assert.deepEqual(faults(exact), [])
+  assert.equal(guard(exact, 189.9), 'play')
+  assert.equal(guard(exact, 190), 'stop')
+  assert.equal(faults({ ...exact, end: 191 }).length, 1)
   assert.equal(faults({ ...c, end: 10 }).length, 1)
   assert.equal(faults({ ...c, runtime: 188 }).length, 1)
   assert.equal(faults({ ...c, v: null }).length, 1)

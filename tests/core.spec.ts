@@ -342,6 +342,10 @@ test.describe('190-lesson path', () => {
     await stub(page)
     await page.goto('#/')
     await expect(page.locator('.hero')).toContainText('190 lessons')
+    // A direct visit must load these styles before the first lesson chunk.
+    await expect(page.locator('.coursePanel .today').first()).toHaveCSS('display','grid')
+    await expect(page.locator('.coursePanel .systems')).toHaveCSS('display','grid')
+    await expect(page.locator('.coursePanel .systems a').first()).toHaveCSS('display','flex')
     await expect(page.getByRole('link', { name: 'Continue Learning', exact:true })).toHaveAttribute('href', '#/learn/f1')
     await expect(page.getByRole('link', { name: 'Start learning' })).toHaveAttribute('href', '#/lesson/f1')
     await page.goto('#/lesson/f1')
