@@ -303,7 +303,18 @@ test('Appendix C honours stable IDs, normal-speed seconds, source durations and 
   assert.equal(assignments[27].end,6285)
   assert.equal(assignments[66].end,120)
   assert.equal(assignments[66].runtime,160)
-  assert.equal(assignments[187].end-assignments[187].start,179)
+  assert.equal(assignments[187].assigned[1],179)
+  assert.equal(assignments[187].end,178)
+  const shortened=assignments.filter(c=>c.action==='recut')
+  assert.equal(shortened.length,10)
+  for(const c of shortened){
+    assert.equal(c.end,Math.floor(c.runtime))
+    assert.equal(c.end+1,c.assigned[1])
+    assert.equal(c.basis,'Full')
+    assert(previewErrors({...c,end:c.assigned[1]}).some(s=>s.includes('ends after')))
+    assert.equal(noteFor({...c,end:c.assigned[1]}),undefined)
+  }
+  assert.deepEqual(previewErrors({...assignments[27],end:6135+179}),[])
   const c=assignments[0]
   for (const patch of [{v:''},{id:''},{runtime:null},{runtime:0},{end:0},{end:180,runtime:500},{start:-1},{start:.5}])
     assert(validateList([{...c,...patch},...assignments.slice(1)]).length)

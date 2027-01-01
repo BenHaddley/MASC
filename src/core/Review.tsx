@@ -192,12 +192,17 @@ export default function Review({ id }: { id: string }) {
             <strong>
               {normal.basis} · {stamp(normal.start)} to {stamp(normal.end)}
             </strong>{' '}
-            · {normal.end - normal.start} s<p>{explanation[normal.basis]}</p>
+            · {normal.end - normal.start} s
+            <p>
+              {normal.action === 'recut'
+                ? 'The listed length rounded up. The cut stops at the last whole second within the video.'
+                : explanation[normal.basis]}
+            </p>
             <a href={sourceUrl(normal.v, normal.start)} target="_blank" rel="noopener">
               {normal.channel} · {normal.title} ↗
             </a>
             <p>
-              Runtime {stamp(normal.runtime)} ·{' '}
+              Runtime {normal.action === 'recut' ? normal.runtime.toFixed(3) + ' s' : stamp(normal.runtime)} ·{' '}
               {normal.language === 'unknown' ? 'Language unconfirmed' : normal.language}
             </p>
             <details key={normal.id}>
@@ -261,7 +266,7 @@ export default function Review({ id }: { id: string }) {
           )}
           <p>
             <strong>
-              {e.question || comparing || c.watch || note?.basis === 'cue samples'
+              {e.question || comparing || c.watch || (note && !['task only', 'music cues only'].includes(note.basis))
                 ? 'Watch for'
                 : 'Exercise question'}{' '}
             </strong>
@@ -327,7 +332,9 @@ export default function Review({ id }: { id: string }) {
                   ? 'Caption check'
                   : note.basis === 'illustrated transcript'
                     ? 'Illustrated transcript'
-                    : 'Visual check needed'}
+                    : note.basis === 'visual samples' || note.basis === 'opening frame'
+                      ? 'On screen'
+                      : 'Visual check needed'}
               </strong>{' '}
               · {note.check}
             </p>

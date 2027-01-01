@@ -208,12 +208,14 @@ export function ClipPlayer({ clip: c, onPlay, onPhase, reader }: Props) {
       return
     }
     const identified = id === c.v && Number.isFinite(duration) && duration > 0
-    if (identified && duration + 0.001 < c.end)
-      return broken('The selected end is beyond this video. Check the interval.')
     if (state === 1 && s.log.playing && identified) {
       if ((p.getPlaybackRate?.() || 1) !== 1) s.log.rateChanged = true
       s.log.observedId = id
       s.log.duration = duration
+      // The listing can round the runtime up. Keep the measured duration in
+      // the failed attempt so a reviewer can choose a valid whole second.
+      if (duration < c.end)
+        return broken('The selected end is beyond this video. The player reports ' + duration.toFixed(3) + ' s.')
     }
     if (t < c.start - 0.15) {
       s.early ||= clock

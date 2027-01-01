@@ -19,9 +19,9 @@
   "video": "HpU5q7smq30",
   "start": 30,
   "end": 190,
-  "basis": "task only",
+  "basis": "opening frame",
   "question": "Where would you measure advance along the original course?",
-  "check": "Check Portuguese narration, scale and forward displacement. Require English support and a complete turn."
+  "check": "At 00:33 the introduction still fills the screen. English subtitles were visible there. Check the scale, the forward displacement and the first complete turning diagram."
  },
  "masc-071": {
   "video": "Gip3iG2A2zE",
@@ -91,9 +91,9 @@
   "video": "RtRvOviVQPw",
   "start": 0,
   "end": 157,
-  "basis": "task only",
-  "question": "Where does the vehicle begin its next survey leg?",
-  "check": "Check the map for an actual turn and evidence of a completed leg before linking path planning to execution."
+  "basis": "opening frame",
+  "question": "Which lines inside the survey boundary would you use to plan each turn?",
+  "check": "The opening shows parallel lines over a coloured depth map. Ask for actual sailed positions and sensor width before crediting coverage."
  },
  "masc-139": {
   "video": "sNQfoYm3WI0",
@@ -211,17 +211,17 @@
   "video": "ZIyOotAOp1Y",
   "start": 0,
   "end": 160,
-  "basis": "task only",
+  "basis": "opening frame",
   "question": "Which visible check gives the crew a reason to hold the launch?",
-  "check": "Confirm a preflight result and recovery condition. A deployment sequence alone cannot establish calibration."
+  "check": "The opening shows a logo. Find the first actual preparation check and confirm the fault, the repair and the repeat test before choosing a new start."
  },
  "masc-187": {
   "video": "eR8TQ2rXTbE",
   "start": 0,
   "end": 150,
-  "basis": "task only",
+  "basis": "opening frame",
   "question": "What evidence would let another crew reproduce the baseline survey?",
-  "check": "Check that the survey gives a starting configuration, route and outcome suitable for comparison."
+  "check": "A product title opens the clip. Require the start point, planned legs, timestamped observations and repeatable outcome. Compare these with the local five-leg replay."
  },
  "f5": {
   "video": "16d2lHc0Pe8",
@@ -611,9 +611,9 @@
   "video": "hP6NiGzOLmI",
   "start": 10,
   "end": 82,
-  "basis": "music cues only",
-  "question": "What observation shows that the robot has reached a waypoint?",
-  "check": "The available cues indicate music. Inspect the waypoint displays and require a separate recovery event."
+  "basis": "opening frame",
+  "question": "Which map symbol moves with the robot, and what would show that it reached its mark?",
+  "check": "The opening shows the vehicle marker and the map controls. Ask for a logged arrival and a separate recovery event. GPS on a land robot cannot demonstrate submerged positioning."
  },
  "l1": {
   "video": "jIYucTgdzLQ",
@@ -747,9 +747,9 @@
   "video": "BzZa1-Or_Xw",
   "start": 6,
   "end": 118,
-  "basis": "task only",
-  "question": "What angle in radians corresponds to a quarter turn?",
-  "check": "Check the source language and a visible conversion in both directions. Confirm that the trigonometric input is in radians."
+  "basis": "opening frame",
+  "question": "How could you use the half turn on the board to convert 45° to radians?",
+  "check": "The board gives the half-turn relationship. A 45° turn is a quarter of that, or π/4 radians. The observed captions were Thai. Confirm usable English support."
  },
  "masc-052": {
   "video": "5G5mwCGU63U",
@@ -1075,9 +1075,9 @@
   "video": "O_LQSVBdOi8",
   "start": 13,
   "end": 96,
-  "basis": "music cues only",
-  "question": "Which observation indicates that the Doppler sensor has lost bottom lock?",
-  "check": "The available cues primarily indicate music. Require a readable reference indicator or velocity trace."
+  "basis": "opening frame",
+  "question": "Which fixed feature of the tank would reveal drift during station keeping?",
+  "check": "The opening shows a tethered ROV from above. To diagnose loss of bottom lock on Nautilus, check the velocity validity flag and age. A stationary vehicle can have a valid zero velocity."
  },
  "masc-115": {
   "video": "LjtgGiVFQVI",
@@ -1235,9 +1235,9 @@
   "video": "ZnEgz_7mgq4",
   "start": 36,
   "end": 206,
-  "basis": "task only",
-  "question": "Which ray reaches the receiver directly without a reflection?",
-  "check": "The Italian optics example needs verified English support. Transfer geometry separately from acoustic speed and impedance."
+  "basis": "opening frame",
+  "question": "From which line in the diagram are the two ray angles measured?",
+  "check": "The ray bends as it crosses a boundary. Identify the dashed normal before transferring the geometry to sound. The Italian labels still need English support."
  },
  "l12": {
   "video": "kkUfUeE14pI",
@@ -1251,9 +1251,9 @@
   "video": "EOTWELxHY9E",
   "start": 6,
   "end": 155,
-  "basis": "task only",
-  "question": "Which symbol receives the shortest code and why?",
-  "check": "Require a complete tree and the encoded length of an example message. Compare expected length with a fixed field."
+  "basis": "opening frame",
+  "question": "How many bits are used before compression for the eleven symbols on screen?",
+  "check": "The example uses eight bits per character, giving 88 bits. Compare that with the compressed payload and count any codebook needed by the receiver."
  },
  "goby": {
   "video": "_TL1MOF8Crs",
@@ -1387,9 +1387,9 @@
   "video": "i1T70Ev2AYs",
   "start": 0,
   "end": 36,
-  "basis": "task only",
-  "question": "Which features show how the vehicle moves and senses without a pilot?",
-  "check": "Confirm an actual autonomous vehicle and distinguish a tether from a launch line before adopting."
+  "basis": "visual samples",
+  "question": "After the AUV leaves the vessel, can you see a cable carrying measurements back to the crew?",
+  "check": "The AUV separates from the ship and moves underwater. The tail propulsor suggests how it moves. Ask how the crew could receive data without a continuous cable connection."
  },
  "masc-064": {
   "video": "oScfs0F4GFE",
@@ -1402,7 +1402,7 @@
  "masc-072": {
   "video": "aTMMX8NXJqw",
   "start": 0,
-  "end": 104,
+  "end": 103,
   "basis": "task only",
   "question": "Which two trajectories would expose an error in the model?",
   "check": "Confirm that the initial state, input and time step can be matched, then compare residuals."
@@ -1427,14 +1427,14 @@
   "video": "wLZ0EPDwd6g",
   "start": 0,
   "end": 25,
-  "basis": "task only",
-  "question": "Where does the recovery crew take control from the vehicle?",
-  "check": "Check the handover and final recovery point. A short retrieval sequence cannot establish the full abort logic."
+  "basis": "visual samples",
+  "question": "What changes when the surfaced vehicle comes under the control of the recovery crew?",
+  "check": "The recovery equipment is prepared before the line is used. Distinguish a surface command, crew control and a completed recovery. The sequence alone cannot establish the abort logic."
  },
  "masc-142": {
   "video": "rcZfcn_fRWQ",
   "start": 0,
-  "end": 133,
+  "end": 132,
   "basis": "task only",
   "question": "Which depth has the lowest sound speed in the profile?",
   "check": "Confirm a labelled sound-speed profile and how a refracted path bends. Metadata alone cannot establish the explanation."
@@ -1458,7 +1458,7 @@
  "policy": {
   "video": "zC3HaY6YJLY",
   "start": 0,
-  "end": 174,
+  "end": 173,
   "basis": "music cues only",
   "question": "Which two sensor products can be reduced to a compact report?",
   "check": "Available cues indicate music. Preserve the reviewed MBARI explanation while checking the alternative visually."
@@ -1466,7 +1466,7 @@
  "masc-156": {
   "video": "m2hFoyinUOA",
   "start": 0,
-  "end": 56,
+  "end": 55,
   "basis": "cue samples",
   "question": "What communication method still works after the vehicle submerges?",
   "check": "The opening establishes the radio limitation. The closing pressure-vessel example needs a clear link to the communications task."
@@ -1474,7 +1474,7 @@
  "masc-167": {
   "video": "UzUjtliAYYM",
   "start": 0,
-  "end": 97,
+  "end": 96,
   "basis": "task only",
   "question": "Which reading is a direct sensor output and which needs a conversion?",
   "check": "Require visible conductivity, temperature and pressure measurements with units."
@@ -1482,7 +1482,7 @@
  "adapt": {
   "video": "LQe5giRitgY",
   "start": 0,
-  "end": 68,
+  "end": 67,
   "basis": "task only",
   "question": "Which new measurement would make the pilot change its next transect?",
   "check": "The short feature-tracing upload needs visual comparison with lesson 188. Separate map interpretation from the later policy comparison."
@@ -1490,7 +1490,7 @@
  "l22": {
   "video": "bAXveeBTZ3A",
   "start": 0,
-  "end": 163,
+  "end": 162,
   "basis": "cue samples",
   "question": "How do the operators divide responsibility for the two vehicles?",
   "check": "The MIT river trial describes joint commands. Compare the simulated phenomenon with the measurements recorded by each vehicle."
@@ -1498,7 +1498,7 @@
  "region": {
   "video": "D7TCpiDJhQ8",
   "start": 0,
-  "end": 92,
+  "end": 91,
   "basis": "cue samples",
   "question": "What system lets the crew recover the vehicle after the run?",
   "check": "The launch and recovery sequence gives context. Add an explicit abort threshold to the planning exercise."
@@ -1506,7 +1506,7 @@
  "l23": {
   "video": "0d3KHbGqSMA",
   "start": 0,
-  "end": 109,
+  "end": 108,
   "basis": "cue samples",
   "question": "Which property of the water would you measure during the first crossing?",
   "check": "The deployment shows an instrumented platform. Require positions and sample times in the Nautilus log."
@@ -1514,7 +1514,7 @@
  "masc-188": {
   "video": "Tzgq2-_Yfqo",
   "start": 0,
-  "end": 179,
+  "end": 178,
   "basis": "cue samples",
   "question": "What changes in the measured data when motor vibration is removed?",
   "check": "The long feature-tracing video discusses platform sensors and vibration. Avoid repeating any frames already used for lesson 178."

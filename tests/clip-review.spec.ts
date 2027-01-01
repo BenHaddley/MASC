@@ -173,7 +173,9 @@ test('Review queue retains absolute time, checks known source limits and exports
   })
   expect(data.cuts).toHaveLength(1)
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.screenshot({ path: info.outputPath('review-phone.png'), fullPage: true })
+  // Capture the actual phone viewport. A stitched full page repeats sticky navigation over the form.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await page.screenshot({ path: info.outputPath('review-phone.png') })
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
   await page.getByText('Read', { exact: true }).click()
   await expect(page.locator('.reviewRead p').first()).toBeVisible()
@@ -196,4 +198,36 @@ test('a comparison leaves separate notes for the student clip and the proposed c
   await expect(notes).toHaveValue('Chapter')
   await expect(player.locator('.clipFacts')).toContainText('01:42:15 to 01:44:45')
   await expect(page.locator('iframe')).toHaveCount(0)
+})
+
+test('A rounded runtime shortens the cut and a new failure preserves the measured duration', async ({ page }) => {
+  await page.addInitScript({
+    content: `window.YT={Player:class{
+      constructor(n,o){this.el=n;this.events=o.events;setTimeout(()=>this.events.onReady(),20)}
+      getIframe(){return this.el} getPlayerState(){return 1} getCurrentTime(){return 0.03}
+      getDuration(){return 102.77} getVideoData(){return {video_id:this.videoId}}
+      loadVideoById(c){this.videoId=c.videoId;this.events.onStateChange({data:1})}
+      destroy(){}
+    }}`,
+  })
+  await page.goto('#/review/masc-072')
+  const lead = page.locator('.leadCard')
+  await expect(lead).toContainText('00:00:00 to 00:01:43')
+  await expect(lead).toContainText('103.800 s')
+  await expect(page.locator('.clipFacts')).toContainText('00:00 to 01:43')
+  await lead.locator('summary').click()
+  await lead.getByLabel('End (s)').fill('104')
+  await lead.getByText('Load interval').click()
+  await expect(lead.getByRole('alert')).toContainText('ends after')
+  await page.getByRole('button', { name: 'Play clip' }).click()
+  await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'failed')
+  const log = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), reviewStore)
+  expect(log['masc-072@aTMMX8NXJqw@0@103'].plays[0]).toMatchObject({
+    duration: 102.77,
+    stop: 'error',
+    observedId: 'aTMMX8NXJqw',
+    watched: 0,
+  })
+  await expect(page.locator('[data-count="Verified here"]')).toHaveText('0')
+  await expect(page.getByRole('link', { name: /Skip to exercise/ })).toBeVisible()
 })

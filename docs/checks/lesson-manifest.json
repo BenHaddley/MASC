@@ -28,9 +28,9 @@
    "seconds": 36,
    "basis": "Full",
    "suppliedPrompt": null,
-   "question": "Which features show how the vehicle moves and senses without a pilot?",
-   "timingReview": "task only",
-   "check": "Confirm an actual autonomous vehicle and distinguish a tether from a launch line before adopting.",
+   "question": "After the AUV leaves the vessel, can you see a cable carrying measurements back to the crew?",
+   "timingReview": "visual samples",
+   "check": "The AUV separates from the ship and moves underwater. The tail propulsor suggests how it moves. Ask how the crew could receive data without a continuous cable connection.",
    "checks": []
   },
   "discovery": {
@@ -1899,9 +1899,9 @@
    "seconds": 72,
    "basis": "Pair",
    "suppliedPrompt": null,
-   "question": "What observation shows that the robot has reached a waypoint?",
-   "timingReview": "music cues only",
-   "check": "The available cues indicate music. Inspect the waypoint displays and require a separate recovery event.",
+   "question": "Which map symbol moves with the robot, and what would show that it reached its mark?",
+   "timingReview": "opening frame",
+   "check": "The opening shows the vehicle marker and the map controls. Ask for a logged arrival and a separate recovery event. GPS on a land robot cannot demonstrate submerged positioning.",
    "checks": []
   },
   "discovery": {
@@ -9558,9 +9558,9 @@
    "seconds": 112,
    "basis": "Pair",
    "suppliedPrompt": null,
-   "question": "What angle in radians corresponds to a quarter turn?",
-   "timingReview": "task only",
-   "check": "Check the source language and a visible conversion in both directions. Confirm that the trigonometric input is in radians.",
+   "question": "How could you use the half turn on the board to convert 45° to radians?",
+   "timingReview": "opening frame",
+   "check": "The board gives the half-turn relationship. A 45° turn is a quarter of that, or π/4 radians. The observed captions were Thai. Confirm usable English support.",
    "checks": [
     "Check the spoken language and English captions before approving. Prefer an English demonstration."
    ]
@@ -13479,8 +13479,8 @@
    "basis": "Draft",
    "suppliedPrompt": null,
    "question": "Where would you measure advance along the original course?",
-   "timingReview": "task only",
-   "check": "Check Portuguese narration, scale and forward displacement. Require English support and a complete turn.",
+   "timingReview": "opening frame",
+   "check": "At 00:33 the introduction still fills the screen. English subtitles were visible there. Check the scale, the forward displacement and the first complete turning diagram.",
    "checks": [
     "Check the spoken language and English captions before approving. Prefer an English demonstration."
    ]
@@ -13821,20 +13821,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=aTMMX8NXJqw",
    "title": "AUV Simulation ROS, Gazebo, UUV Simulator",
    "creator": "Tom Watsham",
-   "sourceDuration": 104,
+   "sourceDuration": 103.8,
+   "suppliedEndSeconds": 104,
+   "suppliedEnd": "00:01:44",
+   "runtimeCorrection": true,
    "sourceLanguage": "unknown",
    "englishTrackListed": null,
    "startSeconds": 0,
-   "endSeconds": 104,
+   "endSeconds": 103,
    "start": "00:00:00",
-   "end": "00:01:44",
-   "seconds": 104,
+   "end": "00:01:43",
+   "seconds": 103,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "Which two trajectories would expose an error in the model?",
    "timingReview": "task only",
    "check": "Confirm that the initial state, input and time step can be matched, then compare residuals.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:01:44 exceeds the measured 103.800 s. Check that the final thought is complete at 00:01:43."
+   ]
   },
   "discovery": {
    "order": 72,
@@ -21378,9 +21383,9 @@
    "seconds": 83,
    "basis": "Pair",
    "suppliedPrompt": null,
-   "question": "Which observation indicates that the Doppler sensor has lost bottom lock?",
-   "timingReview": "music cues only",
-   "check": "The available cues primarily indicate music. Require a readable reference indicator or velocity trace.",
+   "question": "Which fixed feature of the tank would reveal drift during station keeping?",
+   "timingReview": "opening frame",
+   "check": "The opening shows a tethered ROV from above. To diagnose loss of bottom lock on Nautilus, check the velocity validity flag and age. A stationary vehicle can have a valid zero velocity.",
    "checks": []
   },
   "discovery": {
@@ -24381,7 +24386,7 @@
    "exerciseId": "recovery",
    "videoId": "wLZ0EPDwd6g",
    "watchUrl": "https://www.youtube.com/watch?v=wLZ0EPDwd6g",
-   "title": "How to recover an AUV (autonomous underwater vehicle) ￼",
+   "title": "How to recover an AUV (autonomous underwater vehicle)",
    "creator": "Nicole Subsea",
    "sourceDuration": 25,
    "sourceLanguage": "en",
@@ -24393,9 +24398,9 @@
    "seconds": 25,
    "basis": "Full",
    "suppliedPrompt": null,
-   "question": "Where does the recovery crew take control from the vehicle?",
-   "timingReview": "task only",
-   "check": "Check the handover and final recovery point. A short retrieval sequence cannot establish the full abort logic.",
+   "question": "What changes when the surfaced vehicle comes under the control of the recovery crew?",
+   "timingReview": "visual samples",
+   "check": "The recovery equipment is prepared before the line is used. Distinguish a surface command, crew control and a completed recovery. The sequence alone cannot establish the abort logic.",
    "checks": []
   },
   "discovery": {
@@ -24765,9 +24770,9 @@
    "seconds": 157,
    "basis": "Draft",
    "suppliedPrompt": null,
-   "question": "Where does the vehicle begin its next survey leg?",
-   "timingReview": "task only",
-   "check": "Check the map for an actual turn and evidence of a completed leg before linking path planning to execution.",
+   "question": "Which lines inside the survey boundary would you use to plan each turn?",
+   "timingReview": "opening frame",
+   "check": "The opening shows parallel lines over a coloured depth map. Ask for actual sailed positions and sensor width before crediting coverage.",
    "checks": []
   },
   "discovery": {
@@ -26279,20 +26284,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=rcZfcn_fRWQ",
    "title": "The Invisible Sound Highways in the Ocean",
    "creator": "Casual Navigation",
-   "sourceDuration": 133,
+   "sourceDuration": 132.861,
+   "suppliedEndSeconds": 133,
+   "suppliedEnd": "00:02:13",
+   "runtimeCorrection": true,
    "sourceLanguage": "en",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 133,
+   "endSeconds": 132,
    "start": "00:00:00",
-   "end": "00:02:13",
-   "seconds": 133,
+   "end": "00:02:12",
+   "seconds": 132,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "Which depth has the lowest sound speed in the profile?",
    "timingReview": "task only",
    "check": "Confirm a labelled sound-speed profile and how a refracted path bends. Metadata alone cannot establish the explanation.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:02:13 exceeds the measured 132.861 s. Check that the final thought is complete at 00:02:12."
+   ]
   },
   "discovery": {
    "order": 142,
@@ -26678,9 +26688,9 @@
    "seconds": 170,
    "basis": "Pair",
    "suppliedPrompt": null,
-   "question": "Which ray reaches the receiver directly without a reflection?",
-   "timingReview": "task only",
-   "check": "The Italian optics example needs verified English support. Transfer geometry separately from acoustic speed and impedance.",
+   "question": "From which line in the diagram are the two ray angles measured?",
+   "timingReview": "opening frame",
+   "check": "The ray bends as it crosses a boundary. Identify the dashed normal before transferring the geometry to sound. The Italian labels still need English support.",
    "checks": [
     "Check the spoken language and English captions before approving. Prefer an English demonstration."
    ]
@@ -28054,9 +28064,9 @@
    "seconds": 149,
    "basis": "Pair",
    "suppliedPrompt": null,
-   "question": "Which symbol receives the shortest code and why?",
-   "timingReview": "task only",
-   "check": "Require a complete tree and the encoded length of an example message. Compare expected length with a fixed field.",
+   "question": "How many bits are used before compression for the eleven symbols on screen?",
+   "timingReview": "opening frame",
+   "check": "The example uses eight bits per character, giving 88 bits. Compare that with the compressed payload and count any codebook needed by the receiver.",
    "checks": []
   },
   "discovery": {
@@ -28787,20 +28797,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=zC3HaY6YJLY",
    "title": "Taking our ocean's pulse: Underwater Backscattering Networking",
    "creator": "MIT Media Lab",
-   "sourceDuration": 174,
+   "sourceDuration": 173.501,
+   "suppliedEndSeconds": 174,
+   "suppliedEnd": "00:02:54",
+   "runtimeCorrection": true,
    "sourceLanguage": "unknown",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 174,
+   "endSeconds": 173,
    "start": "00:00:00",
-   "end": "00:02:54",
-   "seconds": 174,
+   "end": "00:02:53",
+   "seconds": 173,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "Which two sensor products can be reduced to a compact report?",
    "timingReview": "music cues only",
    "check": "Available cues indicate music. Preserve the reviewed MBARI explanation while checking the alternative visually.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:02:54 exceeds the measured 173.501 s. Check that the final thought is complete at 00:02:53."
+   ]
   },
   "discovery": {
    "order": 155,
@@ -29111,20 +29126,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=m2hFoyinUOA",
    "title": "Underwater Acoustic Navigation and Communication",
    "creator": "Altium Stories",
-   "sourceDuration": 56,
+   "sourceDuration": 55.541,
+   "suppliedEndSeconds": 56,
+   "suppliedEnd": "00:00:56",
+   "runtimeCorrection": true,
    "sourceLanguage": "en-US",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 56,
+   "endSeconds": 55,
    "start": "00:00:00",
-   "end": "00:00:56",
-   "seconds": 56,
+   "end": "00:00:55",
+   "seconds": 55,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "What communication method still works after the vehicle submerges?",
    "timingReview": "cue samples",
    "check": "The opening establishes the radio limitation. The closing pressure-vessel example needs a clear link to the communications task.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:00:56 exceeds the measured 55.541 s. Check that the final thought is complete at 00:00:55."
+   ]
   },
   "discovery": {
    "order": 156,
@@ -31023,20 +31043,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=UzUjtliAYYM",
    "title": "360˚ Video: Deploying a CTD Rosette",
    "creator": "Woods Hole Oceanographic Institution",
-   "sourceDuration": 97,
+   "sourceDuration": 96.761,
+   "suppliedEndSeconds": 97,
+   "suppliedEnd": "00:01:37",
+   "runtimeCorrection": true,
    "sourceLanguage": "unknown",
    "englishTrackListed": null,
    "startSeconds": 0,
-   "endSeconds": 97,
+   "endSeconds": 96,
    "start": "00:00:00",
-   "end": "00:01:37",
-   "seconds": 97,
+   "end": "00:01:36",
+   "seconds": 96,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "Which reading is a direct sensor output and which needs a conversion?",
    "timingReview": "task only",
    "check": "Require visible conductivity, temperature and pressure measurements with units.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:01:37 exceeds the measured 96.761 s. Check that the final thought is complete at 00:01:36."
+   ]
   },
   "discovery": {
    "order": 167,
@@ -32918,20 +32943,24 @@
    "watchUrl": "https://www.youtube.com/watch?v=LQe5giRitgY",
    "title": "Autonomous Feature Tracing and Adaptive Sampling in Real-World Underwater Environments",
    "creator": "DISAL EPFL",
-   "sourceDuration": 68,
+   "sourceDuration": 67.641,
+   "suppliedEndSeconds": 68,
+   "suppliedEnd": "00:01:08",
+   "runtimeCorrection": true,
    "sourceLanguage": "unknown",
    "englishTrackListed": null,
    "startSeconds": 0,
-   "endSeconds": 68,
+   "endSeconds": 67,
    "start": "00:00:00",
-   "end": "00:01:08",
-   "seconds": 68,
+   "end": "00:01:07",
+   "seconds": 67,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "Which new measurement would make the pilot change its next transect?",
    "timingReview": "task only",
    "check": "The short feature-tracing upload needs visual comparison with lesson 188. Separate map interpretation from the later policy comparison.",
    "checks": [
+    "The supplied stop at 00:01:08 exceeds the measured 67.641 s. Check that the final thought is complete at 00:01:07.",
     "Compare lessons 178 and 188 side by side in the log. These uploads have the same title. Check for repeated footage before approving either."
    ]
   },
@@ -33142,20 +33171,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=bAXveeBTZ3A",
    "title": "Using AI to Explore Oceans",
    "creator": "MIT Mechanical Engineering",
-   "sourceDuration": 163,
+   "sourceDuration": 162.861,
+   "suppliedEndSeconds": 163,
+   "suppliedEnd": "00:02:43",
+   "runtimeCorrection": true,
    "sourceLanguage": "en",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 163,
+   "endSeconds": 162,
    "start": "00:00:00",
-   "end": "00:02:43",
-   "seconds": 163,
+   "end": "00:02:42",
+   "seconds": 162,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "How do the operators divide responsibility for the two vehicles?",
    "timingReview": "cue samples",
    "check": "The MIT river trial describes joint commands. Compare the simulated phenomenon with the measurements recorded by each vehicle.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:02:43 exceeds the measured 162.861 s. Check that the final thought is complete at 00:02:42."
+   ]
   },
   "discovery": {
    "order": 179,
@@ -33331,20 +33365,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=D7TCpiDJhQ8",
    "title": "Autosub mission preparation",
    "creator": "iAtlantic H2020",
-   "sourceDuration": 92,
+   "sourceDuration": 91.52,
+   "suppliedEndSeconds": 92,
+   "suppliedEnd": "00:01:32",
+   "runtimeCorrection": true,
    "sourceLanguage": "en",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 92,
+   "endSeconds": 91,
    "start": "00:00:00",
-   "end": "00:01:32",
-   "seconds": 92,
+   "end": "00:01:31",
+   "seconds": 91,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "What system lets the crew recover the vehicle after the run?",
    "timingReview": "cue samples",
    "check": "The launch and recovery sequence gives context. Add an explicit abort threshold to the planning exercise.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:01:32 exceeds the measured 91.520 s. Check that the final thought is complete at 00:01:31."
+   ]
   },
   "discovery": {
    "order": 180,
@@ -33517,20 +33556,25 @@
    "watchUrl": "https://www.youtube.com/watch?v=0d3KHbGqSMA",
    "title": "Autonomous Underwater Vehicle with Gulper Samplers",
    "creator": "MBARI (Monterey Bay Aquarium Research Institute)",
-   "sourceDuration": 109,
+   "sourceDuration": 108.66938775510204,
+   "suppliedEndSeconds": 109,
+   "suppliedEnd": "00:01:49",
+   "runtimeCorrection": true,
    "sourceLanguage": "en",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 109,
+   "endSeconds": 108,
    "start": "00:00:00",
-   "end": "00:01:49",
-   "seconds": 109,
+   "end": "00:01:48",
+   "seconds": 108,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "Which property of the water would you measure during the first crossing?",
    "timingReview": "cue samples",
    "check": "The deployment shows an instrumented platform. Require positions and sample times in the Nautilus log.",
-   "checks": []
+   "checks": [
+    "The supplied stop at 00:01:49 exceeds the measured 108.669 s. Check that the final thought is complete at 00:01:48."
+   ]
   },
   "discovery": {
    "order": 181,
@@ -34447,8 +34491,8 @@
    "basis": "Draft",
    "suppliedPrompt": null,
    "question": "Which visible check gives the crew a reason to hold the launch?",
-   "timingReview": "task only",
-   "check": "Confirm a preflight result and recovery condition. A deployment sequence alone cannot establish calibration.",
+   "timingReview": "opening frame",
+   "check": "The opening shows a logo. Find the first actual preparation check and confirm the fault, the repair and the repeat test before choosing a new start.",
    "checks": []
   },
   "discovery": {
@@ -34592,8 +34636,8 @@
    "basis": "Draft",
    "suppliedPrompt": null,
    "question": "What evidence would let another crew reproduce the baseline survey?",
-   "timingReview": "task only",
-   "check": "Check that the survey gives a starting configuration, route and outcome suitable for comparison.",
+   "timingReview": "opening frame",
+   "check": "A product title opens the clip. Require the start point, planned legs, timestamped observations and repeatable outcome. Compare these with the local five-leg replay.",
    "checks": []
   },
   "discovery": {
@@ -34692,20 +34736,24 @@
    "watchUrl": "https://www.youtube.com/watch?v=Tzgq2-_Yfqo",
    "title": "Autonomous Feature Tracing and Adaptive Sampling in Real-World Underwater Environments",
    "creator": "ICRA 2018",
-   "sourceDuration": 179,
+   "sourceDuration": 178.621,
+   "suppliedEndSeconds": 179,
+   "suppliedEnd": "00:02:59",
+   "runtimeCorrection": true,
    "sourceLanguage": "en",
    "englishTrackListed": true,
    "startSeconds": 0,
-   "endSeconds": 179,
+   "endSeconds": 178,
    "start": "00:00:00",
-   "end": "00:02:59",
-   "seconds": 179,
+   "end": "00:02:58",
+   "seconds": 178,
    "basis": "Full",
    "suppliedPrompt": null,
    "question": "What changes in the measured data when motor vibration is removed?",
    "timingReview": "cue samples",
    "check": "The long feature-tracing video discusses platform sensors and vibration. Avoid repeating any frames already used for lesson 178.",
    "checks": [
+    "The supplied stop at 00:02:59 exceeds the measured 178.621 s. Check that the final thought is complete at 00:02:58.",
     "Compare lessons 178 and 188 side by side in the log. These uploads have the same title. Check for repeated footage before approving either."
    ]
   },

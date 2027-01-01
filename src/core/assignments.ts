@@ -3,6 +3,7 @@
 import brief from '../../research/brief.json' with { type: 'json' }
 import notes from '../../research/assignment-notes.json' with { type: 'json' }
 import facts from '../../research/assignment-sources.json' with { type: 'json' }
+import measured from '../../research/assignment-durations.json' with { type: 'json' }
 import { rows } from './rows.ts'
 import { faults, overlaps, passed, parseStamp, sourceUrl, stamp, type Clip, type Play } from './segment.ts'
 
@@ -29,11 +30,27 @@ export type ReviewNote = {
   notes?: string
   plays: Play[]
 }
-export const factsFor = (id: string) =>
-  facts[id as keyof typeof facts] as (typeof facts)[keyof typeof facts] | undefined
+export function factsFor(id: string) {
+  const listed = facts[id as keyof typeof facts] as (typeof facts)[keyof typeof facts] | undefined
+  const result = measured[id as keyof typeof measured]
+  if (!result || !listed) return listed
+  if (listed.runtime !== result.listed || Math.ceil(result.seconds) !== result.listed)
+    throw Error('Recheck the measured duration for ' + id)
+  return { ...listed, runtime: result.seconds }
+}
 export const languageChecks = new Set([11, 51, 53, 55, 70, 89, 144, 146, 147, 154, 169, 170, 172, 183])
 export const assignmentChecks = (c: Clip) => {
   const flags: string[] = []
+  if (c.action === 'recut' && c.runtime != null && c.assigned[1] > c.runtime)
+    flags.push(
+      'The supplied stop at ' +
+        stamp(c.assigned[1]) +
+        ' exceeds the measured ' +
+        c.runtime.toFixed(3) +
+        ' s. Check that the final thought is complete at ' +
+        stamp(c.end) +
+        '.',
+    )
   if (languageChecks.has(c.n) || (c.language !== 'unknown' && !c.language.startsWith('en')))
     flags.push('Check the spoken language and English captions before approving. Prefer an English demonstration.')
   if (c.n === 28)
@@ -62,12 +79,16 @@ export const assignments: Assignment[] = brief.clips.map((c) => {
   if (c.seconds !== c.end - c.start) throw Error('Check absolute end for ' + c.id)
   const f = factsFor(c.v)
   if (!f) throw Error('Unknown source for ' + c.id)
+  // Only correct the listed end of an explicitly measured whole video.
+  // An invalid chapter or a new assignment still has to fail validation.
+  const result = measured[c.v as keyof typeof measured]
+  const repair = result?.id === c.id && c.basis === 'Full' && c.start === 0 && c.end === result.listed
   return {
     n: c.n,
     id: c.id,
     v: c.v,
     start: c.start,
-    end: c.end,
+    end: repair ? Math.floor(result.seconds) : c.end,
     title: f.title,
     channel: f.creator,
     runtime: f.runtime,
@@ -76,9 +97,9 @@ export const assignments: Assignment[] = brief.clips.map((c) => {
     embed: f.embed,
     basis: c.basis as Basis,
     assigned: [c.start, c.end],
-    action: 'kept',
+    action: repair ? 'recut' : 'kept',
     review: 'unheard',
-    note: 'Timing supplied for review',
+    note: repair ? 'Whole-second stop within the measured runtime' : 'Timing supplied for review',
     watch: c.watch,
     checked: '',
     played: null,
@@ -118,6 +139,9 @@ export const toRecord = (c: Assignment) => ({
   title: c.title,
   creator: c.channel,
   sourceDuration: c.runtime,
+  ...(c.action === 'recut'
+    ? { suppliedEndSeconds: c.assigned[1], suppliedEnd: stamp(c.assigned[1]), runtimeCorrection: true }
+    : {}),
   sourceLanguage: c.language,
   englishTrackListed: c.englishTrack,
   startSeconds: c.start,
