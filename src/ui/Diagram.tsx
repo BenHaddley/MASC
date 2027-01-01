@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Pause, Play, Volume2, ChevronLeft, ChevronRight } from 'lucide-react'
-import { signal } from '../store'
+import { get, signal } from '../store'
 import type { Lesson } from '../course'
 import { steps } from '../course'
 const yellow = '#ffd858',
@@ -48,6 +48,12 @@ function illustration(l: Lesson, u: number) {
   const id = l.id,
     s = Math.min(2, Math.floor(3 * u)),
     x = 55 + 390 * u
+  // Unequal simulated times for the three teaching stages. Keep the step labels
+  // aligned with the actual event even at the boundary between two stages.
+  function clock(a: number, b: number, c: number, d: number) {
+    const times = [a, b, c, d]
+    return times[s] + (u * 3 - s) * (times[s + 1] - times[s])
+  }
   if (id === 'f3')
     return (
       <>
@@ -74,17 +80,17 @@ function illustration(l: Lesson, u: number) {
             [184, 148],
             [274, 148],
             [274, 28],
-            [184, 148],
           ],
-          u,
+          clock(0, 0, 0.5, 1),
         )}
       </>
     )
   if (id === 'f2' || id === 'bravo') {
+    const sec = clock(0, 150, 200, 270)
     const d =
       id === 'bravo'
-        ? Math.min(30, 270 * u, Math.max(10, 180 - 270 * u), Math.max(0, 210 - 270 * u))
-        : Math.min(5, 10 * u, 10 - 10 * u)
+        ? Math.min(30, sec, Math.max(10, 180 - sec), Math.max(0, 210 - sec))
+        : clock(0, 2, 2, 5)
     const depth = (z: number) => 51 + z * (id === 'bravo' ? 3 : 17)
     return (
       <>
@@ -96,9 +102,17 @@ function illustration(l: Lesson, u: number) {
         />
         <text x="18" y="29">
           {id === 'bravo'
-            ? Math.floor(u * 270) +
+            ? Math.floor(sec) +
               ' s  ·  ' +
-              (u < 150 / 270 ? 'West' : u < 200 / 270 ? 'East' : u < 210 / 270 ? 'Ascend' : 'Dwell')
+              (sec < 150
+                ? 'West'
+                : sec < 200
+                  ? 'East'
+                  : sec < 210
+                    ? 'Ascend'
+                    : sec < 270
+                      ? 'Dwell'
+                      : 'Resume east')
             : 'Pressure above surface'}
         </text>
         <text x="485" y="29" textAnchor="end">
@@ -131,7 +145,67 @@ function illustration(l: Lesson, u: number) {
         </text>
       </>
     )
-  if (['l12', 'goby', 'modem', 'share', 'l9', 'l8', 'l7', 'bridge', 'policy'].includes(id)) {
+  if (id === 'goby' || id === 'l12') {
+    const slot = id === 'goby'
+    const t = slot ? clock(0, 3, 3.5, 7) : clock(0, 0.001, 1, 2)
+    const pos = (t: number) => 48 + (t * 410) / (slot ? 7 : 2)
+    const bars = slot
+      ? [
+          [0, 1, 3, 3.5],
+          [3.5, 4.5, 6.5, 7],
+        ]
+      : [[0, 1, 2, 2]]
+    return (
+      <>
+        <text x="22" y="25">
+          {slot ? 'Two-vehicle schedule' : '100 bytes at 800 bit/s'}
+        </text>
+        <text x="482" y="25" textAnchor="end">
+          {t.toFixed(2)} s
+        </text>
+        {bars.map(([start, transmit, arrive, guard], i) => (
+          <g key={i}>
+            <path
+              d={`M${pos(start)} ${56 + i * 43} H${pos(transmit)}`}
+              stroke={yellow}
+              strokeWidth={21}
+            />
+            <path
+              d={`M${pos(transmit)} ${56 + i * 43} H${pos(arrive)}`}
+              stroke={cyan}
+              strokeWidth={21}
+            />
+            <path
+              d={`M${pos(arrive)} ${56 + i * 43} H${pos(guard)}`}
+              stroke="#ffa3c4"
+              strokeWidth={21}
+            />
+            <text x="20" y={61 + i * 43}>
+              {i ? 'B' : 'A'}
+            </text>
+          </g>
+        ))}
+        <path d={`M${pos(t)} 34v84`} stroke="white" strokeWidth="3" />
+        {(slot ? [0, 1, 3, 3.5, 4.5, 6.5, 7] : [0, 1, 2]).map((time) => (
+          <text key={time} textAnchor="middle" x={pos(time)} y="136">
+            {time}
+          </text>
+        ))}
+        <text x="46" y="166" style={{ fill: yellow }}>
+          Transmit
+        </text>
+        <text x="185" y="166" style={{ fill: cyan }}>
+          Last bit in transit
+        </text>
+        {slot && (
+          <text x="395" y="166" style={{ fill: '#ffa3c4' }}>
+            Guard
+          </text>
+        )}
+      </>
+    )
+  }
+  if (['modem', 'share', 'l9', 'l8', 'l7', 'bridge', 'policy'].includes(id)) {
     const origin = 60,
       end = 450,
       pct = Math.min(1, u * 2),
@@ -160,55 +234,69 @@ function illustration(l: Lesson, u: number) {
       </>
     )
   }
-  if (id === 'l18' || id === 'zig') {
-    const zig = id === 'zig'
-    const seconds = u * 24,
-      dx = 14 * Math.min(10, Math.max(0, seconds - 9)),
-      posX = 50 + seconds * 13 + (zig ? dx * 0.25 : 0),
-      posY = 143 - (zig ? dx * 0.77 : 0)
+  if (id === 'zig') {
+    const seconds = clock(20, 25, 35, 40)
+    const course = seconds >= 25 && seconds < 35 ? 25 : 340
+    const route = [
+      [189, 163],
+      [176.35, 128.23],
+      [207.62, 61.17],
+      [194.97, 26.4],
+    ]
+    return (
+      <>
+        <text x="18" y="26">
+          North ↑
+        </text>
+        <text x="484" y="26" textAnchor="end">
+          {seconds.toFixed(1)} s
+        </text>
+        <path d="M176.35 128.23L139.5 27" stroke="#a6c7d9" strokeDasharray="5 4" />
+        {trace(route, u)}
+        <text x="270" y="78">
+          Reference 340°
+        </text>
+        <text x="270" y="104">
+          Requested {course}°
+        </text>
+        <text x="270" y="143">
+          {s === 0 ? 'Approach' : s === 1 ? 'Turn +45°' : 'Release'}
+        </text>
+      </>
+    )
+  }
+  if (id === 'l18') {
+    const seconds = clock(0, 4, 9, 18)
+    const posX = 60 + seconds * 20
     return (
       <>
         <text x="17" y="23">
           Index change at 4 s
         </text>
-        <text x="490" y="23" textAnchor="end">
+        <text x="489" y="23" textAnchor="end">
           {seconds.toFixed(1)} s
         </text>
-        <path d="M50 143H475" fill="none" stroke="#80c3db" strokeDasharray="5 4" />
-        <circle cx="102" cy="143" r="5" fill={yellow} />
-        <text x="91" y="127">
-          4
+        <path d="M60 100H455" stroke="#85c1d5" strokeDasharray="5 4" />
+        <path d={`M60 100H${posX}`} stroke={cyan} strokeWidth="2" />
+        <circle cx="140" cy="100" r="5" fill={yellow} />
+        <text x="131" y="127">
+          4 s
         </text>
-        <text x="160" y="165">
-          9
+        <text x="226" y="127">
+          9 s
         </text>
-        <path
-          d={`M50 143H${Math.min(posX, 167)}L${Math.min(posX, zig ? 332 : 475)} ${posY}H${posX}`}
-          stroke={cyan}
-          strokeWidth="2"
-          fill="none"
-        />
-        {!zig && seconds > 9 && (
+        {seconds >= 9 && (
           <circle
-            cx="102"
-            cy="143"
-            r={Math.min(75, (seconds - 9) * 9)}
-            fill="#35d8ed21"
+            cx="140"
+            cy="100"
+            r={Math.min(64, 4 + (seconds - 9) * 8)}
+            fill="#35d8ed28"
             stroke={cyan}
-            opacity={Math.max(0.2, 1 - (seconds - 9) / 15)}
           />
         )}
-        {boat(posX, posY, zig && seconds >= 9 && seconds < 19 ? -33 : 0)}
-        <text x="476" y="105" textAnchor="end">
-          {seconds < 4
-            ? 'Approach'
-            : seconds < 9
-              ? 'Delay 5 s'
-              : zig
-                ? seconds < 19
-                  ? 'Turn active'
-                  : 'Release'
-                : 'Pulse'}
+        {boat(posX, 100)}
+        <text x="480" y="157" textAnchor="end">
+          {s === 0 ? 'Approach' : s === 1 ? 'Delay 5 s' : 'Pulse'}
         </text>
       </>
     )
@@ -351,17 +439,44 @@ export function Flow({ lesson: l }: { lesson: Lesson }) {
     if (u >= 1) run(false)
   }, [u])
   useEffect(() => {
-    const show = (e: Event) => {
-      run(false)
-      seek(((e as CustomEvent).detail + 0.5) / 3)
+    let timer = 0,
+      last = -1
+    const hold = () => {
+      clearInterval(timer)
+      last = -1
     }
+    const show = (e: Event) => {
+      const stage = Number((e as CustomEvent).detail)
+      if (last === stage) return
+      hold()
+      run(false)
+      last = stage
+      const start = performance.now(),
+        ms = 4700 / get().pref.rate
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        seek((stage + 0.6) / 3)
+        return
+      }
+      seek(stage / 3)
+      timer = window.setInterval(() => {
+        const phase = Math.min(0.985, (performance.now() - start) / ms)
+        seek((stage + phase) / 3)
+        if (phase >= 0.985) clearInterval(timer)
+      }, 50)
+    }
+    window.addEventListener('masc-hold', hold)
     window.addEventListener('masc-scene', show)
-    return () => window.removeEventListener('masc-scene', show)
+    return () => {
+      hold()
+      window.removeEventListener('masc-scene', show)
+      window.removeEventListener('masc-hold', hold)
+    }
   }, [])
   function jump(n: number) {
     signal('pause')
+    signal('hold')
     run(false)
-    seek((n + 0.5) / 3)
+    seek((n + (l.id === 'f3' ? 0.999 : 0.5)) / 3)
   }
   return (
     <figure className="flow">
@@ -425,6 +540,7 @@ export function Flow({ lesson: l }: { lesson: Lesson }) {
         value={u}
         onChange={(e) => {
           signal('pause')
+          signal('hold')
           run(false)
           seek(+e.target.value)
         }}
@@ -453,6 +569,7 @@ export function Flow({ lesson: l }: { lesson: Lesson }) {
         <button
           onClick={() => {
             signal('pause')
+            signal('hold')
             if (!on && u >= 1) seek(0)
             run(!on)
           }}
@@ -471,7 +588,7 @@ export function Flow({ lesson: l }: { lesson: Lesson }) {
             run(false)
             signal('demo', {
               steps: details.slice(0, 3).map((x, i) => l.diagram[i] + '. ' + x),
-              step: (i: number) => seek((i + 0.5) / 3),
+              step: (i: number) => signal('scene', i),
             })
           }}
         >

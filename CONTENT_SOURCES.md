@@ -29,3 +29,7 @@ These are related independent resources. No timestamps or durations have been in
 | Douglas Engineer | [MOOS-IvP in WSL](https://www.youtube.com/watch?v=3KtvntX2FD0) | Community walkthrough. Check current commands against the pinned build |
 
 The app uses locally bundled Inter and Manrope via Fontsource, Lucide icons, Prism, KaTeX and Three.js. [The lockfile](package-lock.json) records versions and dependency licences.
+
+## Radio and networking comparisons
+
+The physical-layer comparison in Module 6 draws on [Semtech’s LoRa overview](https://www.semtech.com/lora/what-is-lora). The distinction between datagram delivery, addressing and a lower-layer channel follows [RFC 791, Internet Protocol](https://www.rfc-editor.org/rfc/rfc791.html). The numerical packet schedules are original worked examples.

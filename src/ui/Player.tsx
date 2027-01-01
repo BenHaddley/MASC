@@ -148,6 +148,7 @@ export default function Player({ lesson: l, inside }: { lesson: Lesson; inside: 
     const userScroll = ['wheel', 'touchmove', 'pointerdown']
     for (const k of userScroll) window.addEventListener(k, holdScroll, { passive: true })
     function clear() {
+      signal('hold')
       ++token
       clearTimeout(timer)
       if (utter) {
