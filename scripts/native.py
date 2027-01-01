@@ -5,7 +5,7 @@ with tempfile.TemporaryDirectory() as folder:
     os.chdir(folder)
     for f in kit.iterdir():
         if f.suffix in ('.bhv','.moos'): shutil.copy(f,'.')
-    for name in ('tide','relay','inlet'):
+    for name in ('sequence','tide','relay','inlet'):
         children=[]
         mission=name+'.moos'
         def start(app,*args):
@@ -31,7 +31,11 @@ with tempfile.TemporaryDirectory() as folder:
         try:
             start('pAntler')
             time.sleep(2)
-            if name=='tide':
+            if name=='sequence':
+                time.sleep(4)
+                stream=observe('NUM_VALUE','SEQUENCE_RESULT','SEQUENCE_CHECK')
+                assert 'values=' in stream and 'correct' in stream and 'incorrect' not in stream
+            elif name=='tide':
                 start('pSequence')
                 start('pCommunicationAngle')
                 time.sleep(2)

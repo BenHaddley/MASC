@@ -5,6 +5,10 @@ Your first job on a team is to make a colleague’s result reproducible. A compi
 ### Pick a platform
 Follow just one platform in the installation panel below. The native examples use a pinned revision of MOOS-IvP, a set of programs for running vehicles. Use a directory without spaces for that upstream build. The dashboard, simulations and assessments run independently of this installation.
 ^ setup
+### Prepare a working directory
+Download the exercise kit under Practical exercise. Extract the folder in Downloads. Keep the original archive. Open a terminal in the resulting masc-labs directory or use the example below if your folder is at this path. In WSL, copy the extracted folder into the Linux home directory first and use its actual location.
+@ bash | cd "$HOME/Downloads/masc-labs"\npwd\nls\npython3 --version
+The shell replaces HOME with your personal directory. Quoting the path preserves spaces. The first two commands select and display the working directory. The list should include route.cpp, base.moos and starter.py. Python 3.10 or newer can run the analysis exercises without extra packages. If the listing differs, find the inner directory that contains those files. The kit README gives the full sequence.
 ### Read the toolchain
 @ bash | pwd\nc++ --version\ngit --version\ncmake --version
 The first line identifies the directory. Each following line asks for a tool’s version without building anything. Clang on macOS and GCC on Ubuntu are both suitable. Save the first line of each response in your notebook so someone else can reproduce the run.

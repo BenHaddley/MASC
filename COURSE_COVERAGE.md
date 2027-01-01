@@ -97,3 +97,74 @@ The original 40/40/10/10 weighting for labs, field work, quiz and participation 
 [14]: https://ocw.mit.edu/courses/2-s998-marine-autonomy-sensing-and-communications-spring-2012/d2e9c7e5c2f2fac234dddcc949b3979b_MIT2_S998S12_Lab14.pdf
 [15]: https://ocw.mit.edu/courses/2-s998-marine-autonomy-sensing-and-communications-spring-2012/2152e85785fa6afcf736178a3620962c_MIT2_S998S12_Lab15.pdf
 [16]: https://ocw.mit.edu/courses/2-s998-marine-autonomy-sensing-and-communications-spring-2012/d2432b6fc673edbddb73a82619847776_MIT2_S998S12_Lab16.pdf
+
+## Individual lesson audit
+
+The source column identifies the PDF and its printed pages, or a course page for supplementary preparation. A row records a reviewed teaching objective and the student evidence expected. The session register above adds the relevant updates and archives. The calendar talks, individual days within grouped assignments and local projects include new instructional work. A simulation check does not certify an original classroom or field run.
+
+| Module | Lesson | Source | Evidence and remaining scope |
+|---|---|---|---|
+| 00 | [Introduction to marine robotics](https://benhaddley.github.io/MASC/#/lesson/f1) | Syllabus | Compare tether, radio and local control, then execute a chart recovery |
+| 00 | [Sensors, actuators and the mission loop](https://benhaddley.github.io/MASC/#/lesson/f2) | Syllabus | Interpret gauge pressure and compare a simulated depth reversal |
+| 00 | [Charts, bearings and velocity](https://benhaddley.github.io/MASC/#/lesson/f3) | Syllabus | Predict the compass quadrant of a mirrored 30–40 m triangle |
+| 00 | [Feedback and steering](https://benhaddley.github.io/MASC/#/lesson/f4) | Syllabus | Compare gains in the browser heading lab and the native trace |
+| 00 | [Linux, the terminal and Git](https://benhaddley.github.io/MASC/#/lesson/f5) | Syllabus | Reproduce one branch and one staged change |
+| 01 | [Prepare a robotics workstation](https://benhaddley.github.io/MASC/#/lesson/l1) | Calendar | Record tool versions and locate the extracted kit |
+| 01 | [Build and inspect the toolchain](https://benhaddley.github.io/MASC/#/lesson/bench) | Calendar | Replace the class machine with a pinned headless build |
+| 01 | [Write a C++ route calculator](https://benhaddley.github.io/MASC/#/lesson/l2) | 02 pp 5–13 | Compare the short calculator with validated route.cpp, including partial input |
+| 01 | [Functions, classes and debugging](https://benhaddley.github.io/MASC/#/lesson/objects) | 02 pp 14–18 | Add a derived vehicle and diagnose wrong dispatch in the kit |
+| 01 | [A vehicle made of processes](https://benhaddley.github.io/MASC/#/lesson/l3) | 03 pp 5–7 | Trace a stale subscriber through the database |
+| 02 | [Launch the MOOS database](https://benhaddley.github.io/MASC/#/lesson/b1) | 03 pp 8 | Recreate the launch tutorial with and without base.moos |
+| 02 | [Scope variables with uXMS and uMS](https://benhaddley.github.io/MASC/#/lesson/b2) | 03 pp 9–11 | Check source and time in uXMS. Graphical uMS is described |
+| 02 | [Inject a test value with uPokeDB](https://benhaddley.github.io/MASC/#/lesson/b3) | 03 pp 12–13 | Check two pokes. Resolve the duplicated OCW page using the handout |
+| 02 | [Launch processes with pAntler](https://benhaddley.github.io/MASC/#/lesson/b4) | 03 pp 14–15 | Remove one client in a copy of the local launcher |
+| 02 | [Script time and record history](https://benhaddley.github.io/MASC/#/lesson/b5) | 03 pp 16–17 | Contrast an event cycle, scope history and a disk log |
+| 02 | [Break the pXRelay stalemate](https://benhaddley.github.io/MASC/#/lesson/b6) | 03 pp 18–20 | Seed the relay pair and measure the round-trip count |
+| 02 | [Write a MOOS application](https://benhaddley.github.io/MASC/#/lesson/l4) | 04 pp 3–10 | Register after reconnect and inspect the rolling sequence from pSequence |
+| 02 | [Test output and budget work](https://benhaddley.github.io/MASC/#/lesson/tester) | 04 pp 10–13 | Test pSequenceTester against random inputs. Bounded scheduling jobs substitute for the original heavy computation |
+| 02 | [Sound rays in a layered ocean](https://benhaddley.github.io/MASC/#/lesson/l5) | 05 pp 3–7 | Compare a turning depth, ray tubes and the uniform link budget |
+| 02 | [Calculate a direct arrival angle](https://benhaddley.github.io/MASC/#/lesson/ray) | 05 pp 7–9 | Check the direct arc and stale inputs with the native alias-aware application |
+| 03 | [How the IvP Helm decides](https://benhaddley.github.io/MASC/#/lesson/l6) | 06 pp 3–6 | Score two decisions and distinguish command from motion |
+| 03 | [Modify the Alpha mission](https://benhaddley.github.io/MASC/#/lesson/alpha) | 06 pp 6–10 | Verify DRIVE and a changed recovery point in a local Alpha analogue |
+| 03 | [Bravo loiters, dives and resurfaces](https://benhaddley.github.io/MASC/#/lesson/bravo) | 06 pp 11–15 | Compare active timers with ascent and dwell in bravo.py, including the depth update |
+| 04 | [Connect two vehicle communities](https://benhaddley.github.io/MASC/#/lesson/l7) | 07 pp 5–9 | Trace an alias and a split community using the archived mission layouts |
+| 04 | [Assign and order visit points](https://benhaddley.github.io/MASC/#/lesson/paths) | 07 pp 9–12 | Compare assignment strategies, visit markers and longer route in paths.py |
+| 04 | [Move a simulation across hosts](https://benhaddley.github.io/MASC/#/lesson/l8) | 08 pp 5–10 | Record both hosts and clocks. Browser link faults replace the classroom second machine |
+| 04 | [Replan from actual visits](https://benhaddley.github.io/MASC/#/lesson/replan) | 08 pp 11–12 | Test observed distances before replacing the remaining chart route |
+| 05 | [Deliver an inter-vehicle message](https://benhaddley.github.io/MASC/#/lesson/l9) | 09 pp 5–9 | Trace a named message through uField and simulate a range break |
+| 05 | [Diagnose silent sensor bridges](https://benhaddley.github.io/MASC/#/lesson/bridge) | 09 pp 6–11 | Restore the acknowledgement suffix mapping from the update |
+| 05 | [Design a coverage pattern](https://benhaddley.github.io/MASC/#/lesson/l10) | 09 pp 10–12 | Prove the five-lane footprint and budget turns |
+| 05 | [Trade detection against false alarms](https://benhaddley.github.io/MASC/#/lesson/roc) | 09 pp 11–14 | Calculate detection, false alarm and precision on separate denominators |
+| 05 | [Create and retire contact behaviours](https://benhaddley.github.io/MASC/#/lesson/l11) | 09 pp 10–15 | Extend the calendar contact topic with keyed expiry and delayed evidence |
+| 05 | [Merge a hazard report and score it](https://benhaddley.github.io/MASC/#/lesson/fuse) | 09 pp 12–15 | Apply the single-set update and first-game score in search.py |
+| 06 | [Budget an acoustic link](https://benhaddley.github.io/MASC/#/lesson/l12) | 12 pp 3–9 | Separate packet serialisation, travel and a return exchange |
+| 06 | [Follow a packet through Goby](https://benhaddley.github.io/MASC/#/lesson/modem) | 12 pp 6–16 | Validate 13-bit fields in link.py and interpret the class modem trace |
+| 06 | [Schedule delayed traffic](https://benhaddley.github.io/MASC/#/lesson/goby) | 12 pp 6–16 | Schedule a two-way exchange and compare the current broker examples. Hardware is omitted |
+| 06 | [Encode a CTD sample](https://benhaddley.github.io/MASC/#/lesson/l13) | 12 pp 10–11,17–19 | Quantise a bounded CTD field and compare integer encodings |
+| 06 | [Compress unevenly distributed data](https://benhaddley.github.io/MASC/#/lesson/codec) | 12 pp 18–24 | Round-trip biased samples with an exact arithmetic model. Native DCCL plugin remains outside this kit |
+| 07 | [Separate detection from classification](https://benhaddley.github.io/MASC/#/lesson/l14) | 14 pp 5–7,10–11 | Match delayed classification to the original position |
+| 07 | [Manage the classifier backlog](https://benhaddley.github.io/MASC/#/lesson/queue) | 14 pp 10–11 | Bound queue service and reject work beyond the deadline |
+| 07 | [Optimise conflicting behaviour scores](https://benhaddley.github.io/MASC/#/lesson/l15) | 14 pp 7–9 | Identify the weight crossover. Calendar optimisation and later behaviour erratum |
+| 07 | [Choose a decision threshold](https://benhaddley.github.io/MASC/#/lesson/threshold) | 14 pp 7–9 | Compare expected costs with the revised penalty table |
+| 07 | [Build a heading preference](https://benhaddley.github.io/MASC/#/lesson/l16) | 14 pp 8–9 | Shape a circular preference in helm.py, a supplement to the calendar toolbox topic |
+| 07 | [Choose a link policy and sensor pair](https://benhaddley.github.io/MASC/#/lesson/policy) | 14 pp 8–13 | Plan the communication mode and narrow revisit under a shared limit |
+| 07 | [Estimate object resemblance](https://benhaddley.github.io/MASC/#/lesson/l17) | 14 pp 11–13 | Estimate object-dependent rates and assess repeated evidence |
+| 07 | [Run a paired search trial](https://benhaddley.github.io/MASC/#/lesson/competition) | 14 pp 5–9 | Report paired differences on common fields in place of a class competition |
+| 08 | [Detect a waypoint event](https://benhaddley.github.io/MASC/#/lesson/l18) | 15 pp 6–10 | Compare delayed pulses against a waypoint log in behaviours.py |
+| 08 | [Turn a pulse into a ZigLeg](https://benhaddley.github.io/MASC/#/lesson/zig) | 15 pp 10–12 | Audit preference lifetime and apply the priority-weight erratum. Simulated behaviour |
+| 08 | [Measure an ocean front](https://benhaddley.github.io/MASC/#/lesson/l19) | 15 pp 13–14 | Identify the cold and warm sides from timed samples |
+| 08 | [Construct a moving front model](https://benhaddley.github.io/MASC/#/lesson/field) | 15 pp 13–16 | Rotate the frame and evaluate the decaying front in fit.py |
+| 08 | [Filter readings and fit parameters](https://benhaddley.github.io/MASC/#/lesson/l20) | 15 pp 14–17 | Measure outlier sensitivity and held-out RMS |
+| 08 | [Test an annealing schedule](https://benhaddley.github.io/MASC/#/lesson/anneal) | 15 pp 14–17 | Assignment A compares angles, free parameters, cooling and online data |
+| 08 | [Navigate between position fixes](https://benhaddley.github.io/MASC/#/lesson/l21) | 15 pp 17–18 | Use current omission to bound position error, supplementing the navigation talk |
+| 08 | [Adapt a transect to the front](https://benhaddley.github.io/MASC/#/lesson/adapt) | 15 pp 18 | Assignment B compares fixed and adaptive transects |
+| 09 | [Brief the Charles River exercise](https://benhaddley.github.io/MASC/#/lesson/l22) | 16 pp 3–7 | Translate the river topology to paired synthetic boats |
+| 09 | [Check a working area and abort plan](https://benhaddley.github.io/MASC/#/lesson/region) | 16 pp 6–7 | Test the edge margin with preflight.py in the synthetic study region |
+| 09 | [Log the first river transect](https://benhaddley.github.io/MASC/#/lesson/l23) | 16 pp 7–11 | Preserve collection time and position in a CTD report |
+| 09 | [Add a collaborator’s observations](https://benhaddley.github.io/MASC/#/lesson/share) | 16 pp 6–11 | Rebuild the observation union after link loss |
+| 09 | [Handle a sensor outage](https://benhaddley.github.io/MASC/#/lesson/l24) | 16 pp 10–13 | Inject an instrument fault, then verify valid brackets resume |
+| 09 | [Rehearse autonomous recovery](https://benhaddley.github.io/MASC/#/lesson/recovery) | 16 pp 6–7,12–13 | Verify independent time limits and actual home states |
+| 09 | [Evaluate the front estimate](https://benhaddley.github.io/MASC/#/lesson/l25) | 16 pp 5,10–13 | Compare field score, held-out temperature error and spatial crossing error |
+| 09 | [Reconstruct a failed run](https://benhaddley.github.io/MASC/#/lesson/logs) | 16 pp 10–13 | Reconcile a delayed transmission with the independent sensor gap |
+| 09 | [Build the research mission](https://benhaddley.github.io/MASC/#/lesson/l26) | 16 pp 12–13 | Implement the policy from starter.py and compare three simulated trials |
+| 09 | [Defend your final mission](https://benhaddley.github.io/MASC/#/lesson/defence) | 16 pp 12–13 | Audit a JSON mission and present limitations instead of an in-water sign-off |

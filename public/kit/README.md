@@ -30,6 +30,16 @@ The first command writes a separate build tree and locates the installed MOOS co
 2. In B run `./build/pCommunicationAngle tide.moos`. In C run `uPokeDB tide.moos NAV_X=0 NAV_Y=0 NAV_DEPTH=100 COL_X=1000 COL_Y=0 COL_DEPTH=100` to supply two fresh positions. Run `uXMS tide.moos LAB05_ANSWER -st` immediately. Check the angle against the standalone result. Stop all three terminals.
 3. For relay and helm trials follow the separate lessons. base.moos is the bare configuration. relay.moos gives the two clients distinct names. inlet.moos starts the vehicle programs and loads inlet.bhv. Running two databases on one port produces an address conflict.
 
+### Independent sequence test
+
+After the CMake build run the following in terminal A from the kit folder.
+
+    ctest --test-dir build --output-on-failure
+    export PATH="$PWD/build:$PATH"
+    pAntler sequence.moos
+
+The test exercises the parser on correct, incorrect and malformed records. The export makes the two compiled clients visible. The mission starts them alongside the database and a random integer generator. In terminal B run `uXMS sequence.moos NUM_VALUE SEQUENCE_RESULT SEQUENCE_CHECK -st`. A sequence containing any even input must be labelled even, and the checker should return correct. Stop the launcher and the scope with Control-C.
+
 ## Python investigations
 
 Run `python3 --version` to confirm Python 3.10 or later. Each file below uses only the standard library. For example, `python3 codec.py` runs the encoder and decoder together. A failed assertion flags a mismatch. The output compares bit counts with a 20-bit fixed-length baseline.

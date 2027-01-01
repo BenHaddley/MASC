@@ -9,7 +9,9 @@ for ship in data['vehicles']:
     for cross in ship['crossings']:
         if not rows: continue
         x,y=cross['x'],cross['y']
-        t=min(rows,key=lambda r:math.hypot(r['x']-x,r['y']-y))['t']
+        t=cross.get('t')
+        if t is None:
+            t=min(rows,key=lambda r:math.hypot(r['x']-x,r['y']-y))['t']
         actual=105+settings['slope']*(x-200)+19*math.sin(x/56-t/85)+settings['drift']*t
         errors.append((actual-y)**2)
     print(ship['state'],len(rows),"samples, gaps after",gaps,

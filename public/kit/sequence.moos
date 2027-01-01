@@ -1,0 +1,37 @@
+ServerHost = localhost
+ServerPort = 9021
+Community = testbench
+
+ProcessConfig = ANTLER
+{
+  MSBetweenLaunches = 200
+  Run = MOOSDB @ NewConsole = false
+  Run = pSequence @ NewConsole = false
+  Run = pSequenceTester @ NewConsole = false
+  Run = uTimerScript @ NewConsole = false
+}
+ProcessConfig = uTimerScript
+{
+  AppTick = 8
+  CommsTick = 8
+  paused = false
+  rand_var = varname=DRAW, type=uniform, min=1, max=20, snap=1, key=at_post
+  event = var=NUM_VALUE, val=$[DRAW], time=0.5
+  reset_max = nolimit
+  reset_time = all-posted
+}
+ProcessConfig = pSequence
+{
+  AppTick = 8
+  CommsTick = 8
+  Length = 3
+  Input = NUM_VALUE
+  Output = SEQUENCE_RESULT
+}
+ProcessConfig = pSequenceTester
+{
+  AppTick = 8
+  CommsTick = 8
+  Input = SEQUENCE_RESULT
+  Output = SEQUENCE_CHECK
+}
