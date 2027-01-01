@@ -844,3 +844,11 @@
     color: black !important;
   }
 }
+.dialReading {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}

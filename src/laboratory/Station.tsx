@@ -134,6 +134,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
   const [panel, open] = useState(''),
     [help, say] = useState(''),
     [manual, adjust] = useState({ MOTOR: 0, RUDDER: 0, THRUST: 0, PLANES: 0 })
+  const manualNow = useRef(manual)
   const [partKey, recenter] = useState(0),
     [measure, plot] = useState('Heading'),
     [previous, remember] = useState<RecordRun['history']>(),
@@ -370,7 +371,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
       await commit()
       if (attempt.current !== seq || latest.current.projects[latest.current.index].id !== current.id)
         return
-      tank.build(snapshot(current), action, action === 'Manual' ? manual : undefined)
+      tank.build(snapshot(current), action, action === 'Manual' ? manualNow.current : undefined)
       say('')
     } catch (e) {
       say(String(e))
@@ -807,14 +808,14 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                 {tab !== 'Inspect' && (
                   <button
                     className="dial"
-                    aria-label={'N E S W · Compass heading ' + focused.h.toFixed(1) + ' degrees'}
                     title="Heading up · open compass readings"
                     onClick={() => {
                       view('Sensors')
                       plot('Heading')
                     }}
                   >
-                    <svg viewBox="0 0 110 110" aria-hidden="true">
+                    <span className="dialReading">Compass heading {focused.h.toFixed(1)} degrees </span>
+                    <svg viewBox="0 0 110 110">
                       <circle cx="55" cy="55" r="54" fill="#081829d9" stroke="#d0dfeb" />
                       <g transform={`rotate(${-focused.h} 55 55)`}>
                         {Array.from({ length: 32 }, (_, i) => (
@@ -1255,6 +1256,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                         value={v}
                         onChange={(e) => {
                           const m = { ...manual, [key]: +e.target.value }
+                          manualNow.current = m
                           adjust(m)
                           tank.update({ manual: m })
                         }}
