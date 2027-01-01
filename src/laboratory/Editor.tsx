@@ -22,6 +22,7 @@ const colors = HighlightStyle.define([
     tag: [tags.name, tags.operator, tags.punctuation, tags.function(tags.variableName)],
     color: '#e1edf6',
   },
+  { tag: tags.variableName, color: '#bce6f3' },
   { tag: tags.number, color: '#ffae43' },
   { tag: tags.comment, color: '#92ce55' },
   { tag: [tags.string, tags.angleBracket], color: '#ffb375' },

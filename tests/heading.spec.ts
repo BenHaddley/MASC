@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { example } from '../src/laboratory/cruise'
-import { button, tools, panel, close, lesson, screen, enter } from './workspace'
+import { button, tools, panel, close, lesson, enter } from './workspace'
 import { readFileSync } from 'node:fs'
 
 const graph = (p: Page) => p.locator('.scope>svg')
@@ -55,6 +55,15 @@ test('workstation geometry, live steering, controls, optics, pause, restart, mar
   test.setTimeout(145000)
   const errors: string[] = []
   p.on('pageerror', (e) => errors.push(e.message))
+  // A delayed worker download must not trigger the student's infinite-loop guard.
+  await p.route(
+    /runtime\.worker.*\.(js|ts)(\?|$)/,
+    async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 3300))
+      await route.continue()
+    },
+    { times: 1 },
+  )
   await heading(p)
   const sea = p.locator('.sea')
   await expect(sea).toHaveAttribute('data-ready', '15', { timeout: 15000 })
@@ -104,8 +113,19 @@ test('workstation geometry, live steering, controls, optics, pause, restart, mar
   }
   await button(p, 'Pause or resume').click()
   await expect.poll(snap).not.toEqual(hold)
+  // Choose an earlier time on a run that has already passed it.
+  await stopAfter(p, 0.5)
+  await p.waitForTimeout(350)
+  await expect(status(p)).toHaveText('LIVE')
   await button(p, 'Restart').click()
-  await expect.poll(async () => Number(await sea.getAttribute('data-t'))).toBeLessThan(1.5)
+  await expect(status(p)).toHaveText('Paused')
+  await expect(graph(p)).toHaveAttribute('data-samples', '5')
+  await tools(p)
+  await expect(p.getByLabel('Pause at mission second')).toHaveValue('0.5')
+  await p.getByLabel('Pause at mission second').clear()
+  await close(p)
+  await button(p, 'Pause or resume').click()
+  await expect.poll(async () => Number(await sea.getAttribute('data-t'))).toBeGreaterThan(0.5)
   await expect(p.locator('.cm-content')).toContainText('target = 90.0')
   await button(p, 'Sensors').click()
   await expect(p.locator('.instruments')).toContainText('NAV_HEADING')
@@ -175,4 +195,70 @@ test('authentic heading changes, gain comparison, zero output, syntax recovery a
   await panel(p, 'Files')
   await p.getByLabel('Source file').selectOption('heading_controller.cpp')
   await expect(p.locator('.cm-content')).toContainText('kp = 0.65')
+})
+
+test('workspace remembers split positions and custom files, saves plots and exposes checkpoint recovery', async ({
+  page: p,
+  browserName,
+}) => {
+  test.skip(browserName !== 'chromium')
+  test.setTimeout(130000)
+  const errors: string[] = []
+  p.on('pageerror', (e) => errors.push(e.message))
+  await heading(p)
+  await p.waitForTimeout(900)
+  await button(p, 'Graph controls').click()
+  await button(p, 'Freeze').click()
+  const count = await graph(p).getAttribute('data-samples')
+  await p.waitForTimeout(550)
+  await expect(graph(p)).toHaveAttribute('data-samples', count!)
+  await button(p, 'Zoom in').click()
+  await button(p, 'Reset zoom').click()
+  const [png] = await Promise.all([
+    p.waitForEvent('download', { timeout: 10000 }),
+    button(p, 'PNG').click(),
+  ])
+  const bytes = readFileSync(await png.path())
+  expect(bytes.toString('ascii', 1, 4)).toBe('PNG')
+  expect(bytes.length).toBeGreaterThan(6000)
+  await button(p, 'Unfreeze').click()
+  await button(p, 'Close').click()
+  await button(p, 'Measured').click()
+  await expect(p.locator('[data-series=Measured]')).toHaveCount(0)
+  await button(p, 'Measured').click()
+  await expect(p.locator('[data-series=Measured]')).toHaveCount(1)
+  const split = p.getByRole('separator', { name: 'Resize programming workspace' })
+  const x = async () => Math.round((await p.locator('.dview').boundingBox())!.x)
+  await p.mouse.move(601, 425)
+  await p.mouse.down()
+  await p.mouse.move(711, 425, { steps: 10 })
+  await p.mouse.up()
+  expect(await x()).toBeGreaterThan(690)
+  await button(p, 'File explorer').click()
+  p.once('dialog', (d) => d.accept('local.hpp'))
+  await button(p, 'New file').click()
+  await enter(p, 'inline double trimAngle(double x) { return x * .5; }')
+  await button(p, 'File explorer').click()
+  p.once('dialog', (d) => d.accept('trim.hpp'))
+  await button(p, 'Rename').click()
+  await expect(button(p, 'Saved')).toBeVisible()
+  await p.reload()
+  await expect(p.locator('.filetab.active')).toContainText('trim.hpp')
+  expect(await x()).toBeGreaterThan(690)
+  await split.dblclick()
+  expect(await x()).toBe(602)
+  await expect(p.locator('.cm-content').first()).toContainText('trimAngle')
+  await p.getByTitle('heading_controller.cpp', { exact: true }).click()
+  await enter(p, '#include "trim.hpp"\n' + example.replace('kp * error', 'trimAngle(kp * error)'))
+  await button(p, 'Build & Run').click()
+  await expect(status(p)).toHaveText('LIVE', { timeout: 65000 })
+  await expect(p.locator('.terminal')).toContainText('Build successful')
+  await panel(p, 'Versions')
+  await expect(button(p, 'Restore as branch')).toBeVisible()
+  await close(p)
+  await button(p, 'Collapse console').click()
+  await expect(p.locator('.terminal')).toBeHidden()
+  await button(p, 'Show console').click()
+  await expect(p.locator('.terminal')).toBeVisible()
+  expect(errors).toEqual([])
 })

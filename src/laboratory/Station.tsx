@@ -1013,9 +1013,11 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                       min="0"
                       max={c.timeout}
                       step=".05"
+                      defaultValue={tank.breakpoint || ''}
                       onChange={(e) => tank.pauseAt(+e.target.value)}
                     />
                   </label>
+                  <small>Applies on every restart. Clear the time to disable.</small>
                   <button onClick={tank.stop}>Stop</button>
                   <button
                     onClick={() => {

@@ -413,13 +413,13 @@ export default function Scene(props: SceneProps & Options) {
         ctrl.update()
       } else if (ctrl.enabled) {
         target.copy(focus)
-        if (follow) target.add(offset.set(0.403, 0.005, 0).applyAxisAngle(up, h))
+        if (follow) target.add(offset.set(0.419, 0.005, 0).applyAxisAngle(up, h))
         if (!init || (lastWidth !== box.clientWidth && follow)) {
           ctrl.target.copy(target)
           eye
-            .set(0.46, 0.216, 0.86)
+            .set(0.46, 0.232, 0.86)
             .normalize()
-            .multiplyScalar(Math.max(follow ? 1.31 : 3.52, 4.01 / cam.aspect))
+            .multiplyScalar(Math.max(follow ? 1.31 : 3.52, 3.95 / cam.aspect))
             .applyAxisAngle(up, h)
           cam.position.copy(target).add(eye)
           init = true

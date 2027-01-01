@@ -94,6 +94,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
   }
   function reset() {
     stop()
+    until.current = 0
     clear()
     state.source = undefined
     set('Ready')
@@ -158,10 +159,38 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       const worker = (state.worker = new Worker(new URL('./runtime.worker.ts', import.meta.url), {
         type: 'module',
       }))
-      worker.onerror = (e) => fail(e.message || 'Runtime unavailable')
-      worker.onmessage = ({ data: r }: { data: Response }) => {
+      const checking = action === 'Assess'
+      set(checking ? 'Testing' : 'Compiling')
+      state.guard = window.setTimeout(() => {
+        if (seq === state.seq) fail('Could not load the simulation worker. Check the connection and retry.')
+      }, 30000)
+      worker.onerror = (e) => {
+        if (seq === state.seq) fail(e.message || 'Runtime unavailable')
+      }
+      worker.onmessage = ({ data: r }: { data: Response | { ready: true } }) => {
         if (seq !== state.seq) return
         clearTimeout(state.guard)
+        // Loading the runtime over the network must not consume the student's execution budget.
+        if ('ready' in r) {
+          send(
+            {
+              mod,
+              peerMod: checking || manual ? undefined : state.peerMod,
+              trial,
+              manual,
+              assess: checking,
+              count: 1,
+            },
+            checking ? 12000 : 3000,
+          )
+          if (!checking) {
+            set('Running')
+            state.paused = false
+            state.clock = performance.now()
+            next()
+          }
+          return
+        }
         state.busy = false
         if (r.error) {
           fail(r.error)
@@ -174,9 +203,10 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
           set(r.reports.every((r) => r.passed) ? 'Passed' : 'Retry')
           return
         }
+        const previous = tick.current
         tick.current = Math.round(r.frames[0].t * 20)
-        if (until.current && tick.current >= until.current) {
-          until.current = 0
+        // A time already passed on this run still applies to the next build or restart.
+        if (previous < until.current && tick.current >= until.current) {
           if (!state.paused) toggle()
         }
         show(r.frames)
@@ -192,24 +222,6 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
           kill()
           set('Finished')
         }
-      }
-      const checking = action === 'Assess'
-      set(checking ? 'Testing' : 'Running')
-      send(
-        {
-          mod,
-          peerMod: checking || manual ? undefined : state.peerMod,
-          trial,
-          manual,
-          assess: checking,
-          count: 1,
-        },
-        checking ? 12000 : 3000,
-      )
-      if (!checking) {
-        state.paused = false
-        state.clock = performance.now()
-        next()
       }
     }
     if (action === 'Manual') {
@@ -261,8 +273,9 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     })
   }
   return {
+    breakpoint: until.current / 20,
     pauseAt: (seconds: number) => {
-      until.current = Math.round(seconds * 20)
+      until.current = Number.isFinite(seconds) ? Math.max(0, Math.round(seconds * 20)) : 0
     },
     status,
     log,

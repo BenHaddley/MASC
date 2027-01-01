@@ -32,10 +32,10 @@ try {
       panels: Object.fromEntries(
         [
           ...document.querySelectorAll(
-            '.dleft,.dview,.consoleBox,.graphBox,.meters,.cm-line:nth-child(14),header,footer',
+            'nav,.filetabs,.viewtabs,.dleft,.dview,.consoleBox,.graphBox,.meters,.cm-line:nth-child(14),header,footer',
           ),
         ].map((el) => [
-          el.className.trim(),
+          el.className.trim() || el.localName,
           ['x', 'y', 'width', 'height'].map((k) => Math.round(el.getBoundingClientRect()[k])),
         ]),
       ),
@@ -58,13 +58,20 @@ try {
   }
   await ready()
   await p.locator('.live.connected').waitFor({ timeout: 95000 })
-  await breakAt(29.15)
+  await breakAt(28.95)
   await rate(10)
   await paused()
   await breakAt(30)
   await btn('Pause or resume').click()
   await shot('workstation')
   await paused()
+  async function saveCSV(name) {
+    await btn('Graph controls').click()
+    const [file] = await Promise.all([p.waitForEvent('download'), btn('CSV').click()])
+    await file.saveAs(dir + '/' + name + '.csv')
+    await btn('Close').click()
+  }
+  await saveCSV('baseline')
   for (const [width, height] of [
     [1672, 941],
     [1280, 720],
@@ -120,12 +127,14 @@ try {
       await paused()
     }
     await shot(label)
+    if (label !== 'diagnostic') await saveCSV(label)
   }
   await p.getByRole('button', { name: 'File explorer' }).click()
   p.once('dialog', (e) => e.accept())
   await btn('Starter').click()
   await btn('Close panel').click()
   await rate(1)
+  await breakAt(0)
   await btn('Build & Run').click()
   await p.locator('.live.connected').waitFor()
   await btn('Chart').click()
@@ -163,7 +172,7 @@ try {
 } finally {
   writeFileSync(
     dir + '/observations.json',
-    JSON.stringify({ url, captures, timings, errors }, null, 2) + '\n',
+    JSON.stringify({ url, browser: browser.version(), captures, timings, errors }, null, 2) + '\n',
   )
   await browser.close()
 }

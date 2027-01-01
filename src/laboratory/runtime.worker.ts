@@ -1,6 +1,7 @@
 import { Simulation } from './engine'
 import { assess } from './assess'
 let sim: Simulation
+self.postMessage({ ready: true })
 self.onmessage = ({ data }) => {
   try {
     const { trial, mod, manual, count, delta } = data

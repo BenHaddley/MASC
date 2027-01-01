@@ -3,7 +3,7 @@ export default defineConfig({
   testDir: './tests',
   testMatch: '*.spec.ts',
   timeout: 60000,
-  workers: 3,
+  workers: 2,
   retries: 0,
   use: {
     actionTimeout: 16000,
