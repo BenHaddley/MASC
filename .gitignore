@@ -8,3 +8,4 @@ test-results/
 .env*
 public/masc-labs.zip
 __pycache__/
+public/toolchain-*/

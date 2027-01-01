@@ -138,7 +138,7 @@ test('two-vehicle reporting, replanning and front failure', async ({ page: p }) 
   await expect(p.getByText('Evidence found', { exact: false })).toHaveCount(5)
 })
 test('lab edits, error diagnostics and sensor view', async ({ page: p }) => {
-  await visit(p, 'lab')
+  await visit(p, 'heading')
   const code = p.getByLabel('Controller code')
   const original = await code.inputValue()
   await code.fill('bad code')

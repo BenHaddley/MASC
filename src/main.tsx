@@ -26,6 +26,7 @@ import Player from './ui/Player'
 import { Modal } from './ui/common'
 import './style.css'
 const Lab = lazy(() => import('./ui/Lab'))
+const Station = lazy(() => import('./laboratory/Station'))
 const nav = [
   ['', 'Course overview', LayoutDashboard],
   ['progress', 'My progress', ChartNoAxesCombined],
@@ -93,10 +94,10 @@ function App() {
   useEffect(() => {
     if (mobile) document.querySelector<HTMLElement>('.sidebar .closeNav')?.focus()
   }, [mobile])
-  if (page === 'lab')
+  if (page === 'lab' || page === 'heading')
     return (
       <Suspense fallback={<div className="sheet">Loading the robotics lab…</div>}>
-        <Lab />
+        {page==='heading'?<Lab/>:<Station id={id}/>}
       </Suspense>
     )
   const content = inside ? (

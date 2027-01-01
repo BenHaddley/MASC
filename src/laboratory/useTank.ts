@@ -1,0 +1,91 @@
+import {useEffect,useRef,useState} from 'react'
+import type {Snapshot} from './storage'
+import type {Signals} from './program'
+import type {Frame,Report,Log,Delta} from './engine'
+import type {Point} from './model'
+export type Action='Compile'|'Run'|'Assess'|'Manual'
+type Response={error?:string,reports?:Report[],frames:Frame[],history:Frame[],logs:Log[],route:Point[],samples:Frame[],packets:Frame[]}
+type Live={worker:Worker|null,compiler:Worker|null,source?:Snapshot,code?:WebAssembly.Module,signature:string,timer:number,guard:number,paused:boolean,busy:boolean,seq:number,delta:Delta,clock:number,carry:number}
+export function useTank(onResult:(s:Snapshot,r:Report[])=>void){
+ const [status,set]=useState('Ready'),[log,message]=useState('Ready · Choose Manual or compile your C++.'),[frames,show]=useState<Frame[]>([]),[reports,report]=useState<Report[]>([]),[rate,speed]=useState(1)
+ const [history,record]=useState<Frame[]>([]),[logs,append]=useState<Log[]>([]),[route,path]=useState<Point[]>([]),[samples,collect]=useState<Frame[]>([]),[packets,mail]=useState<Frame[]>([])
+ const state=useRef<Live>({worker:null,compiler:null,signature:'',guard:0,timer:0,busy:false,paused:true,seq:0,delta:{},clock:0,carry:0}).current
+ const factor=useRef(1)
+ factor.current=rate
+ function kill(){
+ state.seq++;state.worker?.terminate();state.worker=null
+ clearTimeout(state.guard);clearTimeout(state.timer);state.busy=false;state.paused=true
+ }
+ function stop(){
+ kill();state.compiler?.terminate();state.compiler=null;set('Stopped')
+ }
+ useEffect(()=>()=>{kill();state.compiler?.terminate()},[])
+ function clear(){show([]);record([]);append([]);path([]);report([]);collect([]);mail([])}
+ function reset(){stop();clear();state.source=undefined;set('Ready');message('Reset · Source retained.')}
+ function update(patch:Delta){Object.assign(state.delta,patch)}
+ function send(payload:object,limit=2200){
+ if(!state.worker||state.busy)return
+ state.busy=true;state.worker.postMessage({...payload,delta:state.delta});state.delta={}
+ state.guard=window.setTimeout(()=>{kill();set('Interrupted');message('Execution time limit. Check for a loop that never exits. Your source has been retained.')},limit)
+ }
+ function next(){
+ if(state.paused||!state.worker)return
+ const now=performance.now()
+ state.carry+=Math.min(250,now-state.clock)*factor.current/50;state.clock=now
+ const n=Math.floor(state.carry)
+ if(n>0&&!state.busy){state.carry-=n;send({count:n})}
+ state.timer=window.setTimeout(next,32)
+ }
+ function toggle(){
+ if(!state.worker)return
+ state.paused=!state.paused
+ clearTimeout(state.timer)
+ if(!state.paused){state.clock=performance.now();next()}
+ set(state.paused?'Paused':'Running')
+ }
+ function build(source:Snapshot,action:Action,manual?:Signals){
+ kill();const seq=state.seq,trial={id:source.id,c:source.c}
+ state.source=source;state.delta={};state.carry=0
+ clear()
+ function fail(s:string){kill();message(s);set('Error')}
+ function deploy(mod?:WebAssembly.Module){
+ if(action==='Compile'){set('Compiled');return}
+ const worker=state.worker=new Worker(new URL('./runtime.worker.ts',import.meta.url),{type:'module'})
+ worker.onerror=e=>fail(e.message||'Runtime unavailable')
+ worker.onmessage=({data:r}:{data:Response})=>{
+ if(seq!==state.seq)return
+ clearTimeout(state.guard);state.busy=false
+ if(r.error){fail(r.error);return}
+ if(r.reports){kill();report(r.reports);onResult(source,r.reports);set(r.reports.every(r=>r.passed)?'Passed':'Retry');return}
+ show(r.frames);path(r.route)
+ if(r.history.length)record(h=>h.concat(r.history).slice(-7200))
+ if(r.logs.length)append(l=>l.concat(r.logs).slice(-200))
+ if(r.samples?.length)collect(s=>s.concat(r.samples).slice(-3600))
+ if(r.packets?.length)mail(s=>s.concat(r.packets).slice(-500))
+ if(r.frames[0].t>=source.c.timeout||r.frames[0].battery<=0){kill();set('Finished')}
+ }
+ const checking=action==='Assess'
+ set(checking?'Testing':'Running')
+ send({mod,trial,manual,assess:checking,count:1},checking?12000:3000)
+ if(!checking){state.paused=false;state.clock=performance.now();next()}
+ }
+ if(action==='Manual'){message('Manual hardware test · C++ disconnected');deploy();return}
+ const signature=JSON.stringify(source.files)
+ if(state.code&&state.signature===signature){message('Compiled · Reusing unchanged build.');deploy(state.code);return}
+ set('Compiling');message('Clang C++17 · First build downloads about 26 MB. Cancel with Stop.')
+ const w=state.compiler??=new Worker(new URL('./compiler.worker.ts',import.meta.url),{type:'module'})
+ state.guard=window.setTimeout(()=>{stop();fail('Compilation timed out. Check the connection or simplify the program.')},90000)
+ w.onerror=e=>{w.terminate();state.compiler=null;fail(e.message||'Compiler could not start.')}
+ w.onmessage=({data})=>{
+ if(seq!==state.seq)return
+ clearTimeout(state.guard)
+ if(data.error){fail(data.error);return}
+ state.signature=signature;state.code=data.mod
+ message('Build successful · C++17 → WebAssembly\n'+data.log)
+ deploy(data.mod)
+ }
+ w.postMessage({files:source.files,url:new URL(import.meta.env.BASE_URL+'toolchain-22-13/bundle.js',location.origin).href})
+ }
+ return {status,log,reports,frames,logs,history,route,samples,packets,rate,speed,source:state.source,build,stop,reset,update,toggle,step:()=>state.paused&&send({count:1})}
+}
+export type Tank=ReturnType<typeof useTank>

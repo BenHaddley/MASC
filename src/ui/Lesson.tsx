@@ -630,7 +630,7 @@ export function LessonPage({ l, focus, onFocus }: { l: Lesson; focus: boolean; o
         </h2>
         <Body l={l} />
         {['f4', 'l2', 'objects', 'l6', 'l15', 'l16', 'zig', 'l26'].includes(l.id) && (
-          <a href="#/lab" className="labLink">
+          <a href="#/heading" className="labLink">
             <GraduationCap />
             Open the 3D heading control lab <ArrowRight />
           </a>

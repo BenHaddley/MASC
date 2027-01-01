@@ -206,7 +206,7 @@ export function Home() {
               <ArrowUpRight />
             </div>
             <h3>Virtual Robotics Lab</h3>
-            <p>Write a heading controller and see it steer a 3D vehicle.</p>
+            <p>Build your own research submarine. Write C++ and test it in the water.</p>
             <span>
               Open lab <ArrowRight size={16} />
             </span>
