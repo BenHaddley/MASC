@@ -21,6 +21,7 @@ type Live = {
   source?: Snapshot
   code?: WebAssembly.Module
   peerMod?: WebAssembly.Module
+  warnings:string
   signature: string
   timer: number
   guard: number
@@ -45,7 +46,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
   const state = useRef<Live>({
     worker: null,
     compiler: null,
-    signature: '',
+    signature: '',warnings:'',
     guard: 0,
     timer: 0,
     busy: false,
@@ -114,7 +115,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     const now = performance.now()
     state.carry += (Math.min(250, now - state.clock) * factor.current) / 50
     state.clock = now
-    const n = Math.floor(state.carry)
+    const n = Math.min(100,Math.floor(state.carry))
     if (n > 0 && !state.busy) {
       state.carry -= n
       send({ count: n })
@@ -207,9 +208,9 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       return
     }
     const partner = action === 'Run' && source.c.pair ? source.peer?.files : undefined
-    const signature = JSON.stringify([source.files, partner])
+    const signature = JSON.stringify([source.files, partner,source.c.pilot,source.c.cruise])
     if (state.code && state.signature === signature) {
-      message('Compiled · Reusing unchanged build.')
+      message('✓ Build successful.'+state.warnings)
       deploy(state.code)
       return
     }
@@ -237,11 +238,12 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       state.signature = signature
       state.code = data.mod
       state.peerMod = data.peerMod
-      message('Build successful · C++17 → WebAssembly\n' + data.log)
+      state.warnings=data.log?'\n'+data.log:''
+      message('✓ Build successful.'+state.warnings)
       deploy(data.mod)
     }
     w.postMessage({
-      files: source.files,
+      files: source.files,pilot:source.c.pilot,cruise:source.c.cruise,
       partner,
       url: new URL(import.meta.env.BASE_URL + 'toolchain-22-13/bundle.js', location.origin).href,
     })

@@ -8,6 +8,7 @@ export type SceneProps = {
   history: Frame[]
   route: Point[]
   samples: Frame[]
+  interactive?:boolean
   onPoint?: (p: Point) => void
 }
 export default function Chart({ c, f, frames, history, route, samples, onPoint }: SceneProps) {

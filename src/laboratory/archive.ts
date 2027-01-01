@@ -1,6 +1,6 @@
 import { strToU8, strFromU8, zipSync, unzipSync } from 'fflate'
 import { snapshot, migrate, type Store, type Project, type Version, type RecordRun } from './storage'
-import { entry, header, order } from './program'
+import { projectEntry, header, order, isSource } from './program'
 import { round } from './engine'
 import { sequence, coverage } from './missions'
 import { fileOf, tasks } from './curriculum'
@@ -167,8 +167,8 @@ export function zipProject(p: Project, desk: Store) {
   const files: Record<string, Uint8Array> = {}
   const put = (k: string, v: string) => (files[k] = strToU8(v))
   put('project.json', JSON.stringify({ ...desk, projects: [p], index: 0 }))
-  for (const k of order) put('src/' + fileOf(k), p.files[fileOf(k)])
-  put('src/main.cpp', entry)
+  for(const [name,src] of Object.entries(p.files)) if(isSource(name)) put('src/'+name,src)
+  put('src/main.cpp', projectEntry(p.c.pilot,p.c.cruise))
   put('include/vehicle.hpp', header)
   put('src/host.cpp', native(p))
   put('missions/training.moos', configuration(p))

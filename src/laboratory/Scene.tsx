@@ -8,6 +8,8 @@ import { parts } from './hardware'
 import Chart, { type SceneProps } from './Chart'
 
 type Options = {
+  layers:string[]
+  boat:number
   camera: string
   quality: string
   part: string
