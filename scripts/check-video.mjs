@@ -53,7 +53,12 @@ async function probe(c) {
   const box = page.locator('.clip')
   const button = (name) => box.getByRole('button', { name })
   const state = async () =>
-    box.evaluate((el) => ({ phase: el.dataset.phase, t: +el.dataset.time, ready: el.dataset.ready === 'true' }))
+    box.evaluate((el) => ({
+      phase: el.dataset.phase,
+      t: +el.dataset.time,
+      ready: el.dataset.ready === 'true',
+      blocked: el.dataset.blocked === 'true',
+    }))
   async function wait(condition, timeout = 15000) {
     const before = Date.now()
     do {
@@ -63,6 +68,35 @@ async function probe(c) {
       await page.waitForTimeout(170)
     } while (Date.now() - before < timeout)
     throw Error('Timeout ' + JSON.stringify(await state()))
+  }
+  // A fresh WebKit profile can require a separate click in the official frame.
+  // Act only on the explicit blocked-start state. Never select a consent,
+  // account or challenge control, or advance the media clock.
+  async function startPlayback(action, condition) {
+    if (!process.env.NATIVE_PLAY) return wait(condition, 85000)
+    const first = await wait((d) => condition(d) || (d.ready && d.blocked && d.phase === 'paused'), 85000)
+    const current = await state()
+    if (current.phase !== 'paused' || (await box.getAttribute('data-blocked')) !== 'true') return first
+    const frame = page.frames().find((f) => f.url().startsWith('https://www.youtube.com/embed/' + c.v + '?'))
+    if (!frame) throw Error('Missing official frame at blocked start')
+    await box.locator('iframe').hover()
+    const play = frame
+      .getByRole('button', { name: /^Play(?: video)?(?: \(k\))?$/i })
+      .filter({ visible: true })
+      .first()
+    try {
+      await play.waitFor({ timeout: 8000 })
+    } catch {
+      if (process.env.SHOTS?.split(',').includes(c.id))
+        await page.screenshot({ path: OUT + '/' + c.id + '-blocked.png' })
+      throw Error('Blocked start. No visible Play button in the official frame.')
+    }
+    if ((await state()).phase === 'paused') {
+      await play.click({ timeout: 5000 })
+      log.nativePlayClicks ??= []
+      log.nativePlayClicks.push(action)
+    }
+    return wait(condition, 85000)
   }
   try {
     if (faults(c).length) throw Error(faults(c).join())
@@ -85,7 +119,10 @@ async function probe(c) {
     await button('Play clip').click()
     await box.scrollIntoViewIfNeeded()
     if ((await box.getAttribute('data-source')) !== c.v) throw Error('Stale version')
-    log.first = await wait((d) => d.ready && d.phase === 'playing' && d.t >= c.start - 0.15 && d.t > 0, 85000)
+    log.first = await startPlayback(
+      'initial',
+      (d) => d.ready && d.phase === 'playing' && d.t >= c.start - 0.15 && d.t > 0,
+    )
     log.advanced = await wait((d) => d.phase === 'playing' && d.t > log.first + 3.2)
     const identity = await box.evaluate((el) => ({
       observedId: el.dataset.videoId ?? null,
@@ -141,9 +178,13 @@ async function probe(c) {
     }
     if (ROUTE === 'learn') {
       await page.getByRole('button', { name: 'Continue to lesson' }).click()
-      log.continue = await page.getByRole('heading', { name: 'How it works' }).evaluate((h) => document.activeElement === h)
+      log.continue = await page
+        .getByRole('heading', { name: 'How it works' })
+        .evaluate((h) => document.activeElement === h)
       if (!log.continue) {
-        await page.waitForFunction(() => document.activeElement?.textContent === 'How it works', undefined, { timeout: 4000 })
+        await page.waitForFunction(() => document.activeElement?.textContent === 'How it works', undefined, {
+          timeout: 4000,
+        })
         log.continue = true
       }
     }
@@ -157,7 +198,7 @@ async function probe(c) {
       log.seeks = history?.seeks
     }
     await button('Replay segment').click()
-    log.replay = await wait((d) => d.phase === 'playing' && d.t >= c.start && d.t <= c.start + 2, 85000)
+    log.replay = await startPlayback('replay', (d) => d.phase === 'playing' && d.t >= c.start && d.t <= c.start + 2)
     log.replayed = await wait((d) => d.phase === 'playing' && d.t > log.replay + 0.5)
     if (process.env.CONTROLS) {
       const other = box.locator('select')

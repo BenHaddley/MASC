@@ -1,8 +1,18 @@
 # Session handover
 
-## Nautilus project edition
+## Charles River survey · 2 January 2027 NZDT
 
-**Current deployment** · [Continue learning](https://benhaddley.github.io/MASC/#/learn) · [dcdab5a on GitHub Pages](https://github.com/BenHaddley/MASC/actions/runs/53198182168) · [Release report and screenshots](docs/APPENDIX_RELEASE.md)
+**Current deployment** · [Open the survey](https://benhaddley.github.io/MASC/#/survey) · [9c3a73b on Pages](https://github.com/BenHaddley/MASC/actions/runs/53202692266) · [Release and screenshots](docs/RIVER_RELEASE.md) · [Module results and outstanding video IDs](docs/RIVER_VIDEO_AUDIT.md)
+
+Public bundles matched the local production build. The recovery branch is `recovery/river-d86532d`. The 190 assignments (64 original and 126 additions) keep their stable IDs. [Project backups](SAVE_FORMAT.md#optional-river-survey) retain two comparisons and an unsolved Python draft. To try a repeatable counterexample, choose river 4 with a two-hour map and repeat with an eight-hour map. See [the experiment](docs/RIVER_SURVEY.md#when-does-the-fixed-line-win) and [the 480 paired cases](docs/checks/river-sweep.csv).
+
+**Next video work** · The first public learner check still open is [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007). Both review origins played the selected 32 s segment but the learner trials were interrupted. Verify uninterrupted public learner playback or find a replacement. The first local introduction is [masc-009](https://benhaddley.github.io/MASC/#/review/masc-009), on launch, sampling, return and recovery. The cumulative ledger has 111 public learner passes at 1×, 112 distinct assigned sources and 78 local introductions. Seven cuts have complete local and Pages **review** measurements. The [40 opening observations](docs/checks/river-openings.json) carry no approval. Four starts needing further editorial review include l16, masc-088, masc-115 and masc-186. For l13, CSIRO provides an illustrated transcript but two players failed before the end of the film. Keep those records. See [research notes](docs/RESEARCH_NOTES.md#river-survey-review).
+
+Use the [review instructions](docs/RESEARCH_NOTES.md#what-the-tests-ruled-out). Save real learner attempts with `scripts/collect-checks.mjs`, retaining the existing attempts as the first input. Run `npm run audit:videos -- --require-audio --write`, then `node --experimental-strip-types scripts/appendix-report.mjs` and `node --experimental-strip-types scripts/river-report.mjs`. The river report compares the 80 IDs at d86532d. Refresh the snapshot if the cohort changes. Keep sign-in reports separate from playback failures. Do not count a fixture as a trial.
+
+## Previous field studies release
+
+**Earlier deployment** · [Continue learning](https://benhaddley.github.io/MASC/#/learn) · [dcdab5a on GitHub Pages](https://github.com/BenHaddley/MASC/actions/runs/53198182168) · [Release report and screenshots](docs/APPENDIX_RELEASE.md)
 
 On 2 January 2027 NZDT the public entry matched `assets/index-CqbX92ol.js`. The 17 modules retain all 64 original lessons and 126 additions already in b26e7b7. The [crosswalk](docs/RECONCILIATION.md) links the 26 sessions and the [64 original links](docs/checks/reader-paths.json) reached the right exercises. Both fresh browser profiles also checked all 190 offline routes. See [progress and project recovery](SAVE_FORMAT.md). The recovery branch for this update is `recovery/appendices-b26e7b7`.
 

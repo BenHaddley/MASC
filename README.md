@@ -6,7 +6,7 @@ Balance Nautilus, check its steering against an exact solution and schedule two 
 
 **[Continue the Nautilus path](https://benhaddley.github.io/MASC/#/learn)** · [190 lesson records](docs/LESSON_COVERAGE.md) · [Reader and MIT crosswalk](docs/RECONCILIATION.md) · [Video evidence](docs/VIDEO_VERIFICATION.md) · [Back up the whole project](SAVE_FORMAT.md#whole-project-backups)
 
-See [the release and outstanding lessons by module](docs/APPENDIX_RELEASE.md#results-by-module), [a video lesson](docs/student/23-video.png), [a guided assignment](docs/student/24-exercise.png) and [the running laboratory](docs/student/25-laboratory.png).
+See [the river trial and checks](docs/RIVER_RELEASE.md), [video evidence and missing clips by module](docs/RIVER_VIDEO_AUDIT.md#current-results), [a video lesson](docs/student/23-video.png), [a guided assignment](docs/student/24-exercise.png) and [the running laboratory](docs/student/25-laboratory.png).
 
 Open [the first lesson](https://benhaddley.github.io/MASC/#/learn/f1), scroll to **Investigate further** and select **Balance Nautilus before launch**. Record a trial with the battery forward, move it to the centre, then inspect the result. The [field study guide](docs/FIELD_STUDIES.md) maps all 21 optional investigations to their lessons. The [video queue](docs/CLIP_QUEUE.md) separates proposed chapter positions from tested introductions.
 

@@ -4,7 +4,7 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 
 | Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages passed at 1× | Pages unresolved among assigned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 112 | 112 | 112 | 78 | 48 | 110 | 110 | 2 |
+| All | 190 | 112 | 112 | 112 | 78 | 48 | 111 | 111 | 1 |
 | 0 · Marine robotics fundamentals | 10 | 9 | 9 | 9 | 1 | 1 | 8 | 8 | 1 |
 | 1 · Linux, Git and development tools | 8 | 5 | 5 | 5 | 3 | 3 | 5 | 5 | 0 |
 | 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 17 | 17 | 0 |
@@ -17,7 +17,7 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 | 9 · Navigation and sensor fusion | 14 | 7 | 7 | 7 | 7 | 6 | 7 | 7 | 0 |
 | 10 · Autonomous behaviours | 12 | 3 | 3 | 3 | 9 | 4 | 3 | 3 | 0 |
 | 11 · Underwater acoustics | 12 | 9 | 9 | 9 | 3 | 3 | 9 | 9 | 0 |
-| 12 · Underwater communications | 10 | 6 | 6 | 6 | 4 | 1 | 5 | 5 | 1 |
+| 12 · Underwater communications | 10 | 6 | 6 | 6 | 4 | 1 | 6 | 6 | 0 |
 | 13 · Multi-vehicle autonomy | 10 | 3 | 3 | 3 | 7 | 3 | 3 | 3 | 0 |
 | 14 · Oceanographic sensing and decisions | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
 | 15 · Adaptive scientific missions | 8 | 6 | 6 | 6 | 2 | 2 | 6 | 6 | 0 |
@@ -273,7 +273,7 @@ Open video gaps · modem, l13, codec, goby. Failed tests · codec.
 | [goby](https://benhaddley.github.io/MASC/#/learn/goby) Schedule delayed traffic | You’ll draw when packets reach Nautilus and find the ones that land on top of each other. | MASC | 198 | Code & output | Recorded + device | 3 choices · code | The diagram shows each packet at its arrival time, finds the one real collision, and gives a slot length that prevents it. | Nautilus can now share the water with other vehicles without talking over them. | Offline checked · No verified command demonstration |
 | [masc-153](https://benhaddley.github.io/MASC/#/learn/masc-153) Loss and retries | You’ll write the rule that decides when Nautilus sends a packet again. | [Zufolo Zufoli](https://www.youtube.com/watch?v=gNLNhT8c9O4&t=17s) · gNLNhT8c9O4 00:00:17–00:00:52 · 35s | 201 | Code & output | Recorded + device | 3 choices · code | Twenty packets cross a lossy 3 km link with no needless copies, and Nautilus gives up after four tries. | Nautilus can now tell patience from failure. | Offline checked · Pages verified |
 | [masc-154](https://benhaddley.github.io/MASC/#/learn/masc-154) Queues and freshness | You’ll make a busy link carry new observations first instead of old news. | [Udacity](https://www.youtube.com/watch?v=7rLROSYcQU8) · 7rLROSYcQU8 00:00:00–00:00:33 · 33s | 194 | Run trace | Recorded + device | 3 choices · code | Each report sent is the newest observation waiting, nothing over 60 s old goes out, and an empty queue is safe. | Nautilus can now keep you up to date on a link that is too slow for everything. | Offline checked · Pages verified |
-| [policy](https://benhaddley.github.io/MASC/#/learn/policy) Choose a sensor pair and link policy | You’ll choose which pair of sensors to run, and how to send their readings, on a link of fixed size. | [MBARI (Monterey Bay Aquarium Research Institute)](https://www.youtube.com/watch?v=D50Rhy4NTro) · D50Rhy4NTro 00:00:00–00:00:27 · 27s | 231 | Code & output | Recorded + device | 3 choices · code | You refuse plans that do not fit in 80 bits per second, work out the delay of the rest, and pick the one worth most. | Nautilus can now weigh a better sensor against a faster answer. | Offline checked · HTTP verified |
+| [policy](https://benhaddley.github.io/MASC/#/learn/policy) Choose a sensor pair and link policy | You’ll choose which pair of sensors to run, and how to send their readings, on a link of fixed size. | [MBARI (Monterey Bay Aquarium Research Institute)](https://www.youtube.com/watch?v=D50Rhy4NTro) · D50Rhy4NTro 00:00:00–00:00:27 · 27s | 231 | Code & output | Recorded + device | 3 choices · code | You refuse plans that do not fit in 80 bits per second, work out the delay of the rest, and pick the one worth most. | Nautilus can now weigh a better sensor against a faster answer. | Offline checked · Pages verified |
 | [masc-156](https://benhaddley.github.io/MASC/#/learn/masc-156) Link integration trial | You’ll write the sender that gets a whole set of observations across a lossy acoustic link. | [TNO](https://www.youtube.com/watch?v=wBjkL-E7fmc&t=21s) · wBjkL-E7fmc 00:00:21–00:00:53 · 32s | 193 | Run trace | Recorded + device | 3 choices · code | Every observation arrives on three different loss patterns, with no copy sent while a good reply is on its way. | Nautilus can now bring its observations home over a link that loses nearly a third of what it is given. | Offline checked · Pages verified |
 
 ## 13 · Multi-vehicle autonomy

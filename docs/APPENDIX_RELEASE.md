@@ -1,5 +1,7 @@
 # Nautilus field studies and video checks
 
+This is a historical snapshot. The [river survey release](RIVER_RELEASE.md) and [newer video decisions](RIVER_VIDEO_AUDIT.md) follow it.
+
 [Start learning](https://benhaddley.github.io/MASC/#/learn/f1) · [Deployed revision dcdab5a](https://github.com/BenHaddley/MASC/commit/dcdab5adbc338eb55c30b06294b77cf4db38b588) · [Successful deployment](https://github.com/BenHaddley/MASC/actions/runs/53198182168)
 
 Checked on 2 January 2027 NZDT. Module 0 begins with a choice of underwater vehicle. In **Investigate further**, compare trim with the battery forward and centred. Both trials use the same mass. A failed simulated seal check still prevents launch. The two latest records stay available in any linked lesson, including the expedition preflight.

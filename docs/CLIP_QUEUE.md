@@ -20,12 +20,12 @@ The course review column counts a recorded content review of the course candidat
 | 9 · Navigation and sensor fusion | 14 | 13 | 0 | 1 | 0 | 0 | 7 | 7 | 0 |
 | 10 · Autonomous behaviours | 12 | 2 | 0 | 0 | 4 | 6 | 4 | 3 | 0 |
 | 11 · Underwater acoustics | 12 | 7 | 0 | 0 | 5 | 0 | 10 | 9 | 0 |
-| 12 · Underwater communications | 10 | 5 | 1 | 0 | 3 | 1 | 7 | 5 | 1 |
+| 12 · Underwater communications | 10 | 5 | 1 | 0 | 3 | 1 | 7 | 6 | 1 |
 | 13 · Multi-vehicle autonomy | 10 | 1 | 0 | 1 | 5 | 3 | 5 | 3 | 0 |
 | 14 · Oceanographic sensing and decisions | 10 | 4 | 1 | 3 | 2 | 0 | 8 | 7 | 0 |
 | 15 · Adaptive scientific missions | 8 | 3 | 1 | 0 | 4 | 0 | 7 | 6 | 0 |
 | 16 · Final Nautilus research expedition | 6 | 2 | 0 | 0 | 3 | 1 | 3 | 3 | 0 |
-| Total | 190 | 90 | 4 | 37 | 37 | 22 | 124 | 110 | 7 |
+| Total | 190 | 90 | 4 | 37 | 37 | 22 | 124 | 111 | 7 |
 
 ## Transcript selections
 
@@ -214,7 +214,7 @@ The review player uses the [YouTube IFrame API](https://developers.google.com/yo
 | 152 · [goby](https://benhaddley.github.io/MASC/#/review/goby) | Build a timing diagram and identify overlapping arrivals. | Boundaries | 429 | 568 | — | [_TL1MOF8Crs](https://www.youtube.com/watch?v=_TL1MOF8Crs&t=429s) | No verified command demonstration | goby |
 | 153 · [masc-153](https://benhaddley.github.io/MASC/#/review/masc-153) | Avoid premature retries on a delayed scientific link. | Boundaries | 30 | 203 | — | [clsLOgarPwM](https://www.youtube.com/watch?v=clsLOgarPwM&t=30s) | gNLNhT8c9O4 17–52 | masc-153 |
 | 154 · [masc-154](https://benhaddley.github.io/MASC/#/review/masc-154) | Prioritise recent observations over stale telemetry under load. | Boundaries | 116 | 226 | — | [kkUfUeE14pI](https://www.youtube.com/watch?v=kkUfUeE14pI&t=116s) | 7rLROSYcQU8 0–33 | masc-154 |
-| 155 · [policy](https://benhaddley.github.io/MASC/#/review/policy) | Compare measurement value and delivery delay at fixed capacity. | Whole | 0 | 174 | — | [zC3HaY6YJLY](https://www.youtube.com/watch?v=zC3HaY6YJLY) | Public check outstanding | policy |
+| 155 · [policy](https://benhaddley.github.io/MASC/#/review/policy) | Compare measurement value and delivery delay at fixed capacity. | Whole | 0 | 174 | — | [zC3HaY6YJLY](https://www.youtube.com/watch?v=zC3HaY6YJLY) | D50Rhy4NTro 0–27 | policy |
 | 156 · [masc-156](https://benhaddley.github.io/MASC/#/review/masc-156) | Deliver a set of scientific observations under repeatable loss and delay. | Source only | — | — | — | [m2hFoyinUOA](https://www.youtube.com/watch?v=m2hFoyinUOA) | wBjkL-E7fmc 21–53 | masc-156 |
 | 157 · [l7](https://benhaddley.github.io/MASC/#/review/l7) | Preserve vehicle identities in shore reports. | Source only | — | — | — | [TGcgLs9Lnls](https://www.youtube.com/watch?v=TGcgLs9Lnls) | No verified command demonstration | l7 |
 | 158 · [l8](https://benhaddley.github.io/MASC/#/review/l8) | Trace host and port configuration across two simulated machines. | Start only | 2063 | — | 2243 | [IPvYjXCsTg8](https://www.youtube.com/watch?v=IPvYjXCsTg8&t=2063s) | Visual review pending | l8 |

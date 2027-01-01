@@ -1,0 +1,5 @@
+Dockside 9 utterances 0 failures, max gap 59 ms. Elapsed 76 s
+Steering 10 utterances 0 failures, max gap 38 ms. Elapsed 158 s
+Telemetry 12 utterances 0 failures, max gap 40 ms. Elapsed 258 s
+Survey 18 utterances 0 failures, max gap 38 ms. Elapsed 387 s
+Debrief 11 utterances 0 failures, max gap 35 ms. Elapsed 482 s
