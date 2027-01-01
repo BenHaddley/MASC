@@ -116,7 +116,7 @@ export const order = [
     .map((t) => t.id)
     .filter((k) => !phases.includes(k)),
 ]
-export function projectEntry(pilot=false, cruise=false){
+export function projectEntry(pilot = false, cruise = false) {
   const control = `#include <cmath>
 namespace HeadingLab {
   struct Vehicle: ::Vehicle {
@@ -128,14 +128,14 @@ namespace HeadingLab {
   #include "heading_controller.cpp"
   void run() {
     Vehicle auv;
-    ${cruise?'auv.setHeading(target);':'// Navigation supplies DESIRED_HEADING.'}
+    ${cruise ? 'auv.setHeading(target);' : '// Navigation supplies DESIRED_HEADING.'}
     update(auv);
   }
 }
 }
 void heading(Vehicle&) { HeadingLab::Student::run(); }`
   return `#include "vehicle.hpp"
-${order.map((id) => (pilot&&id==='heading')?control:`#include "${fileOf(id)}"`).join('\n')}
+${order.map((id) => (pilot && id === 'heading' ? control : `#include "${fileOf(id)}"`)).join('\n')}
 extern "C" void tick() {
   Vehicle v;
 ${order.map((id, i) => `  if (active(${i})) ${id}(v);`).join('\n')}
@@ -143,7 +143,9 @@ ${order.map((id, i) => `  if (active(${i})) ${id}(v);`).join('\n')}
 `
 }
 export const entry = projectEntry()
-export const isSource=(s:string)=>/^[a-zA-Z_][a-zA-Z0-9_]{0,55}\.(cpp|hpp|h)$/.test(s)&&!['host.cpp','main.cpp','vehicle.hpp'].includes(s)
+export const isSource = (s: string) =>
+  /^[a-zA-Z_][a-zA-Z0-9_]{0,55}\.(cpp|hpp|h)$/.test(s) &&
+  !['host.cpp', 'main.cpp', 'vehicle.hpp'].includes(s)
 export const args = [
   'clang++',
   'main.cpp',
@@ -160,9 +162,14 @@ export const args = [
   '-o',
   'student.wasm',
 ]
-export async function compile(run: import('@yowasp/clang').Command, files: Files, pilot=false, cruise=false) {
-  const vfs: Files = { 'vehicle.hpp': header, 'main.cpp': projectEntry(pilot,cruise) }
-  for(const [name,src] of Object.entries(files)) if(isSource(name)) vfs[name]=src
+export async function compile(
+  run: import('@yowasp/clang').Command,
+  files: Files,
+  pilot = false,
+  cruise = false,
+) {
+  const vfs: Files = { 'vehicle.hpp': header, 'main.cpp': projectEntry(pilot, cruise) }
+  for (const [name, src] of Object.entries(files)) if (isSource(name)) vfs[name] = src
   if (JSON.stringify(vfs).length > 128000) throw Error('Reduce source to under 128 kB.')
   let log = ''
   const decoder = new TextDecoder()
@@ -234,9 +241,13 @@ export function connect(mod: WebAssembly.Module, port: Port) {
         ]),
       ),
       fabs: Math.abs,
-      remainder:(a:number,b:number)=>{
-        const r=a%b, twice=2*Math.abs(r), size=Math.abs(b)
-        return (twice>size || (twice===size && Math.abs(a%(2*b))>size))?r-Math.sign(r)*size:r
+      remainder: (a: number, b: number) => {
+        const r = a % b,
+          twice = 2 * Math.abs(r),
+          size = Math.abs(b)
+        return twice > size || (twice === size && Math.abs(a % (2 * b)) > size)
+          ? r - Math.sign(r) * size
+          : r
       },
       fmod: (a: number, b: number) => a % b,
       active: (i: number) => Number(port.active(order[i])),

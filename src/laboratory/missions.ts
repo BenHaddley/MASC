@@ -8,7 +8,8 @@ export function profile(id: string, old: Config) {
   Object.assign(c, {
     hooks: [],
     cruise: false,
-    speed:old.cruise?1.6:old.speed, demand:old.cruise?4:old.demand,
+    speed: old.cruise ? 1.6 : old.speed,
+    demand: old.cruise ? 4 : old.demand,
     site: m < 3 ? 0 : m < 5 ? 1 : m === 5 ? 4 : m < 8 ? 3 : m === 8 ? 5 : 2,
     spatial: m >= 3 && id !== 'heading',
     pair: m === 4 || m === 7,
@@ -37,10 +38,19 @@ export function profile(id: string, old: Config) {
             [4, 0],
           ],
   })
-  if(id==='heading' && c.pilot) Object.assign(c, {
-    cruise:true, heading:75, depth:6.4, demand:6.4, speed:1.5, charge:94, site:4, route:[[62,5]], timeout:75,
-    hooks:['heading'],
-  })
+  if (id === 'heading' && c.pilot)
+    Object.assign(c, {
+      cruise: true,
+      heading: 75,
+      depth: 6.4,
+      demand: 6.4,
+      speed: 1.5,
+      charge: 94,
+      site: 4,
+      route: [[62, 5]],
+      timeout: 75,
+      hooks: ['heading'],
+    })
   return c
 }
 export const sequence = (id: string) => {

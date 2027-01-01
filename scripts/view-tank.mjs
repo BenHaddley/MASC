@@ -1,5 +1,5 @@
 import { chromium } from 'playwright'
-const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] })
+const browser = await chromium.launch({ channel: 'chromium', args: ['--enable-unsafe-swiftshader'] })
 try {
   const p = await browser.newPage({ viewport: { width: 1440, height: 900 } })
   p.on('pageerror', (e) => console.error(e.message))
@@ -20,10 +20,10 @@ try {
     })
   }
   await shot('station')
-  await p.getByRole('button', { name: 'Inspect', exact: true }).click()
+  await p.getByLabel('Camera', { exact: true }).selectOption('Engineering inspection')
   await p.getByText('Explode', { exact: true }).click()
   await shot('exploded')
-  await p.getByLabel('Laboratory', { exact: true }).selectOption('heading')
+  await p.getByLabel('Camera', { exact: true }).selectOption('Follow camera')
   await shot('nav-control')
   await p.setViewportSize({ width: 390, height: 844 })
   await shot('mobile-station')

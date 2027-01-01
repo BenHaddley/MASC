@@ -2,14 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import * as T from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
-import { environment, random, rad } from './model'
-import { reef,lighting,coatings } from './Reef'
+import { environment, rad } from './model'
+import { reef, lighting, coatings } from './Reef'
 import { parts } from './hardware'
 import Chart, { type SceneProps } from './Chart'
 
 type Options = {
-  layers:string[]
-  boat:number
+  layers: string[]
+  boat: number
   camera: string
   quality: string
   part: string
@@ -33,38 +33,45 @@ export default function Scene(props: SceneProps & Options) {
     [failed, fail] = useState(false)
   state.current = props
   const { c, inspect, quality, camera } = props
-  const [auto,tune]=useState(2)
-  const level=quality==='Auto'?auto:Math.max(0,['Low','Medium','High','Ultra'].indexOf(quality))
-  const overlay=useRef<SVGSVGElement>(null)
+  const [auto, tune] = useState(2)
+  const level =
+    quality === 'Auto' ? auto : Math.max(0, ['Low', 'Medium', 'High', 'Ultra'].indexOf(quality))
+  const overlay = useRef<SVGSVGElement>(null)
   useEffect(() => {
     if (failed || !host.current) return
     const box = host.current
     let renderer: T.WebGLRenderer
     try {
-      renderer = new T.WebGLRenderer({ antialias: level>0, preserveDrawingBuffer: true })
+      renderer = new T.WebGLRenderer({ antialias: level > 0, preserveDrawingBuffer: true })
     } catch {
       fail(true)
       return
     }
-    const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info')
-    const gpu=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):''
-    box.dataset.gpu=gpu
-    if(quality==='Auto'&&level>0&&/SwiftShader|llvmpipe/.test(gpu)){renderer.dispose();tune(0);return}
-    renderer.setPixelRatio(
-      Math.min(devicePixelRatio, [.85,1.25,1.75,2][level]),
-    )
+    const gl = renderer.getContext(),
+      ext = gl.getExtension('WEBGL_debug_renderer_info')
+    const gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : ''
+    box.dataset.gpu = gpu
+    if (quality === 'Auto' && level > 0 && /SwiftShader|llvmpipe/.test(gpu)) {
+      renderer.dispose()
+      tune(0)
+      return
+    }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, [0.85, 1.25, 1.75, 2][level]))
     box.append(renderer.domElement)
     const scene = new T.Scene(),
       cam = new T.PerspectiveCamera(35, 1, 0.017, 350)
-    cam.aspect=box.clientWidth/Math.max(1,box.clientHeight);cam.updateProjectionMatrix()
+    cam.aspect = box.clientWidth / Math.max(1, box.clientHeight)
+    cam.updateProjectionMatrix()
     const ctrl = new OrbitControls(cam, renderer.domElement)
     ctrl.minDistance = 0.25
     ctrl.maxDistance = 100
-    const free=camera==='Free camera',follow=camera==='Follow camera'
-    ctrl.enabled = inspect || free||follow||camera==='Orbit camera'
-    ctrl.enablePan=inspect||free
-    ctrl.enableDamping=true;ctrl.dampingFactor=.14
-    ctrl.zoomSpeed=.62
+    const free = camera === 'Free camera',
+      follow = camera === 'Follow camera'
+    ctrl.enabled = inspect || free || follow || camera === 'Orbit camera'
+    ctrl.enablePan = inspect || free
+    ctrl.enableDamping = true
+    ctrl.dampingFactor = 0.14
+    ctrl.zoomSpeed = 0.62
     cam.position.set(0.97, 0.49, Math.max(2.36, (4.5 * box.clientHeight) / Math.max(1, box.clientWidth)))
     ctrl.update()
     const resize = new ResizeObserver(() => {
@@ -76,12 +83,15 @@ export default function Scene(props: SceneProps & Options) {
       cam.updateProjectionMatrix()
     })
     resize.observe(box)
-    const lamps=lighting(renderer,scene,level)
+    const lamps = lighting(renderer, scene, level)
     scene.background = new T.Color(0x0d2537)
-    let active = true,raf = 0,last = 0,disposeFilm=()=>{}
+    let active = true,
+      raf = 0,
+      last = 0,
+      disposeFilm = () => {}
     const craft: T.Object3D[] = [],
       pieces: { node: T.Object3D; pos: T.Vector3; name: string }[] = []
-    const drawReef=inspect?null:reef(scene,c,level)
+    const drawReef = inspect ? null : reef(scene, c, level)
     const grid = new T.GridHelper(100, 100, 0x42a8ad, 0x246079)
     grid.position.y = inspect ? -0.68 : -7.99
     if (inspect || c.site < 2) scene.add(grid)
@@ -123,13 +133,16 @@ export default function Scene(props: SceneProps & Options) {
       for (const [x, y] of c.polygon) block(y, 0, -x, 0.25, 0.8, 0.25, 0xffc817)
     }
     new GLTFLoader().load(
-      import.meta.env.BASE_URL + 'models/nautilus/MASC-01'+(level===0?'-low':level===1?'-medium':'')+'.glb',
+      import.meta.env.BASE_URL +
+        'models/nautilus/MASC-01' +
+        (level === 0 ? '-low' : level === 1 ? '-medium' : '') +
+        '.glb',
       ({ scene: model }) => {
         if (!active) {
           dispose(model)
           return
         }
-        disposeFilm=coatings(model,level)
+        disposeFilm = coatings(model, level)
         for (let i = 0; i < (c.pair && !inspect ? 2 : 1); i++) {
           const boat = i ? model.clone() : model
           scene.add(boat)
@@ -139,7 +152,7 @@ export default function Scene(props: SceneProps & Options) {
             if (node && i === 0) pieces.push({ node, pos: node.position.clone(), name: key })
           }
         }
-        box.dataset.quality=String(level)
+        box.dataset.quality = String(level)
         box.dataset.ready = String(pieces.length)
       },
       undefined,
@@ -175,156 +188,320 @@ export default function Scene(props: SceneProps & Options) {
     box.addEventListener('pointerdown', begin)
     box.addEventListener('pointerup', pick)
 
-    const eye=vec(),target=vec(),focus=vec(),prev=vec(),up=vec(0,1,0),offset=vec(),pt=vec(),look=vec()
-    let lastH=0,init=false,rateStart=0,draws=0,slow=0,lastWidth=0
-    const keys=new Set<string>()
-    const el=renderer.domElement
-    el.tabIndex=0;el.setAttribute('aria-label','Nautilus 3D camera. Drag to orbit and scroll to zoom. In free camera use W A S D.')
-    el.onkeydown=e=>keys.add(e.key.toLowerCase());el.onkeyup=e=>keys.delete(e.key.toLowerCase());el.onblur=()=>keys.clear()
-    function layers(){
-      const svg=overlay.current
-      if(!svg||inspect)return
-      const {f,history,route,samples,c,layers:opts}=state.current
-      const w=box.clientWidth,h=box.clientHeight
-      function project(e:number,n:number,d:number){
-        pt.set(n,-d,-e).project(cam)
-        return [(.5+pt.x*.5)*w,(.5-pt.y*.5)*h,pt.z]
+    const eye = vec(),
+      target = vec(),
+      focus = vec(),
+      up = vec(0, 1, 0),
+      offset = vec(),
+      pt = vec(),
+      look = vec()
+    let lastH = 0,
+      init = false,
+      rateStart = 0,
+      draws = 0,
+      slow = 0,
+      lastWidth = 0
+    const keys = new Set<string>()
+    const el = renderer.domElement
+    el.tabIndex = 0
+    el.setAttribute(
+      'aria-label',
+      'Nautilus 3D camera. Drag to orbit and scroll to zoom. In free camera use W A S D.',
+    )
+    el.onkeydown = (e) => keys.add(e.key.toLowerCase())
+    el.onkeyup = (e) => keys.delete(e.key.toLowerCase())
+    el.onblur = () => keys.clear()
+    function layers() {
+      const svg = overlay.current
+      if (!svg || inspect) return
+      const { frames, boat, history, route, samples, c, layers: opts } = state.current
+      const f = frames[boat] || frames[0]
+      if (boat && frames[boat]) {
+        svg.style.display = 'none'
+        return
       }
-      function path(name:string,points:number[][]){
-        const node=svg!.querySelector<SVGPathElement>('#'+name)!
-        let pen=false
-        const str=points.map(([x,y,z])=>{if(z>=1||z<=-1){pen=false;return ''}
-         const code=pen?'L':'M';pen=true;return code+x.toFixed(1)+' '+y.toFixed(1)}).join('')
-        if(node.getAttribute('d')!==str)node.setAttribute('d',str)
+      svg.style.display = ''
+      const w = box.clientWidth,
+        h = box.clientHeight
+      function project(e: number, n: number, d: number) {
+        pt.set(n, -d, -e).project(cam)
+        return [(0.5 + pt.x * 0.5) * w, (0.5 - pt.y * 0.5) * h, pt.z]
       }
-      const [x,y]=project(f.x,f.y,f.z)
-      const start=[x,y,0]
-      const inView=(p:number[])=>p[2]<1&&p[2]>-1
-      const routePoint=route[f.wp],after=routePoint&&project(routePoint[0],routePoint[1],f.z)
-      const unit=Math.min(w/1070,h/480)
-      if(opts.includes('Current waypoint')&&after){
-        let [u,v]=after
+      function path(name: string, points: number[][]) {
+        const node = svg!.querySelector<SVGPathElement>('#' + name)!
+        let pen = false
+        const str = points
+          .map(([x, y, z]) => {
+            if (z >= 1 || z <= -1) {
+              pen = false
+              return ''
+            }
+            const code = pen ? 'L' : 'M'
+            pen = true
+            return code + x.toFixed(1) + ' ' + y.toFixed(1)
+          })
+          .join('')
+        if (node.getAttribute('d') !== str) node.setAttribute('d', str)
+      }
+      const [x, y] = project(f.x, f.y, f.z)
+      const start = [x, y, 0]
+      const inView = (p: number[]) => p[2] < 1 && p[2] > -1
+      const routePoint = route[f.wp],
+        after = routePoint && project(routePoint[0], routePoint[1], f.z)
+      const unit = Math.min(w / 1070, h / 480)
+      if (opts.includes('Current waypoint') && after) {
+        let [u, v] = after
         // Beyond the camera frustum, use a bearing cue inside the safe frame.
-        if(!inView(after)||u>w*.93||u<w*.07||v<h*.07||v>h*.93){
-          const hdg=Math.atan2(routePoint[0]-f.x,routePoint[1]-f.y)
-          const [a,b]=project(f.x+.15*Math.sin(hdg),f.y+.15*Math.cos(hdg),f.z)
-          u=a>x?.92*w:.08*w;v=h*(.477+.17*Math.sin(hdg-f.h*rad))
+        if (!inView(after) || u > w * 0.93 || u < w * 0.07 || v < h * 0.07 || v > h * 0.93) {
+          const hdg = Math.atan2(routePoint[0] - f.x, routePoint[1] - f.y)
+          const [a, b] = project(f.x + 0.15 * Math.sin(hdg), f.y + 0.15 * Math.cos(hdg), f.z)
+          const dx = a - x,
+            dy = b - y
+          const gain = Math.min(
+            (dx > 0 ? 0.92 * w - x : x - 0.08 * w) / Math.max(0.001, Math.abs(dx)),
+            (dy > 0 ? 0.88 * h - y : y - 0.12 * h) / Math.max(0.001, Math.abs(dy)),
+          )
+          u = x + gain * dx
+          v = y + gain * dy
+          if (follow && Math.abs(dx) > Math.abs(dy)) v = h * (0.477 + 0.17 * Math.sin(hdg - f.h * rad))
         }
-        const side=11*unit
-        path('diamond',[[u,v-side,0],[u+side,v,0],[u,v+side,0],[u-side,v,0]])
-        const front=project(f.x+1.003*Math.sin(f.h*rad),f.y+1.003*Math.cos(f.h*rad),f.z)
-        path('wp-line',follow?[front,[u,v,0]]:[start,[u,v,0]])
-      }else{path('diamond',[]);path('wp-line',[])}
-      const stern=project(f.x-1.093*Math.sin(f.h*rad),f.y-1.093*Math.cos(f.h*rad),f.z)
-      const past=history.slice(-140).filter(a=>Math.hypot(f.x-a.x,f.y-a.y)>1.055).map(a=>project(a.x,a.y,a.z))
-      path('wake',opts.includes('Previous track')?[...past,stern]:[])
-      path('plan',opts.includes('Planned route')?route.map(([e,n])=>project(e,n,f.z)):[])
-      path('heading',opts.includes('Heading vector')?[start,project(f.x+Math.sin(f.h*rad)*1.2,f.y+Math.cos(f.h*rad)*1.2,f.z)]:[])
-      const env=environment(c,f.x,f.y,f.z,f.t)
-      path('current',opts.includes('Current direction')?[start,project(f.x+env.u*5,f.y+env.v*5,f.z)]:[])
-      const dot=(x:number,y:number)=>`M${x} ${y}m-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0`
-      const est=project(f.NAV_X,f.NAV_Y,f.z)
-      svg.querySelector('#fix')!.setAttribute('d',opts.includes('Estimated position')?dot(est[0],est[1]):'')
-      svg.querySelector('#dots')!.setAttribute('d',(opts.includes('Actual position')?dot(x,y):'')+(opts.includes('Scientific sampling points')?samples.slice(-200).map(s=>project(s.x,s.y,s.z)).filter(inView).map(p=>dot(p[0],p[1])).join(''):''))
-      path('coverage',opts.includes('Sensor coverage')?Array.from({length:65},(_,i)=>project(f.x+c.footprint*Math.cos(i*Math.PI/32),f.y+c.footprint*Math.sin(i*Math.PI/32),env.seabed)):[])
+        const side = 11 * unit
+        path('diamond', [
+          [u, v - side, 0],
+          [u + side, v, 0],
+          [u, v + side, 0],
+          [u - side, v, 0],
+        ])
+        const front = project(f.x + 1.003 * Math.sin(f.h * rad), f.y + 1.003 * Math.cos(f.h * rad), f.z)
+        path('wp-line', inView(front) ? [front, [u, v, 0]] : [])
+      } else {
+        path('diamond', [])
+        path('wp-line', [])
+      }
+      const stern = project(f.x - 1.093 * Math.sin(f.h * rad), f.y - 1.093 * Math.cos(f.h * rad), f.z)
+      const past = history
+        .slice(-140)
+        .filter((a) => Math.hypot(f.x - a.x, f.y - a.y) > 1.055)
+        .map((a) => project(a.x, a.y, a.z))
+      path('wake', opts.includes('Previous track') ? [...past, stern] : [])
+      path(
+        'plan',
+        opts.includes('Planned route')
+          ? [
+              start,
+              ...route.map(([e, n]) => {
+                const a = project(e, n, f.z)
+                if (inView(a) && a[0] > 0 && a[0] < w && a[1] > 0 && a[1] < h) return a
+                const br = Math.atan2(e - f.x, n - f.y)
+                const [dx] = project(f.x + 0.2 * Math.sin(br), f.y + 0.2 * Math.cos(br), f.z)
+                return [dx > x ? w * 0.94 : w * 0.06, h * (0.5 + 0.35 * Math.sin(br - f.h * rad)), 0]
+              }),
+            ]
+          : [],
+      )
+      path(
+        'heading',
+        opts.includes('Heading vector')
+          ? [start, project(f.x + Math.sin(f.h * rad) * 1.2, f.y + Math.cos(f.h * rad) * 1.2, f.z)]
+          : [],
+      )
+      const env = environment(c, f.x, f.y, f.z, f.t)
+      path(
+        'current',
+        opts.includes('Current direction')
+          ? [start, project(f.x + env.u * 5, f.y + env.v * 5, f.z)]
+          : [],
+      )
+      const dot = (x: number, y: number) => `M${x} ${y}m-5,0a5,5 0 1,0 10,0a5,5 0 1,0 -10,0`
+      const est = project(f.NAV_X, f.NAV_Y, f.z)
+      svg
+        .querySelector('#fix')!
+        .setAttribute('d', opts.includes('Estimated position') ? dot(est[0], est[1]) : '')
+      svg.querySelector('#dots')!.setAttribute(
+        'd',
+        (opts.includes('Actual position') ? dot(x, y) : '') +
+          (opts.includes('Scientific sampling points')
+            ? samples
+                .slice(-200)
+                .map((s) => project(s.x, s.y, s.z))
+                .filter(inView)
+                .map((p) => dot(p[0], p[1]))
+                .join('')
+            : ''),
+      )
+      path(
+        'coverage',
+        opts.includes('Sensor coverage')
+          ? Array.from({ length: 65 }, (_, i) =>
+              project(
+                f.x + c.footprint * Math.cos((i * Math.PI) / 32),
+                f.y + c.footprint * Math.sin((i * Math.PI) / 32),
+                env.seabed,
+              ),
+            )
+          : [],
+      )
     }
-    function frame(now:number){
-      raf=requestAnimationFrame(frame)
-      if(document.hidden){rateStart=0;return}
-      if(now-last< (level===0?22:12))return
-      const dt=Math.min(.1,(now-last)*.001)
-      last=now
-      const {frames,part,isolate,explode,boat}=state.current
-      const f=frames[boat]||frames[0]
-      focus.set(f.y,-f.z,-f.x)
-      if(inspect)focus.set(0,0,0)
-      drawReef?.(f,focus)
-      lamps.set(focus,f.t)
-      for(let i=0;i<craft.length;i++){
-        const vessel=craft[i],a=frames[i]||f
-        if(!inspect){
-          vessel.position.set(a.y,-a.z,-a.x)
-          vessel.rotation.set(a.roll*rad,a.h*rad,a.pitch*rad,'YZX')
-          vessel.visible=!(camera==='Vehicle camera'&&a===f)
-        }
-        const screw=vessel.getObjectByName('Propeller')
-        if(screw)screw.rotation.x=a.shaft
-        for(const name of ['RudderUpper','RudderLower','DivePlaneLeft','DivePlaneRight']){
-          const fin=vessel.getObjectByName(name)
-          if(fin){if(name.startsWith('Rudder'))fin.rotation.y=a.rudder*Math.PI/6
-          else fin.rotation.z=a.planes*.5}
-        }
+    function frame(now: number) {
+      raf = requestAnimationFrame(frame)
+      if (document.hidden) {
+        rateStart = 0
+        return
       }
-      if(craft.length){
-        box.dataset.angle=String(craft[0].getObjectByName('RudderUpper')?.rotation.y)
-        box.dataset.shaft=String(craft[0].getObjectByName('Propeller')?.rotation.x)
-        box.dataset.t=String(f.t)
-        if(!rateStart){rateStart=now;draws=0}
-        if(++draws&&now-rateStart>1600){
-          const fps=draws*1000/(now-rateStart)
-          box.dataset.fps=fps.toFixed(1)
-          slow=fps<27?slow+1:0
-          if(quality==='Auto'&&slow>=2&&level>0)tune(level-1)
-          draws=0;rateStart=now
+      if (now - last < (level === 0 ? 22 : 12)) return
+      const dt = Math.min(0.1, (now - last) * 0.001)
+      last = now
+      const { frames, part, isolate, explode, boat } = state.current
+      const f = frames[boat] || frames[0]
+      focus.set(f.y, -f.z, -f.x)
+      if (inspect) focus.set(0, 0, 0)
+      drawReef?.(f, focus)
+      lamps.set(focus, f.t)
+      for (let i = 0; i < craft.length; i++) {
+        const vessel = craft[i],
+          a = frames[i] || f
+        if (!inspect) {
+          vessel.position.set(a.y, -a.z, -a.x)
+          vessel.rotation.set(a.roll * rad, a.h * rad, a.pitch * rad, 'YZX')
+          vessel.visible = !(camera === 'Vehicle camera' && a === f)
         }
-      }
-      const h=f.h*rad
-      if(inspect){
-        for(const {node,name,pos} of pieces){
-          node.visible=!isolate||part===name
-          node.position.copy(pos)
-          if(explode&&name!=='Hull'){
-            const sign=['Navigation','Science','Battery','Planes'].includes(name)?-1:1
-            node.position.add(offset.set(pos.x*.55,sign*(name==='Battery'||name==='Computer'?.68:.29),name==='Motor'?.33:0))
+        const screw = vessel.getObjectByName('Propeller')
+        if (screw) screw.rotation.x = a.shaft
+        for (const name of ['RudderUpper', 'RudderLower', 'DivePlaneLeft', 'DivePlaneRight']) {
+          const fin = vessel.getObjectByName(name)
+          if (fin) {
+            if (name.startsWith('Rudder')) fin.rotation.y = (a.rudder * Math.PI) / 6
+            else fin.rotation.z = a.planes * 0.5
           }
-          if(isolate&&name===part)node.position.set(0,0,0)
+        }
+      }
+      if (craft.length) {
+        box.dataset.angle = String(craft[0].getObjectByName('RudderUpper')?.rotation.y)
+        box.dataset.shaft = String(craft[0].getObjectByName('Propeller')?.rotation.x)
+        box.dataset.t = String(f.t)
+        box.dataset.triangles = String(renderer.info.render.triangles)
+        if (!rateStart) {
+          rateStart = now
+          draws = 0
+        }
+        if (++draws && now - rateStart > 1600) {
+          const fps = (draws * 1000) / (now - rateStart)
+          box.dataset.fps = fps.toFixed(1)
+          slow = fps < 27 ? slow + 1 : 0
+          if (quality === 'Auto' && slow >= 2 && level > 0) tune(level - 1)
+          draws = 0
+          rateStart = now
+        }
+      }
+      const h = f.h * rad
+      if (inspect) {
+        for (const { node, name, pos } of pieces) {
+          node.visible = !isolate || part === name
+          node.position.copy(pos)
+          if (explode && name !== 'Hull') {
+            const sign = ['Navigation', 'Science', 'Battery', 'Planes'].includes(name) ? -1 : 1
+            node.position.add(
+              offset.set(
+                pos.x * 0.55,
+                sign * (name === 'Battery' || name === 'Computer' ? 0.68 : 0.29),
+                name === 'Motor' ? 0.33 : 0,
+              ),
+            )
+          }
+          if (isolate && name === part) node.position.set(0, 0, 0)
         }
         ctrl.update()
-      }else if(ctrl.enabled){
+      } else if (ctrl.enabled) {
         target.copy(focus)
-        if(follow)target.add(offset.set(.382,.005,0).applyAxisAngle(up,h))
-        if(!init||lastWidth!==box.clientWidth&&follow){
+        if (follow) target.add(offset.set(0.403, 0.005, 0).applyAxisAngle(up, h))
+        if (!init || (lastWidth !== box.clientWidth && follow)) {
           ctrl.target.copy(target)
-          eye.set(.46,.216,.86).normalize().multiplyScalar(Math.max(1.28,4.01/cam.aspect)).applyAxisAngle(up,h)
+          eye
+            .set(0.46, 0.216, 0.86)
+            .normalize()
+            .multiplyScalar(Math.max(follow ? 1.31 : 3.52, 4.01 / cam.aspect))
+            .applyAxisAngle(up, h)
           cam.position.copy(target).add(eye)
-          init=true;lastWidth=box.clientWidth
-        }else if(!free){
-          eye.subVectors(cam.position,ctrl.target)
-          if(follow)eye.applyAxisAngle(up,h-lastH)
-          ctrl.target.copy(target);cam.position.copy(target).add(eye)
-        }else if(keys.size){
+          init = true
+          lastWidth = box.clientWidth
+        } else if (!free) {
+          eye.subVectors(cam.position, ctrl.target)
+          if (follow) eye.applyAxisAngle(up, h - lastH)
+          ctrl.target.copy(target)
+          cam.position.copy(target).add(eye)
+        } else if (keys.size) {
           cam.getWorldDirection(look)
-          offset.copy(look).cross(up).normalize().multiplyScalar(+keys.has('d')-+keys.has('a'))
-          offset.addScaledVector(look,+keys.has('w')-+keys.has('s')).multiplyScalar(3*dt)
-          cam.position.add(offset);ctrl.target.add(offset)
+          offset
+            .copy(look)
+            .cross(up)
+            .normalize()
+            .multiplyScalar(+keys.has('d') - +keys.has('a'))
+          offset.addScaledVector(look, +keys.has('w') - +keys.has('s')).multiplyScalar(3 * dt)
+          cam.position.add(offset)
+          ctrl.target.add(offset)
         }
-        lastH=h;prev.copy(target);ctrl.update()
-      }else{
+        lastH = h
+        ctrl.update()
+      } else {
         target.copy(focus)
-        eye.set(0,.001,Math.max(1.65,4.26/cam.aspect))
-        if(camera==='Vehicle camera'){eye.set(.95,.025,0);target.add(offset.set(5,0,0).applyAxisAngle(up,h))}
-        if(camera==='Top-down camera')eye.set(.001,Math.max(3.2,f.z-.15),0)
-        if(camera==='Surface camera')eye.set(1.8,f.z-.09,1.9)
-        eye.applyAxisAngle(up,h);cam.position.copy(focus).add(eye);cam.lookAt(target)
+        eye.set(0, 0.001, Math.max(1.65, 4.26 / cam.aspect))
+        if (camera === 'Vehicle camera') {
+          eye.set(0.95, 0.025, 0)
+          target.add(offset.set(5, 0, 0).applyAxisAngle(up, h))
+        }
+        if (camera === 'Top-down camera') eye.set(0.001, Math.max(3.2, f.z - 0.15), 0)
+        if (camera === 'Surface camera') eye.set(1.8, f.z - 0.09, 1.9)
+        eye.applyAxisAngle(up, h)
+        cam.position.copy(focus).add(eye)
+        cam.lookAt(target)
       }
-      renderer.render(scene,cam)
+      renderer.render(scene, cam)
       layers()
     }
-    raf=requestAnimationFrame(frame)
-    return ()=>{
-      active=false;cancelAnimationFrame(raf);resize.disconnect();ctrl.dispose()
-      box.removeEventListener('pointerup',pick);box.removeEventListener('pointerdown',begin)
-      disposeFilm();lamps.dispose();dispose(scene);renderer.dispose();renderer.domElement.remove()
+    raf = requestAnimationFrame(frame)
+    return () => {
+      active = false
+      cancelAnimationFrame(raf)
+      resize.disconnect()
+      ctrl.dispose()
+      box.removeEventListener('pointerup', pick)
+      box.removeEventListener('pointerdown', begin)
+      disposeFilm()
+      lamps.dispose()
+      dispose(scene)
+      renderer.dispose()
+      renderer.domElement.remove()
       delete box.dataset.ready
     }
-  },[camera,c.site,c.cruise,c.pair,c.seed,c.visibility,inspect,quality,level,failed])
-  return failed?<><Chart {...props}/><span className="dlabel">2D fallback · WebGL unavailable</span></>:<>
-   <div className="sea" ref={host}/>
-   <svg ref={overlay} aria-hidden="true" className="seaTrack" strokeWidth="3" stroke="#19f4dc" fill="none">
-    <g strokeDasharray="7 8"><path id="wake"/><path id="wp-line"/></g>
-    <path id="diamond" fill="#ffe531" stroke="none"/><path id="plan" strokeDasharray="3 6" stroke="#ffe531"/>
-    <path id="heading"/><path id="current" stroke="#adfa69"/><path id="coverage" stroke="#c2fffd"/>
-    <path id="fix" stroke="#ffe531"/><path id="dots" fill="white"/>
-   </svg></>
+  }, [camera, c.site, c.cruise, c.pair, c.seed, c.visibility, inspect, quality, level, failed])
+  return failed ? (
+    <>
+      <Chart {...props} />
+      <span className="dlabel">2D fallback · WebGL unavailable</span>
+    </>
+  ) : (
+    <>
+      <div className="sea" ref={host} />
+      <svg
+        ref={overlay}
+        aria-hidden="true"
+        className="seaTrack"
+        strokeWidth="3"
+        stroke="#19f4dc"
+        fill="none"
+      >
+        <g strokeDasharray="7 8">
+          <path id="wake" />
+          <path id="wp-line" />
+        </g>
+        <path id="diamond" fill="#ffe531" stroke="none" />
+        <path id="plan" strokeDasharray="3 6" stroke="#ffe531" />
+        <path id="heading" />
+        <path id="current" stroke="#adfa69" />
+        <path id="coverage" stroke="#c2fffd" />
+        <path id="fix" stroke="#ffe531" />
+        <path id="dots" fill="white" />
+      </svg>
+    </>
+  )
 }
-

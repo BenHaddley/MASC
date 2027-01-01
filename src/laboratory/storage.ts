@@ -25,7 +25,7 @@ export type RecordRun = {
   samples: Frame[]
 }
 export type Project = Snapshot & {
-  lastBuild?:Snapshot
+  lastBuild?: Snapshot
   instruction?: Record<string, number>
   versions: Version[]
   runs: RecordRun[]
@@ -128,7 +128,7 @@ export function migrate(raw: Store): Store {
     requireThat(p?.files && typeof p.name === 'string')
     Object.assign(p, { ...seed.projects[0], ...p })
     validateSnapshot(p)
-    if(p.lastBuild)validateSnapshot(p.lastBuild)
+    if (p.lastBuild) validateSnapshot(p.lastBuild)
     requireThat(Array.isArray(p.versions) && Array.isArray(p.runs) && typeof p.branch === 'string')
     for (const v of p.versions) {
       validateSnapshot(v)

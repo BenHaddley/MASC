@@ -1,173 +1,846 @@
-.dock.station{
- --u:calc(100vw / 1672);--v:calc(100dvh / 941);--px:min(var(--u),var(--v));--line:#40596f;--ink:#f1f5f9;--teal:#24f1d3;
- --bar:#0d1b2a;--edge:1px solid var(--line);--rail:calc(58 * var(--u));--mono:"JetBrains Mono Variable",monospace;
- display:grid;grid-template-rows:calc(56 * var(--v)) minmax(0,1fr) calc(51 * var(--v));height:100dvh;background:#091522;letter-spacing:-.015em;
+.dock.station {
+  --u: calc(100vw / 1672);
+  --v: calc(100dvh / 941);
+  --px: min(var(--u), var(--v));
+  --line: #40596f;
+  --ink: #f1f5f9;
+  --teal: #24f1d3;
+  --bar: #0d1b2a;
+  --edge: 1px solid var(--line);
+  --rail: calc(58 * var(--u));
+  --mono: 'JetBrains Mono Variable', monospace;
+  display: grid;
+  grid-template-rows: calc(56 * var(--v)) minmax(0, 1fr) calc(51 * var(--v));
+  height: 100dvh;
+  background: #091522;
+  letter-spacing: -0.015em;
 }
-.dock.station :is(header,nav,.filetabs,.consolebar,.viewtabs,.cam,.meters,footer,.key,.dial) button,.dock.station button.plotTitle,.station button.dial{
- border:0;margin:0;padding:0;border-radius:0;min-height:0;background:transparent;color:inherit;font-size:inherit;gap:.5em;line-height:1.2;
+.dock.station
+  :is(header, nav, .filetabs, .consolebar, .viewtabs, .cam, .meters, footer, .key, .dial)
+  button,
+.dock.station button.plotTitle,
+.station button.dial {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  min-height: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  gap: 0.5em;
+  line-height: 1.2;
 }
-.dock.station :is(header,nav,.filetabs,.consolebar,.viewtabs,.meters,footer,.key) button:hover:not(:disabled),.station button.plotTitle:hover{background:#183247}
-.station .dspace{flex:1}
-.dock.station header,.dock.station footer,.viewtabs,.consolebar,.filetabs,.filetab,.cam,.station .meters,.utilities,.key{display:flex;align-items:center;flex-wrap:nowrap;gap:0;padding:0;white-space:nowrap}
-.station :is(header,footer,nav,.filetabs,.consolebar,.meters,.viewtabs){background:var(--bar);border-bottom:var(--edge);font-size:calc(19 * var(--px));font-weight:520}
-.dock.station header{font-size:calc(20 * var(--px));padding-inline:1.36%;gap:1.21%}
-.station .dbrand{font-weight:800;font-size:1.51em;color:#f6f8fa;gap:.46em;letter-spacing:-.03em}
-.dbrand svg{width:2.33em}
-.dtitle{padding-left:.93em;border-left:1px solid #728496;font-size:1.1em;line-height:1.16}
-.station header .crumb{width:1.35em;height:1.35em;margin:0 -.65em 0 .15em;color:#bac6d3}
-.dock.station header .trail{font-size:1.09em;max-width:34%;font-weight:500;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left}
-.station .separator{width:1px;height:48%;background:#627990;flex-shrink:0}
-.dock.station header button svg{width:1.45em;height:1.45em;stroke-width:1.8}
-.station header .listen{margin-right:.22em}
-.dock.station header .dprimary{font-size:1em;background:#24edce;border-radius:.29em;height:72%;min-width:8.86em;color:#031827;margin:0 .55em;gap:.55em}
-.dock.station header .dprimary:hover:not(:disabled){background:#51f8df}
-.dock.station header button.dprimary svg{width:1em;stroke-width:1}
-.dock.station header :is(.playback,.restart){width:2.3em}
-.dock.station header .playback svg{width:1.27em}
-.dbody{display:grid;grid-template-columns:var(--rail) var(--source) minmax(0,1fr);position:relative;min-height:0}
-.dock.station.expanded .dbody{grid-template-columns:var(--rail) 0 1fr}
-.station.expanded .dleft{visibility:hidden}
-.dbody nav{display:flex;flex-direction:column;align-items:stretch;border-right:var(--edge);padding-top:.32em;border-bottom:none}
-.dock.station nav button{height:calc(61 * var(--v));color:#c6cfd8;position:relative}
-.dock.station nav .on{box-shadow:inset 2px 0 var(--teal);color:var(--teal)}
-.dock.station nav svg{width:1.54em;height:1.54em;stroke-width:1.55}
-.dock.station nav .gear{position:absolute;right:22%;bottom:24%;width:.83em;height:.83em;background:var(--bar)}
-.dleft,.dright{min-width:0;display:grid;position:relative;min-height:0}
-.dleft{grid-template-rows:calc(56 * var(--v)) minmax(0,1fr) var(--console);border-right:var(--edge);grid-template-columns:100%}
-.dright{grid-template-rows:calc(50 * var(--v)) minmax(0,1fr) calc(49 * var(--v)) var(--scope);grid-template-columns:100%}
-.dock .filetabs{font-size:calc(18 * var(--px));overflow:auto;scrollbar-width:none}
-.filetab{flex-shrink:0;border-right:var(--edge);height:100%;position:relative;padding-inline:1em .59em;color:#bac6d3;gap:.76em}
-.dock.station .filetab button{font-weight:600}
-.filetab.active{color:white;background:#112337}
-.filetab:not(.active):not(:hover):not(:focus-within) button:last-child{opacity:0}
-.dock.station .filetab button svg,.dock.station .consolebar button svg{width:1em;height:1em}
-.cppIcon{font-size:.71em;line-height:1.36;border:1px solid #94a3b5;border-radius:.14em;font-weight:700;letter-spacing:-.07em;padding-inline:.1em}
-.active .cppIcon{color:#63c9ff;border-color:#3db4ff}
-.filetab.active:after,.viewtabs button.on:after,.consolebar:after{position:absolute;content:"";left:2%;right:0;height:calc(3 * var(--px));background:var(--teal);bottom:0}
-.editArea,.editArea .cm-editor{height:100%;overflow:hidden;background:#091522;color:#e1edf6}
-.editArea .cm-scroller{font:calc(20 * var(--px) * var(--font))/1.51 var(--mono);letter-spacing:-.02em;font-variant-ligatures:none}
-.editArea .cm-content,.editArea .cm-gutter{padding-top:.75em}
-.editArea .cm-gutters,.editArea .cm-activeLineGutter{background:transparent;border:none;color:#a4afbb}
-.editArea .cm-gutters{width:calc(80 * var(--px))}
-.editArea .cm-lineNumbers{min-width:67%}
-.editArea .cm-lineNumbers .cm-gutterElement{padding:0 .2em 0 0}
-.editArea .cm-foldGutter{opacity:0}
-.editArea .cm-foldGutter:hover{opacity:1}
-.editArea .cm-line{padding:0 2px}
-.editArea .cm-activeLine{background:#183e5b}
-.editArea .cm-cursor{border-left-color:white}
-.editArea .cm-editor .cm-selectionBackground,.editArea .cm-focused .cm-selectionBackground{background:#296182!important}
-.editArea .cm-panel,.dock .cm-tooltip{background:#162b40;color:white;font:14px/1.5 Inter,sans-serif}
-.consoleBox,.graphBox{position:relative;min-height:0}
-.consoleBox{display:grid;grid-template-rows:calc(42 * var(--v)) minmax(0,1fr);border-top:var(--edge)}
-.consoleBox:has(.consolebar:only-child){display:none}
-.dock.station[style*="--console: 0%"] .consoleBox{display:none}
-.consolebar{position:relative;padding-inline:.9em;gap:.65em}
-.consolebar:after{width:6.6em;left:.3em}
-.dock.station .choice{margin:0;position:relative;height:100%;font-weight:570;gap:.42em;flex-wrap:nowrap}
-.dock.station .choice select{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;cursor:pointer}
-.choice:focus-within{outline:2px solid var(--teal)}
-.dock.station .choice svg{width:1.13em;height:1.13em}
-.consolebar .choice svg{display:none}
-.utilities{opacity:0;gap:.5em}
-.consolebar:hover .utilities,.consolebar:focus-within .utilities{opacity:1}
-.terminal{min-height:0;background:#0a1623;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:calc(19.5 * var(--px))/1.6 var(--mono);letter-spacing:-.025em;padding:.8em 1.27em}
-.dock .terminal .good{color:#74ed47;font-weight:550}
-.terminal svg{display:inline-block;width:1.1em;height:1.1em;vertical-align:text-bottom;stroke-width:3;margin-right:.65em}
-.dock .terminal button{font:inherit;white-space:normal;text-align:left}
-.dock .terminal .errorLink{color:inherit;background:transparent;border:0;text-decoration:underline}
-.dock .bad,.station footer button.bad{color:#ff8282}.warn{color:#ffdb6b}
-.dock.station .viewtabs{padding:0 2% 0 1.3%;background:#0a1623}
-.dock.station .viewtabs button{height:100%;color:#bac6d3;padding-inline:1.12em;position:relative;margin-right:.77em}
-.dock.station .viewtabs button.on{color:white;font-weight:640}
-.viewtabs button.on:after{height:calc(4 * var(--px));left:0;bottom:1px}
-.viewtabs .separator{margin-inline:1.3em}
-.live{display:flex;align-items:center;gap:.55em}
-.live:before{content:"";border-radius:50%;width:.78em;height:.78em;background:currentColor}
-.live.connected:before{background:#5dee42}
-.dview{position:relative;min-height:0;overflow:hidden;display:grid;background:#0b2030}
-.dock .sea,.sea canvas,.navChart,.scope,.scope>svg{width:100%;height:100%;display:block;min-height:0;min-width:0}
-.dock .sea{position:absolute;inset:0}
-.dock .cam,.dlabel{position:absolute;left:1.5%;top:3.5%;background:#0d2037d6;height:calc(42 * var(--v));color:white;font-size:calc(17.5 * var(--px));border:1px solid #597389;border-radius:.32em;padding:0 .68em;gap:.73em}
-.dock .cam .separator{height:65%;margin-right:.47em}
-.dock .cam>svg{width:1.36em}
-.dock .cam .choice:first-child{gap:1.36em}
-.dock.station button.dial{position:absolute;top:3%;right:1.7%;width:10.35%;border-radius:50%}
-.dock.station button.dial svg{width:100%;height:auto}
-.dock.station .meters{border-block:var(--edge);display:grid;grid-template-columns:1.03fr 1fr 1fr .96fr}
-.dock.station .meters button{font-weight:520;gap:.8em;height:54%;border-left:var(--edge);overflow:hidden}
-.dock.station .meters button:first-child{border:none}
-.dock.station .meters strong{font-weight:660;font-size:1.07em;color:#ffe531}
-.scope{background:#081421;position:relative;font-size:calc(15 * var(--px))}
-.scope>svg{cursor:crosshair;touch-action:none}
-.scope .plotTitle{position:absolute;left:1%;top:2%;height:13%;width:36%;cursor:pointer}
-.dock.station .scope .plotTitle:hover{background:#24f1d31a}
-.key{position:absolute;top:6%;right:1.7%;border:var(--edge);border-radius:.3em;padding:.36em .73em;gap:1.52em;background:#0c1927}
-.key button i{width:2.45em;border-top:.22em solid var(--teal)}
-.key button+button i{border-top:.21em dashed #ffe531}
-.key button[aria-pressed=false]{opacity:.5}
-.scopeTools{position:absolute;left:1%;right:1%;top:20%;box-shadow:0 2px 15px #0007}
-.dock.station footer{border-top:var(--edge);border-bottom:0;gap:1.36em;padding:0 1.35%}
-.dock.station footer .saved{color:var(--teal);font-weight:610}
-.dock.station footer .saved svg{width:1.31em;height:1.31em;stroke-width:3}
-.dock.station footer .separator+button{padding-inline:.57em}
-.grip{position:absolute;z-index:6;touch-action:none}
-.grip.x{right:-4px;top:0;bottom:0;width:8px;cursor:col-resize}
-.grip.y{left:0;right:0;top:-4px;height:8px;cursor:row-resize}
-.grip:hover,.grip:focus-visible{background:#24f1d366}
-.drawer{position:absolute;left:var(--rail);top:0;bottom:0;width:clamp(320px,var(--drawer),calc(100% - var(--rail)));display:flex;flex-direction:column;background:#0c1927;box-shadow:6px 0 15px #0005;z-index:10;border-right:var(--edge)}
-.dbottom{padding:12px;overflow:auto;max-height:100%;font-size:clamp(14px,calc(16 * var(--px)),22px);line-height:1.55}
-.dock .dbottom :is(button,a,select){margin:3px;white-space:normal;overflow-wrap:anywhere}
-.dbottom p,.dscroll p{margin:10px 0}
-.dock .dbar{display:flex;flex-wrap:wrap;gap:5px}
-.dock .dbottom>label{display:flex;justify-content:flex-start}
-.dock .dbottom h3,.instruments h3{font-size:1.15em;margin:14px 0 6px}
-.dock .dscroll{font-size:clamp(14px,calc(16 * var(--px)),22px)}
-@media(max-width:950px){
- .dock.station{--px:max(0.66px,min(var(--v),var(--u)));--rail:38px}
- .station .dtitle,.station .crumb{display:none}
- .editArea .cm-gutters{width:3em}
- .station header .trail{max-width:28%}
- .station .utilities{gap:3px}
+.dock.station
+  :is(header, nav, .filetabs, .consolebar, .viewtabs, .meters, footer, .key)
+  button:hover:not(:disabled),
+.station button.plotTitle:hover {
+  background: #183247;
 }
-@media(max-width:740px){
- .dock.station{--px:.78px;--u:1px;--rail:35px;grid-template-rows:44px minmax(0,1fr) 36px}
- .station .dbrand svg,.station header .listen span,.station header .separator{display:none}
- .dock.station header{font-size:13px;gap:4px}
- .dock.station header .dprimary{margin:0;min-width:7.4em}
- .dock.station header .trail{max-width:25%}
- .dbody{grid-template-columns:35px minmax(0,1fr);grid-template-rows:42% 58%}
- .dock.station.expanded .dbody{grid-template-columns:35px 1fr;grid-template-rows:0 100%}
- .dbody nav{grid-row:span 2}
- .dleft,.dright{grid-column:2}
- .dleft{grid-template-rows:30px 1fr max(68px,var(--console));min-height:0}
- .dleft>.grip{display:none}
- .consoleBox{grid-template-rows:25px minmax(0,1fr)}
- .terminal{font-size:12px;padding:5px}
- .dright{grid-template-rows:32px minmax(0,1fr) 32px var(--scope)}
- .dock.station .viewtabs{font-size:11px}
- .dock.station .viewtabs button{padding-inline:.4em}
- .dock.station .meters button{display:flex;flex-direction:column;gap:0;font-size:11px;height:100%}
- .dock.station .cam{font-size:10px;height:26px}
- .key{font-size:8px;gap:5px;padding:1px}
- .scopeTools{top:0;max-height:100%;overflow:auto}
- .station .graphBox .dbottom{position:absolute;bottom:0;height:36dvh;max-height:none;background:var(--bar);width:100%}
- .dock.station footer{gap:8px;font-size:12px}
+.station .dspace {
+  flex: 1;
 }
-.editArea .cm-gutter{padding-top:0}
-.editArea .cm-scroller{font-size:calc(21 * var(--px) * var(--font));line-height:1.438;letter-spacing:-.01em}
-.editArea .cm-line{padding:0 0 0 3px}
-.filetab{padding-right:1.02em}
-.dock.station .live{color:#f1f5f9}
-.dock.station .live.bad{color:#ff8282}
-.dock.station header{padding-right:1%}
-.dock.station header .dprimary{margin-right:.2em}
-.station .dbrand{margin-right:.16em}
-.terminal{font-size:calc(20 * var(--px));letter-spacing:0}
+.dock.station header,
+.dock.station footer,
+.viewtabs,
+.consolebar,
+.filetabs,
+.filetab,
+.cam,
+.station .meters,
+.utilities,
+.key {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.station :is(header, footer, nav, .filetabs, .consolebar, .meters, .viewtabs) {
+  background: var(--bar);
+  border-bottom: var(--edge);
+  font-size: calc(19 * var(--px));
+  font-weight: 520;
+}
+.dock.station header {
+  font-size: calc(20 * var(--px));
+  padding-inline: 1.36%;
+  gap: 1.21%;
+}
+.station .dbrand {
+  font-weight: 800;
+  font-size: 1.51em;
+  color: #f6f8fa;
+  gap: 0.46em;
+  letter-spacing: -0.03em;
+}
+.dbrand svg {
+  width: 2.33em;
+}
+.dtitle {
+  padding-left: 0.93em;
+  border-left: 1px solid #728496;
+  font-size: 1.1em;
+  line-height: 1.16;
+}
+.station header .crumb {
+  width: 1.35em;
+  height: 1.35em;
+  margin: 0 -0.65em 0 0.15em;
+  color: #bac6d3;
+}
+.dock.station header .trail {
+  font-size: 1.09em;
+  max-width: 34%;
+  font-weight: 500;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+.station .separator {
+  width: 1px;
+  height: 48%;
+  background: #627990;
+  flex-shrink: 0;
+}
+.dock.station header button svg {
+  width: 1.45em;
+  height: 1.45em;
+  stroke-width: 1.8;
+}
+.station header .listen {
+  margin-right: 0.22em;
+}
+.dock.station header .dprimary {
+  font-size: 1em;
+  background: #24edce;
+  border-radius: 0.29em;
+  height: 72%;
+  min-width: 8.86em;
+  color: #031827;
+  margin: 0 0.55em;
+  gap: 0.55em;
+}
+.dock.station header .dprimary:hover:not(:disabled) {
+  background: #51f8df;
+}
+.dock.station header button.dprimary svg {
+  width: 1em;
+  stroke-width: 1;
+}
+.dock.station header :is(.playback, .restart) {
+  width: 2.3em;
+}
+.dock.station header .playback svg {
+  width: 1.27em;
+}
+.dbody {
+  display: grid;
+  grid-template-columns: var(--rail) var(--source) minmax(0, 1fr);
+  position: relative;
+  min-height: 0;
+}
+.dock.station.expanded .dbody {
+  grid-template-columns: var(--rail) 0 1fr;
+}
+.station.expanded .dleft {
+  visibility: hidden;
+}
+.dbody nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-right: var(--edge);
+  padding-top: 0.32em;
+  border-bottom: none;
+}
+.dock.station nav button {
+  height: calc(61 * var(--v));
+  color: #c6cfd8;
+  position: relative;
+}
+.dock.station nav .on {
+  box-shadow: inset 2px 0 var(--teal);
+  color: var(--teal);
+}
+.dock.station nav svg {
+  width: 1.54em;
+  height: 1.54em;
+  stroke-width: 1.55;
+}
+.dock.station nav .gear {
+  position: absolute;
+  right: 22%;
+  bottom: 24%;
+  width: 0.83em;
+  height: 0.83em;
+  background: var(--bar);
+}
+.dleft,
+.dright {
+  min-width: 0;
+  display: grid;
+  position: relative;
+  min-height: 0;
+}
+.dleft {
+  grid-template-rows: calc(56 * var(--v)) minmax(0, 1fr) var(--console);
+  border-right: var(--edge);
+  grid-template-columns: 100%;
+}
+.dright {
+  grid-template-rows: calc(50 * var(--v)) minmax(0, 1fr) calc(49 * var(--v)) var(--scope);
+  grid-template-columns: 100%;
+}
+.dock .filetabs {
+  font-size: calc(18 * var(--px));
+  overflow: auto;
+  scrollbar-width: none;
+}
+.filetab {
+  flex-shrink: 0;
+  border-right: var(--edge);
+  height: 100%;
+  position: relative;
+  padding-inline: 1em 0.59em;
+  color: #bac6d3;
+  gap: 0.76em;
+}
+.dock.station .filetab button {
+  font-weight: 600;
+}
+.filetab.active {
+  color: white;
+  background: #112337;
+}
+.filetab:not(.active):not(:hover):not(:focus-within) button:last-child {
+  opacity: 0;
+}
+.dock.station .filetab button svg,
+.dock.station .consolebar button svg {
+  width: 1em;
+  height: 1em;
+}
+.cppIcon {
+  font-size: 0.71em;
+  line-height: 1.36;
+  border: 1px solid #94a3b5;
+  border-radius: 0.14em;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  padding-inline: 0.1em;
+}
+.active .cppIcon {
+  color: #63c9ff;
+  border-color: #3db4ff;
+}
+.filetab.active:after,
+.viewtabs button.on:after,
+.consolebar:after {
+  position: absolute;
+  content: '';
+  left: 2%;
+  right: 0;
+  height: calc(3 * var(--px));
+  background: var(--teal);
+  bottom: 0;
+}
+.editArea,
+.editArea .cm-editor {
+  height: 100%;
+  overflow: hidden;
+  background: #091522;
+  color: #e1edf6;
+}
+.editArea .cm-scroller {
+  font: calc(20 * var(--px) * var(--font))/1.51 var(--mono);
+  letter-spacing: -0.02em;
+  font-variant-ligatures: none;
+}
+.editArea .cm-content,
+.editArea .cm-gutter {
+  padding-top: 0.75em;
+}
+.editArea .cm-gutters,
+.editArea .cm-activeLineGutter {
+  background: transparent;
+  border: none;
+  color: #a4afbb;
+}
+.editArea .cm-gutters {
+  width: calc(80 * var(--px));
+}
+.editArea .cm-lineNumbers {
+  min-width: 67%;
+}
+.editArea .cm-lineNumbers .cm-gutterElement {
+  padding: 0 0.2em 0 0;
+}
+.editArea .cm-foldGutter {
+  opacity: 0;
+}
+.editArea .cm-foldGutter:hover {
+  opacity: 1;
+}
+.editArea .cm-line {
+  padding: 0 2px;
+}
+.editArea .cm-activeLine {
+  background: #183e5b;
+}
+.editArea .cm-cursor {
+  border-left-color: white;
+}
+.editArea .cm-editor .cm-selectionBackground,
+.editArea .cm-focused .cm-selectionBackground {
+  background: #296182 !important;
+}
+.editArea .cm-panel,
+.dock .cm-tooltip {
+  background: #162b40;
+  color: white;
+  font:
+    14px/1.5 Inter,
+    sans-serif;
+}
+.consoleBox,
+.graphBox {
+  position: relative;
+  min-height: 0;
+}
+.consoleBox {
+  display: grid;
+  grid-template-rows: calc(42 * var(--v)) minmax(0, 1fr);
+  border-top: var(--edge);
+}
+.consoleBox:has(.consolebar:only-child) {
+  display: none;
+}
+.dock.station .consoleBox[hidden] {
+  display: none;
+}
+.consolebar {
+  position: relative;
+  padding-inline: 0.9em;
+  gap: 0.65em;
+}
+.consolebar:after {
+  width: 6.6em;
+  left: 0.3em;
+}
+.dock.station .choice {
+  margin: 0;
+  position: relative;
+  height: 100%;
+  font-weight: 570;
+  gap: 0.42em;
+  flex-wrap: nowrap;
+}
+.dock.station .choice select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  cursor: pointer;
+}
+.choice:focus-within {
+  outline: 2px solid var(--teal);
+}
+.dock.station .choice svg {
+  width: 1.13em;
+  height: 1.13em;
+}
+.consolebar .choice svg {
+  display: none;
+}
+.utilities {
+  opacity: 0;
+  gap: 0.5em;
+}
+.consolebar:hover .utilities,
+.consolebar:focus-within .utilities {
+  opacity: 1;
+}
+.terminal {
+  min-height: 0;
+  background: #0a1623;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: calc(19.5 * var(--px))/1.6 var(--mono);
+  letter-spacing: -0.025em;
+  padding: 0.8em 1.27em;
+}
+.dock .terminal .good {
+  color: #74ed47;
+  font-weight: 550;
+}
+.terminal svg {
+  display: inline-block;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  stroke-width: 3;
+  margin-right: 0.65em;
+}
+.dock .terminal button {
+  font: inherit;
+  white-space: normal;
+  text-align: left;
+}
+.dock .terminal .errorLink {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+}
+.dock .bad,
+.station footer button.bad {
+  color: #ff8282;
+}
+.warn {
+  color: #ffdb6b;
+}
+.dock.station .viewtabs {
+  padding: 0 2% 0 1.3%;
+  background: #0a1623;
+}
+.dock.station .viewtabs button {
+  height: 100%;
+  color: #bac6d3;
+  padding-inline: 1.12em;
+  position: relative;
+  margin-right: 0.77em;
+}
+.dock.station .viewtabs button.on {
+  color: white;
+  font-weight: 640;
+}
+.viewtabs button.on:after {
+  height: calc(4 * var(--px));
+  left: 0;
+  bottom: 1px;
+}
+.viewtabs .separator {
+  margin-inline: 1.3em;
+}
+.live {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.live:before {
+  content: '';
+  border-radius: 50%;
+  width: 0.78em;
+  height: 0.78em;
+  background: currentColor;
+}
+.live.connected:before {
+  background: #5dee42;
+}
+.dview {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  background: #0b2030;
+}
+.dock .sea,
+.sea canvas,
+.navChart,
+.scope,
+.scope > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-height: 0;
+  min-width: 0;
+}
+.dock .sea {
+  position: absolute;
+  inset: 0;
+}
+.dock .cam,
+.dlabel {
+  position: absolute;
+  left: 1.5%;
+  top: 3.5%;
+  background: #0d2037d6;
+  height: calc(42 * var(--v));
+  color: white;
+  font-size: calc(17.5 * var(--px));
+  border: 1px solid #597389;
+  border-radius: 0.32em;
+  padding: 0 0.68em;
+  gap: 0.73em;
+}
+.dock .cam .separator {
+  height: 65%;
+  margin-right: 0.47em;
+}
+.dock .cam > svg {
+  width: 1.36em;
+}
+.dock .cam .choice:first-child {
+  gap: 1.36em;
+}
+.dock.station button.dial {
+  position: absolute;
+  top: 3%;
+  right: 1.7%;
+  width: 10.35%;
+  border-radius: 50%;
+}
+.dock.station button.dial svg {
+  width: 100%;
+  height: auto;
+}
+.dock.station .meters {
+  border-block: var(--edge);
+  display: grid;
+  grid-template-columns: 1.03fr 1fr 1fr 0.96fr;
+}
+.dock.station .meters button {
+  font-weight: 520;
+  gap: 0.8em;
+  height: 54%;
+  border-left: var(--edge);
+  overflow: hidden;
+}
+.dock.station .meters button:first-child {
+  border: none;
+}
+.dock.station .meters strong {
+  font-weight: 660;
+  font-size: 1.07em;
+  color: #ffe531;
+}
+.scope {
+  background: #081421;
+  position: relative;
+  font-size: calc(15 * var(--px));
+}
+.scope > svg {
+  cursor: crosshair;
+  touch-action: none;
+}
+.scope .plotTitle {
+  position: absolute;
+  left: 1%;
+  top: 2%;
+  height: 13%;
+  width: 36%;
+  cursor: pointer;
+}
+.dock.station .scope .plotTitle:hover {
+  background: #24f1d31a;
+}
+.key {
+  position: absolute;
+  top: 6%;
+  right: 1.7%;
+  border: var(--edge);
+  border-radius: 0.3em;
+  padding: 0.36em 0.73em;
+  gap: 1.52em;
+  background: #0c1927;
+}
+.key button i {
+  width: 2.45em;
+  border-top: 0.22em solid var(--teal);
+}
+.key button + button i {
+  border-top: 0.21em dashed #ffe531;
+}
+.key button[aria-pressed='false'] {
+  opacity: 0.5;
+}
+.scopeTools {
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  top: 20%;
+  box-shadow: 0 2px 15px #0007;
+}
+.dock.station footer {
+  border-top: var(--edge);
+  border-bottom: 0;
+  gap: 1.36em;
+  padding: 0 1.35%;
+}
+.dock.station footer .saved {
+  color: var(--teal);
+  font-weight: 610;
+}
+.dock.station footer .saved svg {
+  width: 1.31em;
+  height: 1.31em;
+  stroke-width: 3;
+}
+.dock.station footer .separator + button {
+  padding-inline: 0.57em;
+}
+.grip {
+  position: absolute;
+  z-index: 6;
+  touch-action: none;
+}
+.grip.x {
+  right: -4px;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+}
+.grip.y {
+  left: 0;
+  right: 0;
+  top: -4px;
+  height: 8px;
+  cursor: row-resize;
+}
+.grip:hover,
+.grip:focus-visible {
+  background: #24f1d366;
+}
+.drawer {
+  position: absolute;
+  left: var(--rail);
+  top: 0;
+  bottom: 0;
+  width: clamp(320px, var(--drawer), calc(100% - var(--rail)));
+  display: flex;
+  flex-direction: column;
+  background: #0c1927;
+  box-shadow: 6px 0 15px #0005;
+  z-index: 10;
+  border-right: var(--edge);
+}
+.dbottom {
+  padding: 12px;
+  overflow: auto;
+  max-height: 100%;
+  font-size: clamp(14px, calc(16 * var(--px)), 22px);
+  line-height: 1.55;
+}
+.dock .dbottom :is(button, a, select) {
+  margin: 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.dbottom p,
+.dscroll p {
+  margin: 10px 0;
+}
+.dock .dbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dock .dbottom > label {
+  display: flex;
+  justify-content: flex-start;
+}
+.dock .dbottom h3,
+.instruments h3 {
+  font-size: 1.15em;
+  margin: 14px 0 6px;
+}
+.dock .dscroll {
+  font-size: clamp(14px, calc(16 * var(--px)), 22px);
+}
+@media (max-width: 950px) {
+  .dock.station {
+    --px: max(0.66px, min(var(--v), var(--u)));
+    --rail: 38px;
+  }
+  .station .dtitle,
+  .station .crumb {
+    display: none;
+  }
+  .editArea .cm-gutters {
+    width: 3em;
+  }
+  .station header .trail {
+    max-width: 28%;
+  }
+  .station .utilities {
+    gap: 3px;
+  }
+}
+@media (max-width: 740px) {
+  .dock.station {
+    --px: 0.78px;
+    --u: 1px;
+    --rail: 35px;
+    grid-template-rows: 44px minmax(0, 1fr) 36px;
+  }
+  .station .dbrand svg,
+  .station header .listen span,
+  .station header .separator {
+    display: none;
+  }
+  .dock.station header {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .dock.station header .dprimary {
+    margin: 0;
+    min-width: 7.4em;
+  }
+  .dock.station header .trail {
+    max-width: 25%;
+  }
+  .dbody {
+    grid-template-columns: 35px minmax(0, 1fr);
+    grid-template-rows: 42% 58%;
+  }
+  .dock.station.expanded .dbody {
+    grid-template-columns: 35px 1fr;
+    grid-template-rows: 0 100%;
+  }
+  .dbody nav {
+    grid-row: span 2;
+  }
+  .dleft,
+  .dright {
+    grid-column: 2;
+  }
+  .dleft {
+    grid-template-rows: 30px 1fr var(--console);
+    min-height: 0;
+  }
+  .dleft > .grip {
+    display: none;
+  }
+  .consoleBox {
+    grid-template-rows: 25px minmax(0, 1fr);
+  }
+  .terminal {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .dright {
+    grid-template-rows: 32px minmax(0, 1fr) 32px var(--scope);
+  }
+  .dock.station .viewtabs {
+    font-size: 11px;
+  }
+  .dock.station .viewtabs button {
+    padding-inline: 0.4em;
+  }
+  .dock.station .meters button {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: 11px;
+    height: 100%;
+  }
+  .dock.station .cam {
+    font-size: 10px;
+    height: 26px;
+  }
+  .key {
+    font-size: 8px;
+    gap: 5px;
+    padding: 1px;
+  }
+  .scopeTools {
+    top: 0;
+    max-height: 100%;
+    overflow: auto;
+  }
+  .station .graphBox .dbottom {
+    position: absolute;
+    bottom: 0;
+    height: 36dvh;
+    max-height: none;
+    background: var(--bar);
+    width: 100%;
+  }
+  .dock.station footer {
+    gap: 8px;
+    font-size: 12px;
+  }
+}
+.editArea .cm-gutter {
+  padding-top: 0;
+}
+.editArea .cm-scroller {
+  font-size: calc(21 * var(--px) * var(--font));
+  line-height: 1.438;
+  letter-spacing: -0.01em;
+}
+.editArea .cm-line {
+  padding: 0 0 0 3px;
+}
+.filetab {
+  padding-right: 1.02em;
+}
+.dock.station .live {
+  color: #f1f5f9;
+}
+.dock.station .live.bad {
+  color: #ff8282;
+}
+.dock.station header {
+  padding-right: 1%;
+}
+.dock.station header .dprimary {
+  margin-right: 0.2em;
+}
+.station .dbrand {
+  margin-right: 0.16em;
+}
+.terminal {
+  font-size: calc(20 * var(--px));
+  letter-spacing: 0;
+}
 
-.seaTrack{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-width:calc(3.5 * var(--px))}
-.dview:has(.chartTools){grid-template-rows:auto minmax(0,1fr)}.chartTools{font-size:13px}.station button[aria-pressed=true]:not(.key button){color:var(--teal)}
-@media print{body,.dock.station,.dock.station .dbody,.dock.station .drawer,.dock.station .dbottom{display:block!important;height:auto!important;width:auto!important;max-height:none!important;overflow:visible!important;position:static!important;background:white!important;border:none;box-shadow:none}
-.dock.station :is(header,footer,nav,.dleft,.dright,.drawer>.dbar,.grip),.dock.station .drawer>.dbottom>:not(.paper){display:none!important}
-.dock .paper{display:block!important;color:black!important}}
-
+.seaTrack {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke-width: calc(3.5 * var(--px));
+}
+.dview:has(.chartTools) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.chartTools {
+  font-size: 13px;
+}
+.station button[aria-pressed='true']:not(.key button) {
+  color: var(--teal);
+}
+@media print {
+  body,
+  .dock.station,
+  .dock.station .dbody,
+  .dock.station .drawer,
+  .dock.station .dbottom {
+    display: block !important;
+    height: auto !important;
+    width: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+    background: white !important;
+    border: none;
+    box-shadow: none;
+  }
+  .dock.station :is(header, footer, nav, .dleft, .dright, .drawer > .dbar, .grip),
+  .dock.station .drawer > .dbottom > :not(.paper) {
+    display: none !important;
+  }
+  .dock .paper {
+    display: block !important;
+    color: black !important;
+  }
+}

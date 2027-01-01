@@ -33,9 +33,9 @@ try {
     ),
   )
   await p.getByRole('button', { name: 'Close', exact: true }).click()
-  await p.goto(url + '#/lab/heading')
-  await p.getByLabel('Quality', { exact: true }).selectOption('2D')
-  await p.getByRole('button', { name: 'Listen', exact: true }).click()
+  await p.goto(url + '#/lab/scratch')
+  await p.locator('.trail').click()
+  await p.locator('.dbottom').getByRole('button', { name: 'Listen', exact: true }).click()
   const started = Date.now()
   const seen = new Set()
   for (let i = 0; i < 270; i++) {

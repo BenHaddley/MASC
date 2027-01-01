@@ -183,3 +183,92 @@ test('live mission completes at the same tick and with the same measurements at 
   }
   console.log('Expedition', runs[0].n, 'ticks', runs[0].samples.length, 'samples')
 })
+
+import { controller, example } from '../src/laboratory/cruise.ts'
+test('three Nautilus exports retain every moving pivot and engineering assembly within triangle budgets', () => {
+  for (const [suffix, lo, hi] of [
+    ['-low', 5000, 15000],
+    ['-medium', 20000, 50000],
+    ['', 50000, 120000],
+  ]) {
+    const b = fs.readFileSync('public/models/nautilus/MASC-01' + suffix + '.glb')
+    const j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString())
+    const tris = j.meshes
+      .flatMap((x) => x.primitives)
+      .reduce((n, p) => n + j.accessors[p.indices].count / 3, 0)
+    assert.ok(tris >= lo && tris <= hi, suffix + ' ' + tris)
+    for (const id of [
+      'MASC_01_ROOT',
+      'Hull',
+      'Nose',
+      'EquipmentHousing',
+      'Propeller',
+      'PropellerShroud',
+      'RudderUpper',
+      'RudderLower',
+      'DivePlaneLeft',
+      'DivePlaneRight',
+      'CameraLens',
+      'SensorDome',
+      'Antenna',
+      'Headlight',
+      'NavigationLights',
+    ]) {
+      assert.ok(
+        j.nodes.find((n) => n.name === id),
+        id,
+      )
+    }
+  }
+})
+test('the heading lab executes arbitrary C++ with external headers, saturation, faults and variable waypoint requests', async () => {
+  const src = {
+    ...sources(),
+    [controller]: example,
+    'helper.hpp': 'inline double correct(double x) { if (x > 0) return x; return x*2; }',
+  }
+  async function run(source, changes = {}) {
+    const { mod } = await compile(runClang, { ...src, [controller]: source }, true, true)
+    const trial = {
+      id: 'heading',
+      c: { ...profile('heading', { ...defaults, pilot: true }), ...changes },
+    }
+    const sim = new Simulation(trial, mod)
+    sim.step(600)
+    return sim.boats[0].history
+  }
+  const normal = await run(example),
+    south = await run(example.replace('90.0', '180.0')),
+    weak = await run(example.replace('0.6', '0.25')),
+    off = await run(example.replace('setRudder(rudder)', 'setRudder(0)'))
+  assert.equal(normal.length, 300)
+  assert.ok(Math.abs(normal.at(-1).h - 90) < 0.2 && Math.abs(south.at(-1).h - 180) < 0.2)
+  assert.equal(south[0].command, 30)
+  assert.ok(south[0].rudderDeg < 30 && south[0].h < 76)
+  assert.ok(weak[49].h < normal[49].h - 3)
+  assert.equal(off.at(-1).h, 75)
+  const biased = await run(
+    '#include "helper.hpp"\n' + example.replace('kp * error', 'kp * correct(error)'),
+    { fault: 3 },
+  )
+  assert.ok(Math.abs(biased.at(-1).h - 68) < 2)
+  const via = example.replace('target - heading', 'auv.getTargetHeading() - heading')
+  const { mod } = await compile(
+    runClang,
+    {
+      ...src,
+      [controller]: via,
+      'navigation.cpp': 'void navigation(Vehicle& v) {v.setHeading(v.time()<8 ? 120 : 70);}',
+      'speed.cpp': 'void speed(Vehicle& v) {v.setPropeller(.36);}',
+    },
+    true,
+    false,
+  )
+  const sim = new Simulation(
+    { id: 'navigation', c: profile('navigation', { ...defaults, pilot: true }) },
+    mod,
+  )
+  sim.step(600)
+  assert.equal(sim.boats[0].history[1].DESIRED_HEADING, 120)
+  assert.ok(Math.abs(sim.boats[0].a.h - 70) < 1)
+})

@@ -1,10 +1,10 @@
-export const vertex=`varying vec3 v;
+export const vertex = `varying vec3 v;
 void main(){
  v=(modelMatrix*vec4(position,1.)).xyz;
  gl_Position=projectionMatrix*viewMatrix*vec4(v,1.);
 }`
 // A common water column for the surface, sediment and vegetation. Colours here are display RGB.
-export const ocean=`
+export const ocean = `
 varying vec3 v;
 uniform float t;
 uniform float clarity;
@@ -62,7 +62,9 @@ vec3 throughWater(vec3 color){
  return mix(haze(normalize(delta)),color,falloff);
 }
 `
-export const water=ocean+`
+export const water =
+  ocean +
+  `
 void main(){
  vec3 ray=normalize(v-cameraPosition);
  float y=ray.y;
@@ -78,7 +80,9 @@ void main(){
  sky+=vec3(.55,.64,.69)*sun*smoothstep(.71,1.2,w+h)*1.6;
  gl_FragColor=vec4(mix(c,sky,band),1.);
 }`
-export const sediment=ocean+`
+export const sediment =
+  ocean +
+  `
 void main(){
  vec2 p=v.xz;
  float grain=hash(floor(p*760.));
@@ -99,7 +103,7 @@ void main(){
  float depth=exp(-max(0.,-v.y-7.)*.09);
  gl_FragColor=vec4(throughWater(sand*depth),1.);
 }`
-export const forestVertex=`varying vec3 v;varying vec3 norm;varying vec2 height;uniform float t;uniform float drift;
+export const forestVertex = `varying vec3 v;varying vec3 norm;varying vec2 height;uniform float t;uniform float drift;
 void main(){
  v=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
  norm=normalize(mat3(instanceMatrix)*normal);
@@ -109,7 +113,9 @@ void main(){
  #endif
  gl_Position=projectionMatrix*viewMatrix*vec4(v,1.);
 }`
-export const forestFragment=ocean+`
+export const forestFragment =
+  ocean +
+  `
 varying vec3 norm;varying vec2 height;
 void main(){
  vec3 n=normalize(norm);

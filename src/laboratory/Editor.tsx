@@ -3,19 +3,35 @@ import { EditorView, basicSetup } from 'codemirror'
 import { EditorState } from '@codemirror/state'
 import { keymap, hoverTooltip } from '@codemirror/view'
 import { cpp } from '@codemirror/lang-cpp'
-import {HighlightStyle,syntaxHighlighting,indentUnit} from '@codemirror/language'
-import {tags} from '@lezer/highlight'
-import {openSearchPanel} from '@codemirror/search'
+import { HighlightStyle, syntaxHighlighting, indentUnit } from '@codemirror/language'
+import { tags } from '@lezer/highlight'
+import { openSearchPanel } from '@codemirror/search'
 import '@fontsource-variable/jetbrains-mono'
-const colors=HighlightStyle.define([
- {tag:[tags.keyword,tags.definitionKeyword,tags.processingInstruction,tags.standard(tags.typeName)],color:'#d6a1f2'},
- {tag:[tags.typeName,tags.definition(tags.variableName)],color:'#91dff1'},
- {tag:[tags.name,tags.operator,tags.punctuation,tags.function(tags.variableName)],color:'#e1edf6'},
- {tag:tags.number,color:'#ffae43'},
- {tag:tags.comment,color:'#92ce55'},
- {tag:[tags.string,tags.angleBracket],color:'#ffb375'}
+const colors = HighlightStyle.define([
+  {
+    tag: [
+      tags.keyword,
+      tags.definitionKeyword,
+      tags.processingInstruction,
+      tags.standard(tags.typeName),
+    ],
+    color: '#d6a1f2',
+  },
+  { tag: [tags.typeName, tags.definition(tags.variableName)], color: '#91dff1' },
+  {
+    tag: [tags.name, tags.operator, tags.punctuation, tags.function(tags.variableName)],
+    color: '#e1edf6',
+  },
+  { tag: tags.number, color: '#ffae43' },
+  { tag: tags.comment, color: '#92ce55' },
+  { tag: [tags.string, tags.angleBracket], color: '#ffb375' },
 ])
-export type CodeTools={jump:(n:number,select?:boolean)=>void,search:()=>void,format:()=>void,selected:()=>string}
+export type CodeTools = {
+  jump: (n: number, select?: boolean) => void
+  search: () => void
+  format: () => void
+  selected: () => string
+}
 
 import { completeFromList } from '@codemirror/autocomplete'
 import { indentSelection, indentWithTab } from '@codemirror/commands'
@@ -38,8 +54,8 @@ export default function Editor(props: {
   save: () => void
   log: string
   readOnly?: boolean
-  tools:React.RefObject<CodeTools|null>
-  project:string
+  tools: React.RefObject<CodeTools | null>
+  project: string
 }) {
   const box = useRef<HTMLDivElement>(null),
     latest = useRef(props),
@@ -55,7 +71,7 @@ export default function Editor(props: {
         lang,
         syntaxHighlighting(colors),
         indentUnit.of('  '),
-        EditorView.theme({}, {dark:true}),
+        EditorView.theme({}, { dark: true }),
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({ 'aria-label': 'C++ source', spellcheck: 'false' }),
         EditorState.readOnly.of(!!props.readOnly),
@@ -98,26 +114,51 @@ export default function Editor(props: {
         }),
       ],
     }))
-    const key='MASC-position:'+props.project+':'+props.file
-    const doc=view.state.doc
-    const jump=(n:number,select=false)=>{
-      const l=view.state.doc.line(Math.min(view.state.doc.lines, Math.max(1,n)))
-      view.dispatch({selection:{anchor:l.from,head:select?l.to:l.from},scrollIntoView:true})
+    const key = 'MASC-position:' + props.project + ':' + props.file
+    const doc = view.state.doc
+    const jump = (n: number, select = false) => {
+      const l = view.state.doc.line(Math.min(view.state.doc.lines, Math.max(1, n)))
+      view.dispatch({
+        selection: { anchor: l.from, head: select ? l.to : l.from },
+        scrollIntoView: true,
+      })
     }
-    try{
-      const offset=localStorage.getItem(key)
-      if(offset!==null)view.dispatch({selection:{anchor:Math.min(doc.length,Math.max(0,Number(offset)||0))},scrollIntoView:true})
-      else if(props.file==='heading_controller.cpp')jump(14)
-    }catch{}
-    function storeCursor(){try{localStorage.setItem(key,String(view.state.selection.main.head))}catch{}}
-    window.addEventListener('pagehide',storeCursor)
-    props.tools.current={
-      jump,search:()=>openSearchPanel(view),
-      selected:()=>{const {from,to}=view.state.selection.main;return view.state.sliceDoc(from,to)||view.state.doc.lineAt(from).text},
-      format:()=>{if(props.readOnly)return;view.dispatch({selection:{anchor:0,head:view.state.doc.length}});indentSelection(view);view.focus()}
+    try {
+      const offset = localStorage.getItem(key)
+      if (offset !== null)
+        view.dispatch({
+          selection: { anchor: Math.min(doc.length, Math.max(0, Number(offset) || 0)) },
+          scrollIntoView: true,
+        })
+      else if (props.file === 'heading_controller.cpp') jump(14)
+    } catch {}
+    function storeCursor() {
+      try {
+        localStorage.setItem(key, String(view.state.selection.main.head))
+      } catch {}
     }
-    return ()=>{storeCursor();window.removeEventListener('pagehide',storeCursor);props.tools.current=null;view.destroy()}
-  }, [props.file, props.readOnly,props.project])
+    window.addEventListener('pagehide', storeCursor)
+    props.tools.current = {
+      jump,
+      search: () => openSearchPanel(view),
+      selected: () => {
+        const { from, to } = view.state.selection.main
+        return view.state.sliceDoc(from, to) || view.state.doc.lineAt(from).text
+      },
+      format: () => {
+        if (props.readOnly) return
+        view.dispatch({ selection: { anchor: 0, head: view.state.doc.length } })
+        indentSelection(view)
+        view.focus()
+      },
+    }
+    return () => {
+      storeCursor()
+      window.removeEventListener('pagehide', storeCursor)
+      props.tools.current = null
+      view.destroy()
+    }
+  }, [props.file, props.readOnly, props.project])
   useLayoutEffect(() => {
     const view = editor.current!
     if (view.state.doc.toString() !== props.value)
@@ -129,7 +170,7 @@ export default function Editor(props: {
     for (const m of props.log.matchAll(/([\w.]+(?:cpp|hpp|h)):(\d+):(\d+): (error|warning): (.+)/g)) {
       if (m[1] !== props.file || +m[2] > v.state.doc.lines || +m[2] < 1) continue
       const line = v.state.doc.line(+m[2]),
-        from = Math.min(line.to, line.from + Number(m[3]) - 1)
+        from = Math.max(line.from, Math.min(line.to - 1, line.from + Number(m[3]) - 1))
       d.push({ from, to: Math.min(from + 1, line.to), severity: m[4] as 'error', message: m[5] })
     }
     v.dispatch(setDiagnostics(v.state, d))

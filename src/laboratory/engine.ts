@@ -21,7 +21,7 @@ export type Log = { t: number; msg: string; boat: number }
 export type Report = { seed: number; passed: boolean; detail: string; expected: string; advice: string }
 export const round = (n: number) => Math.round(n * 100) / 100
 export type Delta = {
-  route?:Point[]
+  route?: Point[]
   manual?: Signals
   fault?: number
   apps?: string[]
@@ -93,7 +93,7 @@ export class Boat {
     this.y = c.north
     c.charge = slot ? c.peerCharge : c.charge
     Object.assign(this.a, { x: this.x, y: this.y, z: c.depth, h: c.heading, battery: c.charge })
-    if(c.cruise) Object.assign(this.a,{speed:1.5, motor:0.36})
+    if (c.cruise) Object.assign(this.a, { speed: 1.5, motor: 0.36 })
     this.sense = new Instruments(c.seed + slot)
     // Populate delayed sensor queues while moored before tick zero.
     for (let n = -60; n < 0; n++) this.sense.sense(this.a, c, n)
@@ -315,7 +315,7 @@ export class Boat {
     const t = this.n * dt
     if (this.peer) this.separation = dist([this.x, this.y], [this.peer.x, this.peer.y])
     this.failed = !!(this.slot && this.c.fault === 15 && t >= 22) || this.a.battery <= 0
-    this.u = this.c.cruise ? {MOTOR:0.36} : {}
+    this.u = this.c.cruise ? { MOTOR: 0.36 } : {}
     if (this.manual) this.u = this.manual
     else if (this.db.DEPLOY && !this.failed) this.code()
     if (this.tx != null) {
@@ -367,8 +367,10 @@ export class Boat {
       ...m,
       ...db,
       ...this.u,
-      rudderDeg:30*a.rudder, command:30*(this.u.RUDDER||0), compassNoise:wrap(m.NAV_HEADING-a.h)||0,
-      latency: this.packets.length?this.packets.at(-1)!.arrive-this.packets.at(-1)!.t:0,
+      rudderDeg: 30 * a.rudder,
+      command: 30 * (this.u.RUDDER || 0),
+      compassNoise: wrap(m.NAV_HEADING - a.h) || 0,
+      latency: this.packets.length ? this.packets.at(-1)!.arrive - this.packets.at(-1)!.t : 0,
       t: this.n * dt,
       error: wrap(db.DESIRED_HEADING - (m.NAV_HEADING ?? 0)),
       de: db.DESIRED_DEPTH - (m.NAV_DEPTH ?? 0),
@@ -403,7 +405,10 @@ export class Simulation {
   update(d: Delta) {
     for (const b of this.boats) {
       if (d.manual && b.slot === 0) b.manual = d.manual
-      if(d.route && !b.slot){b.route=d.route;b.at=Math.min(b.at,b.route.length)}
+      if (d.route && !b.slot) {
+        b.route = d.route
+        b.at = Math.min(b.at, b.route.length)
+      }
       if (d.apps) b.c.apps = d.apps
       if (d.fault != null) b.c.fault = d.fault
       if (d.control) Object.assign(b.c, d.control)

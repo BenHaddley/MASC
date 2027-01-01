@@ -1,3 +1,4 @@
+import { tools, panel, close, preset as quality, screen, lesson as chooseLab } from './workspace'
 import { test, expect, chromium } from '@playwright/test'
 test('browser restart, earlier schema, backup recovery and rejected project', async ({
   browserName,
@@ -14,15 +15,15 @@ test('browser restart, earlier schema, backup recovery and rejected project', as
   let browser = await open()
   try {
     let p = await browser.newPage()
-    await p.goto('./#/lab')
+    await p.goto('./#/lab/inspection')
     await expect(p.getByText(/2D fallback/)).toBeVisible()
-    await p.getByRole('button', { name: 'Vessel', exact: true }).click()
+    await panel(p, 'Vessel')
     await p.getByLabel('Name', { exact: true }).fill('Southern Cross')
     await expect(p.getByRole('button', { name: 'Saved', exact: true })).toBeVisible()
     await browser.close()
     browser = await open()
     p = await browser.newPage()
-    await p.goto('./#/lab')
+    await p.goto('./#/lab/inspection')
     await expect(p.locator('footer')).toContainText('Southern Cross')
     await p.evaluate(async () => {
       await new Promise<void>((ok, reject) => {
@@ -46,16 +47,14 @@ test('browser restart, earlier schema, backup recovery and rejected project', as
     await p.reload()
     await expect(p.getByText('Recovered backup', { exact: true })).toBeVisible()
     await expect(p.locator('footer')).toContainText('Southern Cross')
-    await p.getByLabel('Laboratory', { exact: true }).selectOption('expedition')
+    await chooseLab(p, 'expedition')
     await expect(p.locator('.cm-content').first()).toContainText('void expedition')
-    await p.getByRole('button', { name: 'Versions', exact: true }).click()
-    await p
-      .getByLabel('Import project')
-      .setInputFiles({
-        name: 'bad.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from('{"schema":2,"projects":[]}'),
-      })
+    await panel(p, 'Versions')
+    await p.getByLabel('Import project').setInputFiles({
+      name: 'bad.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from('{"schema":2,"projects":[]}'),
+    })
     await expect(p.locator('.terminal')).toContainText('unreadable')
     await expect(p.locator('footer')).toContainText('Southern Cross')
   } finally {
@@ -90,17 +89,21 @@ test('mobile workstation, guided narration, file hints, fault reset and 2D plann
   })
   await p.goto('./#/lesson/f4')
   await p.getByRole('link', { name: /Nautilus practicum/ }).click()
+  await tools(p)
   await expect(p.getByLabel('Laboratory', { exact: true })).toHaveValue('heading')
-  await p.getByLabel('Quality', { exact: true }).selectOption('2D')
+  await quality(p, '2D')
   await p.getByRole('button', { name: 'Listen', exact: true }).click()
+  await p.getByRole('button', { name: 'Read laboratory instructions' }).click()
   await expect.poll(() => p.evaluate(() => (window as any).spoken.length)).toBeGreaterThan(10)
+  await chooseLab(p, 'scratch')
+  await panel(p, 'Guide')
   await p.getByRole('button', { name: 'Hint', exact: true }).click()
   await expect(p.locator('.dbottom')).toContainText('sign matters')
-  await p.getByRole('button', { name: 'Faults', exact: true }).click()
+  await panel(p, 'Faults')
   await p.getByLabel('Inject fault').selectOption('2')
   await p.getByRole('button', { name: 'Clear fault' }).click()
   await expect(p.getByLabel('Inject fault')).toHaveValue('0')
-  await p.getByLabel('Workstation view').selectOption('Planner')
+  await screen(p, 'Planner')
   await p.getByRole('button', { name: 'Clear', exact: true }).click()
   await p.locator('.mapBox svg').click({ position: { x: 160, y: 90 } })
   await expect(p.locator('.mapControls')).toContainText('1 points')
@@ -116,10 +119,11 @@ test('workstation records an offline build and distinguishes changes to input', 
   await p.goto('./#/lab/startup')
   await p.evaluate(() => navigator.serviceWorker.ready.then(() => true))
   await p.reload()
-  await p.getByLabel('Quality', { exact: true }).selectOption('2D')
+  await quality(p, '2D')
+  await panel(p, 'Guide')
   await p.getByRole('button', { name: 'Show reference', exact: true }).click()
   await p.getByRole('button', { name: 'Checkpoint and load this file' }).click()
-  await p.getByRole('button', { name: 'Compile', exact: true }).click()
+  await panel(p, 'Compile')
   await expect(p.getByRole('status')).toHaveText('Compiled', { timeout: 90000 })
   await context.setOffline(true)
   await p.reload()

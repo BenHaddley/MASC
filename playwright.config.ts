@@ -6,6 +6,7 @@ export default defineConfig({
   workers: 3,
   retries: 0,
   use: {
+    actionTimeout: 16000,
     baseURL: process.env.MASC_URL || 'http://127.0.0.1:4173/MASC/',
     viewport: { width: 1400, height: 900 },
     trace: 'retain-on-failure',
@@ -13,7 +14,11 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { browserName: 'chromium', launchOptions: { args: ['--enable-unsafe-swiftshader'] } },
+      use: {
+        browserName: 'chromium',
+        channel: 'chromium',
+        launchOptions: { args: ['--enable-unsafe-swiftshader'] },
+      },
     },
     { name: 'webkit', use: { browserName: 'webkit' } },
     { name: 'firefox', use: { browserName: 'firefox' } },

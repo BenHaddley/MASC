@@ -634,7 +634,7 @@ export function LessonPage({ l, focus, onFocus }: { l: Lesson; focus: boolean; o
           <GraduationCap /> Nautilus practicum · {practicum[l.id]} <ArrowRight />
         </a>
         {['f4', 'l2', 'objects', 'l6', 'l15', 'l16', 'zig', 'l26'].includes(l.id) && (
-          <a href="#/heading" className="labLink">
+          <a href="#/lab/heading" className="labLink">
             <GraduationCap />
             Open the 3D heading control lab <ArrowRight />
           </a>

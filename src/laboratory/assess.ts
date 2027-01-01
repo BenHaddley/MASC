@@ -32,7 +32,11 @@ export function assess(trial: Trial, mod: WebAssembly.Module, index: number) {
     c.fault = 14
   }
   c.speed = index ? 1.35 : 1.6
-  if(c.cruise){c.heading=index?225:45; c.current=0; c.efficiency=1}
+  if (c.cruise) {
+    c.heading = index ? 225 : 45
+    c.current = 0
+    c.efficiency = 1
+  }
   const sim = new Simulation({ id, c }, mod)
   const b = sim.boats[0],
     initial = b.frame()
@@ -55,7 +59,7 @@ export function assess(trial: Trial, mod: WebAssembly.Module, index: number) {
       break
   }
   const h = b.history,
-    tail = h.slice(c.cruise?-50:-20)
+    tail = h.slice(c.cruise ? -50 : -20)
   const worst = (key: string) => Math.max(...tail.map((v) => Math.abs(v[key])))
   const done = b.reached >= 4 && b.reached === b.route.length
   const helmed = !!b.effort.heading && !!b.effort.depth && !!b.effort.speed
