@@ -2,15 +2,16 @@
 <html lang="en-NZ"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MASC • Before the lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#ecf7ff;background:#071a2b;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:clamp(14px,4vw,32px)}header,nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}strong,small,a{color:#69ebda}small,strong{font-size:14px;letter-spacing:.035em}button,select{font:inherit;font-size:15px;color:inherit;background:#112e44;border:1px solid #406077;border-radius:8px;padding:10px 14px;cursor:pointer;max-width:100%}select{width:100%}button:hover,select:hover{border-color:#52ebcd}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid gold}button:disabled{opacity:.65;cursor:default}.go,[aria-pressed=true]{background:#53e5cd;color:#041f28;font-weight:700}h1{font-size:clamp(23px,4vw,34px);line-height:1.14;margin:18px 0 12px}p{margin:10px 0 16px}article{padding:15px 0;margin:18px 0;border-block:1px solid #284961}#frame iframe{width:100%;aspect-ratio:16/9;min-height:202px;border:0;margin-top:14px;border-radius:7px}footer{color:#b6cada;font-size:14px;margin-top:15px}#feedback{color:#ffdb82}progress{width:100%;height:6px;accent-color:#53e5cd}body.embed{background:#0b2236}body.embed main{padding:18px}.embed .standalone{display:none}
+*{box-sizing:border-box}body{margin:0;color:#ecf7ff;background:#071a2b;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:clamp(14px,4vw,32px)}header,nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}strong,small,a{color:#69ebda}small,strong{font-size:14px;letter-spacing:.035em}button,select{font:inherit;font-size:15px;color:inherit;background:#112e44;border:1px solid #406077;border-radius:8px;padding:10px 14px;cursor:pointer;max-width:100%}select{width:100%}button:hover,select:hover{border-color:#52ebcd}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid gold}button:disabled{opacity:.65;cursor:default}.go,[aria-pressed=true]{background:#53e5cd;color:#041f28;font-weight:700}h1{font-size:clamp(23px,4vw,34px);line-height:1.14;margin:18px 0 12px}p{margin:10px 0 16px}article{padding:15px 0;margin:18px 0;border-block:1px solid #284961}footer{color:#b6cada;font-size:14px;margin-top:15px}#feedback{color:#ffdb82}progress{width:100%;height:6px;accent-color:#53e5cd}body.embed{background:#0b2236}body.embed main{padding:18px}.embed .standalone{display:none}
+#frame:not(:empty){margin:18px 0;background:#103149;border:1px solid #326075;border-radius:13px;padding:18px}#frame h2{margin:8px 0;color:#67f2d8;overflow-wrap:anywhere;font:600 clamp(23px,5vw,34px) system-ui}#frame p{min-height:4.6em}#frame progress{display:block;margin:8px 0 12px}#frame nav button{padding:7px 12px;font-size:14px}#frame svg{width:110px;display:block;float:right;margin:0 0 6px 12px}#frame nav{clear:both}#frame svg g{transition:transform 1s;transform-origin:60px 60px}#frame div{overflow:auto}a{display:inline-block;padding:4px 0} @media(max-width:470px){#frame svg{float:none;margin:auto}}@media(prefers-reduced-motion:reduce){#frame svg g{transition:none}}
 </style>
 <main>
 <header><strong>MASC &nbsp; / &nbsp; BEFORE THE LAB</strong><small id="count"></small></header>
 <div class="standalone"><progress max="16" value="0"></progress><select aria-label="Choose an explainer"></select></div>
 <h1></h1>
-<nav><button class="go" id="watch">▶ Watch · up to 2 min</button><button id="listen">Listen</button><button id="skip">Skip to lesson →</button></nav>
+<nav><button class="go" id="watch">▶ Play explainer · 30s</button><button id="listen">Listen</button><button id="skip">Skip to lesson →</button></nav>
 <div id="frame"></div>
-<footer><span id="source"></span> · <a target="_blank" rel="noopener" id="link">Full video ↗</a></footer>
+<footer><span id="source"></span> · <a target="_blank" rel="noopener" id="link">Open full video on YouTube ↗</a></footer>
 <article><small>QUICK CHECK</small><p id="question"></p><section></section><div id="feedback" role="status"></div></article>
 <div id="lesson" hidden><small>YOUR NEXT TASK</small><h2></h2><p id="goal"></p><p id="intro"></p></div>
 <button hidden class="go" id="next">Continue →</button>
@@ -329,9 +330,10 @@ const send=type=>{if(embedded)parent.postMessage({type:'masc-'+type,id:requested
 if(embedded){document.body.className='embed';new ResizeObserver(()=>send('height')).observe($('main'))}
 const select=$('select');
 items.forEach((e,i)=>select.add(new Option((i+1)+'  /  '+e.title,e.id)));
+const steps=[["ROV • Tether","A pilot steers from the surface. A cable carries commands down and images back.","AUV • Stored route","Load waypoints before launch. The onboard computer can steer between them without a continuous link.","Measure → decide → move","At each waypoint, compare the estimated position with the goal. Inside the arrival radius, select the next point."],["070° → 090°","The compass reads 70 degrees. The target is due east at 90 degrees. The controller measures a 20 degree gap.","084° → 090°","The rudder turns Nautilus to starboard. The next compass reading shows only 6 degrees left, so the controller reduces its command.","090° → 090°","The heading now matches the target. Keep sampling the compass so a current or disturbance triggers a fresh correction."],["355° → 005°","The bow points five degrees west of north. Your target is five degrees east of north.","5° + 5°","Split the turn at north. Steer five degrees to reach zero and another five to reach the target.","+10°","Use the shortest signed difference. A positive ten degree turn takes Nautilus to starboard."],["Build","A compiler turns the source files into programs that can run on your computer.","Launch MOOSDB","Start the message database with the mission configuration. It needs to stay running while clients connect.","Connect a client","Open a second terminal and connect a client to the same host and port. Check its connection status."],["double depth = 6.4;","Give a sensor reading a name. A double can store a depth with a fractional part.","depth += 2.0;","When positive depth points down, add the distance descended to the previous reading.","depth = 8.4","The updated value represents metres below the surface. State the unit whenever you display a measurement."],["3 m east • 4 m north","Route legs often have two perpendicular offsets. Adding them measures a path around the corner.","3² + 4² = 25","For a straight line, square each offset and add the results.","std::hypot(3, 4)","The square root gives five metres. A function lets the next leg use the same calculation with new inputs."],["Publish","The compass sends a measurement named NAV_HEADING to the vehicle database.","MOOSDB","The database receives the named value. A process interested in that value registers for updates.","Subscribe","The helm and a separate display can each subscribe. Changing the display leaves the compass code alone."],["Target 90°","The helm requests a heading. Watch the maximum heading during the turn as well as the final reading.","Peak 98°","The vehicle passes the target before it settles. Subtract the target from this peak to measure overshoot.","Final 90°","The final error is zero even though the peak overshoot was eight degrees. Compare both figures after tuning."],["A • NAV_X = 12","Nautilus reports its east position in its own local database.","B • NAV_X = 47","The second vehicle uses the same variable name in a different database.","A: 12 m    B: 47 m","At shore, label each observation with its source so that a new arrival cannot overwrite the other vehicle’s position."],["10 m swath","Imagine a sensor covering five metres on each side of a straight track.","2 m overlap","The neighbouring pass should cover the last two metres of the previous strip.","8 m spacing","Subtract the overlap from the swath width to find the distance between parallel tracks."],["3,000 m","A modem sends a pulse across three kilometres of water. Consider propagation alone.","1,500 m/s","In this exercise the pulse travels fifteen hundred metres each second.","2 s one way","Divide distance by speed. A reply needs another two seconds of travel plus processing and transmission time."],["score = 0.7","A survey rule flags a sample if its score reaches a threshold of zero point seven.","score > 0.7","A strict comparison rejects a score equal to the threshold.","score >= 0.7","Include equality to accept the boundary value. Test the rule with scores on both sides."],["14.0 → 14.1 °C","Two nearby readings differ by a tenth of a degree. Record their separation too.","14.1 → 16.0 °C","Across the same distance the next pair differs by almost two degrees.","Repeat the crossing","The second interval has a much steeper gradient. A repeat pass helps distinguish a front from a single noisy reading."],["Speed bias +0.1 m/s","Suppose the speed sensor consistently reads a tenth of a metre per second too high.","100 seconds","The estimate gains another tenth of a metre each second during a straight run.","10 m ahead","Multiply the bias by elapsed time. A fresh independent position fix reveals the accumulated error."],["Cold ↔ Warm","The vehicle crosses a temperature boundary. Two samples bracket the transition.","Sample halfway","Return to the midpoint and take a fresh reading. Compare it with the two endpoints.","Narrow the interval","Keep the pair that still brackets the transition. Repeat while conditions remain stable and energy allows."],["Run A • Fixed","Record the estimation error and energy consumption for a regularly spaced survey.","Run B • Adaptive","Use the same environmental field, starting position and battery allowance. Let the observations guide the route.","Compare the runs","Compare accuracy and energy together. A more detailed map may cost more time or leave less reserve."]];
 let timer,spoken,entry;
 function stop(){
- clearTimeout(timer);$('#frame').replaceChildren(); $('#watch').textContent='▶ Watch · up to 2 min';
+ clearTimeout(timer);$('#frame').replaceChildren(); $('#watch').textContent='▶ Play explainer · 30s';
  if(spoken){spoken=null;speechSynthesis.cancel()} $('#listen').textContent='Listen';
 }
 function openLesson(){
@@ -359,18 +361,38 @@ function show(id){
  });
 }
 $('#watch').onclick=()=>{
- const playing=!!$('#frame iframe');stop();if(playing)return;
- send('pause');const f=document.createElement('iframe');f.title=entry.source;
- f.allow='autoplay; encrypted-media; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube-nocookie.com/embed/'+entry.video+'?autoplay=1&playsinline=1&start='+entry.start+'&end='+(entry.start+120);
- $('#frame').append(f);$('#watch').textContent='Close clip';
- const note=document.createElement('footer');note.textContent='Two-minute preview. If playback is unavailable, use Listen or read the question below.';$('#frame').append(note);
- timer=setTimeout(stop,120000);
+ const playing=!!$('#frame').childElementCount;stop();if(playing)return;
+ send('pause');
+ const script=steps[items.indexOf(entry)];
+ let step=0,paused=false;
+ $('#watch').textContent='Close explainer';
+ $('#frame').innerHTML='<small id="stage"></small><progress max="3" aria-label="Explainer step"></progress><div aria-live="polite"><h2></h2><p></p></div><nav><button id="back">Back</button><button id="hold">Pause</button><button id="advance">Next</button></nav>';
+ if(['f2','f4','l6'].includes(entry.id)){
+ $('#frame div').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#051e30" stroke="#548297"/><text x="60" y="21" text-anchor="middle" fill="white" font-size="13">N</text><text x="104" y="65" fill="white" font-size="13">E</text><g><path d="M60 23 L71 82 L60 74 L49 82Z" fill="#5beed5"/></g></svg>')
+ }
+ function draw(){
+ clearTimeout(timer);
+ $('#stage').textContent='STEP '+(step+1)+' / 3';
+ $('#frame progress').value=step+1;
+ $('#frame h2').textContent=script[2*step];$('#frame p').textContent=script[2*step+1];
+ const angle={f2:[70,84,90],f4:[-5,0,5],l6:[90,98,90]}[entry.id];
+ if(angle)$('#frame svg g').style.transform='rotate('+angle[step]+'deg)';
+ $('#back').disabled=step===0;$('#advance').textContent=step===2?'Quick check ↓':'Next';
+ $('#hold').textContent=paused?'Resume':'Pause';
+ if(!paused)timer=setTimeout(advance,10000)
+ }
+ function advance(){
+ if(step===2){stop();return}
+ step++;draw()
+ }
+ $('#back').onclick=()=>{if(step>0)step--;draw()};
+ $('#hold').onclick=()=>{paused=!paused;draw()};
+ $('#advance').onclick=advance;draw()
 };
 $('#listen').hidden= !('speechSynthesis' in window);
 $('#listen').onclick=()=>{
  const active=spoken;stop();if(active)return;send('pause');
- const u=new SpeechSynthesisUtterance(entry.q);u.lang='en-NZ';spoken=u;
+ const u=new SpeechSynthesisUtterance(steps[items.indexOf(entry)].filter((_,i)=>i%2).join(' ')+' '+entry.q);u.lang='en-NZ';spoken=u;
  u.onend=u.onerror=()=>{if(spoken===u){spoken=null;$('#listen').textContent='Listen'}};
  $('#listen').textContent='Stop reading';speechSynthesis.speak(u);
 };
