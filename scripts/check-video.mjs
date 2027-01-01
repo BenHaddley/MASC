@@ -22,7 +22,7 @@ async function probe(c) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, serviceWorkers: 'block' })
   const url = BASE + '#/' + ROUTE + '/' + c.id
   page.setDefaultTimeout(10000)
-  const log = { id: c.id, video: c.v, start: c.start, end: c.end, url, date: new Date().toISOString() }
+  const log = { id: c.id, video: c.v, start: c.start, end: c.end, url, date: new Date().toISOString(), engine: browser.browserType().name() }
   const box = page.locator('.clip')
   const button = (name) => box.getByRole('button', { name })
   const state = async () =>
@@ -60,7 +60,8 @@ async function probe(c) {
     await button('Resume video').click()
     await wait((d) => d.phase === 'playing' && d.t > log.held + 0.35)
     const speeds = box.locator('select')
-    if (await speeds.locator('option[value="2"]').count()) await speeds.selectOption('2')
+    if (!process.env.NORMAL_SPEED && await speeds.locator('option[value="2"]').count()) await speeds.selectOption('2')
+    log.rate = await speeds.inputValue()
     if (!FULL && c.end - c.start > 16) {
       // Use the supported IFrame API. A sampled endpoint is NOT a full viewing.
       log.sampled = await box.locator('iframe').evaluate((frame, to) => {

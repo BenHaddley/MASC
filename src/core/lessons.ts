@@ -194,7 +194,7 @@ const feedback: CoreLesson = {
   needs: ['masc-031', 'masc-052'],
   success: 'Nautilus settles within 2° of the heading, from either side, and follows a new target.',
   watch: 'Watch how a controller compares where a system is with where it should be.',
-  after: 'Brian Douglas reduces walking speed as the remaining distance shrinks. Nautilus eases the rudder as the remaining angle shrinks. The plant is the physical system we steer.',
+  after: 'The setpoint is the heading we want. The compass supplies the measurement. When the rudder turns Nautilus, the next measurement changes. We will use only the proportional part of PID here.',
   explain: [
     'A controller compares what you asked for with what the sensor says. The difference is the error. On Nautilus, error is commanded heading minus measured heading, in degrees. Positive error means turn to starboard, the right.',
     'Say the command is 90° and the compass reads 70°. The error is 20°. A moment later the compass reads 84°. The error is now 6°, so the rudder should ease off. This only works if the controller reads the compass again each time.',

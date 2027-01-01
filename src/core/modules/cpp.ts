@@ -641,8 +641,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-022', 'masc-025'],
     success: 'The loop takes exactly the batch size, in order, and an empty batch gives an average of 0.',
-    watch: 'Which expression advances the counter after the loop body?',
-    after: 'Trace the first and last counter values. A final extra pass would use time and battery after the last requested reading.',
+    watch: 'Where does the count start? Does the condition include the number three?',
+    after: 'The example starts at one and includes three. Add i++ so the counter advances after each pass. Starting at zero instead means using i < 3 for the same three readings.',
     explain: [
       'A for loop repeats a block a set number of times. Its brackets hold a start, a test and a step. The loop keeps going while the test is true.',
       'Counting from 0 with `i < batch` runs batch times. For a batch of 5, i goes 0, 1, 2, 3, 4. With `i <= batch` it also runs for 5, which makes six. This is the off-by-one error, and almost everyone makes it.',

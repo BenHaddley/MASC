@@ -75,7 +75,10 @@ export const specialist: Record<string, string> = {
 }
 const alternatives: Record<string, { id: string; reason: string }[]> = {
   f1: [{ id: 'eiaqoAuq3S4', reason: 'MIT Lincoln Laboratory · How does the robot report a find to a diver? See 1:04–1:56.' }],
-  f4: [{ id: 'tFVAaUcOm4I', reason: 'DigiKey · Compare the speed sensor in a car with the compass aboard Nautilus (2:53–5:07).' }],
+  f4: [
+    { id: 'wkfEZmsQqiA', reason: 'MATLAB · Compare approaching a line on foot with steering to a heading (1:24–3:36).' },
+    { id: 'tFVAaUcOm4I', reason: 'DigiKey · Compare the speed sensor in a car with the compass aboard Nautilus (2:53–5:07).' },
+  ],
   l2: [{ id: 'vLnPwxZdW4Y', reason: 'freeCodeCamp · Review maths functions in C++ from 49:00.' }],
   'masc-020': [{ id: 'vLnPwxZdW4Y', reason: 'freeCodeCamp · Review variables at 19:55.' }],
   'masc-031': [{ id: 'vLnPwxZdW4Y', reason: 'freeCodeCamp · Review function returns at 1:29:47.' }],

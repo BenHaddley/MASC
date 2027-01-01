@@ -118,7 +118,7 @@ export const tools: CoreLesson[] = [
     needs: ['l1'],
     success: 'You have printed the folder’s full path, and the mission for MASC-01 is in its first commit.',
     watch: 'Which command tells you where you are, and which one moves you?',
-    after: 'The video moves around a home folder. You’ll use the same three commands to hunt for a mission.',
+    after: 'Use pwd to check your starting point, ls to see the choices and cd to enter the missions folder. Then check the full path again before you change the file.',
     explain: [
       'A terminal is always in one folder, called the working directory. `pwd` prints its full path. `ls` lists what is in it. `cd name` goes into a folder, and `cd ..` goes back up one.',
       'A full path starts with `/` and works from anywhere. `/home/student/missions` is one. A path without the first `/` starts from where you are now.',
@@ -300,14 +300,14 @@ export const tools: CoreLesson[] = [
     minutes: '10–15',
     needs: ['f5'],
     success: 'Your commit holds one changed line, and the earlier version is still in the history.',
-    watch: 'In what order does the presenter give the two commit IDs, and what does that change?',
-    after: 'The video compares two old commits. You’ll first compare your change with the last commit, before you save it.',
+    watch: 'Which command selects files for a snapshot, and which command saves the snapshot?',
+    after: 'The example starts an empty repository. Yours already contains a working controller. Inspect the change before staging it so you can explain the difference after a dive.',
     explain: [
       'A gain is a number in the controller. It says how hard to push the rudder for each degree of error. You’ll meet it properly later. Here it is one number to change.',
       '`git diff` compares your files with what you last added or committed. Lines starting with − were removed and lines starting with + were added. A changed line shows up as both.',
       'Read the diff before every commit. If it shows a line you did not mean to touch, you have caught it early.',
-      'Then `git add controller.cpp` and `git commit -m "message"`. Say why in the message, since the diff already shows what.',
-      '`git log --oneline` lists the commits, newest first. `git diff older newer` compares any two of them by ID. Put the older first and + means added since then. The presenter puts them the other way round, so the signs swap.',
+      '`git add controller.cpp` stages the current contents of that file for a snapshot. If you edit it again, stage it again. Then `git commit -m "message"` records the staged snapshot. Say why you changed the gain in the message.',
+      '`git log --oneline` lists the commits, newest first. `git diff older newer` compares two of them by ID. Put the older first and + means added since then. Reverse their order and the signs swap.',
       'This repository is for practice and exists only in this page. Your course and its real repository cannot be changed from here.',
     ],
     predict: {
