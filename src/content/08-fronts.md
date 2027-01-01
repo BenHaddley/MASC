@@ -23,13 +23,12 @@ The chained comparison gives a half-open interval. The modulo returns a compass 
 ! Wrap 355° plus 20° into a compass course. | 15 | Subtract 360 from 375.
 = Schedule, apply and remove the temporary preference as separate actions.
 
-## l19 19 front gulper | Measure an ocean front
+## l19 19 front ctd | Measure an ocean front
 + Locate a boundary in noisy observations and choose an appropriate sensor.
 An ocean front is a zone where water properties change sharply across a short distance. A temperature change can suggest mixing or different water masses. Salinity, current and repeat observations help distinguish a front from a temporary surface effect.
 A CTD measures a parcel near the vehicle. An acoustic sounder samples remotely along a beam. A fluorometer uses emitted light to estimate pigments, while an oxygen probe measures a chemical property. Each has a footprint, calibration and response time. A bottle sample collected at a known crossing can support a later laboratory check.
 : Cold water | 16°C crossing | Warm water
-$ G=(T_2-T_1)/(s_2-s_1)
-| Temperature gradient equals change in temperature divided by the distance between samples.
+$ G=(T_2-T_1)/(s_2-s_1) | Temperature gradient equals change in temperature divided by the distance between samples.
 T is temperature in degrees Celsius and s is distance in metres along a transect, a line across the region. G is the along-track gradient in degrees per metre. Reversing the direction changes its sign. Do not divide by zero when sampling at rest.
 > Two readings, 14°C at 30 m and 18°C at 50 m, give 0.2°C per metre. Linear interpolation puts 16°C at 40 m. A track parallel to the boundary may see little change even when the cross-front gradient is strong.
 ~ Start Front survey with noise near zero. Inspect the first crossing. Increase noise and repeat. Which measurement would trigger a bottle sample? | Compare adjacent samples with positions. | Look for a persistent change on both sides of the expected midpoint. | Low noise gives a repeatable crossing. Extra sign changes may appear in noise. Compare salinity as supporting evidence. | A sensor lag of two seconds at 3 m/s can shift apparent position by 6 m. Align collection time with the track.
@@ -52,12 +51,11 @@ N and S are limiting northern and southern temperatures in degrees Celsius. Widt
 ! At the centre of a 13°C to 21°C front, what is temperature in °C? | 17 | Take the mean of the limits.
 = Locate the centre in the correct frame before predicting the temperature.
 
-## l20 20 front gulper | Filter readings and fit parameters
+## l20 20 front ctd | Filter readings and fit parameters
 + Distinguish observation noise, model mismatch and navigation errors.
 Suppose one sample spikes after an electronic disturbance. A short median filter chooses the middle value in a sorted window. A moving average reduces independent noise but smears sharp edges. Neither fixes a miscalibrated thermometer. Keep raw observations so you can change the filter later.
 : Raw sample | Residual | Fit score
-$ E=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(T_i-\hat T_i)^2}
-| Root mean square error is the square root of the average squared difference between observed and predicted temperatures.
+$ E=\sqrt{\frac{1}{n}\sum_{i=1}^{n}(T_i-\hat T_i)^2} | Root mean square error is the square root of the average squared difference between observed and predicted temperatures.
 Each residual pairs one observation T with the predicted temperature at the same place and time. The hat means predicted. n is the number of valid samples. Taking a square root restores degrees Celsius. A large residual counts heavily after squaring.
 > For 15, 30 and 16°C the median is 16 and mean about 20.33. Prediction residuals of 1, −1 and 2°C give squared mean 2 and root mean square error about 1.414°C.
 @ python | from statistics import median\nraw = [15,30,16]\nprint(median(raw), sum(raw)/len(raw))
@@ -70,8 +68,7 @@ The import exposes the median operation. The list is kept unchanged. The second 
 ## anneal 20 front gulper | Test an annealing schedule
 + Explore a bounded parameter search and check whether the data identify a unique solution.
 Simulated annealing perturbs a trial solution, scores it and occasionally accepts a worse fit to leave a local minimum. An artificial temperature controls that chance. This is a search setting, unrelated to ocean temperature.
-$ P_{\rm accept}=\exp(-\Delta E/A)
-| For a worse proposal the acceptance probability is the exponential of negative extra error divided by search temperature.
+$ P_{\rm accept}=\exp(-\Delta E/A) | For a worse proposal the acceptance probability is the exponential of negative extra error divided by search temperature.
 Delta E is the positive increase in loss. A is a positive search temperature scaled to the same units. Always accept improvement. Reduce A over time, for example multiply by 0.98 after each proposal. Bound each physical parameter using justified prior knowledge.
 : Perturb | Score | Accept or reject
 > A one-unit worsening at A equal to two is accepted about 61 percent of the time. At A equal to 0.1 it is accepted less than 0.005 percent of the time. Early cooling can freeze a poor fit before a second crossing.
@@ -80,12 +77,11 @@ Delta E is the positive increase in loss. A is a positive search temperature sca
 ? Why can concurrent annealing fail early? | It cools before important samples arrive | More measurements make all models impossible | Temperature controls the boat’s motor | A frozen search cannot readily move after later evidence. Batch fitting is a useful control.
 ! If A is 10 and the cooling multiplier is 0.9, what is the next A? | 9 | Multiply the current search temperature by the cooling factor.
 
-## l21 21 front auv | Navigate between position fixes
+## l21 21 front model | Navigate between position fixes
 + Estimate the position uncertainty that accompanies a temperature sample.
 An underwater vehicle cannot rely on continuous satellite reception. Dead reckoning integrates estimated velocity from the last trusted position. A Doppler velocity log can estimate motion relative to the bottom when it has bottom lock. An inertial system integrates accelerations and rotations. Both can drift. Acoustic ranges can provide independent constraints.
 : Last fix | Integrate motion | Correct drift
-$ x_{k+1}=x_k+(v\sin h+u_E)\Delta t
-| Next east position is current east position plus eastward velocity times the time step.
+$ x_{k+1}=x_k+(v\sin h+u_E)\Delta t | Next east position is current east position plus eastward velocity times the time step.
 Here k indexes a sample, x is metres east, v is through-water speed in m/s, h is heading clockwise from north, east current is u E in m/s and delta t is seconds. For north use cosine and north current. Do not add current to a bottom-relative velocity a second time.
 > A missed 0.2 m/s current displaces the estimated track by 24 m in two minutes. A front only 12 m wide may be mapped on the wrong side of the estimated vehicle position.
 ~ Set current to 0.2 m/s on the chart. Compute a dead-reckoned track with current omitted for 60 s. Compare the predicted offset with the controller’s compensation. | Separate actual and estimated positions. | Compare integrated currents before considering course changes. | The missing current alone contributes 12 m. A feedback controller can partly hide the fault in a track plot. | Compare measurement times with navigation times. A constant time offset looks like a spatial error at steady speed.
@@ -96,8 +92,7 @@ Here k indexes a sample, x is metres east, v is through-water speed in m/s, h is
 ## adapt 21 front gulper | Adapt a transect to the front
 + Design separate discovery and mapping modes and compare them with a fixed survey.
 During discovery sample broadly until you have observations on both sides of a plausible midpoint. During mapping move along the boundary by alternating short cross-front passes. A missing crossing should trigger a wider search. This creates a feedback loop between science and navigation.
-$ y_c=y_1+(y_2-y_1)(T_m-T_1)/(T_2-T_1)
-| Interpolate a crossing using the fraction of temperature change from the first reading to the midpoint.
+$ y_c=y_1+(y_2-y_1)(T_m-T_1)/(T_2-T_1) | Interpolate a crossing using the fraction of temperature change from the first reading to the midpoint.
 The two north coordinates y one and y two are in metres. T one and T two are their measured temperatures. T m is the assumed midpoint. Use an adjacent bracket with a nonzero temperature change. The result y c is a local estimate. It does not describe the full front.
 : Bracket | Interpolate | Shorten next leg
 > At 80 m north the sensor reads 15°C. At 92 m it reads 18°C. The 16°C threshold is one third of the way along. The estimated crossing is 84 m north.

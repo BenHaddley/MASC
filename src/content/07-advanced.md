@@ -45,11 +45,10 @@ These are expected points per label. Subscript r means report and o means omit. 
 ! What is the omission score at probability 0.6? | -30 | Multiply minus fifty by 0.6.
 = Choose the rule from the actual cost table and evaluate probability calibration separately.
 
-## l16 16 fleet avoid | Build a heading preference
+## l16 16 fleet pid | Build a heading preference
 + Sketch a peaked objective and deal with the north boundary correctly.
 The IvP Build Toolbox provides ways to construct piecewise linear preference functions. A ZAIC builder shapes utility along one decision axis. A peak has a summit, a width and shoulders. A narrow peak insists on precision, while a wider peak leaves more options for other objectives.
-$ f(h)=\max(0,100-2|\mathrm{wrap}(h-h_*)|)
-| Subtract twice the absolute wrapped angular difference from one hundred and clip below at zero.
+$ f(h)=\max(0,100-2|\mathrm{wrap}(h-h_*)|) | Subtract twice the absolute wrapped angular difference from one hundred and clip below at zero.
 Heading h and target h star are degrees. The function scores utility points. Wrap selects the shortest signed difference. The slope here is two points per degree. This triangle is a teaching analogue of a shaped peak.
 : Target 358° | Candidate 2° | Utility 92
 > The signed difference is +4°. Utility is 92. Candidate 48° is 50° away and earns zero. Ordinary absolute subtraction would wrongly reject the course at 2°.
@@ -73,8 +72,7 @@ The record carries version, label, coordinates, collection time and a percentage
 ## l17 17 fleet search | Estimate object resemblance
 + Predict which benign objects will consume disproportionate classification time.
 In the revised simulation a benign object can resemble a hazard. Resemblance R runs from zero to one. Near one means a confusing object. The handout depicts low resemblance with more transparent benign markers. Appearance in the instructor’s truth display is unavailable to the planner.
-$ F_i=(F+R_i)/2,\quad C_i=C+(1-C)(1-R_i)
-| Local false alarm probability averages the base rate and resemblance. Correct classification adds the remaining error times one minus resemblance to the base accuracy.
+$ F_i=(F+R_i)/2,\quad C_i=C+(1-C)(1-R_i) | Local false alarm probability averages the base rate and resemblance. Correct classification adds the remaining error times one minus resemblance to the base accuracy.
 F is the base false alarm probability and C the base classification accuracy. Index i selects a benign object. When F is exactly one, the exercise sets every local false alarm probability to one.
 : Resemblance | Detection bias | Revisit demand
 > At F equal to 0.2, C equal to 0.8 and resemblance 0.6, the local probabilities are 0.4 and 0.88. The same background object may repeatedly trigger a request.

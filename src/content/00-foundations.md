@@ -15,7 +15,7 @@ At each waypoint, a named location on a route, the vehicle checks its distance t
 ! Which vehicle type normally gets satellite fixes while travelling on the surface? Use its three-letter abbreviation. | USV | An exposed antenna can receive signals from navigation satellites.
 = Choose the platform from the measurement, link and recovery requirements. The vehicle needs a local decision when the link disappears.
 
-## f2 - nav gulper | Sensors, actuators and the mission loop
+## f2 - nav model | Sensors, actuators and the mission loop
 + Trace one depth command from a pressure measurement to a physical response.
 A sensor converts something physical into information. An actuator converts a command into physical action. Mixing those roles is like confusing a power meter with the transmitter’s gain control. The distinction matters when a vehicle says it is diving and the depth trace stays flat.
 ### Closing the loop
@@ -45,7 +45,7 @@ Heading is where the bow points. Course over ground is the direction of actual t
 ! A leg is 60 m east and 80 m north. Find its length in metres. | 100 | The squared components add to 10,000 square metres.
 = State the origin, units and angular convention before comparing positions.
 
-## f4 - nav alpha | Feedback and steering
+## f4 - nav pid | Feedback and steering
 + Predict the sign of a steering correction and diagnose a missed turn.
 Imagine steering towards the next buoy while the current changes. A fixed rudder setting soon becomes wrong. Feedback means measuring the result and adjusting the next command. A setpoint is the desired value. Error is the signed difference between desired and measured values.
 ### The shortest turn

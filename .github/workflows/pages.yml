@@ -1,0 +1,53 @@
+name: Test and deploy MASC
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['*.md']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Test native and Python examples
+        working-directory: public/kit
+        run: |
+          c++ -std=c++17 -Wall -Wextra route.cpp -o /tmp/route
+          test "$(/tmp/route 30 60)" = '60 s'
+          c++ -std=c++17 angle.cpp -o /tmp/angle
+          /tmp/angle
+          c++ -std=c++17 main.cpp heading_controller.cpp -o /tmp/heading
+          /tmp/heading | tail -1
+          python3 codec.py
+          python3 reference.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Publish course
+        id: publish
+        uses: actions/deploy-pages@v4
+      - name: Check published course
+        run: curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 https://benhaddley.github.io/MASC/ | grep -q /MASC/assets/

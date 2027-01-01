@@ -25,8 +25,7 @@ The two rules belong to the shore broker. The first routes observations. The sec
 ## l10 10 fleet search | Design a coverage pattern
 + Turn a rectangular search area and a sensor footprint into parallel survey legs.
 A lawnmower pattern alternates long parallel passes connected at their ends. The sensor sees a strip called a swath. A camera needs light and clear water. Imaging sonar measures sound echoes and can work in turbid water. Either can miss objects between widely spaced tracks.
-$ n=\lceil W/s\rceil,\qquad t=nL/v
-| Divide width by track spacing and round up. Multiply the leg count by length and divide by speed.
+$ n=\lceil W/s\rceil,\qquad t=nL/v | Divide width by track spacing and round up. Multiply the leg count by length and divide by speed.
 W is cross-track width in metres, s is centreline spacing in metres, n is leg count, L is along-track length in metres and v is speed in m/s. Time t in seconds excludes turns. Place the first and last tracks within half a footprint of the boundaries. Confirm whether the instrument specifies half-width or full width.
 : Footprint | Parallel strips | Turn allowance
 > With a 100 m wide region and a full 25 m footprint, a 20 percent overlap leaves 20 m spacing. Five tracks of 200 m total 1,000 m. At 2 m/s that takes 500 s plus four turns.
@@ -39,8 +38,7 @@ W is cross-track width in metres, s is centreline spacing in metres, n is leg co
 + Compare search sensors using counts, conditional probabilities and a receiver operating characteristic.
 Imagine tuning a radio squelch. A lower threshold admits weak transmissions and more noise. A detector has the same trade-off. A receiver operating characteristic, or ROC, plots probability of detection against probability of false alarm as threshold varies.
 : Actual class | Threshold | Detection count
-$ P_D=TP/(TP+FN),\quad P_{FA}=FP/(FP+TN)
-| Detection probability is true positives divided by all real hazards. False alarm probability is false positives divided by all benign cases.
+$ P_D=TP/(TP+FN),\quad P_{FA}=FP/(FP+TN) | Detection probability is true positives divided by all real hazards. False alarm probability is false positives divided by all benign cases.
 TP and FN count detected and missed hazards. FP and TN count false alarms and correct rejections. Divide by the actual class total in each expression. A probability needs a non-empty denominator.
 > In 20 hazards detect 16. In 80 benign objects alert on 8. Detection is 0.8 and false alarm probability 0.1. Of 24 alerts only 16 are true, so precision is two thirds. Precision and detection answer different questions.
 MIT’s first search offers width settings 10, 25 and 50 with exponents 6, 4 and 2 and classification probabilities 0.93, 0.80 and 0.60. Classification follows detection. A wider pass may increase coverage while reducing confidence. Respect the twenty-minute setting interval in simulated planning.

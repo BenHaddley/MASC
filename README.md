@@ -1,0 +1,22 @@
+# MASC · Marine Autonomy, Sensing and Communications
+
+[Open the course](https://benhaddley.github.io/MASC/) · [First lesson](https://benhaddley.github.io/MASC/#/lesson/f1) · [Virtual Robotics Lab](https://benhaddley.github.io/MASC/#/lab) · [Download the exercises](https://benhaddley.github.io/MASC/masc-labs.zip)
+
+Start in Foundations. Use Listen for continuous reading, then pause to run the experiment. Change one input at a time and predict the outcome before testing. Record discrepancies in Lesson notes. Complete each lesson when you can explain its result. The exam is available from each module. For the final field mission, keep the baseline, adaptive and fault reports separate.
+
+The browser course, chart, simulated instruments, assignments and exams require no account or hardware. Native C++ and MOOS work is optional for the browser exercises. Browser storage belongs to the current origin and device. Export JSON in My progress before clearing data or moving devices. A successful first production load caches the course and kit. External videos and some speech voices require connectivity.
+
+## Develop locally
+
+Use Node 24 and npm. Run `npm ci` to reproduce the locked dependencies, `npm run dev` for the editor preview, then open the printed URL under `/MASC/`. Run `npm test` for computations and content checks. Run `npm run build` to type-check, assemble the exercise archive, bundle the site and generate the offline cache. Run `npx playwright install chromium firefox webkit` once and `npm run test:browser` after the build. The browser suite uses the production preview unless MASC_URL is set.
+
+Lessons live in numbered Markdown files in [src/content](src/content). The four identifiers following a level-two heading select the stable progress key, calendar session, simulator and media item. The title follows the vertical bar. See [course.ts](src/course.ts) for the parser and the first lesson for examples. Keep identifiers stable across edits. Content uses one paragraph per line. Source code blocks carry escaped line breaks. Tests enforce the exercise, answer, diagram and spoken-equation fields. The deployed site uses hash routes, so no server rewrite is required. A push to main runs [Pages CI](.github/workflows/pages.yml).
+
+## Study and verification records
+
+- [Coverage and changes to the MIT sequence](COURSE_COVERAGE.md)
+- [Content, attribution and media](CONTENT_SOURCES.md)
+- [Development plan](DEVELOPMENT_PLAN.md) and [compatibility](SOFTWARE_COMPATIBILITY.md)
+- [Test evidence](TEST_RESULTS.md), [changes](CHANGELOG.md) and [handover](SESSION_HANDOVER.md)
+
+Course materials adapt Michael Benjamin and Henrik Schmidt’s [MIT OpenCourseWare 2.S998, Spring 2012](https://ocw.mit.edu/courses/2-s998-marine-autonomy-sensing-and-communications-spring-2012/). Educational text, diagrams and lab activities are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes include new explanations, modern build instructions, original code, exercises and synthetic datasets. No MIT affiliation, endorsement or academic credit. Linked works and software dependencies retain their respective rights. All missions are simulations for study.

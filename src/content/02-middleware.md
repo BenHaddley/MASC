@@ -107,12 +107,11 @@ The second MIT exercise used pPrimeFactor and a tester to illustrate long jobs. 
 ! With 200 ms free and 25 ms per chunk, how many whole chunks fit? | 8 | Divide the remaining budget by the worst case per chunk.
 = Check both correctness and responsiveness under uneven workloads.
 
-## l5 5 acoustic pab | Sound rays in a layered ocean
+## l5 5 acoustic link | Sound rays in a layered ocean
 + Explain why an underwater acoustic link can miss a receiver even with a clear geometric line of sight.
 A sound pulse is a moving pressure disturbance. Temperature, salt and pressure change its speed. A wavefront turns because one part moves faster than another. Rays, lines drawn perpendicular to the wavefront, bend towards slower water. A minimum in the Munk deep-ocean sound-speed profile can guide rays around a channel axis.
 : Slow layer | Curved ray | Receiver
-$ c(z)=c_0+gz,\qquad a=\cos(\theta)/c(z)
-| Sound speed at depth equals surface speed plus gradient times depth. Horizontal slowness is cosine of grazing angle divided by speed.
+$ c(z)=c_0+gz,\qquad a=\cos(\theta)/c(z) | Sound speed at depth equals surface speed plus gradient times depth. Horizontal slowness is cosine of grazing angle divided by speed.
 Depth z increases down in metres. Surface speed c zero is in m/s. Gradient g is change in speed per metre. The grazing angle θ is measured from horizontal. In a horizontally layered, stationary medium a is constant along a ray, in seconds per metre. This is Snell’s law in the convention used by the handout.
 > At 100 m with c zero of 1,480 and g of 0.016 per second, speed is 1,481.6 m/s. At a horizontal turning point cosine is one. If the conserved value is 1/1500, the turning speed is 1,500 m/s and the linear profile reaches it at 1,250 m.
 A bundle of nearby rays forms a ray tube. As its cross-section expands, energy spreads and pressure amplitude generally falls. In uniform water, doubling spherical range quadruples area and halves pressure amplitude. Focusing and boundary reflections complicate that picture.
@@ -121,11 +120,10 @@ A bundle of nearby rays forms a ray tube. As its cross-section expands, energy s
 ! At 500 m depth with the example gradient, find sound speed in m/s. | 1488 | Add 0.016 times 500 to 1,480.
 = A bulk delay model and a refracted path model answer different questions.
 
-## ray 5 acoustic pab | Calculate a direct arrival angle
+## ray 5 acoustic link | Calculate a direct arrival angle
 + Use the linear-profile geometry to test an elevation message from a running client.
 In a linear profile the ray is a circular arc. In the range-depth plane put the transmitter at range zero and the receiver at horizontal range r. The circle centre lies at depth minus c zero divided by g. Both endpoints must be equally distant from it.
-$ h=\frac{r^2+(z_1-z_0)(z_1+z_0+2c_0/g)}{2r}
-| The horizontal centre is range squared plus the difference in depths times their shifted sum, divided by twice the range.
+$ h=\frac{r^2+(z_1-z_0)(z_1+z_0+2c_0/g)}{2r} | The horizontal centre is range squared plus the difference in depths times their shifted sum, divided by twice the range.
 Here h is centre range in metres. z zero and z one are transmitter and receiver depths. The tangent slope at launch is h divided by the transmitter’s height above the mathematical centre, using depth-positive-down coordinates. Negate its arctangent for elevation positive up. With zero gradient use the straight segment.
 : Two positions | Test arc bounds | ELEV_ANGLE
 > Equal depths of 100 m and 1,000 m separation give h of 500 m. The shifted depth is 92,600 m. Negative arctangent of 500 divided by 92,600 is about −0.309°. The ray initially dives. If the extremum between endpoints intersects a boundary the program reports NaN, meaning no valid direct answer.

@@ -1,4 +1,4 @@
-## l12 12 acoustic pab | Budget an acoustic link
+## l12 12 acoustic link | Budget an acoustic link
 + Separate propagation time, packet airtime and signal loss in a modem exchange.
 A modem converts bits into physical waves and back. On shore you can treat radio propagation over a kilometre as nearly instantaneous for a human conversation. At a nominal 1,500 m/s a sound signal needs two thirds of a second. Lowering the data rate cannot remove that delay.
 : Packet bits | Airtime | Propagation
@@ -24,7 +24,7 @@ Left shifts move the fields into disjoint positions. Bitwise OR joins them. Righ
 ! How many distinct values fit in the two vehicle bits? | 4 | The patterns are zero through three.
 = Log queue acceptance, scheduled transmission, reception and application acknowledgement as separate events.
 
-## goby 12 acoustic pab | Schedule delayed traffic
+## goby 12 acoustic link | Schedule delayed traffic
 + Construct a slot plan and compare a current Goby installation with the original lab.
 Time division multiple access gives each transmitter an assigned interval. In a conservative classroom schedule leave enough time for the entire packet to arrive before the next sender starts. Add guard time for uncertain clocks and processing.
 $ S\geq 8B/R+d_{\max}/c+G | A slot must cover airtime plus maximum propagation plus guard time in this schedule.
@@ -38,7 +38,7 @@ The Micro-Modem driver and old class tools were version-specific. The package ch
 ! With three equal 3.5 s slots, give the frame duration in seconds. | 10.5 | Each sender gets one slot per frame.
 = Choose a schedule from range, clock uncertainty and traffic freshness.
 
-## l13 13 acoustic gulper | Encode a CTD sample
+## l13 13 acoustic ctd | Encode a CTD sample
 + Calculate the bits needed for a bounded measurement and compare with a variable-length integer.
 A CTD measures conductivity, temperature and pressure from which depth can be estimated. Conductivity helps estimate salinity. Write a contract for range, resolution, missing values and units before sending any bits. Protocol Buffers define named fields. Goby’s Dynamic Compact Control Language, DCCL, can use explicit bounds to conserve space.
 : Physical value | Quantised index | Packed bits

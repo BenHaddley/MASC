@@ -21,7 +21,7 @@ Here m is a rough margin in metres, v is speed in m/s, tau is response time in s
 ! At 1 m/s, 2 s delay, radius 10 m and allowance 3 m, give the margin in metres. | 15 | Two plus ten plus three.
 = Test the return path and the operating area before collecting scientific data.
 
-## l23 23 front auv | Log the first river transect
+## l23 23 front ctd | Log the first river transect
 + Preserve raw environmental data with enough context to reproduce a plot.
 A useful measurement needs a source, collection time, location, units and quality. Arrival time alone moves delayed data to the wrong place in a moving-front estimate. A real time clock may be UTC, the common civil time standard. The teaching model records seconds from launch.
 @ ini | UCTD_SENSOR_REQUEST = vname=alpha\nUCTD_SENSOR_REPORT = vname=alpha,utc=100,x=42,y=81,temp=15.7
@@ -45,7 +45,7 @@ This fragment uses the simulation’s one sample per source per second. setdefau
 ! Two local rows, three incoming rows and one exact duplicate give how many unique records? | 4 | Remove the single overlap from five total rows.
 = Reconstruct the physical observation set independently of packet arrival order.
 
-## l24 24 front avoid | Handle a sensor outage
+## l24 24 front model | Handle a sensor outage
 + Distinguish a missing CTD from a failed navigation solution and choose a degraded mode.
 A hull inspection illustrates why failure type matters. A missing scientific reading reduces coverage. Losing the relative location of the hull invalidates a planned pass. These require different responses. Here we inject only a scientific sensor fault while navigation remains available.
 : Freshness check | Hold survey plan | Recover evidence
@@ -56,11 +56,10 @@ A watchdog compares the last valid sample time to the current clock. Record the 
 ! At two samples per second how many expected readings fall inside a 15 s outage? | 30 | Rate multiplied by duration gives sample count.
 = Respond to the failed capability and keep uncertainty visible.
 
-## recovery 24 fleet refuel | Rehearse autonomous recovery
+## recovery 24 fleet model | Rehearse autonomous recovery
 + Verify that each vehicle can end a mission without continuous communication.
 The recovery plan is itself a mission. It needs a trigger, a reachable destination, an arrival tolerance and a stopped state. Separate the sampling deadline from the time budget needed to get back. Returning early may preserve enough data for a useful result.
-$ t_r=d/(v-u)
-| Estimated return time equals remaining distance divided by forward speed minus opposing current.
+$ t_r=d/(v-u) | Estimated return time equals remaining distance divided by forward speed minus opposing current.
 Here d is return distance in metres, v is through-water speed and u is a directly opposing current in m/s. Return time is seconds. The denominator must be positive. Allow extra time for turns and uncertainties outside this simple estimate.
 : Survey deadline | Home waypoint | Recovery check
 > At 150 m from home with 2 m/s available and 0.5 m/s opposing, budget at least 100 s plus reserves. At equal speed and current the formula has no finite solution.
@@ -69,11 +68,10 @@ Here d is return distance in metres, v is through-water speed and u is a directl
 ! With an opposing current of 1 m/s and speed 3 m/s, how many seconds cover 100 m? | 50 | Net speed is 2 m/s.
 = End the scientific task with a separate, observable return and recovery sequence.
 
-## l25 25 front gulper | Evaluate the front estimate
+## l25 25 front ctd | Evaluate the front estimate
 + Compute an error metric and apply the original time penalty.
 The field exercise scores estimated parameters relative to hidden truth. Parameter error differs from a temperature residual. A model can fit a short line while giving a poor wavelength. Specify units and any scaling before combining errors measured in different quantities.
-$ S=100/(\gamma E),\quad\gamma=\max(1,t/500)
-| Score equals one hundred divided by time penalty times root mean square error. Time penalty is the larger of one and elapsed seconds over five hundred.
+$ S=100/(\gamma E),\quad\gamma=\max(1,t/500) | Score equals one hundred divided by time penalty times root mean square error. Time penalty is the larger of one and elapsed seconds over five hundred.
 S is the exercise score, E is positive root mean square parameter error, t is elapsed survey time in seconds and gamma is dimensionless. A perfect zero error makes this historical formula singular. State the error directly in that case.
 : Parameter errors | RMS | Time penalty
 > With E equal to 2 and t equal to 400, score is 50. At 750 s gamma becomes 1.5, lowering the score to 33.33. A longer trial wins only if it reduces error enough.

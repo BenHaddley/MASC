@@ -40,8 +40,7 @@ Lab 7’s timed exercise allows 10 minutes away, disregarding return travel, the
 ## replan 8 fleet tsp | Replan from actual visits
 + Use measured positions to decide which survey sites still need a visit.
 The helm can advance past a point when it crosses a capture line or starts to slip away. A survey contract may demand a sample within ten metres. The navigation decision and the scientific decision can disagree.
-$ d_i=\min_j\sqrt{(x_j-X_i)^2+(y_j-Y_i)^2}
-| For site i find the smallest distance from any recorded position j to that site.
+$ d_i=\min_j\sqrt{(x_j-X_i)^2+(y_j-Y_i)^2} | For site i find the smallest distance from any recorded position j to that site.
 Capital X and Y are site coordinates in metres. Lowercase x and y are measured positions. The minimum distance d is only as accurate as your sampling rate.
 : Track log | Check radius | Missed points
 > Site (40,20) and fix (46,28) are exactly 10 m apart. A less-than-or-equal test accepts the fix. At (47,28) the distance is about 10.63 m and the site remains open.

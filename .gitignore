@@ -6,3 +6,5 @@ test-results/
 *.log
 *.tsbuildinfo
 .env*
+public/masc-labs.zip
+__pycache__/

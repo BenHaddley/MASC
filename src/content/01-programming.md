@@ -14,7 +14,7 @@ The first line identifies the directory. Each following line asks for a tool’s
 ! Which environment variable lists executable directories? | PATH | The shell searches entries from left to right.
 = Confirm tools and paths before debugging the vehicle software.
 
-## bench 1 db shell | Build and inspect the toolchain
+## bench 1 db wsl | Build and inspect the toolchain
 + Pin a known revision, distinguish a headless build and test an executable.
 A headless program runs without a graphical display. It is useful over a remote terminal and on small onboard computers. Build the following reference in your home directory after installing dependencies. Each command assumes the previous one succeeded.
 @ bash | cd "$HOME"\ngit clone https://github.com/moos-ivp/moos-ivp.git\ncd moos-ivp\ngit checkout --detach 23ba658a1c0e5ca731a7f1653deadbc1eb523cff\n./build.sh --minrobot --with-proj=off --fetch-proj=off\nexport PATH="$HOME/moos-ivp/bin:$PATH"\ncommand -v MOOSDB\nuXMS --help
