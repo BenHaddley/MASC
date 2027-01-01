@@ -61,6 +61,8 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'masc-shell-'))
 let made = 0
 const spawn = (cmd, args, cwd, input = '') => new Promise((ok) => {
   const p = execFile(cmd, args, { cwd }, (e, out, err) => ok({ code: e ? (e.code ?? 1) : 0, out, err }))
+  // A program may finish before it reads its input. Linux reports that as an error, and it is not one.
+  p.stdin.on('error', () => {})
   p.stdin.end(input)
 })
 const tool = {

@@ -11,7 +11,11 @@ import { good, read } from '../src/core/report.ts'
 import logs from '../src/core/modules/expedition.logs.json' with { type: 'json' }
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'masc-expedition-'))
 let made = 0
-const sh = (cmd, args, cwd, input = '') => new Promise((ok) => execFile(cmd, args, { cwd }, (e, out, err) => ok({ code: e?.code ?? 0, out, err })).stdin.end(input))
+const sh = (cmd, args, cwd, input = '') => new Promise((ok) => {
+  const p = execFile(cmd, args, { cwd }, (e, out, err) => ok({ code: e?.code ?? 0, out, err }))
+  p.stdin.on('error', () => {})
+  p.stdin.end(input)
+})
 async function fly(id, kept = {}) {
   const t = lesson(id).task
   const at = path.join(dir, String(made++))

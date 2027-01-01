@@ -141,6 +141,7 @@ async function attempt(task, code, mode = 'submit') {
     let text = ''
     p.stdout.on('data', (b) => (text += b))
     p.on('error', fail).on('close', () => ok(text))
+    p.stdin.on('error', () => {})
     p.stdin.end(mode + '\n')
   })
   return read(out)
