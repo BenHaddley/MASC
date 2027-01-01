@@ -1,0 +1,25 @@
+ServerHost = localhost
+ServerPort = 9017
+Community = inlet
+
+ProcessConfig = ANTLER
+{
+  MSBetweenLaunches = 250
+  Run = MOOSDB @ NewConsole = false
+  Run = pXRelay @ NewConsole = false ~pXRelay_East
+  Run = pXRelay @ NewConsole = false ~pXRelay_West
+}
+ProcessConfig = pXRelay_East
+{
+  AppTick = 4
+  CommsTick = 4
+  INCOMING_VAR = EAST
+  OUTGOING_VAR = WEST
+}
+ProcessConfig = pXRelay_West
+{
+  AppTick = 4
+  CommsTick = 4
+  INCOMING_VAR = WEST
+  OUTGOING_VAR = EAST
+}

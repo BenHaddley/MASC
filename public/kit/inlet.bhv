@@ -1,0 +1,27 @@
+initialize DEPLOY = false
+initialize RETURN = false
+Behavior = BHV_Waypoint
+{
+  name = sample
+  pwt = 100
+  condition = DEPLOY = true
+  condition = RETURN = false
+  endflag = RETURN = true
+  updates = WPT_UPDATE
+  points = 40,0:40,60:0,60
+  speed = 2
+  capture_radius = 4
+  slip_radius = 8
+}
+Behavior = BHV_Waypoint
+{
+  name = home
+  pwt = 100
+  condition = DEPLOY = true
+  condition = RETURN = true
+  endflag = DEPLOY = false
+  updates = RETURN_UPDATE
+  points = 0,0
+  speed = 1
+  capture_radius = 4
+}
