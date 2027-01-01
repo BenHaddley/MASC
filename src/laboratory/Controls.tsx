@@ -81,7 +81,8 @@ export function Split({
         const start = axis === 'x' ? e.clientX : e.clientY
         const factor = (reverse ? -100 : 100) / (axis === 'x' ? bounds.width : bounds.height)
         e.currentTarget.setPointerCapture(e.pointerId)
-        drag.current = (ev) => limit(value + ((axis === 'x' ? ev.clientX : ev.clientY) - start) * factor)
+        drag.current = (ev) =>
+          limit(value + ((axis === 'x' ? ev.clientX : ev.clientY) - start) * factor)
       }}
       onPointerMove={(e) => drag.current?.(e)}
       onLostPointerCapture={() => (drag.current = null)}
@@ -136,7 +137,9 @@ export function Console({
       : tank.log +
         (connected
           ? '\nMASC-01 connected\nController ' +
-            (tank.status === 'Running' ? 'running at 20 Hz' : tank.status.toLowerCase())
+            (tank.status === 'Running'
+              ? 'running at ' + ctx.c.controlHz + ' Hz'
+              : tank.status.toLowerCase())
           : '')
   const rows =
     tab === 'Console' || tab === 'Events' ? tank.logs.filter((row) => !clear || row.t > clear.at) : []
@@ -393,8 +396,8 @@ export function PilotGuide({
         </p>
       </details>
       <p>
-        Next, use the same controller with a varying setpoint or select the independent exercise to build
-        one from scratch.
+        Next, use the same controller with a varying setpoint or select the independent exercise to
+        build one from scratch.
       </p>
       <button onClick={() => ctx.choose('depth')}>Next · Balance buoyancy</button>
       <button onClick={() => ctx.choose('scratch')}>Independent heading exercise</button>

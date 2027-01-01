@@ -7,6 +7,8 @@ const files = readdirSync('dist', { recursive: true }).filter(
     !f.endsWith('.woff') &&
     f !== 'sw.js' &&
     !f.startsWith('toolchain-') &&
+    !/^assets\/(Monaco-|editor\.worker-)/.test(f) &&
+    !f.startsWith('reference/') &&
     !f.endsWith('.glb'),
 )
 const key =
@@ -24,7 +26,7 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(KEY).then(c=>c.addAll
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('masc-')&&k!==KEY).map(k=>caches.delete(k)))).then(()=>self.clients.claim())))
 self.addEventListener('fetch',e=>{
  if(e.request.method==='GET' && e.request.url.startsWith(self.registration.scope))e.respondWith(caches.open(KEY).then(async c=>(await c.match(e.request,{ignoreSearch:true,ignoreVary:true}))||fetch(e.request).then(res=>{
-   if(res.ok && (e.request.url.includes('/toolchain-')||e.request.url.endsWith('.glb'))) c.put(e.request,res.clone()).catch(()=>{})
+   if(res.ok && (e.request.url.includes('/toolchain-')||e.request.url.endsWith('.glb')||e.request.url.includes('/assets/Monaco-')||e.request.url.includes('/assets/editor.worker-')||e.request.url.includes('/reference/'))) c.put(e.request,res.clone()).catch(()=>{})
    return res
  })))
 })`,

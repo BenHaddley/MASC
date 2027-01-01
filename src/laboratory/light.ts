@@ -8,6 +8,8 @@ export const ocean = `
 varying vec3 v;
 uniform float t;
 uniform float clarity;
+uniform float surveyLight;
+uniform float pitch;
 uniform vec3 vessel;
 uniform vec2 course;
 float hash(vec2 p){
@@ -26,12 +28,19 @@ float fractal(vec2 p){
  x+=.125*noise2d(p);p=r*p+17.;
  return x+.0625*noise2d(p);
 }
+// Ripple slopes bend incident sunlight at the air / seawater boundary.
+vec3 bentSun(vec2 p){
+ vec2 slope=vec2(.14*sin(3.1*p.x+1.6*p.y-.96*t)+.087*cos(4.8*p.y+t),
+                 .116*cos(2.71*p.y+.5*p.x-.71*t)-.047*sin(6.*p.x+t));
+ return refract(normalize(vec3(.47,-1.,-.24)),normalize(vec3(slope.x,1.,slope.y)),1./1.333);
+}
 float sunburst(vec3 ray){
  float y=ray.y;
  vec2 d=ray.xz/max(.04,length(ray.xz));
  float beam=dot(d,vec2(-.87,.49));
  float lobe=pow(max(0.,beam),9.);
- float parallax=dot(d,vec2(-.484,-.875))/max(.14,.37-y);
+ vec3 bend=bentSun(d*3.+cameraPosition.xz*.18);
+ float parallax=(dot(d,vec2(-.484,-.875))+.078*bend.z)/max(.14,.37-y);
  float rays=noise2d(vec2(14.*parallax,t*.13))*.37+.24*noise2d(vec2(53.*parallax,t*.22))+.12*noise2d(vec2(190.*parallax,t*.41));
  return lobe*(.22+1.35*rays*rays)*smoothstep(-.42,.24,y);
 }
@@ -39,11 +48,13 @@ vec3 haze(vec3 ray) {
  float y=ray.y;
  float scatter=exp(-max(0.,-cameraPosition.y-6.)*.041);
  vec3 col=mix(vec3(.012,.148,.228),vec3(.012,.49,.685),smoothstep(-.52,.24,y));
- col+=vec3(.24,.47,.57)*sunburst(ray);
- return col*scatter;
+ col+=vec3(.295,.51,.57)*sunburst(ray);
+ return col*scatter*exp(-vec3(.073,.016,.006)*max(0.,-cameraPosition.y-6.));
 }
 float sunlight(vec2 p){
- p=p*3.0+vec2(.28*t,.13*t);
+ vec3 refracted=bentSun(p*.84);
+ p+=.7*refracted.xz/max(.12,-refracted.y);
+ p=p*3.05+vec2(.20*t,.12*t);
  p+=.19*vec2(noise2d(p*4.+.11*t),noise2d(p*5.1-.17*t));p+=1.18*vec2(noise2d(p*1.55+t*.37),noise2d(p*1.24+.14*t));
  float a=4.,b=4.;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
@@ -58,7 +69,8 @@ float sunlight(vec2 p){
 vec3 throughWater(vec3 color){
  vec3 delta=v-cameraPosition;
  float d=length(delta);
- float falloff=exp(-max(0.,d-1.45)*10.8/clarity);
+ vec3 falloff=exp(-max(0.,d-1.45)*vec3(10.,8.9,8.5)/clarity);
+ color*=exp(-vec3(.098,.031,.009)*max(0.,-v.y-7.));
  return mix(haze(normalize(delta)),color,falloff);
 }
 `
@@ -74,10 +86,17 @@ void main(){
  float w=fractal(p*vec2(.85,1.24)+vec2(t,-t*.8)+1.4*h);
  float spark=1.-abs(sin(10.*w+4.*h));
  float sun=pow(max(0.,dot(normalize(ray.xz),vec2(-.87,.49))),14.);
- float band=smoothstep(-.005,.116,y+.025*h);
+ float band=smoothstep(.002,.135,y+.036*h+.022*w);
+ float windowLight=pow(max(0.,dot(normalize(ray.xz),vec2(-.82,.572))),25.);
+ band*=.61+.39*windowLight;
  vec3 c=haze(ray);
+ vec3 lightDir=bentSun(p*1.7);
+ float glint=smoothstep(.03,.14,length(lightDir.xz-vec2(.315,-.171)));
+ spark*=1.16-.25*glint;
  vec3 sky=vec3(.13,.48,.62)+vec3(.27,.42,.46)*(w+h-.58)+vec3(.75,.96,1.)*(.32+sun)*pow(spark,3.);
  sky+=vec3(.55,.64,.69)*sun*smoothstep(.71,1.2,w+h)*1.6;
+ sky+=windowLight*vec3(.22,.23,.19);
+ sky*=exp(-vec3(.105,.047,.031)*max(0.,-cameraPosition.y-7.));
  gl_FragColor=vec4(mix(c,sky,band),1.);
 }`
 export const sediment =
@@ -89,10 +108,10 @@ void main(){
  float m=fractal(p*3.);
  float ridges=sin(45.*p.y+21.*p.x+5.*m+1.8*sin(p.x*4.));
  float ripples=pow(.5+.5*ridges,2.)*(.65+.4*noise2d(12.*p));
- vec3 sand=mix(vec3(.34,.52,.535),vec3(.93,.84,.68),.44+.28*m+.16*ripples);
- sand*=.57+.55*m+.21*ripples+.2*grain+.14*noise2d(p*86.);
+ vec3 sand=mix(vec3(.49,.54,.49),vec3(1.,.915,.72),.50+.30*m+.18*ripples);
+ sand*=.59+.55*m+.23*ripples+.2*grain+.14*noise2d(p*86.);
  #ifndef SIMPLE
- sand+=vec3(.46,.57,.46)*sunlight(p)*(.46+.92*m);
+ sand+=vec3(.65,.68,.51)*sunlight(p)*(.46+.92*m);
  #endif
  vec2 delta=p-vessel.xz+vec2(.21,.085)*(vessel.y-v.y);
  float along=clamp(dot(course,delta),-.78,.73);
@@ -100,7 +119,14 @@ void main(){
  float shadow=1.-smoothstep(.07,.18+blur,length(delta-course*along)+.025*grain);
  sand*=1.-.66*shadow*exp(-max(0.,vessel.y-v.y-.6)*1.3);
  vec3 deltaRay=normalize(v-cameraPosition);
- float depth=exp(-max(0.,-v.y-7.)*.09);
+ // Twin survey lamps use the physical hull pose and electrical brightness.
+ vec2 relative=p-vessel.xz;
+ vec3 local=vec3(dot(relative,course),v.y-vessel.y,dot(relative,vec2(-course.y,course.x)));
+ local.xy=mat2(cos(pitch),-sin(pitch),sin(pitch),cos(pitch))*local.xy;
+ vec3 fromLamp=vec3(local.x-.824,local.y+.042,abs(local.z)-.127);
+ float cone=smoothstep(.82,.964,dot(normalize(fromLamp),normalize(vec3(.52,-.19,.84))));
+ sand+=surveyLight*cone*vec3(.45,.54,.61)/(1.+3.2*dot(fromLamp,fromLamp));
+ float depth=exp(-max(0.,-v.y-7.)*.052);
  gl_FragColor=vec4(throughWater(sand*depth),1.);
 }`
 export const forestVertex = `varying vec3 v;varying vec3 norm;varying vec2 height;uniform float t;uniform float drift;

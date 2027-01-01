@@ -5,6 +5,7 @@ import type { Frame, Report, Log, Delta } from './engine'
 import type { Point } from './model'
 export type Action = 'Compile' | 'Run' | 'Assess' | 'Manual'
 type Response = {
+  metrics?: { bytes: number; calls: number; elapsed: number }
   finished?: boolean
   error?: string
   reports?: Report[]
@@ -18,6 +19,8 @@ type Response = {
 type Live = {
   worker: Worker | null
   compiler: Worker | null
+  metrics?: Response['metrics']
+  compileMs?: number
   source?: Snapshot
   code?: WebAssembly.Module
   peerMod?: WebAssembly.Module
@@ -72,8 +75,10 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
   }
   function stop() {
     kill()
-    state.compiler?.terminate()
-    state.compiler = null
+    if (status === 'Compiling') {
+      state.compiler?.terminate()
+      state.compiler = null
+    }
     set('Stopped')
   }
   useEffect(
@@ -84,6 +89,8 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     [],
   )
   function clear() {
+    state.metrics = undefined
+    state.compileMs = undefined
     show([])
     record([])
     append([])
@@ -162,7 +169,8 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       const checking = action === 'Assess'
       set(checking ? 'Testing' : 'Compiling')
       state.guard = window.setTimeout(() => {
-        if (seq === state.seq) fail('Could not load the simulation worker. Check the connection and retry.')
+        if (seq === state.seq)
+          fail('Could not load the simulation worker. Check the connection and retry.')
       }, 30000)
       worker.onerror = (e) => {
         if (seq === state.seq) fail(e.message || 'Runtime unavailable')
@@ -209,6 +217,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
         if (previous < until.current && tick.current >= until.current) {
           if (!state.paused) toggle()
         }
+        state.metrics = r.metrics
         show(r.frames)
         path(r.route)
         if (r.history.length) record((h) => h.concat(r.history).slice(-7200))
@@ -238,14 +247,17 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     }
     set('Compiling')
     message('Clang C++17 · First build downloads about 26 MB. Cancel with Stop.')
+    const began = performance.now()
     const w = (state.compiler ??= new Worker(new URL('./compiler.worker.ts', import.meta.url), {
       type: 'module',
     }))
     state.guard = window.setTimeout(() => {
-      stop()
+      w.terminate()
+      state.compiler = null
       fail('Compilation timed out. Check the connection or simplify the program.')
     }, 90000)
     w.onerror = (e) => {
+      if (seq !== state.seq) return
       w.terminate()
       state.compiler = null
       fail(e.message || 'Compiler could not start.')
@@ -253,6 +265,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     w.onmessage = ({ data }) => {
       if (seq !== state.seq) return
       clearTimeout(state.guard)
+      state.compileMs = performance.now() - began
       if (data.error) {
         fail(data.error)
         return
@@ -273,6 +286,8 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     })
   }
   return {
+    metrics: state.metrics,
+    compileMs: state.compileMs,
     breakpoint: until.current / 20,
     pauseAt: (seconds: number) => {
       until.current = Number.isFinite(seconds) ? Math.max(0, Math.round(seconds * 20)) : 0

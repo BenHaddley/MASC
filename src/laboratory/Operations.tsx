@@ -99,7 +99,15 @@ export function Middleware({ p, c, edit, tank, f, frames }: Context) {
       ))}
       <div className="dbar">
         <select aria-label="Variable to publish" value={topic} onChange={(e) => key(e.target.value)}>
-          {['DESIRED_HEADING', 'DESIRED_SPEED', 'DESIRED_DEPTH', 'DEPLOY', 'RETURN'].map((k) => (
+          {[
+            'DESIRED_HEADING',
+            'DESIRED_SPEED',
+            'DESIRED_DEPTH',
+            'DEPLOY',
+            'RETURN',
+            'GUARD_DEPTH',
+            'GUARD_WEIGHT',
+          ].map((k) => (
             <option key={k}>{k}</option>
           ))}
         </select>
@@ -115,6 +123,19 @@ export function Middleware({ p, c, edit, tank, f, frames }: Context) {
         DEPLOY 0 suspends student calls. A publisher can overwrite a manual poke on the next tick.
         Missing subscriptions read zero.
       </p>
+      <details>
+        <summary>Bravo · competing depth requests</summary>
+        <p>
+          Run Bravo with the survey behaviour enabled. Poke GUARD_DEPTH to 1 m, then GUARD_WEIGHT to 60.
+          The helm compares this shallow request with your survey weight. A 50-point survey yields to
+          the guard. An 80-point survey wins. Equal weights select the shallower request.
+        </p>
+        <p>
+          At 2 m the 1 m guard costs 60 points of error. At 1 m the 2 m survey costs 50. The lower total
+          wins, so GUARD_ACTIVE becomes 1. Compare DESIRED_DEPTH with the slower pressure response. Set
+          GUARD_WEIGHT to zero to release the guard. This is a two-choice teaching model.
+        </p>
+      </details>
       <table>
         <thead>
           <tr>
@@ -136,6 +157,11 @@ export function Middleware({ p, c, edit, tank, f, frames }: Context) {
             'DESIRED_SPEED',
             'DESIRED_HEADING',
             'DESIRED_DEPTH',
+            'PRIORITY',
+            'SURVEY_DEPTH',
+            'GUARD_DEPTH',
+            'GUARD_WEIGHT',
+            'GUARD_ACTIVE',
             'DEPLOY',
             'RETURN',
             'WATER_TEMP',

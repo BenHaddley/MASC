@@ -22,7 +22,8 @@ import { coaching, controller, example } from './cruise'
 import { Console, Choice, Split, AudioPanel, PilotGuide, narrationSteps } from './Controls'
 import { Scope, Sensors, reading } from './Scope'
 import type { CodeTools } from './Editor'
-import { header, isSource, projectEntry } from './program'
+import EngineeringPanel from './EngineeringPanel'
+import { header, support, isSource, projectEntry } from './program'
 import './drawers.css'
 import './station.css'
 const Sea = lazy(() => import('./Scene'))
@@ -51,7 +52,9 @@ const panels = [
   'Help',
 ]
 const layout = { width: 54400 / 1672, console: 22200 / 834, scope: 25500 / 834, drawer: 30 }
+const Monaco = lazy(() => import('./Monaco').catch(() => ({ default: Editor })))
 const initialUI = {
+  editor: 'Automatic',
   ...layout,
   files: [] as string[],
   file: '',
@@ -293,11 +296,14 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
         : desk.mode === 'Sandbox' && key !== 'heading' && key !== 'scratch' && !c.cruise
           ? c
           : profile(next.id, { ...c, pilot })
-    const nextFiles = pilot && !(controller in p.files) ? { ...p.files, [controller]: example } : p.files
+    const nextFiles =
+      pilot && !(controller in p.files) ? { ...p.files, [controller]: example } : p.files
     edit({ id: next.id, c: nextConfig, files: nextFiles })
     const first = sourceOf({ id: next.id, c: nextConfig })
     preference({ files: [first, 'main.cpp'], file: first })
-    plot(next.id === 'depth' ? 'Depth' : ['speed', 'propulsion'].includes(next.id) ? 'Speed' : 'Heading')
+    plot(
+      next.id === 'depth' ? 'Depth' : ['speed', 'propulsion'].includes(next.id) ? 'Speed' : 'Heading',
+    )
     open('')
     say('')
     terminal('Console')
@@ -401,7 +407,11 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
         ? header
         : file === 'main.cpp'
           ? projectEntry(c.pilot, c.cruise)
-          : p.files[file] || ''
+          : (p.files[file] ?? support[file] ?? '')
+  const SourceEditor =
+    ui.editor === 'Monaco' || (ui.editor === 'Automatic' && c.engineering && innerWidth >= 760)
+      ? Monaco
+      : Editor
   const activeFiles = c.hooks.length ? new Set(c.hooks) : sequence(t.id)
   const visible =
     desk.mode === 'Sandbox'
@@ -420,17 +430,22 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
       ...Object.keys(p.files).filter((k) => isSource(k) && !tasks.some((x) => fileOf(x.id) === k)),
       'main.cpp',
       'vehicle.hpp',
+      ...Object.keys(support),
       'training.moos',
     ]),
   )
-  const canRename = isSource(file) && file !== controller && !tasks.some((x) => fileOf(x.id) === file)
+  const canRename =
+    isSource(file) &&
+    !(file in support) &&
+    file !== controller &&
+    !tasks.some((x) => fileOf(x.id) === file)
   function createFile(mode: string) {
     const name = prompt(
       mode + ' · choose a unique .hpp or .cpp filename',
       mode === 'Duplicate' ? 'copy_' + file : 'helper.hpp',
     )
     if (!name) return
-    if (!isSource(name) || name in p.files) {
+    if (!isSource(name) || name in p.files || name in support) {
       say('Choose an unused filename with letters, digits or underscores and a .cpp or .hpp extension.')
       return
     }
@@ -622,17 +637,19 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
               </div>
             ))}
           </div>
-          <Editor
-            project={workspace}
-            file={file}
-            value={code}
-            change={(v) => edit({ files: { ...p.files, [file]: v } })}
-            readOnly={!(file in p.files)}
-            save={() => commit()}
-            build={() => build('Run')}
-            log={changed ? '' : tank.log}
-            tools={tools}
-          />
+          <Suspense fallback={<div className="editArea">Opening C++ workspace…</div>}>
+            <SourceEditor
+              project={workspace}
+              file={file}
+              value={code}
+              change={(v) => edit({ files: { ...p.files, [file]: v } })}
+              readOnly={!(file in p.files)}
+              save={() => commit()}
+              build={() => build('Run')}
+              log={changed ? '' : tank.log}
+              tools={tools}
+            />
+          </Suspense>
           <div className="consoleBox" hidden={hidden}>
             {!hidden && (
               <Split
@@ -690,6 +707,17 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
             ))}
             <div className="dspace" />
             <span
+              data-build-ms={tank.compileMs}
+              data-memory={tank.metrics?.bytes}
+              data-calls={tank.metrics?.calls}
+              data-runtime-ms={tank.metrics?.elapsed}
+              data-heading={f.h}
+              data-depth={f.z}
+              data-speed={f.speed}
+              data-rudder={f.rudderDeg}
+              data-command={f.command}
+              data-time={f.t}
+              data-physics={c.engineering ? 'engineering' : 'beginner'}
               className={'live ' + (issue ? 'bad' : running ? 'connected' : '')}
               role="status"
               title={tank.status + ' · ' + f.t.toFixed(2) + ' s'}
@@ -934,13 +962,23 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                   </label>
                   {search &&
                     sourceList.flatMap((k) =>
-                      (p.files[k] || '').split('\n').map((line, i) =>
-                        line.toLowerCase().includes(search.toLowerCase()) ? (
-                          <button key={k + i} onClick={() => jump(k, i + 1, true)}>
-                            {k} · {i + 1} {line}
-                          </button>
-                        ) : null,
-                      ),
+                      (
+                        p.files[k] ??
+                        support[k] ??
+                        (k === 'vehicle.hpp'
+                          ? header
+                          : k === 'main.cpp'
+                            ? projectEntry(c.pilot, c.cruise)
+                            : '')
+                      )
+                        .split('\n')
+                        .map((line, i) =>
+                          line.toLowerCase().includes(search.toLowerCase()) ? (
+                            <button key={k + i} onClick={() => jump(k, i + 1, true)}>
+                              {k} · {i + 1} {line}
+                            </button>
+                          ) : null,
+                        ),
                     )}
                 </>
               )}
@@ -1031,7 +1069,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                     Record
                   </button>
                   <p data-meter="Time">
-                    {f.t.toFixed(2)} s · {sites[c.site]} · 20 Hz · {p.passed.length} passed
+                    {f.t.toFixed(2)} s · {sites[c.site]} · {c.controlHz} Hz · {p.passed.length} passed
                   </p>
                   {c.pilot && !c.cruise && t.module >= 3 && (
                     <p>
@@ -1040,6 +1078,11 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                       to heading.cpp.
                     </p>
                   )}
+                  <EngineeringPanel
+                    ctx={ctx}
+                    editor={ui.editor}
+                    select={(editor) => preference({ editor })}
+                  />
                   <h3>Laboratory tools</h3>
                   {panels.map((k) => (
                     <button key={k} onClick={() => (k === 'Inspect' ? view('Inspect') : open(k))}>
@@ -1178,7 +1221,11 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                       .map((k) => (k === 'heading' && c.pilot ? controller : k))
                       .join(' → ') || 'Manual hardware'}
                   </p>
-                  <select aria-label="Source file" value={file} onChange={(e) => select(e.target.value)}>
+                  <select
+                    aria-label="Source file"
+                    value={file}
+                    onChange={(e) => select(e.target.value)}
+                  >
                     {sourceList.map((k) => (
                       <option key={k}>{k}</option>
                     ))}
@@ -1204,9 +1251,9 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                     Starter
                   </button>
                   <p>
-                    Include a helper with #include "helper.hpp" in a scheduled source file. The scheduler
-                    reserves its filenames. Renaming a helper creates a checkpoint. Update its include
-                    statements too.
+                    Include a helper with #include "helper.hpp" in a scheduled source file. The
+                    scheduler reserves its filenames. Renaming a helper creates a checkpoint. Update its
+                    include statements too.
                   </p>
                   <button onClick={() => open('Vessel')}>config</button>
                   <button
@@ -1266,8 +1313,8 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                     </label>
                   ))}
                   <p>
-                    Start manual test disconnects C++ until you rebuild. Positive thrust dives in spatial
-                    mode. Reset always returns to launch.
+                    Start manual test disconnects C++ until you rebuild. Positive thrust dives in
+                    spatial mode. Reset always returns to launch.
                   </p>
                 </>
               )}
@@ -1277,8 +1324,8 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                   <p>
                     Use the top menu to select the exercise. The guide below the view scrolls. Type
                     inside the braces, then Build &amp; Run. Source changes take effect on the next
-                    build. Assess runs separate fixed trials. Save a trial with Record before restarting.
-                    Use Versions to restore or export.
+                    build. Assess runs separate fixed trials. Save a trial with Record before
+                    restarting. Use Versions to restore or export.
                   </p>
                   <p>
                     Ctrl or ⌘ S saves. Ctrl or ⌘ F opens search and replace. Ctrl Space completes method
@@ -1297,8 +1344,8 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
                   </a>
                   <p>
                     Δt = 0.05 s. Surge acceleration = (150 η motor − 24 u |u|) / (1.1 mass). Turn rate
-                    approaches 42 × rudder × min(1, u²/1.6) °/s. Net down force = 85 thrust − 9.81 trim −
-                    88 w − 20 w |w|. Energy in Wh adds watts × Δt / 3600. Position integrates ground
+                    approaches 42 × rudder × min(1, u²/1.6) °/s. Net down force = 85 thrust − 9.81 trim
+                    − 88 w − 20 w |w|. Energy in Wh adds watts × Δt / 3600. Position integrates ground
                     velocity including current.
                   </p>
                 </>

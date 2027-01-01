@@ -73,7 +73,11 @@ export default function Scene(props: SceneProps & Options) {
     ctrl.enableDamping = true
     ctrl.dampingFactor = 0.14
     ctrl.zoomSpeed = 0.62
-    cam.position.set(0.97, 0.49, Math.max(2.36, (4.5 * box.clientHeight) / Math.max(1, box.clientWidth)))
+    cam.position.set(
+      0.97,
+      0.49,
+      Math.max(2.36, (4.5 * box.clientHeight) / Math.max(1, box.clientWidth)),
+    )
     ctrl.update()
     const resize = new ResizeObserver(() => {
       const w = box.clientWidth,
@@ -90,6 +94,7 @@ export default function Scene(props: SceneProps & Options) {
       raf = 0,
       last = 0,
       disposeFilm = () => {}
+    const bulbs: T.MeshStandardMaterial[][] = []
     const craft: T.Object3D[] = [],
       pieces: { node: T.Object3D; pos: T.Vector3; name: string }[] = []
     const drawReef = inspect ? null : reef(scene, c, level)
@@ -114,7 +119,8 @@ export default function Scene(props: SceneProps & Options) {
       if (c.site < 2) {
         grid.position.y = c.site ? -9.99 : -7.99
         for (let i = 0; i <= 7; i++)
-          for (const side of [-1, 1]) block(5, -i, side * 8, 46, 0.04, 0.05, i % 2 ? 0xffffbf : 0x27cfe5)
+          for (const side of [-1, 1])
+            block(5, -i, side * 8, 46, 0.04, 0.05, i % 2 ? 0xffffbf : 0x27cfe5)
         for (const [x, y] of c.route) {
           for (const side of [-1, 1]) block(y, -3, -x + side * 1.5, 0.075, 6, 0.075, 0xffac19)
           block(y, -0.23, -x, 0.08, 0.08, 3, 0xf7cb28)
@@ -146,6 +152,14 @@ export default function Scene(props: SceneProps & Options) {
         disposeFilm = coatings(model, level)
         for (let i = 0; i < (c.pair && !inspect ? 2 : 1); i++) {
           const boat = i ? model.clone() : model
+          // Each boat needs separate lamp materials even when it shares hull geometry.
+          bulbs[i] = []
+          boat.getObjectByName('Headlight')?.traverse((node) => {
+            if (node instanceof T.Mesh && node.material.name === 'Survey lamp') {
+              node.material = node.material.clone()
+              bulbs[i].push(node.material)
+            }
+          })
           scene.add(boat)
           craft.push(boat)
           for (const key in parts) {
@@ -366,17 +380,27 @@ export default function Scene(props: SceneProps & Options) {
           vessel.rotation.set(a.roll * rad, a.h * rad, a.pitch * rad, 'YZX')
           vessel.visible = !(camera === 'Vehicle camera' && a === f)
         }
+        const dome = vessel.getObjectByName('SensorDome')
+        if (dome) dome.rotation.y = (a.scan ?? 0) * rad
+        for (const bulb of bulbs[i]) {
+          const strength = a.lights ?? 0.65
+          bulb.emissiveIntensity = 3.1 * strength
+          bulb.color.setRGB(0.025 + 0.825 * strength, 0.04 + 0.92 * strength, 0.06 + 0.94 * strength)
+        }
         const screw = vessel.getObjectByName('Propeller')
         if (screw) screw.rotation.x = a.shaft
         for (const name of ['RudderUpper', 'RudderLower', 'DivePlaneLeft', 'DivePlaneRight']) {
           const fin = vessel.getObjectByName(name)
           if (fin) {
             if (name.startsWith('Rudder')) fin.rotation.y = (a.rudder * Math.PI) / 6
-            else fin.rotation.z = a.planes * 0.5
+            else fin.rotation.z = a.planes * 25 * rad
           }
         }
       }
       if (craft.length) {
+        box.dataset.scan = String(craft[0].getObjectByName('SensorDome')?.rotation.y)
+        box.dataset.light = String(bulbs[0][0]?.emissiveIntensity)
+        box.dataset.plane = String(craft[0].getObjectByName('DivePlaneLeft')?.rotation.z)
         box.dataset.angle = String(craft[0].getObjectByName('RudderUpper')?.rotation.y)
         box.dataset.shaft = String(craft[0].getObjectByName('Propeller')?.rotation.x)
         box.dataset.t = String(f.t)

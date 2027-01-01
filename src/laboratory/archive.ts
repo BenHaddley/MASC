@@ -1,6 +1,6 @@
 import { strToU8, strFromU8, zipSync, unzipSync } from 'fflate'
 import { snapshot, migrate, type Store, type Project, type Version, type RecordRun } from './storage'
-import { projectEntry, header, order, isSource } from './program'
+import { projectEntry, support, header, order, isSource } from './program'
 import { round } from './engine'
 import { sequence, coverage } from './missions'
 import { fileOf, tasks } from './curriculum'
@@ -103,7 +103,7 @@ ProcessConfig = ANTLER
 }
 ProcessConfig = pNautilus
 {
-  AppTick = 20
+  AppTick = ${p.c.controlHz}
   CommsTick = 20
 }
 // Simulated apps ${p.c.apps.join(', ')}
@@ -121,7 +121,7 @@ static std::map<std::string,double> db={
  {"DESIRED_HEADING",${p.c.target}},{"DESIRED_DEPTH",${p.c.demand}},{"DESIRED_SPEED",${p.c.speed}},
  {"NAV_SPEED",${p.c.cruise ? 1.5 : 0}},{"MOTOR",${p.c.cruise ? 0.36 : 0}},
  {"NAV_HEADING",${p.c.heading}},{"NAV_DEPTH",${p.c.depth}},{"KP",${p.c.kp}},{"KD",${p.c.kd}},{"KI",${p.c.ki}},
- {"TEMP",${p.c.temp}},{"BATTERY",${p.c.charge}},{"DT",.05},{"CTD_OK",1},{"TEAM",1}};
+ {"TEMP",${p.c.temp}},{"BATTERY",${p.c.charge}},{"DT",1.0/${p.c.controlHz}},{"CTD_OK",1},{"TEAM",1}};
 static std::map<std::string,double> written;
 extern "C" double readChannel(const char* k){return db[k];}
 extern "C" void writeChannel(const char* k,double v){db[k]=written[k]=v;}
@@ -145,7 +145,7 @@ class Nautilus:public CMOOSApp{
  bool Iterate() override{
    written.clear(); tick();
    for(auto const& it:written)Notify("LAB_"+it.first,it.second);
-   db["TIME"]+=.05;
+   db["TIME"]+=db["DT"];
    return true;
  }
 };
@@ -155,7 +155,7 @@ int main(){
  double servo=0,yaw=0,motor=db["MOTOR"];
  for(int i=0;i<400;i++){
   db["TIME"]=i*.05;
-  written.clear(); tick();
+  if(i%(20/${p.c.controlHz})==0){ written.clear(); tick(); }
   double &s=db["NAV_SPEED"], &h=db["NAV_HEADING"];
   motor+=.05*(clamp(db["MOTOR"],0,1)-motor)/.4;
   servo+=.05*(clamp(db["RUDDER"],-1,1)-servo)/.18;
@@ -175,6 +175,7 @@ export function zipProject(p: Project, desk: Store) {
   for (const [name, src] of Object.entries(p.files)) if (isSource(name)) put('src/' + name, src)
   put('src/main.cpp', projectEntry(p.c.pilot, p.c.cruise))
   put('include/vehicle.hpp', header)
+  for (const [key, value] of Object.entries(support)) if (!(key in p.files)) put('src/' + key, value)
   put('src/host.cpp', native(p))
   put('missions/training.moos', configuration(p))
   put(
@@ -183,9 +184,11 @@ export function zipProject(p: Project, desk: Store) {
 Behavior = BHV_Waypoint
 {
  name = nautilus
+ pwt = 50
+ condition = DEPLOY = true
  speed = ${p.c.speed}
  points = ${p.c.route.map((pt) => pt.join(',')).join(':')}
- radius = 2.4
+ capture_radius = 2.4
 }
 `,
   )

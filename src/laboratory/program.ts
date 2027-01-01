@@ -47,6 +47,8 @@ export const inputs = {
 }
 export const outputs = {
   setPropeller: 'MOTOR',
+  setScienceLights: 'LIGHTS',
+  setScanAngle: 'SCAN',
   setRudder: 'RUDDER',
   setDivePlanes: 'PLANES',
   setVerticalThrust: 'THRUST',
@@ -93,6 +95,32 @@ ${Object.entries(outputs)
   void takeOver() { writeChannel("TAKEOVER", 1); }
 };
 `
+// Virtual defaults are overridden only by pre-existing student files.
+export const support: Files = {
+  'sensors.hpp': `#pragma once
+#include "vehicle.hpp"
+struct WaterSample {
+  double depth_m, temperature_C, salinity;
+  bool valid;
+};
+inline WaterSample readWater(Vehicle& auv) {
+  return {auv.getDepth(), auv.getTemperature(), auv.getSalinity(), auv.valid() != 0};
+}
+`,
+  'actuators.hpp': `#pragma once
+#include "vehicle.hpp"
+namespace Nautilus {
+constexpr double rudderLimitDeg = 30;
+constexpr double planeLimitDeg = 25;
+constexpr double maxRPM = 1900;
+inline void illuminate(Vehicle& auv, double fraction, double degrees) {
+  auv.setScienceLights(clamp(fraction, 0, 1));
+  auv.setScanAngle(clamp(degrees, -65, 65));
+}
+}
+`,
+  'depth_controller.cpp': '#include "depth.cpp" // Edit depth.cpp to keep previous course work.\n',
+}
 // Planning and sensing precede guidance. Guidance supplies setpoints before control.
 const phases = [
   'startup',
@@ -135,10 +163,26 @@ namespace HeadingLab {
 }
 void heading(Vehicle&) { HeadingLab::Student::run(); }`
   return `#include "vehicle.hpp"
-${order.map((id) => (pilot && id === 'heading' ? control : `#include "${fileOf(id)}"`)).join('\n')}
-extern "C" void tick() {
+#include "sensors.hpp"
+#include "actuators.hpp"
+${order.map((id) => (pilot && id === 'heading' ? control : `#include "${id === 'depth' ? 'depth_controller.cpp' : fileOf(id)}"`)).join('\n')}
+extern "C" void controller_init() {
   Vehicle v;
-${order.map((id, i) => `  if (active(${i})) ${id}(v);`).join('\n')}
+  if (active(0)) startup(v);
+  if (active(1)) sensors(v);
+}
+extern "C" void controller_update() {
+  Vehicle v;
+${order
+  .slice(2)
+  .map((id, i) => `  if (active(${i + 2})) ${id}(v);`)
+  .join('\n')}
+}
+// Native clients and legacy runners may also use a single tick entry.
+extern "C" void tick() {
+  static bool started = false;
+  if (!started) { started = true; controller_init(); }
+  controller_update();
 }
 `
 }
@@ -158,7 +202,7 @@ export const args = [
   '-Wall',
   '-Werror=return-type',
   '-fno-color-diagnostics',
-  '-Wl,--no-entry,--export=tick,--initial-memory=262144,--max-memory=524288,--allow-undefined',
+  '-Wl,--no-entry,--export=tick,--export=controller_init,--export=controller_update,--export=__wasm_call_ctors,--initial-memory=262144,--max-memory=524288,--allow-undefined',
   '-o',
   'student.wasm',
 ]
@@ -168,7 +212,7 @@ export async function compile(
   pilot = false,
   cruise = false,
 ) {
-  const vfs: Files = { 'vehicle.hpp': header, 'main.cpp': projectEntry(pilot, cruise) }
+  const vfs: Files = { ...support, 'vehicle.hpp': header, 'main.cpp': projectEntry(pilot, cruise) }
   for (const [name, src] of Object.entries(files)) if (isSource(name)) vfs[name] = src
   if (JSON.stringify(vfs).length > 128000) throw Error('Reduce source to under 128 kB.')
   let log = ''
@@ -205,9 +249,20 @@ export async function compile(
           'fabs',
           'floor',
           'round',
+          'log',
+          'log10',
+          'exp2',
+          'atan',
+          'asin',
+          'acos',
+          'ceil',
+          'trunc',
+          'hypot',
         ].includes(i.name)
       )
-        throw Error('Unsupported external function ' + i.name + '. Check its definition in vehicle.hpp.')
+        throw Error(
+          'Unsupported external function ' + i.name + '. Check its definition in vehicle.hpp.',
+        )
     }
     return { mod, log }
   } catch (e) {
@@ -235,12 +290,28 @@ export function connect(mod: WebAssembly.Module, port: Port) {
   instance = new WebAssembly.Instance(mod, {
     env: {
       ...Object.fromEntries(
-        ['sin', 'cos', 'atan2', 'sqrt', 'pow', 'exp', 'tan', 'floor', 'round'].map((k) => [
-          k,
-          Math[k as 'sin'],
-        ]),
+        [
+          'sin',
+          'cos',
+          'atan2',
+          'sqrt',
+          'pow',
+          'exp',
+          'tan',
+          'floor',
+          'log',
+          'log10',
+          'exp2',
+          'atan',
+          'asin',
+          'acos',
+          'ceil',
+          'trunc',
+          'hypot',
+        ].map((k) => [k, Math[k as 'sin']]),
       ),
       fabs: Math.abs,
+      round: (v: number) => Math.sign(v) * Math.round(Math.abs(v)),
       remainder: (a: number, b: number) => {
         const r = a % b,
           twice = 2 * Math.abs(r),
@@ -263,5 +334,16 @@ export function connect(mod: WebAssembly.Module, port: Port) {
       printNumber: (n: number) => port.print(n),
     },
   })
-  return instance.exports.tick as () => void
+  let started = false
+  const exports = instance.exports
+  const step = () => {
+    if (!started) {
+      started = true
+      ;(exports.__wasm_call_ctors as () => void)()
+      ;(exports.controller_init as () => void)()
+    }
+    ;(exports.controller_update as () => void)()
+  }
+  step.memory = exports.memory as WebAssembly.Memory
+  return step
 }
