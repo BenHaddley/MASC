@@ -694,7 +694,13 @@ int main() {
   const auto list = lines(r.log);
   const auto found = crossings(list);
   const double error = frontError(found);
-  for (std::size_t i = 0; i < list.size(); i += 2) row(list[i].east, list[i].north, truth::front(list[i].east));
+  // Each vehicle gets its own line, then the front. A missing value leaves a gap in the chart.
+  const double none = std::nan("");
+  for (std::size_t i = 0; i < list.size(); i++) {
+    if (i && list[i].vehicle != list[i - 1].vehicle) row(none, none, none);
+    if (i % 2 == 0) row(list[i].east, list[i].north, none);
+  }
+  for (int east = 0; east <= 400; east += 5) row(east, none, truth::front(east));
   std::cout << "Baseline: error " << round1(before) << " m, " << round1(auv.energy()) << " Wh\nAdaptive: error " << round1(error) << " m, " << round1(r.energy) << " Wh\n" << found.size() << " crossings, widest gap " << round1(widestGap(found)) << " m\n" << (r.meeting >= 0 ? "Overlap " : "Gap between the vehicles ") << round1(std::fabs(r.meeting)) << " m\n";
   say("Front error " + round1(error) + " m, against " + round1(before) + " m for the baseline.");
   keep("adaptive.csv", header("adaptive", m.seed) + r.log);

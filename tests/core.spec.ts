@@ -3,6 +3,9 @@ import AxeBuilder from '@axe-core/playwright'
 import { authored, challenge, legs, solutions, type Control, type RigTask, type Settings } from '../src/core/lessons.ts'
 import { partList } from '../src/core/modules/tank.ts'
 import type { ShellTask } from '../src/core/shell.ts'
+import { program, type CodeTask } from '../src/core/lessons.ts'
+import { actions, causes, limits, nexts, surprise } from '../src/core/findings.ts'
+import { unzipSync, strFromU8 } from 'fflate'
 const code = (id: string) => authored.find((l) => l.id === id)!.task as { solution: string; starter: string }
 // A stand-in for YouTube with a fast clock, so the cut rules are tested without the network.
 const fake = `window.YT={Player:class{constructor(el,o){this.f=document.createElement('iframe');el.replaceWith(this.f);this.p=0;this.s=-1;this.o=o;window.fake=this;
@@ -204,6 +207,57 @@ test.describe('190-lesson path', () => {
     await line.press('Enter')
     await expect(page.getByRole('log')).toContainText('loop.cpp')
   })
+  test('the final expedition runs on a controller written in an early lesson, then is defended', async ({ page }) => {
+    test.setTimeout(300000)
+    await stub(page)
+    const results = page.getByLabel('Results', { exact: true })
+    const pass = async (id: string, files: Record<string, string>) => {
+      await page.goto('#/learn/' + id)
+      for (const [name, text] of Object.entries(files)) {
+        const tab = page.getByRole('button', { name, exact: true })
+        if (await tab.count()) await tab.click()
+        await write(page, text)
+      }
+      await page.getByRole('button', { name: 'Submit' }).click()
+      await expect(results, id).toContainText('Passed.', { timeout: 120000 })
+    }
+    const task = (id: string) => authored.find((l) => l.id === id)!.task as CodeTask
+    // The same controller with a note in it, so its revision cannot be the worked one.
+    const mine = Object.fromEntries(Object.entries(solutions(task('f4'))).map(([name, text]) => [name, text + '// written by this student\n']))
+    await pass('f4', mine)
+    const stamp = (kept: Record<string, Record<string, string>>) => program(task('l26'), {}, kept)['revision.hpp'].match(/revision = "(\w+)"/)![1]
+    expect(stamp({ f4: mine })).not.toBe(stamp({}))
+    await pass('l26', solutions(task('l26')))
+    for (const id of ['masc-187', 'masc-188', 'masc-189']) await pass(id, solutions(task(id)))
+    await page.goto('#/learn/defence')
+    await expect(page.getByText('You have not passed Scientific analysis yet')).toHaveCount(0)
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(results.locator('.no').first()).toBeVisible()
+    const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('masc-core-2')!).checkpoints)
+    const found = JSON.parse(kept['masc-189'].files['results.json'])
+    expect(found.revision, 'the analysis is of runs flown with this controller').toBe(stamp({ f4: mine }))
+    const s = surprise(1)
+    const numbers = [found.baseline.error, found.adaptive.error, found.baseline.energy, found.adaptive.energy]
+    await page.getByLabel('When did it first go wrong?').fill(String(s.at))
+    await page.getByLabel('What failed?').selectOption(causes[s.kind])
+    await page.getByLabel('What should Nautilus do?').selectOption(actions[s.kind])
+    for (const [i, name] of ['Baseline mean error', 'Adaptive mean error', 'Baseline energy', 'Adaptive energy'].entries()) await page.getByLabel(name).fill(String(numbers[i]))
+    await page.getByLabel('Which survey would you fly next?').selectOption(nexts[0])
+    await page.getByLabel('Which of these can your results not show?').selectOption(limits[0])
+    await page.getByLabel('Claim').fill('I would fly the adaptive survey next in this kind of water.')
+    await page.getByLabel('Evidence').fill(`The adaptive survey had a mean error of ${numbers[1]} m and the baseline survey had ${numbers[0]} m in the same water.`)
+    await page.getByLabel('Reasoning').fill('Both surveys used the same water, seed and controller, so the plan is the main thing that changed. This is a simple model with no current, so it does not show how either one would do at sea.')
+    const file = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Make the project file' }).click()
+    const zip = unzipSync(new Uint8Array((await import('node:fs')).readFileSync(await (await file).path())))
+    const all = Object.entries(zip).map(([name, data]) => [name, strFromU8(data)])
+    expect(all.filter(([, text]) => text.includes('// written by this student')).length, 'the download holds the student’s controller').toBeGreaterThan(0)
+    expect(all.find(([name]) => name.endsWith('REPORT.md'))![1]).toContain(stamp({ f4: mine }))
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(results).toContainText('Passed.')
+    await page.goto('#/learn')
+    await expect(page.getByText('6 of 190 complete. 60 XP.')).toBeVisible()
+  })
   test('controller files: each build error names its own stage', async ({ page }) => {
     test.setTimeout(150000)
     await stub(page)
@@ -289,7 +343,7 @@ test.describe('190-lesson path', () => {
     await stub(page)
     for (const [w, h] of [[1672, 941], [820, 1100], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h })
-      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/learn/masc-030', '#/learn/masc-036', '#/learn/f1', '#/learn/masc-002', '#/learn/masc-003', '#/learn/masc-010', '#/learn/bench', '#/review/l2', '#/review/masc-002']) {
+      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/learn/masc-030', '#/learn/masc-036', '#/learn/f1', '#/learn/masc-002', '#/learn/masc-003', '#/learn/masc-010', '#/learn/bench', '#/learn/masc-187', '#/learn/defence', '#/review/l2', '#/review/masc-002']) {
         await page.goto(at)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), at + ' ' + w).toBeLessThanOrEqual(0)
