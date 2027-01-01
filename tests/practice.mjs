@@ -70,3 +70,38 @@ test('independent and assisted attempts, early transfer and late connection are 
  assert.equal(practiceTrial(replay,1).answer,10)
  assert.deepEqual(decode(JSON.stringify(c)).practice.runs.length,2)
 })
+test('190 plans • hints, destinations, exact clip, faults, changed and transfer inputs',()=>{
+ assert.equal(plans.length,190)
+ assert.deepEqual(plans.map(p=>p.lessonId),rows.map(r=>r.id))
+ assert.equal(new Set(plans.map(p=>example(p).symptom)).size,190)
+ for(const p of plans){
+  const id=p.lessonId, x=example(p)
+  assert.equal(p.hints.length,3)
+  assert.equal(new Set(p.hints).size,3,id)
+  assert.equal(x.model.length,3)
+  assert.ok([x.answer,...x.model,x.symptom,p.watch,p.mission,p.evidence,p.fault,p.variant,p.challenge,...p.hints].every(s=>s.trim().length>0),id)
+  assert.deepEqual(p.days,standard)
+  if (p.destination)assert.ok(plan(p.destination).number>p.number,id)
+  else assert.equal(p.number,190)
+  const clip=assignments.find(c=>c.id===id)
+  assert.equal(clip.n,p.number)
+  assert.ok(clip.end-clip.start<=179)
+  const fault=practiceTrial({id,stage:'repair'})
+  assert.ok(!assess(fault,x.wrong).ok,id)
+  assert.ok(assess(fault,x.repair).ok,id)
+  const changed=(seed)=>practiceTrial({id,stage:'change'},seed)
+  assert.notEqual(changed(0).query,changed(1).query,id)
+  for(const trial of [changed(0),changed(1),practiceTrial({id,stage:'transfer',target:p.destination},1)]){
+    assert.ok(assess(trial,String(trial.answer)).ok,id)
+    assert.ok(!assess(trial,trial.alternative??String(Number(trial.answer)+1)).ok,id)
+    if (typeof trial.answer==='number'){
+      assert.ok(Number.isFinite(trial.answer),id)
+      assert.ok(!assess(trial,trial.answer+' wrong unit').ok,id)
+    }
+  }
+  const draft=begin({},{id,stage:'change'})
+  const book=remember({}, {...draft,answer:'still working'})
+  assert.equal(begin(book,draft).answer,'still working')
+  assert.equal(begin(book,draft,true).answer,'')
+ }
+})

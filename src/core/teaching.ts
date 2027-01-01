@@ -15,7 +15,7 @@ export function practiceTrial(t:Ticket,seed=0):Trial{
   if(direct)return direct
   if(primary)return {query:p.challenge,answer:p.evidence,why:p.hints[2]}
   const [query,right,other]=data.variants[seed%2]
-  return other.startsWith('#')?{query,answer:Number(right),unit:other.slice(1),why:data.answer}:{query,answer:right,alternative:other,why:data.answer}
+  return other.startsWith('#')?{query,answer:Number(right.replaceAll('−','-')),unit:other.slice(1),why:data.answer}:{query,answer:right,alternative:other,why:data.answer}
 }
 export function begin(p:Practice,t:Ticket,fresh=false):Draft{
  const previous=p.drafts?.[keyOf(t)]

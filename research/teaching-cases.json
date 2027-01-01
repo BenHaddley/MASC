@@ -3218,5 +3218,1155 @@
         "#ms"
       ]
     ]
+  },
+  "masc-139": {
+    "answer": "Doubling noise amplitude reduces SNR by about 6.02 dB.",
+    "model": [
+      "Signal RMS 4, noise RMS 2.",
+      "Ratio 2.",
+      "20 log₁₀ 2 gives 6.02 dB."
+    ],
+    "symptom": "Noise doubles but both RMS fields are identical.",
+    "repair": "Recompute RMS for each trace",
+    "wrong": "Share the first RMS across runs",
+    "variants": [
+      [
+        "Multiply signal and noise by 2. SNR change?",
+        "0",
+        "#dB"
+      ],
+      [
+        "Multiply signal and noise by 3. SNR change?",
+        "0",
+        "#dB"
+      ]
+    ]
+  },
+  "masc-140": {
+    "answer": "Zero relative loss at the reference distance.",
+    "model": [
+      "Use reference 2 m.",
+      "Range 20 m gives ratio 10.",
+      "Spherical spreading gives 20 dB."
+    ],
+    "symptom": "Plot begins at range zero with an infinite value.",
+    "repair": "Require positive distances",
+    "wrong": "Evaluate the logarithm at zero",
+    "variants": [
+      [
+        "Reference 10 m, range 100 m. Spherical spreading loss?",
+        "20",
+        "#dB"
+      ],
+      [
+        "Reference 10 m, range 1000 m. Spherical spreading loss?",
+        "40",
+        "#dB"
+      ]
+    ]
+  },
+  "masc-141": {
+    "answer": "Yes for a constant coefficient. Spreading follows a different law.",
+    "model": [
+      "Use 3 dB/km.",
+      "Convert 250 m to 0.25 km.",
+      "Absorption is 0.75 dB."
+    ],
+    "symptom": "Coefficient 1 dB/km. Path 500 m. Loss 500 dB.",
+    "repair": "Convert metres to kilometres",
+    "wrong": "Use metre count as kilometres",
+    "variants": [
+      [
+        "At 500 m and 4 dB/km, absorption alone?",
+        "2",
+        "#dB"
+      ],
+      [
+        "At 500 m and 6 dB/km, absorption alone?",
+        "3",
+        "#dB"
+      ]
+    ]
+  },
+  "masc-142": {
+    "answer": "Only isolate one variable at a time before attributing a change.",
+    "model": [
+      "Hold depth and salinity fixed.",
+      "Raise temperature 1°C.",
+      "Difference the two model speeds."
+    ],
+    "symptom": "A temperature trial also changes salinity from 33 to 35.",
+    "repair": "Freeze other inputs",
+    "wrong": "Vary both and attribute all change to heat",
+    "variants": [
+      [
+        "Warm the top 5 m. To isolate temperature what stays fixed?",
+        "Depth grid and salinity",
+        "Only the time label"
+      ],
+      [
+        "Warm the top 8 m. To isolate temperature what stays fixed?",
+        "Depth grid and salinity",
+        "Only the time label"
+      ]
+    ]
+  },
+  "l5": {
+    "answer": "It bends away from the normal when transmission is possible.",
+    "model": [
+      "Launch at 20° from normal.",
+      "Raise speed slightly.",
+      "Constant sine over speed requires a larger angle."
+    ],
+    "symptom": "Perpendicular incidence logged as 90° from normal.",
+    "repair": "Use the perpendicular as zero",
+    "wrong": "Use the boundary as zero",
+    "variants": [
+      [
+        "Oblique ray enters slower water at 20° from normal. Bend?",
+        "Towards normal",
+        "Away from normal"
+      ],
+      [
+        "Oblique ray enters slower water at 30° from normal. Bend?",
+        "Towards normal",
+        "Away from normal"
+      ]
+    ]
+  },
+  "ray": {
+    "answer": "Positive elevation here points downwards.",
+    "model": [
+      "Drop 5 m over 5 m.",
+      "Use atan2 of depth change and horizontal range.",
+      "Angle is +45°."
+    ],
+    "symptom": "Both downward and reversed paths give +45°.",
+    "repair": "Use signed receiver minus source depth",
+    "wrong": "Use absolute depth separation",
+    "variants": [
+      [
+        "Receiver directly 10 m above. Positive down angle?",
+        "−90",
+        "#°"
+      ],
+      [
+        "Receiver directly 20 m above. Positive down angle?",
+        "−90",
+        "#°"
+      ]
+    ]
+  },
+  "masc-145": {
+    "answer": "Yes. A reflection takes a longer path.",
+    "model": [
+      "Extra path 75 m.",
+      "Divide by 1500 m/s.",
+      "Echo follows by 0.05 s."
+    ],
+    "symptom": "Single transmission ID produces two send counts after reflection.",
+    "repair": "Group paths by transmission ID",
+    "wrong": "Count every peak as a send",
+    "variants": [
+      [
+        "IDs A and B generate 3 peaks in total. Distinct pings?",
+        "2",
+        "#pings"
+      ],
+      [
+        "IDs A and B generate 5 peaks in total. Distinct pings?",
+        "2",
+        "#pings"
+      ]
+    ]
+  },
+  "masc-146": {
+    "answer": "No. Look for the earliest credible peak above threshold.",
+    "model": [
+      "Sampling 8 kHz.",
+      "Lag 80 samples.",
+      "Divide for 0.01 s."
+    ],
+    "symptom": "Direct pulse crosses threshold at 20 ms. Strong echo at 50 ms selected.",
+    "repair": "Choose first qualifying peak",
+    "wrong": "Choose tallest peak",
+    "variants": [
+      [
+        "Measured delay 20 ms includes a positive 2 ms clock offset. True delay?",
+        "18",
+        "#ms"
+      ],
+      [
+        "Measured delay 20 ms includes a positive 5 ms clock offset. True delay?",
+        "15",
+        "#ms"
+      ]
+    ]
+  },
+  "masc-148": {
+    "answer": "No. Headers consume capacity.",
+    "model": [
+      "Frame has 60 data bits and 40 header bits.",
+      "At 200 bit/s airtime is 0.5 s.",
+      "Useful rate 120 bit/s."
+    ],
+    "symptom": "Raw and payload rates match despite a 20-bit header.",
+    "repair": "Divide payload bits by total airtime",
+    "wrong": "Count every header as payload",
+    "variants": [
+      [
+        "Split 80 bits across two frames each with 20 header bits at 500 bit/s. Useful rate?",
+        "333.333",
+        "#bit/s"
+      ],
+      [
+        "Split 80 bits across two frames each with 10 header bits at 500 bit/s. Useful rate?",
+        "400",
+        "#bit/s"
+      ]
+    ]
+  },
+  "modem": {
+    "answer": "Subtract queue entry from transmission start.",
+    "model": [
+      "Enqueue at 2 s.",
+      "Begin transmission at 5 s.",
+      "Queue wait 3 s belongs to the same ID."
+    ],
+    "symptom": "Source ID 42 becomes 43 then 44 at relays.",
+    "repair": "Keep observation ID across hops",
+    "wrong": "Replace ID at every hop",
+    "variants": [
+      [
+        "Acquire and enqueue at 1 s. Send at 7 s. Queue time?",
+        "6",
+        "#s"
+      ],
+      [
+        "Acquire and enqueue at 1 s. Send at 9 s. Queue time?",
+        "8",
+        "#s"
+      ]
+    ]
+  },
+  "l13": {
+    "answer": "Nine bits. Eight bits provide only 256 patterns.",
+    "model": [
+      "Need 17 levels.",
+      "Four bits give 16.",
+      "Choose five bits and reject unused codes."
+    ],
+    "symptom": "401 levels encoded in a byte. Highest levels collide with low codes.",
+    "repair": "Allocate nine bits",
+    "wrong": "Truncate to eight bits",
+    "variants": [
+      [
+        "Unsigned temperature range 0–40°C. Input −0.1°C. Action?",
+        "Reject before encoding",
+        "Wrap to a positive code"
+      ],
+      [
+        "Unsigned temperature range 0–40°C. Input −2°C. Action?",
+        "Reject before encoding",
+        "Wrap to a positive code"
+      ]
+    ]
+  },
+  "codec": {
+    "answer": "A shorter frequent code reduces total length.",
+    "model": [
+      "Use A=0, B=10, C=11.",
+      "Encode AB as 010.",
+      "Decode until all bits are consumed."
+    ],
+    "symptom": "Stream ends in a lone 1 but decoder reports success.",
+    "repair": "Reject an unfinished prefix",
+    "wrong": "Drop trailing bits silently",
+    "variants": [
+      [
+        "Give C one bit and A,B two each. Length of CCCAB?",
+        "7",
+        "#bits"
+      ],
+      [
+        "Give C one bit and A,B two each. Length of CCCCAB?",
+        "8",
+        "#bits"
+      ]
+    ]
+  },
+  "masc-153": {
+    "answer": "Yes. The first reply is still in flight.",
+    "model": [
+      "Expected reply at 3 s.",
+      "Choose a timeout beyond 3 s.",
+      "Retry only while unacknowledged."
+    ],
+    "symptom": "Duplicate transmissions start at 2 s. Original reply arrives at 4.75 s.",
+    "repair": "Budget the full exchange and margin",
+    "wrong": "Use only propagation time",
+    "variants": [
+      [
+        "ID 9 already acknowledged. Duplicate ACK after 6 s. Extra retries?",
+        "0",
+        "#retries"
+      ],
+      [
+        "ID 9 already acknowledged. Duplicate ACK after 9 s. Extra retries?",
+        "0",
+        "#retries"
+      ]
+    ]
+  },
+  "masc-154": {
+    "answer": "No. Check sample age and source time.",
+    "model": [
+      "Stored stamp 7 s.",
+      "Delayed packet stamped 4 s.",
+      "Keep the newer sample."
+    ],
+    "symptom": "Old arrival replaces a later acquisition from the same sensor.",
+    "repair": "Compare acquisition stamps per channel",
+    "wrong": "Always replace on arrival",
+    "variants": [
+      [
+        "12 temperature reports follow one unexpired pressure update. What should remain?",
+        "Latest of each channel",
+        "Temperature only"
+      ],
+      [
+        "40 temperature reports follow one unexpired pressure update. What should remain?",
+        "Latest of each channel",
+        "Temperature only"
+      ]
+    ]
+  },
+  "policy": {
+    "answer": "Include framing cost before comparing feasible pairs.",
+    "model": [
+      "Capacity 70 bit/s.",
+      "Framed rates 40 and 35 sum to 75.",
+      "Reject the pair."
+    ],
+    "symptom": "Payload 95 bit/s plus headers 10 bit/s accepted on a 100 bit/s link.",
+    "repair": "Check total framed load",
+    "wrong": "Check payload only",
+    "variants": [
+      [
+        "Framed rates 60,50,40. Budget 90 bit/s. Largest feasible pair?",
+        "50 + 40",
+        "60 + 50"
+      ],
+      [
+        "Framed rates 60,50,40. Budget 100 bit/s. Largest feasible pair?",
+        "60 + 40",
+        "60 + 50"
+      ]
+    ]
+  },
+  "masc-156": {
+    "answer": "No. Count unique observation IDs before reconciling loss.",
+    "model": [
+      "Transmit A, B.",
+      "Receive A twice.",
+      "After timeout one of two IDs is lost."
+    ],
+    "symptom": "Three unique reports sent, four successes counted.",
+    "repair": "Deduplicate before counting",
+    "wrong": "Count every reception",
+    "variants": [
+      [
+        "Burst loses 3 of 12 unique observations. No retries. Delivered?",
+        "9",
+        "#reports"
+      ],
+      [
+        "Burst loses 5 of 12 unique observations. No retries. Delivered?",
+        "7",
+        "#reports"
+      ]
+    ]
+  },
+  "l7": {
+    "answer": "Yes, if each vehicle has a distinct namespace.",
+    "model": [
+      "Read A and B depth.",
+      "Prefix each key with origin.",
+      "Store two independent traces."
+    ],
+    "symptom": "Second vehicle replaces the first depth line at shore.",
+    "repair": "Use origin plus variable",
+    "wrong": "Use only variable name",
+    "variants": [
+      [
+        "Two vehicles both named Tern. Launch decision?",
+        "Reject duplicate",
+        "Merge telemetry"
+      ],
+      [
+        "Two vehicles both named Kelp. Launch decision?",
+        "Reject duplicate",
+        "Merge telemetry"
+      ]
+    ]
+  },
+  "l8": {
+    "answer": "Localhost refers to the machine running the client.",
+    "model": [
+      "Select the shore host.",
+      "Set its database port.",
+      "Verify the returned community."
+    ],
+    "symptom": "Remote vehicle reaches its own database when shore was intended.",
+    "repair": "Point at the named shore endpoint",
+    "wrong": "Keep loopback on the vehicle",
+    "variants": [
+      [
+        "Port moves from 9000 to 9100. Matching port?",
+        "9100",
+        "#port"
+      ],
+      [
+        "Port moves from 9000 to 9200. Matching port?",
+        "9200",
+        "#port"
+      ]
+    ]
+  },
+  "l9": {
+    "answer": "Follow the payload ID through each forwarding boundary.",
+    "model": [
+      "Send A to B.",
+      "Check outbound and inbound log.",
+      "Count one copy at B."
+    ],
+    "symptom": "Unicast payload reaches B, C and D.",
+    "repair": "Match the destination before forwarding",
+    "wrong": "Broadcast every report",
+    "variants": [
+      [
+        "Destination changes to B. Only permitted receiver?",
+        "B",
+        "A"
+      ],
+      [
+        "Destination changes to C. Only permitted receiver?",
+        "C",
+        "A"
+      ]
+    ]
+  },
+  "bridge": {
+    "answer": "No. A mapping or route may be broken.",
+    "model": [
+      "Confirm local depth posts.",
+      "Trace the exported key.",
+      "Compare with the remote subscription."
+    ],
+    "symptom": "Source NAV_DEPTH, consumer NAVDEPTH. Packets cross the link.",
+    "repair": "Align the exact variable mapping",
+    "wrong": "Raise sensor sampling frequency",
+    "variants": [
+      [
+        "Disable B→A only. Working direction?",
+        "A→B",
+        "Neither"
+      ],
+      [
+        "Disable A→B only. Working direction?",
+        "B→A",
+        "Neither"
+      ]
+    ]
+  },
+  "paths": {
+    "answer": "No. Allocate stations first, then order each vehicle’s route.",
+    "model": [
+      "Assign A to station 2.",
+      "Reorder A’s stops.",
+      "Ownership of 2 stays with A."
+    ],
+    "symptom": "Route sort moves station 3 from A to B.",
+    "repair": "Sort within each assigned set",
+    "wrong": "Pool all stops and redistribute",
+    "variants": [
+      [
+        "Station equidistant from A and B. Lower letter wins. Owner?",
+        "A",
+        "B"
+      ],
+      [
+        "Station equidistant from B and C. Lower letter wins. Owner?",
+        "B",
+        "C"
+      ]
+    ]
+  },
+  "replan": {
+    "answer": "No. Require a confirmed visit.",
+    "model": [
+      "Dispatch A, B.",
+      "Receive arrival A.",
+      "Keep B outstanding."
+    ],
+    "symptom": "Unvisited station disappears as soon as its command is sent.",
+    "repair": "Remove on arrival evidence",
+    "wrong": "Remove on dispatch",
+    "variants": [
+      [
+        "Stations A–D. Visit reports A,A,C. Still outstanding?",
+        "B and D",
+        "None"
+      ],
+      [
+        "Stations A–D. Visit reports B,B,C. Still outstanding?",
+        "A and D",
+        "None"
+      ]
+    ]
+  },
+  "l10": {
+    "answer": "No. More overlap means smaller spacing.",
+    "model": [
+      "Swath 10 m.",
+      "Overlap 20 percent.",
+      "Unshared width is 8 m."
+    ],
+    "symptom": "20 m footprint at 25 percent overlap yields 5 m separation.",
+    "repair": "Multiply by one minus overlap",
+    "wrong": "Multiply by overlap",
+    "variants": [
+      [
+        "At 50 percent overlap and swath 20 m, spacing?",
+        "10",
+        "#m"
+      ],
+      [
+        "At 50 percent overlap and swath 30 m, spacing?",
+        "15",
+        "#m"
+      ]
+    ]
+  },
+  "share": {
+    "answer": "Yes. Pair origin with sequence number.",
+    "model": [
+      "Receive A3, A3, B3.",
+      "Collapse the repeated A3.",
+      "Retain two observations."
+    ],
+    "symptom": "A7 arrives after B7 and disappears.",
+    "repair": "Key by origin and ID",
+    "wrong": "Key by sequence alone",
+    "variants": [
+      [
+        "Arrival order B7,A7,B7. Unique records?",
+        "2",
+        "#records"
+      ],
+      [
+        "Arrival order A7,A7,B7,B8. Unique records?",
+        "3",
+        "#records"
+      ]
+    ]
+  },
+  "masc-165": {
+    "answer": "Only if the remaining work and return fit above reserve.",
+    "model": [
+      "Available 30 Wh.",
+      "Protect 10 Wh and return 8 Wh.",
+      "At most 12 Wh remain for tasks."
+    ],
+    "symptom": "After reassignment vehicle reaches home with zero protected reserve.",
+    "repair": "Reserve return and margin before assigning",
+    "wrong": "Use every watt-hour on stations",
+    "variants": [
+      [
+        "Both vehicles returning with 2 stations unvisited. New task allocations allowed?",
+        "0",
+        "#tasks"
+      ],
+      [
+        "Both vehicles returning with 4 stations unvisited. New task allocations allowed?",
+        "0",
+        "#tasks"
+      ]
+    ]
+  },
+  "competition": {
+    "answer": "Longer range or energy can increase coverage independent of policy.",
+    "model": [
+      "Fix seed and energy.",
+      "Run each policy in the same box.",
+      "Compare coverage and both returns."
+    ],
+    "symptom": "Second policy receives twice the search area.",
+    "repair": "Hold the survey boundary constant",
+    "wrong": "Resize the field for each policy",
+    "variants": [
+      [
+        "Repeat pair on seed 17. Seed for second policy?",
+        "17",
+        "#seed"
+      ],
+      [
+        "Repeat pair on seed 29. Seed for second policy?",
+        "29",
+        "#seed"
+      ]
+    ]
+  },
+  "masc-167": {
+    "answer": "Conductivity, temperature and pressure are raw channels. Salinity is derived.",
+    "model": [
+      "Read a CTD row.",
+      "Preserve pressure and temperature even if conductivity is absent.",
+      "Mark dependent salinity missing."
+    ],
+    "symptom": "Archive marks salinity as a direct probe channel.",
+    "repair": "Label the computed field and its inputs",
+    "wrong": "Relabel it as a raw channel",
+    "variants": [
+      [
+        "Pressure missing, temperature 7°C. For a formula requiring pressure what survives?",
+        "Raw temperature only of these two outputs",
+        "Temperature and computed salinity"
+      ],
+      [
+        "Pressure missing, temperature 9°C. For a formula requiring pressure what survives?",
+        "Raw temperature only of these two outputs",
+        "Temperature and computed salinity"
+      ]
+    ]
+  },
+  "l19": {
+    "answer": "No. Compare temperature change per metre.",
+    "model": [
+      "Rise 3°C over 6 m.",
+      "Divide to get 0.5°C/m.",
+      "A 2°C rise in 1 m is steeper."
+    ],
+    "symptom": "3°C in 10 m beats 2°C in 1 m in the ranking.",
+    "repair": "Divide by spatial separation",
+    "wrong": "Rank absolute jumps alone",
+    "variants": [
+      [
+        "Reverse from x = 4 to 2 m, temperature 14 to 10°C. Signed slope?",
+        "2",
+        "#°C/m"
+      ],
+      [
+        "Reverse from x = 4 to 2 m, temperature 12 to 10°C. Signed slope?",
+        "1",
+        "#°C/m"
+      ]
+    ]
+  },
+  "field": {
+    "answer": "No. Use signed displacement and elapsed time.",
+    "model": [
+      "Front moves 10 to 40 m.",
+      "Divide 30 m by 15 s.",
+      "Velocity +2 m/s."
+    ],
+    "symptom": "A stationary marker changes coordinate sign on the return transect.",
+    "repair": "Transform both tracks to a common axis",
+    "wrong": "Measure from each leg’s start",
+    "variants": [
+      [
+        "Front moves 160 to 100 m in 30 s. Velocity?",
+        "-2",
+        "#m/s"
+      ],
+      [
+        "Front moves 130 to 100 m in 30 s. Velocity?",
+        "-1",
+        "#m/s"
+      ]
+    ]
+  },
+  "l20": {
+    "answer": "Yes. Check displacement on independent observations.",
+    "model": [
+      "Raw front 18 m.",
+      "Smoothed estimate 21 m.",
+      "Report +3 m shift and compare to held-out data."
+    ],
+    "symptom": "Residual always zero when measured against the fitted series.",
+    "repair": "Reserve independent checks",
+    "wrong": "Score predictions against themselves",
+    "variants": [
+      [
+        "Double centred window width. Baseline 20 m, new estimate 23 m. Shift?",
+        "3",
+        "#m"
+      ],
+      [
+        "Double centred window width. Baseline 20 m, new estimate 18 m. Shift?",
+        "-2",
+        "#m"
+      ]
+    ]
+  },
+  "l14": {
+    "answer": "Yes. Detection and identification are separate decisions.",
+    "model": [
+      "Signal exceeds threshold.",
+      "No template fits.",
+      "Report detected but unknown."
+    ],
+    "symptom": "Tied class scores force a confident label.",
+    "repair": "Allow an unknown result",
+    "wrong": "Always assign the first class",
+    "variants": [
+      [
+        "Signal 8 exceeds threshold 5. No class fits. Outcome?",
+        "Detected, unknown",
+        "No detection"
+      ],
+      [
+        "Signal 12 exceeds threshold 5. No class fits. Outcome?",
+        "Detected, unknown",
+        "No detection"
+      ]
+    ]
+  },
+  "queue": {
+    "answer": "At one completion per second the backlog grows by one per second.",
+    "model": [
+      "Three simultaneous jobs.",
+      "Start times 0, 1, 2 s.",
+      "Third waits 2 s before service."
+    ],
+    "symptom": "First job enters an idle server but waiting time reads 1 s.",
+    "repair": "Subtract arrival from start",
+    "wrong": "Subtract start from finish",
+    "variants": [
+      [
+        "Burst of 4 jobs into idle server at one per second. No more arrivals. Drain time?",
+        "4",
+        "#s"
+      ],
+      [
+        "Burst of 7 jobs into idle server at one per second. No more arrivals. Drain time?",
+        "7",
+        "#s"
+      ]
+    ]
+  },
+  "roc": {
+    "answer": "No. Lowering an inclusive threshold cannot lose existing detections.",
+    "model": [
+      "Three negatives.",
+      "One flagged positive.",
+      "False alarm rate is one third."
+    ],
+    "symptom": "One false alarm among two negatives and eight positives reported as 10 percent.",
+    "repair": "Divide by actual negatives",
+    "wrong": "Divide by all observations",
+    "variants": [
+      [
+        "Score equals threshold 0.65. Rule uses greater than or equal. Decision?",
+        "Detect",
+        "Reject"
+      ],
+      [
+        "Score equals threshold 0.8. Rule uses greater than or equal. Decision?",
+        "Detect",
+        "Reject"
+      ]
+    ]
+  },
+  "threshold": {
+    "answer": "A miss costs five times a false alarm.",
+    "model": [
+      "Two misses and three false alarms.",
+      "Multiply misses by 5.",
+      "Add 3 for total 13."
+    ],
+    "symptom": "One miss and one false alarm both contribute one point.",
+    "repair": "Weight each error by its stated cost",
+    "wrong": "Count only total errors",
+    "variants": [
+      [
+        "Reverse penalties. Miss costs 1, false alarm 5. Two misses and one false alarm. Cost?",
+        "7",
+        "#points"
+      ],
+      [
+        "Reverse penalties. Miss costs 1, false alarm 5. Three misses and one false alarm. Cost?",
+        "8",
+        "#points"
+      ]
+    ]
+  },
+  "l17": {
+    "answer": "Raw units may dominate distance. Standardise each feature.",
+    "model": [
+      "Length 12 m, mean 10, spread 2.",
+      "Subtract mean and divide by spread.",
+      "The standardised value is 1 even in centimetres."
+    ],
+    "symptom": "Nearest class changes when length units switch to cm.",
+    "repair": "Rescale measurements and reference statistics together",
+    "wrong": "Convert observations only",
+    "variants": [
+      [
+        "Constant feature 4 has zero spread. Action?",
+        "Exclude from scaled distance",
+        "Divide by zero"
+      ],
+      [
+        "Constant feature 12 has zero spread. Action?",
+        "Exclude from scaled distance",
+        "Divide by zero"
+      ]
+    ]
+  },
+  "fuse": {
+    "answer": "No. A retransmission adds no independent evidence.",
+    "model": [
+      "Two independent readings each have variance 8.",
+      "Average equally.",
+      "Variance falls to 4 only for independent errors."
+    ],
+    "symptom": "Identical observation ID received twice halves estimated variance.",
+    "repair": "Deduplicate by source and observation",
+    "wrong": "Fuse every delivery independently",
+    "variants": [
+      [
+        "Pair shares a clock error. Can you assume half variance?",
+        "No, account for covariance",
+        "Yes, delivery times differ"
+      ],
+      [
+        "Pair shares a calibration error. Can you assume half variance?",
+        "No, account for covariance",
+        "Yes, delivery times differ"
+      ]
+    ]
+  },
+  "anneal": {
+    "answer": "An uphill step can escape a local minimum.",
+    "model": [
+      "Try a warm search.",
+      "Save the best solution even after a worse move.",
+      "Compare equal evaluation counts."
+    ],
+    "symptom": "Warm search uses 400 proposals, cold search 200.",
+    "repair": "Give every schedule the same budget",
+    "wrong": "Allow the hottest one extra trials",
+    "variants": [
+      [
+        "Initial estimate displaced 5 m. What makes the comparison fair?",
+        "Same start and budget across schedules",
+        "Move only one initial estimate"
+      ],
+      [
+        "Initial estimate displaced 10 m. What makes the comparison fair?",
+        "Same start and budget across schedules",
+        "Move only one initial estimate"
+      ]
+    ]
+  },
+  "adapt": {
+    "answer": "Only prior maps, permitted observations and model state.",
+    "model": [
+      "Sample below and above threshold.",
+      "Bracket between 4 and 10 m.",
+      "Midpoint 7 m tests that bracket."
+    ],
+    "symptom": "Identical histories produce different next stations when hidden truth changes.",
+    "repair": "Remove hidden field from the selector",
+    "wrong": "Pass the true front to the policy",
+    "variants": [
+      [
+        "Remove the upper bracketing observation. Next action?",
+        "Seek the missing side",
+        "Claim a confirmed crossing"
+      ],
+      [
+        "Remove the lower bracketing observation. Next action?",
+        "Seek the missing side",
+        "Claim a confirmed crossing"
+      ]
+    ]
+  },
+  "l22": {
+    "answer": "Without a predefined threshold or enough coverage the evidence can be inconclusive.",
+    "model": [
+      "Choose a bounded region.",
+      "Set a 20 min horizon and return reserve.",
+      "Define coverage success before seeing data."
+    ],
+    "symptom": "Success threshold is chosen from the final measured coverage.",
+    "repair": "Freeze criteria before launch",
+    "wrong": "Tune the criterion after seeing the result",
+    "variants": [
+      [
+        "Halve a 40 minute mission. New time limit?",
+        "20",
+        "#min"
+      ],
+      [
+        "Halve a 60 minute mission. New time limit?",
+        "30",
+        "#min"
+      ]
+    ]
+  },
+  "region": {
+    "answer": "Apply the declared boundary policy to the proposed leg as well as the current fix.",
+    "model": [
+      "Allow x from 0 to 10 m inclusive.",
+      "Start at 9 m.",
+      "Block a leg ending at 11 m."
+    ],
+    "symptom": "Current point inside, predicted endpoint outside, command allowed.",
+    "repair": "Validate the proposed path",
+    "wrong": "Check the current position only",
+    "variants": [
+      [
+        "Reserve reached and next leg exceeds edge by 1 m. Response?",
+        "Block leg and invoke recovery",
+        "Continue sampling"
+      ],
+      [
+        "Reserve reached and next leg exceeds edge by 3 m. Response?",
+        "Block leg and invoke recovery",
+        "Continue sampling"
+      ]
+    ]
+  },
+  "l23": {
+    "answer": "Use the vehicle position at acquisition.",
+    "model": [
+      "Log sample at 2 s.",
+      "Match navigation at 2 s.",
+      "Delivery at 5 s does not move the sample."
+    ],
+    "symptom": "Plot shifts a sample each time its network delay changes.",
+    "repair": "Join on acquisition time",
+    "wrong": "Join on arrival time",
+    "variants": [
+      [
+        "Return track x = 12 m at t = 0 and 6 m at t = 3 s. Linear position at 1 s?",
+        "10",
+        "#m"
+      ],
+      [
+        "Return track x = 12 m at t = 0 and 3 m at t = 3 s. Linear position at 1 s?",
+        "9",
+        "#m"
+      ]
+    ]
+  },
+  "l24": {
+    "answer": "Yes. Mark a gap instead of inserting a fictitious reading.",
+    "model": [
+      "Temperature 12°C then dropout.",
+      "Skip gradients through the gap.",
+      "Resume after a fresh sample."
+    ],
+    "symptom": "Front detector triggers on a zero inserted during outage.",
+    "repair": "Retain missing status and suspend gradients",
+    "wrong": "Replace missing values with zero",
+    "variants": [
+      [
+        "Abort threshold 5 s. Gap reaches 6 s. Action?",
+        "Abort survey and recover",
+        "Invent samples and continue"
+      ],
+      [
+        "Abort threshold 5 s. Gap reaches 9 s. Action?",
+        "Abort survey and recover",
+        "Invent samples and continue"
+      ]
+    ]
+  },
+  "l25": {
+    "answer": "Yes. Report coverage with error.",
+    "model": [
+      "Errors −2 m and 6 m.",
+      "Mean absolute error is 4 m.",
+      "Report any missing transect separately."
+    ],
+    "symptom": "Only one of ten estimates exists. Report says perfect with no coverage field.",
+    "repair": "Report valid count and missing count beside error",
+    "wrong": "Discard gaps without reporting them",
+    "variants": [
+      [
+        "Errors −3 m and one missing. MAE on observed data?",
+        "3",
+        "#m"
+      ],
+      [
+        "Errors +5 m and one missing. MAE on observed data?",
+        "5",
+        "#m"
+      ]
+    ]
+  },
+  "logs": {
+    "answer": "No. Find the first differing event.",
+    "model": [
+      "Compare paired logs by tick.",
+      "Find first depth disagreement at 3 s.",
+      "Test its repair before interpreting a later alarm."
+    ],
+    "symptom": "Final low-energy alert is blamed despite an earlier wrong heading.",
+    "repair": "Locate earliest divergent channel",
+    "wrong": "Start with the last warning only",
+    "variants": [
+      [
+        "Same values, all stamps shift by 2 s before divergence. Inspect?",
+        "Clock alignment",
+        "Sensor gain"
+      ],
+      [
+        "Same values, all stamps shift by 4 s before divergence. Inspect?",
+        "Clock alignment",
+        "Sensor gain"
+      ]
+    ]
+  },
+  "l26": {
+    "answer": "Yes if the export fixes the versions, inputs and initial state.",
+    "model": [
+      "Pin code revision A.",
+      "Include calibration and seed.",
+      "Reimport and compare initial conditions."
+    ],
+    "symptom": "Same archive loads different control code after a later edit.",
+    "repair": "Pin a specific saved revision",
+    "wrong": "Use the moving latest label",
+    "variants": [
+      [
+        "One calibration offset changes by 0.1 m. Is this an exact replay?",
+        "No, flag a configuration mismatch",
+        "Yes, the seed still matches"
+      ],
+      [
+        "One calibration offset changes by 0.2 m. Is this an exact replay?",
+        "No, flag a configuration mismatch",
+        "Yes, the seed still matches"
+      ]
+    ]
+  },
+  "masc-186": {
+    "answer": "Any required check can veto the simulated launch.",
+    "model": [
+      "Clock passes.",
+      "Reserve fails.",
+      "Block until all checks pass together."
+    ],
+    "symptom": "Calibration fails, energy passes, final status ready.",
+    "repair": "Combine required checks with AND",
+    "wrong": "Use the last check alone",
+    "variants": [
+      [
+        "Clock and reserve both fail. Fix only clock. Launch?",
+        "Blocked",
+        "Ready"
+      ],
+      [
+        "Clock and reserve both fail. Fix only reserve. Launch?",
+        "Blocked",
+        "Ready"
+      ]
+    ]
+  },
+  "masc-187": {
+    "answer": "Keep seed, field, starting state, constraints and budget fixed.",
+    "model": [
+      "Replay seed 8 twice.",
+      "Compare route and sample IDs.",
+      "Confirm coverage and return energy match."
+    ],
+    "symptom": "Fixed baseline unexpectedly diverts towards a new temperature peak.",
+    "repair": "Disable adaptive decisions for baseline",
+    "wrong": "Allow adaptive replanning in baseline",
+    "variants": [
+      [
+        "Repeat on seed 19. Which seed for the paired adaptive run?",
+        "19",
+        "#seed"
+      ],
+      [
+        "Repeat on seed 31. Which seed for the paired adaptive run?",
+        "31",
+        "#seed"
+      ]
+    ]
+  },
+  "masc-188": {
+    "answer": "Yes. Extra vehicles can improve coverage without any policy effect.",
+    "model": [
+      "Fix fleet size at two.",
+      "Match field and failure schedule.",
+      "Compare missed stations and reserve."
+    ],
+    "symptom": "Adaptive run alone launches an extra vehicle.",
+    "repair": "Match fleet size in both runs",
+    "wrong": "Give adaptive an extra vehicle",
+    "variants": [
+      [
+        "Break the link at 60 s in baseline. When in the adaptive run?",
+        "60",
+        "#s"
+      ],
+      [
+        "Break the link at 90 s in baseline. When in the adaptive run?",
+        "90",
+        "#s"
+      ]
+    ]
+  },
+  "masc-189": {
+    "answer": "Inspect paired differences by seed and their spread.",
+    "model": [
+      "Pair errors 8 and 6 m on seed 4.",
+      "Difference is 2 m.",
+      "Repeat on a different matched seed."
+    ],
+    "symptom": "Shuffling file order changes the mean paired result after excluding incomplete runs.",
+    "repair": "Join by seed and conditions",
+    "wrong": "Pair neighbouring filenames",
+    "variants": [
+      [
+        "Remove one of 6 complete pairs. How many remain?",
+        "5",
+        "#pairs"
+      ],
+      [
+        "Remove one of 9 complete pairs. How many remain?",
+        "8",
+        "#pairs"
+      ]
+    ]
+  },
+  "defence": {
+    "answer": "A counterexample on a reproducible replay can overturn the conclusion.",
+    "model": [
+      "Claim the new route saves energy.",
+      "Cite the reserve trace and rerun with equal budgets.",
+      "A lower reserve at equal coverage challenges the claim."
+    ],
+    "symptom": "Clean import stops when the replay asks for a file in another workspace.",
+    "repair": "Bundle the missing input and use a relative path",
+    "wrong": "Retain a private absolute path",
+    "variants": [
+      [
+        "Replay A shows constant depth with fresh timestamps. First check?",
+        "Sensor response",
+        "Arrival order only"
+      ],
+      [
+        "Replay B shows changing depth with frozen timestamps. First check?",
+        "Acquisition clock",
+        "Thrust gain"
+      ]
+    ]
   }
 }
