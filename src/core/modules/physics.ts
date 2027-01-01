@@ -93,8 +93,8 @@ int main() {
     minutes: '10–15',
     needs: ['l2', 'masc-034', 'masc-049'],
     success: 'Bearings are right in every direction, from 0° up to 360°, and velocities are in metres per second.',
-    watch: 'From which axis is the first angle measured? Where does the second leg begin?',
-    after: 'Read the turn clockwise from north. Now mark the two endpoints on a local chart in metres.',
+    watch: 'Where is the zero for a bearing, and which way does the first leg leave the port?',
+    after: 'Start at north and rotate clockwise. The two coordinates in your chart are offsets in metres. Take the bearing from the start point, not the destination.',
     explain: [
       'A local chart puts a known point at the centre. Every other point is an offset, east and north in metres. West and south are negative. Over a few kilometres you can treat the sea as flat.',
       'A compass bearing starts at north, grows clockwise and runs from 0° up to 360°. East is 90°, south is 180° and west is 270°.',
@@ -994,8 +994,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-028', 'masc-029', 'masc-049'],
     success: 'The log adds up to the right number of watt hours, and the energy it cannot explain is reported.',
-    watch: 'Which two numbers does the video multiply to get 50 watt hours?',
-    after: 'The video’s device draws a steady 10 W. Nautilus draws a different power every minute, so you’ll add up many small slices.',
+    watch: 'Which quantity is in watts, and which one is in watt-hours?',
+    after: 'Ten watts for five hours costs fifty watt-hours. Your mission draws different power in different phases, so calculate the energy for each phase and add the results.',
     explain: [
       'Power is how fast energy is used. One watt is one joule per second. Energy is power × time. Batteries are rated in watt hours, Wh. One watt hour is one watt for 3,600 s, or 3,600 J.',
       'Nautilus does not draw a steady power. It uses 30 W to hover and 300 W in a sprint. So cut the mission into slices, one for each reading. Treat the power as steady inside a slice, multiply it by the length of the slice, and add them all up.',

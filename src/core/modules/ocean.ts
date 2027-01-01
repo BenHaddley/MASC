@@ -10,8 +10,8 @@ export const ocean: CoreLesson[] = [
     minutes: '15–20',
     needs: ['masc-041', 'masc-055', 'masc-142'],
     success: 'Your salinity and depth match published check values, and a missing sensor removes only the answers that need it.',
-    watch: 'What can you see fixed to the frame, and which parts might be taking measurements?',
-    after: 'A rosette is a large frame that is lowered from a ship. Nautilus carries a small CTD on its hull, and it measures the same three things.',
+    watch: 'What property of seawater does the CTD help determine? What changes for deeper deployments?',
+    after: 'The manufacturer changes the housing with depth. The sensor readings still need a calculation before you can report salinity. Simulate a missing channel and see which outputs survive.',
     explain: [
       'CTD stands for conductivity, temperature and depth. The depth part is really a pressure sensor. So it measures three things: conductivity in siemens per metre, temperature in °C and pressure in decibars.',
       'Salinity and depth are derived, which means they are calculated from the measurements. They can be no better than the sensors they came from.',
@@ -176,8 +176,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-030', 'masc-034', 'masc-045'],
     success: 'You report the middle and the gradient of the steepest step, whatever the spacing, and noise between two close samples does not fool you.',
-    watch: 'Where can a glider sample that a surface vehicle cannot? What separates two water masses?',
-    after: 'A front is a transition across a spatial interval. Compare neighbouring measurements at the same depth before placing a boundary.',
+    watch: 'Where can the glider measure water that a surface vehicle cannot reach?',
+    after: 'The field team sampled both the surface and the water column. Now look for a front, a transition between water masses, using neighbouring measurements from the same depth.',
     explain: [
       'A front is a narrow zone between two bodies of water. Temperature changes slowly on each side and quickly across it. So look for the largest gradient, which is the change in temperature divided by the distance it took.',
       'Suppose one pair of samples is 1,500 m apart and differs by 1.2 °C. That is 0.8 °C per km. Another pair is 100 m apart and differs by 0.7 °C. That is 7 °C per km. The second pair has the front, although its change is smaller.',
@@ -992,8 +992,8 @@ int main() {
     minutes: '20–25',
     needs: ['l14', 'masc-040', 'masc-045'],
     success: 'Both rates use the right totals, the curve runs from 0, 0 to 1, 1, and it works for scores of any size.',
-    watch: 'When the threshold is so low that every sample is called obese, what are the two rates?',
-    after: 'The video sorts samples into obese and not obese. You’ll sort patches of water by a front score, and the curve is built the same way.',
+    watch: 'Is the curve describing a single threshold or the whole set of possible thresholds?',
+    after: 'Move from screening to a front detector. Each threshold gives a different pair of rates. Measure how often the vehicle finds a real front and how often it diverts for an empty patch.',
     explain: [
       'A detector gives each patch of water a score. Patches that score at or above a threshold are flagged. A lower threshold catches more real features and more false ones.',
       'The detection rate is the share of real features that were flagged. Divide by how many real ones there are. The false alarm rate is the share of ordinary patches that were flagged. Divide by how many ordinary ones there are.',
@@ -1155,8 +1155,8 @@ if submitting():
     minutes: '15–20',
     needs: ['roc', 'masc-025', 'masc-031'],
     success: 'Your threshold comes from the stakes, both choices are worth the same exactly on it, and Nautilus goes when they are equal.',
-    watch: 'How does the clip work out the threshold from the costs of the two mistakes?',
-    after: 'In the clip a correct decision costs nothing. Here finding a front also earns points, so there is one more number in the sum.',
+    watch: 'Which error costs five times as much, and which mistakes increase if the cutoff drops?',
+    after: 'A false diversion costs energy. Missing a real front costs a scientific opportunity. Use the values for your mission when choosing the threshold.',
     explain: [
       'The detector says there is a 30% chance of a front to the east. Should Nautilus go? That depends on what each outcome is worth, in points that you choose before the mission.',
       'Here a front found earns hit, a wasted trip costs falseAlarm and a front left behind costs miss. All three are zero or more. Staying put when nothing is there earns nothing.',

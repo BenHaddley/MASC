@@ -9,8 +9,8 @@ export const data: CoreLesson[] = [
     minutes: '5–10',
     needs: ['masc-020'],
     success: 'The line reads Temperature 14.6 C, and it changes when the reading changes.',
-    watch: 'What does the f before the quotes do, and what goes in the curly braces?',
-    after: 'The video prints a name and a favourite food. You’ll print a measurement.',
+    watch: 'Which name stands for a number? What would change if the number changed?',
+    after: 'Age names a stored value. Use a temperature variable where the reading belongs in your output so the next sample changes the report.',
     explain: [
       'C++ runs on the vehicle, where speed matters. Python is slower to run and quicker to write, so people use it to study the data afterwards.',
       'There is nothing to compile and no main. Python reads your file from the top and does each line as it goes. There are no semicolons. You do not give a type either. `reading = 14.6` makes a variable, and Python works out that it holds a number with a fraction.',
@@ -81,8 +81,8 @@ if submitting():
     minutes: '10–15',
     needs: ['masc-029', 'masc-039'],
     success: 'You get the newest five good readings, or fewer if the log is short, and the log itself is unchanged.',
-    watch: 'What does 0:3 inside the square brackets give you?',
-    after: 'The video takes the first three fruits. You need the last five readings, so the slice starts from the other end.',
+    watch: 'What index reaches the last element of a six-element list?',
+    after: 'There are six elements but index five is the last. A slice ends just before its stop index. How can you take the newest readings without counting from the front?',
     explain: [
       'A Python list is like a C++ vector. `[14.1, 14.3]` holds two values, counting starts at 0, and `len(readings)` tells you how many there are.',
       'A slice takes part of a list. `readings[0:5]` gives the first five. Leave a side empty to mean all the way, and use a negative number to count from the end. `readings[-5:]` starts five from the end and runs to the finish.',
@@ -151,8 +151,8 @@ if submitting():
     minutes: '10–15',
     needs: ['masc-040'],
     success: 'Present values are read, absent ones are None, and a list names what is missing.',
-    watch: 'What does get do with a key that is in the dictionary, and what does the video say about one that is not?',
-    after: 'The video looks up capital cities. You’ll look up sensors by name.',
+    watch: 'Which part of a country and capital pair is used to look up the other?',
+    after: 'A sensor name can be a key just as a country can. A stored zero is a reading. A key that is absent needs a separate response.',
     explain: [
       'A dictionary stores values by name. `{"temperature": 14.2, "salinity": 35.1}` has two keys. You look one up with `packet["temperature"]`. The order does not matter, which suits messages where sensors come and go.',
       'If the key is not there, square brackets stop the program with a KeyError. `packet.get("salinity")` gives None instead, and you decide what to do next.',
@@ -226,8 +226,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-031', 'masc-039'],
     success: 'Your function is right, and your own tests pass on a good version and fail on two broken ones.',
-    watch: 'What happens when an assert is true, and what happens when it is not?',
-    after: 'The video tests a function that squares a number. You’ll test one that turns pressure into depth.',
+    watch: 'What input should make the conversion function raise a type error?',
+    after: 'That failure is a testable behaviour. Use both accepted and rejected inputs when testing the pressure conversion. The course runner checks whether your tests catch broken implementations.',
     explain: [
       'In Python a function starts with def. The indented lines belong to it, and return gives back the answer.',
       'The air already presses on the sensor at the surface, with about 101.325 kPa. Each metre of seawater adds about 10.055 kPa. So take the air away first, then divide. 201.875 kPa is 10 m. This assumes normal air pressure and water of even density.',

@@ -253,8 +253,8 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: ['masc-002'],
     success: 'You have made it rise, sink and hover, and can predict the direction for a load you have not tried.',
-    watch: 'What has to be true about the densities for an object to sink?',
-    after: 'The video compares the density of the object with the fluid. Here you change Nautilus’s weight while its size stays the same.',
+    watch: 'Which face of the submerged box feels a stronger push?',
+    after: 'The bottom feels the greater pressure. The upward force left after adding all the pushes is buoyancy. Keep that force fixed and try changing the ballast.',
     explain: [
       'Two forces act on a vehicle that is not moving. Gravity pulls it down with its weight. Buoyancy pushes it up with a force equal to the weight of the water it takes the place of.',
       'If the push up is bigger, it rises. If the weight is bigger, it sinks. If they match, it stays where it is. That is called neutral buoyancy.',
@@ -451,8 +451,8 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: ['masc-005'],
     success: 'You work out the error, the rudder command and which way the heading moves, for a case you have not seen.',
-    watch: 'What does the thermostat keep doing that the open loop does not?',
-    after: 'The video uses a thermostat. Nautilus compares headings instead of temperatures.',
+    watch: 'Which part of the loop turns an observation into a choice?',
+    after: 'A program specifies the rules in advance. The choice it makes on a dive still depends on the measurements. Try changing just the sensor value.',
     explain: [
       'The loop has three parts. Sense: the compass gives a heading. Decide: the program compares it with the heading you asked for. Act: the rudder moves. Then the vehicle turns, the compass gives a new reading, and it all happens again.',
       'The difference is called the error. Error is commanded minus measured. If you asked for 90° and the compass says 70°, the error is 20°.',

@@ -44,15 +44,30 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     try {
       const stored = onPlay ? 0 : Number(localStorage.getItem(key))
       if (stored > c.start && stored < c.end - 1) return Math.floor(stored)
-    } catch { /* a private session */ }
+    } catch {
+      /* a private session */
+    }
     return c.start
   })
   const [rate, speed] = useState(1)
-  const [endpoint, seen] = useState<number>()
+  const [endpoint, seen] = useState<Play>()
   const [ready, mark] = useState(false)
   const host = useRef<HTMLDivElement>(null)
-  const live = useRef({ player: null as any, timer: 0, wait: 0, token: 0, log: null as Play | null,
-    prev: null as number | null, clock: 0, early: 0, movement: 0, sample: -1, saved: -1, paused: false, ended: false })
+  const live = useRef({
+    player: null as any,
+    timer: 0,
+    wait: 0,
+    token: 0,
+    log: null as Play | null,
+    prev: null as number | null,
+    clock: 0,
+    early: 0,
+    movement: 0,
+    sample: -1,
+    saved: -1,
+    paused: false,
+    ended: false,
+  })
   const report = useRef(onPlay)
   report.current = onPlay
   useEffect(() => onPhase?.(phase), [phase, onPhase])
@@ -60,7 +75,11 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     const s = live.current
     if (report.current || s.saved === Math.floor(t)) return
     s.saved = Math.floor(t)
-    try { localStorage.setItem(key, String(s.saved)) } catch { /* still playable */ }
+    try {
+      localStorage.setItem(key, String(s.saved))
+    } catch {
+      /* still playable */
+    }
   }
   function close(stop: Play['stop'], text?: string) {
     const s = live.current
@@ -73,7 +92,11 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     s.token++
     clearInterval(s.timer)
     clearTimeout(s.wait)
-    try { s.player?.destroy() } catch { /* a blocked frame might already be gone */ }
+    try {
+      s.player?.destroy()
+    } catch {
+      /* a blocked frame might already be gone */
+    }
     s.player = null
     host.current?.replaceChildren()
   }
@@ -98,7 +121,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
         close('left')
         teardown()
         mark(false)
-        set(p => p === 'loading' || p === 'playing' ? 'idle' : p)
+        set((p) => (p === 'loading' || p === 'playing' ? 'idle' : p))
       } else pause()
     }
     const offline = () => broken('You are offline.')
@@ -114,7 +137,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
   function finish() {
     const s = live.current
     if (s.ended) return
-    seen(s.log?.last ?? undefined)
+    seen(s.log ? { ...s.log } : undefined)
     s.ended = true
     s.player?.pauseVideo()
     clearInterval(s.timer)
@@ -131,15 +154,15 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     const state = p.getPlayerState()
     const clock = performance.now()
     // This clock is only a failure detector. Only media time can finish an excerpt.
-    if (state === 2 || s.paused || (state === 1 && Number.isFinite(t) && Math.abs(t - s.sample) > .035)) {
+    if (state === 2 || s.paused || (state === 1 && Number.isFinite(t) && Math.abs(t - s.sample) > 0.035)) {
       s.movement = clock
       s.sample = t
     } else if (clock - s.movement > (s.log.first == null ? 75000 : 28000)) {
       broken('Playback stalled. Check the connection or the browser’s media permissions.', true)
       return
     }
-    if (![1,2,0].includes(state) || !Number.isFinite(t)) return
-    if (t < c.start - .15) {
+    if (![1, 2, 0].includes(state) || !Number.isFinite(t)) return
+    if (t < c.start - 0.15) {
       s.early ||= clock
       if (clock - s.early > 350) {
         s.early = 0
@@ -161,7 +184,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       s.clock = clock
     }
     s.log.last = t
-    if (t >= c.end - .05) return finish()
+    if (t >= c.end - 0.05) return finish()
     remember(t)
     at(t)
   }
@@ -197,8 +220,20 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       host.current.replaceChildren(spot)
       s.wait = window.setTimeout(() => broken('The embedded player did not become ready.'), 25000)
       const player = new YT.Player(spot, {
-        width: '100%', height: '100%', videoId: c.v,
-        playerVars: { controls: 1, fs: 1, playsinline: 1, rel: 0, origin: location.origin, cc_lang_pref: 'en', cc_load_policy: 1, start: from, end: c.end },
+        width: '100%',
+        height: '100%',
+        videoId: c.v,
+        playerVars: {
+          controls: 1,
+          fs: 1,
+          playsinline: 1,
+          rel: 0,
+          origin: location.origin,
+          cc_lang_pref: 'en',
+          cc_load_policy: 1,
+          start: from,
+          end: c.end,
+        },
         events: {
           onReady: () => {
             if (token !== s.token) return
@@ -215,7 +250,8 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
             fail('Press Play inside the YouTube player to give this browser permission.')
           },
           onPlaybackRateChange: (e: { data: number }) => token === s.token && speed(e.data),
-          onError: (e: { data: number }) => token === s.token && broken(playerErrors[e.data] ?? 'YouTube reported error ' + e.data + '.'),
+          onError: (e: { data: number }) =>
+            token === s.token && broken(playerErrors[e.data] ?? 'YouTube reported error ' + e.data + '.'),
           onStateChange: (e: { data: number }) => {
             if (token !== s.token || !s.player) return
             if (s.ended) {
@@ -247,15 +283,28 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
   const length = c.end - c.start
   const open = phase !== 'idle' && phase !== 'failed' && phase !== 'ended'
   return (
-    <div className="clip" data-phase={phase} data-ready={ready} data-observed={endpoint} data-time={now.toFixed(2)} data-source={c.v}>
+    <div
+      className="clip"
+      data-phase={phase}
+      data-ready={ready}
+      data-observed={endpoint?.last}
+      data-watched={endpoint?.watched}
+      data-seeks={endpoint?.seeks}
+      data-time={now.toFixed(2)}
+      data-source={c.v}
+    >
       <div ref={host} className="clipFrame" hidden={!open} />
       <p className="clipFacts">
         <strong>{c.title}</strong>
-        <span>{c.channel} · {time(c.start)} to {time(c.end)}</span>
+        <span>
+          {c.channel} · {time(c.start)} to {time(c.end)}
+        </span>
       </p>
       <div className="filmTime">
         <progress max={length} value={Math.min(length, Math.max(0, now - c.start))} aria-label="Clip progress" />
-        <span>{time(now-c.start)} / {time(length)}</span>
+        <span>
+          {time(now - c.start)} / {time(length)}
+        </span>
       </div>
       <div className="row">
         {c.embed !== false && !open && (
@@ -265,21 +314,48 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
           </button>
         )}
         {phase === 'loading' && <span role="status">Waiting for the selected excerpt…</span>}
-        {(phase === 'playing' || phase === 'paused') && <>
-          <button onClick={() => {
-            if(phase === 'playing') pause()
-            else { signal('pause'); live.current.paused = false; live.current.player?.playVideo() }
-          }}>{phase === 'playing' ? 'Pause video' : 'Resume video'}</button>
-          <label>Speed <select aria-label="Video speed" value={rate} onChange={e=>live.current.player?.setPlaybackRate?.(+e.target.value)}>
-            {(live.current.player?.getAvailablePlaybackRates?.() || [.5,1,1.5,2]).map((v:number)=><option key={v} value={v}>{v}×</option>)}
-          </select></label>
-        </>}
+        {(phase === 'playing' || phase === 'paused') && (
+          <>
+            <button
+              onClick={() => {
+                if (phase === 'playing') pause()
+                else {
+                  signal('pause')
+                  live.current.paused = false
+                  live.current.player?.playVideo()
+                }
+              }}
+            >
+              {phase === 'playing' ? 'Pause video' : 'Resume video'}
+            </button>
+            <label>
+              Speed{' '}
+              <select
+                aria-label="Video speed"
+                value={rate}
+                onChange={(e) => live.current.player?.setPlaybackRate?.(+e.target.value)}
+              >
+                {(live.current.player?.getAvailablePlaybackRates?.() || [0.5, 1, 1.5, 2]).map((v: number) => (
+                  <option key={v} value={v}>
+                    {v}×
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
+        )}
         {ready && open && phase !== 'loading' && <button onClick={() => play(c.start)}>Restart</button>}
-        <a href={sourceUrl(c.v!)} target="_blank" rel="noopener">Watch full video <ExternalLink size={14} /></a>
+        <a href={sourceUrl(c.v!)} target="_blank" rel="noopener">
+          Watch full video <ExternalLink size={14} />
+        </a>
       </div>
       {open && <small>Use the player for captions, volume and fullscreen.</small>}
       {c.embed === false && <p className="muted">Its owner only lets it play on YouTube. Stop at {time(c.end)}.</p>}
-      {error && <p role="status" className="no">{error}</p>}
+      {error && (
+        <p role="status" className="no">
+          {error}
+        </p>
+      )}
     </div>
   )
 }

@@ -33,13 +33,13 @@ export const controllerSolution = controllerStarter
   .replace('20.0; // Replace this fixed estimate.', 'std::remainder(commanded - heading, 360.0);')
   .replace('  // Send the command', '  double rudder = kp * error;\n  // Send the command')
   .replace('12.0); // Replace this fixed demand.', 'rudder);')
-export function adapter(source:string){
+export function adapter(source: string) {
   // Old saves implement rudder directly. Keep that interface working.
-  if(!/void\s+update\s*\(/.test(source))return source
+  if (!/void\s+update\s*\(/.test(source)) return source
   return `#include <cmath>
 namespace courseHeading {
-${vehicleHeader.replace('#pragma once','')}
-${source.replace(/^\s*#include\s*["<](?:vehicle\.hpp|cmath)[">]\s*$/gm,'')}
+${vehicleHeader.replace('#pragma once', '')}
+${source.replace(/^\s*#include\s*["<](?:vehicle\.hpp|cmath)[">]\s*$/gm, '')}
 }
 double rudder(double commanded, double measured) {
   courseHeading::Vehicle auv{measured, commanded};

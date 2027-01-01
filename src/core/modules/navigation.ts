@@ -888,8 +888,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-053', 'masc-054', 'masc-109'],
     success: 'Your track is right for every heading, and the gap at the next fix tells you the current.',
-    watch: 'Which two things does he need to plot a position by dead reckoning, and where does each come from?',
-    after: 'The video plots one leg by hand, with speed in knots. Nautilus does the same sum every second, in metres.',
+    watch: 'Where will the car be after an hour if the initial position is zero and its speed stays at 60 km/h?',
+    after: 'That gives 60 km along one line. Resolve the speed of Nautilus into east and north components before updating both coordinates. A current can push the real track away from the prediction.',
     explain: [
       'Dead reckoning starts at the last known position and adds each bit of travel. In one step the distance is speed × time, and the heading says how much of it goes east and how much goes north.',
       'Heading is measured clockwise from north, so east uses sine and north uses cosine. In maths books the angle starts at the other axis, and the two are the other way round. Check with 90°. Sine is 1, so all the travel is east.',

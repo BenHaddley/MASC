@@ -1,0 +1,867 @@
+{
+ "masc-002": {
+  "query": "AUV components MBARI",
+  "outcome": "The listing shows deployment of an ROV. It does not establish identification of the five AUV parts.",
+  "id": "9nLTDx7Yc2g",
+  "title": "MBARI: Ventana ROV being deployed",
+  "channel": "cybanical"
+ },
+ "masc-003": {
+  "query": "buoyancy submarine ballast university",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "masc-004": {
+  "query": "AUV thrust drag NTNU",
+  "outcome": "No distinct result in the search shortlist for “AUV thrust drag NTNU”. Use the local activity."
+ },
+ "f2": {
+  "query": "sense plan act autonomous robots university",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "masc-007": {
+  "query": "underwater acoustic telemetry radio WHOI",
+  "outcome": "Optical versus acoustic transmission is useful context. A surfacing and radio decision still needs review.",
+  "id": "blf_4-P3nlQ",
+  "title": "LUMA™ vs. acoustic for underwater communication | LUMA™ Tech Talk E01 📹",
+  "channel": "Hydromea"
+ },
+ "masc-008": {
+  "query": "autonomous underwater vehicle battery endurance",
+  "outcome": "At 10–53 s the interview covers the company’s origins. No reserve or runtime calculation in that interval.",
+  "id": "rTdNeRMOiPE",
+  "title": "Hugin Endurance Stretches the Boundaries",
+  "channel": "Marine Technology TV"
+ },
+ "masc-009": {
+  "query": "AUV mission stages university",
+  "outcome": "Results did not demonstrate this operation for “AUV mission stages university”. Use the local activity."
+ },
+ "masc-010": {
+  "query": "Blue Robotics submarine tank test",
+  "outcome": "Results did not demonstrate this operation for “Blue Robotics submarine tank test”. Use the local activity."
+ },
+ "l1": {
+  "query": "MIT Missing Semester Linux terminal",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "MSgoeuMqUmU",
+  "title": "Lecture 1: Course Overview + Introduction to the Shell",
+  "channel": "Missing Semester"
+ },
+ "f5": {
+  "query": "Missing Semester pwd cd shell",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "MSgoeuMqUmU",
+  "title": "Lecture 1: Course Overview + Introduction to the Shell",
+  "channel": "Missing Semester"
+ },
+ "masc-013": {
+  "query": "Linux grep log file university",
+  "outcome": "History of grep. A student still needs a log query with its matching output.",
+  "id": "NTfOnGZUZDk",
+  "title": "Where GREP Came From - Computerphile",
+  "channel": "Computerphile"
+ },
+ "masc-014": {
+  "query": "Linux diff files shell",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "cvuzGLSN5PA",
+  "title": "Linux diff & patch Commands: Compare & Update Files Like a Pro!",
+  "channel": "CodeLucky"
+ },
+ "masc-015": {
+  "query": "MIT Missing Semester version control git commit",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "2sjqTHE0zok",
+  "title": "Lecture 6: Version Control (git) (2020)",
+  "channel": "Missing Semester"
+ },
+ "bench": {
+  "query": "g++ compile link terminal C++",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "4e7pa6Pf3VQ",
+  "title": "Super Easy C / C++ Tools Install on Linux - Create and Compile Your First Program with GCC / G++.",
+  "channel": "SavvyNik"
+ },
+ "masc-017": {
+  "query": "CMake build C++ tutorial",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "nCorGsj0lDw",
+  "title": "CMake Crash Course for People Who Hate CMake",
+  "channel": "constref"
+ },
+ "masc-018": {
+  "query": "git restore checkout commit university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "e9lnsKot_SQ",
+  "title": "How Git Works: Explained in 4 Minutes",
+  "channel": "ByteByteGo"
+ },
+ "masc-019": {
+  "query": "Bro Code C++ hello world",
+  "outcome": "The full Bro Code course has a chapter inside a long programme. Deep seeking failed in the same player for its range example.",
+  "id": "-TkoO8Z07hI",
+  "title": "C++ Full Course for free ⚡️",
+  "channel": "Bro Code"
+ },
+ "masc-036": {
+  "query": "C++ header files Cherno",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "9RJTQmK0YPI",
+  "title": "C++ Header Files",
+  "channel": "The Cherno"
+ },
+ "objects": {
+  "query": "C++ debugging classes this pointer",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "2ybLD6_2gKM",
+  "title": "you will never ask about pointers again after watching this video",
+  "channel": "Low Level"
+ },
+ "masc-039": {
+  "query": "Bro Code python print variables",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "masc-040": {
+  "query": "Bro Code Python list slicing",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "wGlnsJFnGAI",
+  "title": "Python string slicing ✂️",
+  "channel": "Bro Code"
+ },
+ "masc-041": {
+  "query": "Bro Code python dictionary get",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "masc-042": {
+  "query": "pytest python functions university",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "masc-043": {
+  "query": "python CSV datetime tutorial",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "q5uM4VKywbA",
+  "title": "Python Tutorial: CSV Module - How to Read, Parse, and Write CSV Files",
+  "channel": "Corey Schafer"
+ },
+ "masc-045": {
+  "query": "matplotlib plot data python",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "7Lc2AxiM17o",
+  "title": "Learn Matplotlib in 30 Minutes - Python Matplotlib Tutorial",
+  "channel": "Tech With Tim"
+ },
+ "masc-046": {
+  "query": "pandas rolling mean python",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "Ogd02qCVsnw",
+  "title": "Rolling Window Features in Python | pandas Rolling Explained",
+  "channel": "Sam Whitby Coding"
+ },
+ "masc-047": {
+  "query": "python data comparison pandas merge",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "TPivN7tpdwc",
+  "title": "Merging DataFrames in Pandas | Python Pandas Tutorials",
+  "channel": "Alex The Analyst"
+ },
+ "masc-048": {
+  "query": "university scientific reproducibility workflow Python",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "VnLX63yXbJU",
+  "title": "Portable, reproducible and scalable bioinformatics workflows using Nextflow and Pawsey Nimbus Cloud",
+  "channel": "Australian BioCommons"
+ },
+ "masc-049": {
+  "query": "marine knots speed metres per second",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "funSmtA0kn4",
+  "title": "Master Meters per Second to Knots Conversion A Comprehensive Guide for Pilots, Sailors & Meteorologi",
+  "channel": "Amazing Converter"
+ },
+ "f3": {
+  "query": "navigation bearing north university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "cSKAqfGXOPI",
+  "title": "Bearing Problems & Navigation",
+  "channel": "The Organic Chemistry Tutor"
+ },
+ "masc-052": {
+  "query": "shortest angular distance angles wrapping",
+  "outcome": "Results did not demonstrate this operation for “shortest angular distance angles wrapping”. Use the local activity."
+ },
+ "masc-053": {
+  "query": "university relative velocity boat river crossing",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "bUfXCh0xBzg",
+  "title": "Boat Crossing River",
+  "channel": "Physics with Professor Matt Anderson"
+ },
+ "masc-054": {
+  "query": "robotics coordinate transformations body frame university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "H_94DTWd8ck",
+  "title": "Coordinate Transformations in 2D | Mapping | Robotics 101",
+  "channel": "Engineering Simplified"
+ },
+ "masc-056": {
+  "query": "MIT force acceleration second law",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "nR1kMuT03Wg",
+  "title": "How To Calculate Force Using Newton’s 2nd Law Of Motion: Physics Made Easy | Tadashi Science",
+  "channel": "Tadashi Science"
+ },
+ "masc-057": {
+  "query": "Numerical integration Euler step university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "q87L9R9v274",
+  "title": "Euler's method | Differential equations| AP Calculus BC | Khan Academy",
+  "channel": "Khan Academy"
+ },
+ "masc-059": {
+  "query": "MIT torque lever arm example",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "ByJ0ht1_Er4",
+  "title": "MIT Physicist Explains Torque As Simply as Possible.",
+  "channel": "PhysicsIsFun"
+ },
+ "masc-063": {
+  "query": "ship stability righting moment metacentre university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "njcYFf1zkKE",
+  "title": "How a Ship Rights Itself, and When It Can't",
+  "channel": "Partwise"
+ },
+ "masc-064": {
+  "query": "added mass hydrodynamics experiment university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "ZFWeoCDr5J0",
+  "title": "Added Mass Recovery",
+  "channel": "Delyle Polet"
+ },
+ "masc-065": {
+  "query": "quadratic hydrodynamic drag university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "1g6X1IjSgsE",
+  "title": "Quadratic drag I: particle launched upwards",
+  "channel": "Dr Ben Yelverton"
+ },
+ "masc-066": {
+  "query": "marine propeller thrust rpm response",
+  "outcome": "Propeller comparison. A measured step response over time is still needed.",
+  "id": "rP1fc2vzPKA",
+  "title": "SHARROW PROP Test: Are They Worth The HYPE (And Price)? | BoatUS",
+  "channel": "BoatUS"
+ },
+ "masc-067": {
+  "query": "marine steering rudder lift ship speed",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "ddfW2j_JPH0",
+  "title": "How a Giant Ship's Rudder Works (400 m Container Ship)",
+  "channel": "How Machines Move"
+ },
+ "masc-068": {
+  "query": "submarine hydroplanes depth pitch",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "cjWe0nXxs9A",
+  "title": "How Submarines Actually Control Depth (3D Animation)",
+  "channel": "Fleetfrontier"
+ },
+ "masc-069": {
+  "query": "boat crossing river drift physics",
+  "outcome": "Also suggested for vectors. Do not reuse one example without checking drift versus compensating for it.",
+  "id": "bUfXCh0xBzg",
+  "title": "Boat Crossing River",
+  "channel": "Physics with Professor Matt Anderson"
+ },
+ "masc-070": {
+  "query": "turning circle ship advance transfer",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "duv4NhRJYis",
+  "title": "TURNING CIRCLE OF A SHIP ⚓ | Advance, Transfer & Tactical Diameter | 2nd Mate",
+  "channel": "Saswat Logs"
+ },
+ "masc-072": {
+  "query": "NTNU Fossen marine craft simulator validation",
+  "outcome": "No distinct result in the search shortlist for “NTNU Fossen marine craft simulator validation”. Use the local activity."
+ },
+ "l3": {
+  "query": "MIT marine autonomy MOOS IvP processes",
+  "outcome": "A marine lecture alone does not demonstrate processes connecting to MOOSDB.",
+  "id": "uE3iHd-9W6Q",
+  "title": "Ocean Worlds: Controlling the Seas - Infrastructure and Robotics for Exploration of our Ocean World",
+  "channel": "NCBA - CESMI FORUM"
+ },
+ "b1": {
+  "query": "launch MOOSDB community MOOS-IvP",
+  "outcome": "No distinct result in the search shortlist for “launch MOOSDB community MOOS-IvP”. Use the local activity."
+ },
+ "b2": {
+  "query": "uXMS scope MOOSDB variable",
+  "outcome": "No distinct result in the search shortlist for “uXMS scope MOOSDB variable”. Use the local activity."
+ },
+ "b3": {
+  "query": "uPokeDB MOOSDB variable example",
+  "outcome": "No distinct result in the search shortlist for “uPokeDB MOOSDB variable example”. Use the local activity."
+ },
+ "b4": {
+  "query": "pAntler launch MOOS IvP community",
+  "outcome": "No distinct result in the search shortlist for “pAntler launch MOOS IvP community”. Use the local activity."
+ },
+ "b5": {
+  "query": "MOOS-IvP uTimerScript events",
+  "outcome": "No distinct result in the search shortlist for “MOOS-IvP uTimerScript events”. Use the local activity."
+ },
+ "b6": {
+  "query": "MOOS pXRelay example",
+  "outcome": "No distinct result in the search shortlist for “MOOS pXRelay example”. Use the local activity."
+ },
+ "masc-080": {
+  "query": "MOOS IvP Register subscription",
+  "outcome": "Results did not demonstrate this operation for “MOOS IvP Register subscription”. Use the local activity."
+ },
+ "l4": {
+  "query": "MIT MOOS AppCastingMOOSApp example",
+  "outcome": "No distinct result in the search shortlist for “MIT MOOS AppCastingMOOSApp example”. Use the local activity."
+ },
+ "masc-082": {
+  "query": "MOOS OnNewMail Iterate callbacks",
+  "outcome": "No distinct result in the search shortlist for “MOOS OnNewMail Iterate callbacks”. Use the local activity."
+ },
+ "tester": {
+  "query": "MOOS uFldAppCastMonitor uTimerScript pShare",
+  "outcome": "No distinct result in the search shortlist for “MOOS uFldAppCastMonitor uTimerScript pShare”. Use the local activity."
+ },
+ "masc-084": {
+  "query": "MOOS mission file ProcessConfig",
+  "outcome": "No distinct result in the search shortlist for “MOOS mission file ProcessConfig”. Use the local activity."
+ },
+ "masc-085": {
+  "query": "MOOS IvP uMAC appcasting",
+  "outcome": "No distinct result in the search shortlist for “MOOS IvP uMAC appcasting”. Use the local activity."
+ },
+ "masc-086": {
+  "query": "MOOS DB stale variable simulation",
+  "outcome": "Results did not demonstrate this operation for “MOOS DB stale variable simulation”. Use the local activity."
+ },
+ "masc-087": {
+  "query": "ROS2 nodes rqt graph tutorial",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "oVOR74D8A3U",
+  "title": "ROS2 GUI Interface using RQt",
+  "channel": "Kevin Wood | Robotics & AI"
+ },
+ "masc-088": {
+  "query": "ROS2 colcon build package C++",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "KLvUMtYI_Ag",
+  "title": "ROS2 Build Packages With Colcon",
+  "channel": "Kevin Wood | Robotics & AI"
+ },
+ "masc-089": {
+  "query": "ROS2 topics message types",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "50d_jMa6fEw",
+  "title": "#12 ROS2 Topics Explained | Write a Python Publisher, ros2 topic echo | Episode 12",
+  "channel": "[Robotics] [AI] [ML] RAM"
+ },
+ "masc-090": {
+  "query": "ROS2 C++ publisher",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "rGsyQHwWObA",
+  "title": "ROS2 Publisher and Subscriber Package C++",
+  "channel": "Kevin Wood | Robotics & AI"
+ },
+ "masc-091": {
+  "query": "ROS2 subscriber C++ callback",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "csRiu24Tmiw",
+  "title": "How to Teach ROS 2 Multithreaded Executors and Callback Groups",
+  "channel": "The Construct Robotics Institute"
+ },
+ "masc-092": {
+  "query": "ROS2 actions services difference",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "NurWZbpJBes",
+  "title": "ROS 2 Topics vs Services vs Actions — Clear & Simple Guide",
+  "channel": "Techlab"
+ },
+ "masc-094": {
+  "query": "ROS2 parameters launch file",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "aL_oM8QhTVI",
+  "title": "ROS2 Launch File Tutorial - Large Projects (remapping, namespaces, parameters)",
+  "channel": "Kevin Wood | Robotics & AI"
+ },
+ "masc-095": {
+  "query": "ROS2 bag record play tutorial",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "tj7DloBYVCg",
+  "title": "[EXAMPLE] How to use ros2 bag record and play",
+  "channel": "PCH"
+ },
+ "masc-096": {
+  "query": "MOOS ROS bridge sensor messages",
+  "outcome": "Results did not demonstrate this operation for “MOOS ROS bridge sensor messages”. Use the local activity."
+ },
+ "f4": {
+  "query": "MATLAB feedback control setpoint error",
+  "outcome": "The second uploader blocks embedding. Its opening covers a Simulink operating point. Keep the measured compass example.",
+  "id": "VUVopyuJ4nQ",
+  "title": "Virtual Experiment Part 2B. Tuning the Feedback Controller at a Single Operating Point",
+  "channel": "Burak Alakent"
+ },
+ "masc-098": {
+  "query": "feedback control summing junction error university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "7a2pyG1JkHQ",
+  "title": "Problem 1 on Block Diagram Reduction",
+  "channel": "TutorialsPoint"
+ },
+ "masc-099": {
+  "query": "MATLAB proportional controller simplified",
+  "outcome": "Also considered for f4. Its first minute describes the plant and its signals. The proportional example comes later.",
+  "id": "wkfEZmsQqiA",
+  "title": "What Is PID Control? | Understanding PID Control, Part 1",
+  "channel": "MATLAB"
+ },
+ "masc-100": {
+  "query": "Brian Douglas proportional gain overshoot",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "UR0hOmjaHp0",
+  "title": "PID Control - A brief introduction",
+  "channel": "Brian Douglas"
+ },
+ "masc-101": {
+  "query": "steady state error disturbance controller",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "PXxveGoNRUw",
+  "title": "Final Value Theorem and Steady State Error",
+  "channel": "Brian Douglas"
+ },
+ "masc-102": {
+  "query": "MATLAB integral control steady state error",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "PXxveGoNRUw",
+  "title": "Final Value Theorem and Steady State Error",
+  "channel": "Brian Douglas"
+ },
+ "masc-103": {
+  "query": "MATLAB anti windup saturation",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "NVLXCwc8HzM",
+  "title": "Anti-windup for PID control | Understanding PID Control, Part 2",
+  "channel": "MATLAB"
+ },
+ "masc-104": {
+  "query": "derivative control damping MATLAB",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "zt1LOwFoOOw",
+  "title": "Understanding PID via Suspension Control: MATLAB/Simulink Modeling & Simulation Tutorial",
+  "channel": "MetaLogic"
+ },
+ "masc-105": {
+  "query": "derivative filtering noise PID MATLAB",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "7dUVdrs1e18",
+  "title": "Noise Filtering in PID Control | Understanding PID Control, Part 3",
+  "channel": "MATLAB"
+ },
+ "masc-106": {
+  "query": "ROV depth hold PID university",
+  "outcome": "A filmed dive alone cannot show how the requested depth affects the controller.",
+  "id": "t5abNdhqacs",
+  "title": "Our DIY Sub Explores A Flooded Hole To MAX DEPTH (PT3)",
+  "channel": "CPSdrone"
+ },
+ "masc-107": {
+  "query": "DC motor speed control feedback university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "bg3Ra0B3cUc",
+  "title": "DC Motor Control 01 | Feedback, Hardware, MATLAB and PID",
+  "channel": "Adaptive AgroTech"
+ },
+ "masc-108": {
+  "query": "AUV heading controller experiment NTNU",
+  "outcome": "No distinct result in the search shortlist for “AUV heading controller experiment NTNU”. Use the local activity."
+ },
+ "masc-109": {
+  "query": "GPS surface AUV university",
+  "outcome": "A survey overview still needs a visible position fix and accuracy check.",
+  "id": "Z4K0BQJu1P0",
+  "title": "Seafloor's Autonomous Surface Vehicles (ASVs)",
+  "channel": "OPTRON"
+ },
+ "masc-110": {
+  "query": "magnetic compass hard iron calibration",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "XnCHCXkKOfk",
+  "title": "HCM505B High Accuracy 3D Digital Compass 3D calibration video",
+  "channel": "Tina"
+ },
+ "masc-111": {
+  "query": "gyro drift IMU university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "C4TmeaIP9eU",
+  "title": "IMU Sensor Fusion Explained: Accelerometer + Gyroscope",
+  "channel": "VIZZYBEES"
+ },
+ "masc-112": {
+  "query": "accelerometer integration velocity university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "N_waeNpBsTk",
+  "title": "3-axis Accelerometers Instructions - Bryce DeFigueiredo",
+  "channel": "byusplashlab"
+ },
+ "masc-113": {
+  "query": "pressure sensor calibration zero span",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "5t9mhpA60vM",
+  "title": "Pressure Transmitter calibration| Transmitter zero span adjustment| instrumentation basics",
+  "channel": "Learn Instrumentation"
+ },
+ "masc-114": {
+  "query": "Doppler velocity log bottom tracking ocean",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "jCqlpWZV2JA",
+  "title": "Bottom Tracking and Water Profiling with your DVL",
+  "channel": "Margo Newcombe"
+ },
+ "masc-115": {
+  "query": "acoustic time of flight positioning WHOI",
+  "outcome": "Results did not demonstrate this operation for “acoustic time of flight positioning WHOI”. Use the local activity."
+ },
+ "l21": {
+  "query": "Modern Robotics odometry Northwestern",
+  "outcome": "Northwestern demonstrates wheel odometry. The constant-velocity example better isolates the position update. Water currents are an extra term.",
+  "id": "eQ9E0Zvp9jw",
+  "title": "Modern Robotics, Chapter 13.4:  Odometry",
+  "channel": "Northwestern Robotics"
+ },
+ "masc-117": {
+  "query": "ROS timestamp sensor synchronization",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "02tHsEMA0yY",
+  "title": "Using ROS2 Part 3: Sensors and Sensor Messages",
+  "channel": "UMD ISC Intelligent Systems Club"
+ },
+ "masc-118": {
+  "query": "measurement uncertainty standard deviation university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "ND3iryaVQ68",
+  "title": "3.2 Mean, standard deviation and standard uncertainty",
+  "channel": "ESTIMATION OF MEASUREMENT UNCERTAINTY IN CHEMICAL ANALYSIS"
+ },
+ "masc-119": {
+  "query": "sensor fusion weighted average MATLAB",
+  "outcome": "The first minute works a prediction only. No measurement weighting is shown there.",
+  "id": "IFeCIbljreY",
+  "title": "Visually Explained: Kalman Filters",
+  "channel": "Visually Explained"
+ },
+ "masc-120": {
+  "query": "Kalman filter scalar gain example MATLAB",
+  "outcome": "Reviewed 17–54 s. The constant-speed example demonstrates a prediction but stops before the gain and correction.",
+  "id": "IFeCIbljreY",
+  "title": "Visually Explained: Kalman Filters",
+  "channel": "Visually Explained"
+ },
+ "masc-121": {
+  "query": "outliers median filter university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "lUVuZoL1JvY",
+  "title": "Robust Kalman Filter for Outliers | One Bad Reading No Longer Wins",
+  "channel": "Tech Dive Simplified"
+ },
+ "masc-122": {
+  "query": "AUV inertial navigation GPS DVL experiment",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "w28bDrbpMR4",
+  "title": "Robust Model-Aided Inertial Localization for Autonomous Underwater Vehicles",
+  "channel": "ICRA 2018"
+ },
+ "l6": {
+  "query": "MOOS-IvP helm behaviour priority MIT",
+  "outcome": "No distinct result in the search shortlist for “MOOS-IvP helm behaviour priority MIT”. Use the local activity."
+ },
+ "l16": {
+  "query": "IvP functions heading preferences",
+  "outcome": "Results did not demonstrate this operation for “IvP functions heading preferences”. Use the local activity."
+ },
+ "l15": {
+  "query": "MOOS IvP multi objective optimization",
+  "outcome": "Results did not demonstrate this operation for “MOOS IvP multi objective optimization”. Use the local activity."
+ },
+ "alpha": {
+  "query": "MOOS IvP Alpha pMarineViewer waypoint",
+  "outcome": "No distinct result in the search shortlist for “MOOS IvP Alpha pMarineViewer waypoint”. Use the local activity."
+ },
+ "bravo": {
+  "query": "MOOS-IvP Bravo BHV Loiter PeriodicSurface",
+  "outcome": "No distinct result in the search shortlist for “MOOS-IvP Bravo BHV Loiter PeriodicSurface”. Use the local activity."
+ },
+ "l18": {
+  "query": "MOOS waypoint flag pulse events",
+  "outcome": "Results did not demonstrate this operation for “MOOS waypoint flag pulse events”. Use the local activity."
+ },
+ "zig": {
+  "query": "MOOS IvP waypoint pulse ZigLeg",
+  "outcome": "No distinct result in the search shortlist for “MOOS IvP waypoint pulse ZigLeg”. Use the local activity."
+ },
+ "l11": {
+  "query": "MOOS ContactMgr contacts",
+  "outcome": "No distinct result in the search shortlist for “MOOS ContactMgr contacts”. Use the local activity."
+ },
+ "masc-131": {
+  "query": "cross track error current marine navigation",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "zXsg36ohk4E",
+  "title": "Using Cross Track Error (XTE) to Detect Shipping Lanes",
+  "channel": "David Burch"
+ },
+ "recovery": {
+  "query": "MOOS-IvP return recovery behavior",
+  "outcome": "No distinct result in the search shortlist for “MOOS-IvP return recovery behavior”. Use the local activity."
+ },
+ "masc-133": {
+  "query": "MOOS IvP custom behavior example",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "hiJdUtHbYaY",
+  "title": "UNH ASV Test - May 10, 2015",
+  "channel": "Damian Manda"
+ },
+ "masc-134": {
+  "query": "MOOS IvP survey ASV demo MIT",
+  "outcome": "A field demonstration needs a visible decision trace to check the integration.",
+  "id": "JxzHSc3XkOo",
+  "title": "MOOS-DAWG 2017 Demo Day (pt. 1 of 2)",
+  "channel": "MIT Pavlab"
+ },
+ "masc-135": {
+  "query": "WHOI sound propagation underwater",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "ccpOyZm96fA",
+  "title": "The Ocean Has a Secret Sound Highway",
+  "channel": "Voxzani"
+ },
+ "masc-137": {
+  "query": "underwater decibel reference pressure",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "CqnmYmTZDxA",
+  "title": "dB-Decibel SONAR sound pressure level logarithmic unit -conversion",
+  "channel": "Gottapu Sasibhushana Rao"
+ },
+ "masc-138": {
+  "query": "WHOI hydrophone how it works",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "yv_CUb0SVHA",
+  "title": "What an Underwater Microphone Hears (Hydrophone Explained)",
+  "channel": "Shallowing The Sea"
+ },
+ "masc-141": {
+  "query": "underwater absorption frequency sound ocean",
+  "outcome": "Results did not demonstrate this operation for “underwater absorption frequency sound ocean”. Use the local activity."
+ },
+ "l5": {
+  "query": "NPTEL ocean acoustic ray refraction",
+  "outcome": "Results did not demonstrate this operation for “NPTEL ocean acoustic ray refraction”. Use the local activity."
+ },
+ "ray": {
+  "query": "acoustic ray tracing sound speed depth",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "Euy8U763N4I",
+  "title": "Dangerous Waters Concepts: Sound Speed Profile",
+  "channel": "FPSchazly"
+ },
+ "masc-145": {
+  "query": "underwater multipath acoustic channels",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "5HN3zJ3jNG0",
+  "title": "Design of a MATLAB-Based Underwater Acoustic Communication Simulator",
+  "channel": "WiredWhite"
+ },
+ "modem": {
+  "query": "WHOI Micro Modem Goby DCCL packet",
+  "outcome": "No distinct result in the search shortlist for “WHOI Micro Modem Goby DCCL packet”. Use the local activity."
+ },
+ "l13": {
+  "query": "CTD transmitted sample underwater sensor data",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "62MN0QhqpWI",
+  "title": "Echoes From The Deep - futuris",
+  "channel": "euronews"
+ },
+ "codec": {
+  "query": "MIT OCW Huffman coding",
+  "outcome": "Huffman coding illustrates variable lengths. It cannot establish the byte layout of a Goby packet.",
+  "id": "zZN1A0Ufb8E",
+  "title": "Lecture 17: Huffman Coding",
+  "channel": "MIT OpenCourseWare"
+ },
+ "goby": {
+  "query": "Goby acoustic TDMA schedule WHOI",
+  "outcome": "No distinct result in the search shortlist for “Goby acoustic TDMA schedule WHOI”. Use the local activity."
+ },
+ "masc-153": {
+  "query": "networking ARQ retransmission packet timeout",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "gNLNhT8c9O4",
+  "title": "Computer Networks 6 7  Retransmission Timeouts   YouTube 360p",
+  "channel": "Zufolo Zufoli"
+ },
+ "policy": {
+  "query": "underwater acoustic communications sensors data rate",
+  "outcome": "Optical traffic alone does not test the choice of sensor or the acoustic budget.",
+  "id": "1PJCNs5Gm74",
+  "title": "Underwater LUMA™ Cell-Network | Full control of wireless ROVs and AUVs",
+  "channel": "Hydromea"
+ },
+ "l7": {
+  "query": "MOOS IvP shore vehicle pShare",
+  "outcome": "No distinct result in the search shortlist for “MOOS IvP shore vehicle pShare”. Use the local activity."
+ },
+ "l8": {
+  "query": "MOOS IvP multi machine simulation",
+  "outcome": "A survey route alone gives no host-to-host configuration evidence.",
+  "id": "RtRvOviVQPw",
+  "title": "MOOS-IvP ASV Survey Path Planning",
+  "channel": "Damian Manda"
+ },
+ "l9": {
+  "query": "MOOS IvP uFldNodeComms message",
+  "outcome": "No distinct result in the search shortlist for “MOOS IvP uFldNodeComms message”. Use the local activity."
+ },
+ "bridge": {
+  "query": "MOOS community bridge pShare",
+  "outcome": "No distinct result in the search shortlist for “MOOS community bridge pShare”. Use the local activity."
+ },
+ "replan": {
+  "query": "university robot task reassignment failure",
+  "outcome": "Results did not demonstrate this operation for “university robot task reassignment failure”. Use the local activity."
+ },
+ "share": {
+  "query": "AUV cooperative observations data sharing",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "Y3RhRc-iG1M",
+  "title": "Bounding Drift in Cooperative Localisation Through the Sharing of Local Loop Closures",
+  "channel": "ICRA 2018"
+ },
+ "masc-165": {
+  "query": "multi AUV recovery coordination",
+  "outcome": "Results did not demonstrate this operation for “multi AUV recovery coordination”. Use the local activity."
+ },
+ "competition": {
+  "query": "MIT aquaticus MOOS multi vehicle mission",
+  "outcome": "A defence manoeuvre is insufficient to verify two coordinated survey tracks.",
+  "id": "Kv_cjghFsZI",
+  "title": "Defense Behavior",
+  "channel": "Jonathan Schwartz"
+ },
+ "masc-167": {
+  "query": "WHOI CTD oceanography measurements",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "l19": {
+  "query": "National Oceanography Centre ocean fronts",
+  "outcome": "Surface craft and gliders at 14–46 s. No water-mass boundary measurement in the opening.",
+  "id": "Sv3xfy-Deoc",
+  "title": "Exploring Ocean Fronts - An Introduction",
+  "channel": "National Oceanography Centre"
+ },
+ "field": {
+  "query": "ocean eddies motion Rhode Island oceanography",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "AhYGoxkUHKY",
+  "title": "The Unseen Waves",
+  "channel": "Coastal Institute"
+ },
+ "l20": {
+  "query": "ocean feature estimation filtering robot university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "a6BVAeGMyvU",
+  "title": "One Robot Boat, Three Drifting Pollution Patches: How It Decides Where to Go Next (Frontiers 2026)",
+  "channel": "Paper Dimension"
+ },
+ "l14": {
+  "query": "StatQuest confusion matrix",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "vP06aMoz4v8",
+  "title": "Machine Learning Fundamentals: Sensitivity and Specificity",
+  "channel": "StatQuest with Josh Starmer"
+ },
+ "roc": {
+  "query": "StatQuest ROC curve",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "threshold": {
+  "query": "classification threshold costs university",
+  "outcome": "Replacement selected after caption and player checks."
+ },
+ "l17": {
+  "query": "classification similarity distance features machine learning",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "oookg4nvI24",
+  "title": "Distance Measures in Machine Learning || Euclidean, Manhattan & Cosine || Machine Learning",
+  "channel": "Sundeep Saradhi Kanthety"
+ },
+ "fuse": {
+  "query": "Kalman fusion independent sensors covariance",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "Jn0j4ZriZIk",
+  "title": "Kalman Filter Explained: The Full Picture (KF, EKF, UKF, ESKF)",
+  "channel": "Engineering Intuition"
+ },
+ "anneal": {
+  "query": "NPTEL simulated annealing example",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "TC9WNwM2noM",
+  "title": "Lecture 36: Simulated Annealing",
+  "channel": "NPTEL IIT Kharagpur"
+ },
+ "adapt": {
+  "query": "AUV adaptive sampling ocean glider university",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "LhjbfrqAoHU",
+  "title": "Glider Provides UMass Researchers with Ocean Data",
+  "channel": "WPRI"
+ },
+ "l22": {
+  "query": "MIT 2.680 marine robotics Charles River",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "bAXveeBTZ3A",
+  "title": "Using AI to Explore Oceans",
+  "channel": "MIT Mechanical Engineering"
+ },
+ "l24": {
+  "query": "GPS dropout inertial navigation",
+  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "id": "MesFiHtxH-8",
+  "title": "Navigating through GPS dropouts",
+  "channel": "UNSW"
+ },
+ "l25": {
+  "query": "RMSE MAE model evaluation university",
+  "outcome": "Results did not demonstrate this operation for “RMSE MAE model evaluation university”. Use the local activity."
+ },
+ "logs": {
+  "query": "MIT missing semester debugging log git bisect",
+  "outcome": "No distinct result in the search shortlist for “MIT missing semester debugging log git bisect”. Use the local activity."
+ },
+ "masc-186": {
+  "query": "MBARI AUV pre mission checklist",
+  "outcome": "An aircraft waypoint tutorial does not check a submarine launch configuration.",
+  "id": "IyKq7IUM3Wo",
+  "title": "01 - iNav Waypoints COMPLETELY EXPLAINED",
+  "channel": "Joshua Bardwell"
+ },
+ "masc-187": {
+  "query": "Autonomous underwater vehicle survey trial university",
+  "outcome": "Vehicle footage is insufficient to check the raw log and missing-sample flags.",
+  "id": "pULQV7Va4fs",
+  "title": "The Future of Unmanned Underwater Vehicles (UUVs)",
+  "channel": "General Dynamics Mission Systems"
+ },
+ "masc-189": {
+  "query": "MIT reproducible data analysis uncertainty",
+  "outcome": "Results did not demonstrate this operation for “MIT reproducible data analysis uncertainty”. Use the local activity."
+ }
+}
