@@ -1,3 +1,4 @@
+import shorts from './explainers.json' with {type:'json'}
 import {fieldNotes} from './fieldNotes.ts'
 import type { CoreLesson } from './lessons.ts'
 import { row } from './catalogue.ts'
@@ -35,6 +36,6 @@ export function track(l:CoreLesson){
 export function material(l:CoreLesson) {
   return [
     row(l.id)!.title,l.will,l.matters,'How it works',...l.explain.flatMap(sentences),
-    l.predict.ask,...l.predict.choices.map(c=>c.text),l.success,...l.steps,...track(l)
+    l.predict.ask,...l.predict.choices.map(c=>c.text),l.success,...l.steps,...track(l),...((shorts as Record<string,{steps:string[][]}>)[l.id]?.steps||[]).map(parts=>parts.join('. '))
   ].map(t=>t.replaceAll(String.fromCharCode(96),'').trim())
 }

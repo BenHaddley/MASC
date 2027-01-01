@@ -1,0 +1,49 @@
+name: Render MASC lesson narration
+on:
+  workflow_dispatch:
+  push:
+    branches: [course-narration]
+    paths: ['scripts/record-lessons.py', 'src/core/**', '.github/workflows/course-audio.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Prepare the LJ Speech voice
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          python3 -m venv "$RUNNER_TEMP/piper"
+          "$RUNNER_TEMP/piper/bin/pip" install --quiet piper-tts==1.3.0
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx
+          curl -fsSL --retry 4 "$base" -o lj.onnx
+          curl -fsSL --retry 4 "$base.json" -o lj.onnx.json
+          echo "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22  lj.onnx" | sha256sum -c -
+          echo "141d612cc0a95ed7efc1ca936b845c2364967f2e9217c5dbfcf69fc4d6c65860  lj.onnx.json" | sha256sum -c -
+      - name: Render original MASC text and cue points
+        env:
+          DUB_THREADS: 3
+          DUB_STRIDE: 10
+          DUB_OFFSET: ${{ matrix.part }}
+          DUB_OUT: recorded
+        run: '"$RUNNER_TEMP/piper/bin/python" scripts/record-lessons.py lj.onnx'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ matrix.part }}
+          path: recorded/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0

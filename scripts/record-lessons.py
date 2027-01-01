@@ -21,7 +21,7 @@ settings.inter_op_num_threads=1
 settings.add_session_config_entry('session.intra_op.allow_spinning','0')
 engine=PiperVoice(session=ort.InferenceSession(model,sess_options=settings,providers=['CPUExecutionProvider']),config=PiperConfig.from_dict(json.load(open(model+'.json'))))
 rate=engine.config.sample_rate
-output=Path('public/narration/course')
+output=Path(os.environ.get('DUB_OUT','public/narration/course'))
 output.mkdir(exist_ok=True,parents=True)
 requested=sys.argv[2:] or list(dict.fromkeys(['f1','l2','l12','f4']+list(plan.keys())))
 if 'DUB_STRIDE' in os.environ:

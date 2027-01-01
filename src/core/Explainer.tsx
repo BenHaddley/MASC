@@ -1,6 +1,7 @@
+import {lesson} from './lessons'
 import { narrate } from './audio'
 import { useState,useEffect,useRef } from 'react'
-import list from './explainers.json'
+import list from './explainers.json' with {type:'json'}
 import './explainer.css'
 type Short = { title: string; steps: string[][]; ask: string; answers: string[]; right: number; why: string; compass?: number[] }
 const all = list as Record<string, Short>
@@ -31,7 +32,7 @@ export function Explainer({ id, open = false }: { id: string; open?: boolean }) 
     const next=()=>{if(at===2){play(false);step(3)}else step(at+1)}
     if(!voice){const t=setTimeout(next,10000);return ()=>clearTimeout(t)}
     own.current=true
-    const stop=narrate(e.steps[at].join('. '),next,()=>{})
+    const stop=narrate(e.steps[at].join('. '),next,()=>{},undefined,lesson(id))
     own.current=false
     return stop
   },[at,playing,shown,voice,e])
