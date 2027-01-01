@@ -92,3 +92,24 @@ These values come from the local Node execution of the shared TypeScript impleme
 ## Scope and failure modes
 
 The reference comparison uses free water. The interactive simulation adds shallow-water boundaries with a 0.4 m clearance, inelastic vertical velocity removal, a vertical thruster up to 85 N, motor faults, hotel loads and noisy sampled instruments. The tests exercise those additions separately. Velocity relative to the current assumes a locally uniform horizontal flow. It ignores wave forcing, shear acceleration, wall effects, wake interference, propeller ventilation, cavitation, fin stall at extreme incidence and full contact mechanics. An Euler-angle guard stops the solver near vertical pitch. If it trips, reduce plane demand, lower speed and reset. The displayed reef and chart use synthetic environmental fields.
+
+## A one-variable experiment in the published lab
+
+The original actuator experiment combined a motor step with turning. To isolate thrust, three more trials changed only the value inside `setPropeller`. The public build at `694cc71` started each trial at 1.5 m/s, facing 75°, with the same initial motor state and engineering parameters. Set **Pause at mission second** to 4. Replace the heading file with this controller, run it, and repeat with 0.65 and 0.90.
+
+```cpp
+#include "vehicle.hpp"
+void update(Vehicle& auv) {
+  auv.setPropeller(0); // Change this fraction of maximum shaft speed.
+  auv.setRudder(0);    // Suppress steering drag from a commanded turn.
+  auv.setDivePlanes(0); // Keep the horizontal planes neutral.
+}
+```
+
+| Motor fraction | Forward speed after 4 s | Mean change of speed per second | Heading |
+|---:|---:|---:|---:|
+| 0.00 | 0.82975 m/s | −0.16756 m/s² | 75.00033° |
+| 0.65 | 1.50211 m/s | +0.00053 m/s² | 74.99999° |
+| 0.90 | 2.04087 m/s | +0.13522 m/s² | 74.99590° |
+
+All three programs completed 80 updates. Both requested and actual rudder were zero. In the last trial the average acceleration is (2.04087 − 1.5) / 4 ≈ 0.13522 m/s². The initial speed affects drag and the motor has inertia, so this average cannot predict speed after another four seconds. A small yaw response can occur without a rudder command because the engineering model couples the axes. For the underlying samples see [the motor trials](integration/propulsion.json).
