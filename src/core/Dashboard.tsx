@@ -1,6 +1,7 @@
 import './dashboard.css'
 import { ArrowRight, CheckCircle2, Circle } from 'lucide-react'
 import { useCore, usePath } from './shelf'
+import {offers,dateNumber} from './calendar'
 import { rows, row, strands } from './catalogue'
 import { lesson } from './lessons'
 import { day, streak, badges } from './study'
@@ -31,6 +32,7 @@ export default function Dashboard() {
   const revision = rows.filter(
     ({ id }) => core.reviewed?.[id] === false || (core.scores?.[id]?.latest ?? 0) < (core.scores?.[id]?.total ?? 0),
   )
+  const practice=core.practice?.hiddenDay!==dateNumber()&&offers(core).length
   const notes = rows.filter((r) => core.notes?.[r.id]?.trim())
   return (
     <section className="coursePanel" aria-label="Nautilus dashboard">
@@ -51,6 +53,7 @@ export default function Dashboard() {
           Continue Learning <ArrowRight />
         </a>
       </div>
+      {!!practice&&<p><a href="#/learn">Optional review · {practice} {practice===1?'skill':'skills'} to revisit</a></p>}
       {message && <p role="status">{message}</p>}
       <div className="today">
         <section>

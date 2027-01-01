@@ -1,5 +1,6 @@
 // Lessons with something to set, press or steer instead of code.
 import { useState } from 'react'
+import { useExperiment,type Notebook } from './useExperiment'
 import { Download, Play, RotateCcw } from 'lucide-react'
 import type { Control, Files, RigTask, Settings, Trial } from './lessons'
 import type { Check } from './report'
@@ -25,19 +26,18 @@ function Field({ c, v, on }: { c: Control; v: number | string; on: (v: number | 
   )
 }
 const defaults = (list: Control[]): Settings => Object.fromEntries(list.map((c) => [c.id, 'value' in c ? c.value : '']))
-export function Rig({ t, attempt, onResult }: { t: RigTask; attempt: number; onResult: (c: Check[]) => void }) {
-  const [s, set] = useState(() => defaults(t.controls))
-  const [trial, show] = useState<Trial>()
-  const [runs, keep] = useState<Settings[]>([])
-  const q = t.ask(attempt)
-  const [answers, type] = useState<Record<number, Settings>>({})
+export function Rig({ t, attempt, onResult,...notebook }: Notebook & { t: RigTask; attempt: number; onResult: (c: Check[]) => void }) {
+  const [{s,runs,answers},save] = useExperiment(notebook,{s:defaults(t.controls),runs:[] as Settings[],answers:{} as Record<number,Settings>},
+   o=>Array.isArray(o.runs)&&!!o.answers&&[o.s,...o.runs].every(set=>t.controls.every(c=>typeof set?.[c.id]===typeof defaults(t.controls)[c.id])))
+  const trial=runs.length?t.run(runs[runs.length-1]):undefined
+  const q=t.ask(attempt)
   const mine = { ...defaults(q.items), ...answers[attempt] }
   return (
     <>
       <div className="controls">
-        {t.controls.map((c) => <Field key={c.id} c={c} v={s[c.id]} on={(v) => set({ ...s, [c.id]: v })} />)}
+        {t.controls.map((c) => <Field key={c.id} c={c} v={s[c.id]} on={(v) => save({s:{...s,[c.id]:v}})} />)}
       </div>
-      <button className="start" onClick={() => (show(t.run(s)), keep([...runs, s]))}>
+      <button className="start" onClick={() => save({runs:[...runs,s]})}>
         <Play /> Run
       </button>
       {t.plot && <LineChart graph={t.plot} report={trial && { series: trial.rows ?? [], say: trial.say, checks: [], values: {}, text: '' }} idle="Press Run to draw the chart." />}
@@ -49,7 +49,7 @@ export function Rig({ t, attempt, onResult }: { t: RigTask; attempt: number; onR
       )}
       <form className="linkTest" onSubmit={(e) => (e.preventDefault(), onResult(t.judge(runs, mine, attempt)))}>
         <h3>{q.text}</h3>
-        {q.items.map((c) => <Field key={attempt + c.id} c={c} v={mine[c.id]} on={(v) => type({ ...answers, [attempt]: { ...mine, [c.id]: v } })} />)}
+        {q.items.map((c) => <Field key={attempt + c.id} c={c} v={mine[c.id]} on={(v) => save({answers:{ ...answers,[attempt]:{...mine,[c.id]:v}}})} />)}
         <p className="muted">The questions change each time you submit.</p>
         <button className="primary">Submit</button>
       </form>
@@ -64,17 +64,16 @@ const shapes: Record<string, React.ReactNode> = {
   Propeller: <path d="M388 94c-9-22-6-34 2-36 8 2 10 16 4 36 6 20 4 34-4 36-8-2-11-14-2-36z" />,
 }
 /** Answers are given by where a part is and what it looks like, so the name and the job have to be known. */
-export function Parts({ attempt, onResult }: { attempt: number; onResult: (c: Check[]) => void }) {
-  const [on, pick] = useState<string>()
-  const [given, answer] = useState<string[]>()
+export function Parts({ attempt, onResult,...notebook }: Notebook & { attempt: number; onResult: (c: Check[]) => void }) {
+  const [{on,given},save]=useExperiment(notebook,{on:undefined as string|undefined,given:undefined as string[]|undefined},o=>
+    (!o.on||typeof o.on==='string')&&(!o.given||Array.isArray(o.given)&&o.given.length<partList.length&&o.given.every(k=>partList.some(([name])=>name===k))))
   const order = partList.map((_, i) => partList[(i * 2 + attempt) % partList.length])
   const asking = given && order[given.length]
   const press = (name: string) => {
-    pick(name)
-    if (!given) return
+    if (!given) return save({on:name})
     const all = [...given, name]
-    if (all.length < order.length) return answer(all)
-    answer(undefined)
+    if (all.length < order.length) return save({on:name,given:all})
+    save({on:name,given:undefined})
     onResult(
       order.map(([right, , , job], i) => ({
         name: job,
@@ -105,7 +104,7 @@ export function Parts({ attempt, onResult }: { attempt: number; onResult: (c: Ch
         ))}
       </div>
       <div className="row">
-        {given ? <button onClick={() => answer(undefined)}>Stop the questions</button> : <button className="primary" onClick={() => (pick(undefined), answer([]))}>Start the questions</button>}
+        {given ? <button onClick={() => save({given:undefined})}>Stop the questions</button> : <button className="primary" onClick={() => save({on:undefined,given:[]})}>Start the questions</button>}
         <a className="button" href="#/lab/inspection">Open the 3D inspector</a>
       </div>
     </>

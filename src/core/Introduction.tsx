@@ -34,11 +34,10 @@ export function Introduction({ l, advance }: { l: CoreLesson; advance: () => voi
   return (
     <section className="intro" aria-label="Video introduction">
       <h2>Video introduction</h2>
-      <div className="watchLog"><b>Paused · MASC-01</b> {plan(l.id).mission}<br/>{plan(l.id).watch}</div>
-      <p className="watch">
-        <strong>{local ? 'Look for' : 'Watch for'} </strong>
-        {(local && !['masc-086', 'f4'].includes(l.id) ? specialist[l.id] || l.predict.ask : l.watch).replaceAll('`', '')}
-      </p>
+      <div className="watchLog">
+        <span>{plan(l.id).mission}</span>
+        <p className="watch"><strong>{local?'Look for':'Watch for'} </strong>{plan(l.id).watch}</p>
+      </div>
       {available && !showDemo && <ClipPlayer clip={cut} onPhase={update} />}
       {available && !showDemo && (phase === 'loading' || phase === 'paused') && (
         <p className="muted">If YouTube asks you to sign in, choose <strong>Use MASC demo</strong> to keep learning here. Your code and progress stay in place.</p>
@@ -82,7 +81,10 @@ export function Introduction({ l, advance }: { l: CoreLesson; advance: () => voi
           </a>
         )}
       </div>
-      {(!local || l.id === 'masc-086') && <p className="muted">{l.after.replaceAll('`', '')}</p>}
+      <details className="bridge"><summary>How this connects to Nautilus</summary>
+       <p>{(local && !['masc-086','f4'].includes(l.id) ? specialist[l.id] || l.predict.ask : l.watch).replaceAll('`','')}</p>
+       {(!local || l.id === 'masc-086') && <p className="muted">{l.after.replaceAll('`','')}</p>}
+      </details>
     </section>
   )
 }

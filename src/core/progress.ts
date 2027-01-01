@@ -105,7 +105,20 @@ export function open(shelf: Shelf, known: string[], now = new Date().toISOString
   const saved = shelf.getItem(KEY)
   if (saved)
     try {
-      core = decode(saved)
+      try {
+        core = decode(saved)
+      } catch {
+        // Practice is optional. A damaged review record must never invalidate
+        // the vehicle, its code, credit or its earlier passing revisions.
+        const {practice,...rest}=JSON.parse(saved)
+        core=decode(JSON.stringify(rest))
+        try {
+          shelf.setItem(KEY+'-practice-unreadable',JSON.stringify(practice))
+          note='The practice record could not be opened. A copy was kept and your course work is intact.'
+        } catch {
+          return {core,note:'Practice could not be recovered. Storage is full. Export your project before leaving.'}
+        }
+      }
       if (!core.project && !shelf.getItem(PREVIOUS)) {
         // Do not let a full storage quota turn valid progress into a fresh record.
         try {
@@ -140,6 +153,7 @@ export function open(shelf: Shelf, known: string[], now = new Date().toISOString
 export function award(core: Core, id: string, pass: Pass, files: Record<string, string>): Core {
   const prev = core.passed[id],
     checkpoint = core.checkpoints[id]
+  const day = prev?.day ?? dateNumber(new Date(prev?.at ?? pass.at))
   const changed =
     prev &&
     checkpoint &&
@@ -155,7 +169,7 @@ export function award(core: Core, id: string, pass: Pass, files: Record<string, 
         [id]: [{ ...prev, files: checkpoint.files, name: 'Pass ' + (saved.length + 1) }, ...saved],
       },
     }),
-    passed: { ...core.passed, [id]: { ...pass, day: prev?.day ?? dateNumber(new Date(prev?.at ?? pass.at)), at: prev?.at ?? pass.at, tested: pass.at } },
+    passed: { ...core.passed, [id]: { ...pass, ...(Number.isFinite(day) && { day }), at: prev?.at ?? pass.at, tested: pass.at } },
     checkpoints: Object.keys(files).length
       ? { ...core.checkpoints, [id]: { revision: pass.revision, files } }
       : core.checkpoints,

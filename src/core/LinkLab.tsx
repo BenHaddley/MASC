@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import {useExperiment,type Notebook} from './useExperiment'
 import { challenge, fits, legs, type Link } from './lessons'
 import type { Check } from './report'
 import { Slider } from '../ui/common'
@@ -44,11 +44,13 @@ export function Timeline({ k, timeout }: { k: Link; timeout: number }) {
     </figure>
   )
 }
-export function LinkLab({ attempt, onResult }: { attempt: number; onResult: (c: Check[]) => void }) {
-  const [k, set] = useState<Link>({ metres: 3000, speed: 1500, bytes: 0, bps: 1000, processing: 0 })
-  const [timeout, wait] = useState(3)
-  const [answers, type] = useState(['', ''])
-  const part = (p: Partial<Link>) => set({ ...k, ...p })
+export function LinkLab({ attempt, onResult,...notebook }: Notebook & { attempt: number; onResult: (c: Check[]) => void }) {
+ const initial={metres:3000,speed:1500,bytes:0,bps:1000,processing:0}
+ const [{k,timeout,answers},save]=useExperiment(notebook,{k:initial,timeout:3,answers:['','']},o=>Number.isFinite(o.timeout)&&
+  Object.keys(initial).every(key=>Number.isFinite(o.k[key as keyof Link]))&&o.k.speed>0&&o.k.bps>0&&o.answers.length===2&&o.answers.every(v=>typeof v==='string'))
+ const part=(p:Partial<Link>)=>save({k:{...k,...p}})
+ const type=(answers:string[])=>save({answers})
+ const wait=(timeout:number)=>save({timeout})
   const { travel, air, reply } = legs(k)
   const tests = challenge(attempt)
   function submit(e: React.FormEvent) {

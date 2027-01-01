@@ -132,7 +132,7 @@ function Lesson({ l }: { l: CoreLesson }) {
   const [log, tell] = useState('')
   const [report, show] = useState<Report>()
   const [checks, grade] = useState<Check[]>()
-  const [tried, attempt] = useState(0)
+  const [tried, attempt] = useState(core.drafts[l.id]?.['experiment.json']?core.scores?.[l.id]?.attempts??0:0)
   const [hint, setHint] = useState(0)
   const reveal=(n:number)=>{save(c=>help(c,l.id));setHint(n)}
   const [pick, choose] = useState<number>()
@@ -479,7 +479,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             ) : (
               t.kind === 'shell' && <Worked t={t} />
             )}
-            {hint>=l.hints.length&&<Mission id={l.id} />}
+            {hint>=l.hints.length&&<Mission id={l.id} challengeOnly />}
             <details>
               <summary>Optional challenge</summary>
               <p>
@@ -643,7 +643,7 @@ function Lesson({ l }: { l: CoreLesson }) {
                 {t.plot === 'chart' ? (
                   <RangeChart report={report} />
                 ) : t.plot === 'heading' ? (
-                  <HeadingPlot report={report} />
+                  <HeadingPlot report={report} source={evaluated?.[t.file]} />
                 ) : (
                   t.plot && <LineChart graph={t.plot} report={report} />
                 )}
@@ -657,7 +657,7 @@ function Lesson({ l }: { l: CoreLesson }) {
                 draft={core.drafts[l.id]}
                 keep={put}
                 settle={(list, source = {}) => (
-                  settle(list, 'answers-' + (tried + 1), source),
+                  settle(list, 'answers-' + (tried + 1), source['experiment.json']||!core.drafts[l.id]?.['experiment.json']?source:core.drafts[l.id]),
                   setTimeout(() => out.current?.scrollIntoView({ block: 'nearest' }))
                 )}
               />
@@ -796,11 +796,11 @@ type HandsProps = {
 function Hands({ t, tried, kept, draft, keep, settle }: HandsProps) {
   switch (t.kind) {
     case 'link':
-      return <LinkLab attempt={tried} onResult={settle} />
+      return <LinkLab draft={draft} keep={keep} attempt={tried} onResult={settle} />
     case 'rig':
-      return <Rig t={t} attempt={tried} onResult={settle} />
+      return <Rig draft={draft} keep={keep} t={t} attempt={tried} onResult={settle} />
     case 'parts':
-      return <Parts attempt={tried} onResult={settle} />
+      return <Parts draft={draft} keep={keep} attempt={tried} onResult={settle} />
     case 'pilot':
       return <Pilot draft={draft} keep={keep} onResult={settle} />
     case 'defence':

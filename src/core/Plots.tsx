@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react'
+import {TraceTable} from './TraceTable'
 import {Dial} from './Walkthrough'
 import type { Report } from './report'
 import type { Graph } from './lessons'
@@ -41,10 +42,13 @@ export function RangeChart({ report }: { report?: Report }) {
     </figure>
   )
 }
-export function HeadingPlot({ report }: { report?: Report }) {
+export function HeadingPlot({ report,source }: { report?: Report;source?:string }) {
   const rows = report?.series ?? []
   const [frame,show]=useState(0)
   const [running,play]=useState(false)
+  const [quiet,still]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const commandLine=source?.split('\n').find(line=>line.includes('.setRudder('))?.trim()
+  function seek(i:number){show(i);play(false)}
   const [active,set]=useState(true)
   useEffect(()=>{
     const toggle=(e:Event)=>set((e as CustomEvent).detail)
@@ -52,7 +56,7 @@ export function HeadingPlot({ report }: { report?: Report }) {
     return ()=>window.removeEventListener('masc-chart-active',toggle)
   },[])
   useEffect(()=>{
-    const animate=!!report&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+    const animate=!!report&&!quiet
     show(animate?0:Math.max(0,rows.length-1))
     play(animate)
   },[report])
@@ -89,6 +93,8 @@ export function HeadingPlot({ report }: { report?: Report }) {
         <button onClick={()=>{if(frame===rows.length-1)show(0);play(!running)}}>{running?'Pause trace':'Play trace'}</button>
         <input type="range" aria-label="Response time" max={rows.length-1} value={frame} onChange={e=>{show(+e.target.value);play(false)}}/>
         <small>2× replay</small>
+        <button disabled={frame===rows.length-1} onClick={()=>seek(frame+1)}>Step trace</button>
+        <label><input type="checkbox" checked={quiet} onChange={e=>{still(e.target.checked);if(e.target.checked)play(false)}}/>Quiet on run</label>
       </div>}
       <svg viewBox="0 0 420 270" role="img" aria-label={words}>
         <rect width="420" height="270" className="sea" />
@@ -105,12 +111,15 @@ export function HeadingPlot({ report }: { report?: Report }) {
           <>
             <path d={line(1)} className="reach" fill="none" />
             <path d={line(2)} className="trace" fill="none" />
+            <circle cx={x(seconds)} cy={y(current)} r="4" fill="#fede77"/>
           </>
         )}
       </svg>
       <figcaption>
         <i className="key trace" /> Measured heading <i className="key reach" /> Command. {words}
       </figcaption>
+      {!!rows.length&&<><p><code>{commandLine||'Rudder command'}</code> · {(u*30).toFixed(2)}° at {seconds.toFixed(1)} s</p>
+       <TraceTable headings={['s','Target °','Heading °','Rudder °']} rows={rows.map(([s,t,h,d])=>[s,t,h,d*30])} index={Math.min(frame,rows.length-1)} select={seek}/></>}
     </figure>
   )
 }
@@ -127,6 +136,8 @@ function ticks(low: number, high: number) {
 export function LineChart({ graph, report, idle = 'Run your code to draw the chart.' }: { graph: Graph; report?: Report; idle?: string }) {
   const g = { ...graph, ...(report?.axes && { x: report.axes[0], y: report.axes[1] }) }
   const rows = report?.series ?? []
+  const [selected,select]=useState(0)
+  const index=Math.min(selected,rows.length-1)
   const words = rows.length ? (report?.say ?? '') : idle
   const xs = rows.map((r) => r[0]).filter(Number.isFinite)
   const ys = rows.flatMap((r) => r.slice(1)).filter(Number.isFinite)
@@ -158,6 +169,7 @@ export function LineChart({ graph, report, idle = 'Run your code to draw the cha
         {g.lines.map((name, i) => (
           <path key={name} className={['trace', 'reach', 'third'][i] ?? 'third'} fill="none" d={path(i + 1)} />
         ))}
+        {index>=0&&Number.isFinite(rows[index][0])&&<line x1={X(rows[index][0])} x2={X(rows[index][0])} y1="20" y2="226" stroke="#ffc857" strokeDasharray="3 3"/>}
       </svg>
       <figcaption>
         {g.lines.map((name, i) => (
@@ -165,6 +177,7 @@ export function LineChart({ graph, report, idle = 'Run your code to draw the cha
         ))}
         <span className="said">{words}</span>
       </figcaption>
+      <TraceTable headings={[g.x,...g.lines.map(name=>name+' · '+g.y)]} rows={rows} index={index} select={select}/>
     </figure>
   )
 }
