@@ -278,7 +278,8 @@
         },
         "console": "Build successful.\nMASC-01 connected\nController paused\nDepth, temperature, salinity\n6.4027013382659215\n12.99949962192753\n33.02880960708185"
       }
-    ]
+    ],
+    "releaseNote": "Started on 99bd2d0. The course update 694cc71 deployed during the run, with unchanged lab code."
   },
   {
     "release": "f094ef6",

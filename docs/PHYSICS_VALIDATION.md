@@ -92,4 +92,3 @@ These values come from the local Node execution of the shared TypeScript impleme
 ## Scope and failure modes
 
 The reference comparison uses free water. The interactive simulation adds shallow-water boundaries with a 0.4 m clearance, inelastic vertical velocity removal, a vertical thruster up to 85 N, motor faults, hotel loads and noisy sampled instruments. The tests exercise those additions separately. Velocity relative to the current assumes a locally uniform horizontal flow. It ignores wave forcing, shear acceleration, wall effects, wake interference, propeller ventilation, cavitation, fin stall at extreme incidence and full contact mechanics. An Euler-angle guard stops the solver near vertical pitch. If it trips, reduce plane demand, lower speed and reset. The displayed reef and chart use synthetic environmental fields.
-
