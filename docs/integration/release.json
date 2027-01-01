@@ -1,0 +1,297 @@
+{
+  "release": "6a1c06c3c79b7f5552f592f6353a03aa0d8ee4aa",
+  "url": "https://benhaddley.github.io/MASC/",
+  "asset": "index-B7d-z3Oc.js",
+  "suite": "tests/integration.spec.ts tests/depth-replay.spec.ts tests/voice-guard.spec.ts",
+  "cases": [
+    "[chromium] › tests/integration.spec.ts:85:1 › A J K · engineering editor, sensors, Python comparison and project restore (35.5s)",
+    "[chromium] › tests/depth-replay.spec.ts:4:1 › the narrated dive can be inspected without a YouTube or speech service (37.8s)",
+    "[chromium] › tests/depth-replay.spec.ts:79:1 › the installed course serves the requested part of the recording offline (9.0s)",
+    "[chromium] › tests/voice-guard.spec.ts:3:1 › a stalled lab voice retries the current passage and keeps the step available (6.9s)",
+    "[chromium] › tests/integration.spec.ts:122:1 › B C D E H I · propulsion, targets, gain, motor isolation and articulated 3D outputs (51.2s)",
+    "[webkit] › tests/depth-replay.spec.ts:4:1 › the narrated dive can be inspected without a YouTube or speech service (41.4s)",
+    "[chromium] › tests/integration.spec.ts:203:1 › F G · genuine diagnostics, infinite controller watchdog and recovery (25.6s)",
+    "[webkit] › tests/integration.spec.ts:85:1 › A J K · engineering editor, sensors, Python comparison and project restore (30.8s)",
+    "[webkit] › tests/voice-guard.spec.ts:3:1 › a stalled lab voice retries the current passage and keeps the step available (22.4s)",
+    "[firefox] › tests/depth-replay.spec.ts:4:1 › the narrated dive can be inspected without a YouTube or speech service (43.3s)",
+    "[firefox] › tests/voice-guard.spec.ts:3:1 › a stalled lab voice retries the current passage and keeps the step available (25.8s)",
+    "[firefox] › tests/integration.spec.ts:85:1 › A J K · engineering editor, sensors, Python comparison and project restore (1.3m)"
+  ],
+  "skipped": [
+    "[webkit] › tests/depth-replay.spec.ts:79:1 › the installed course serves the requested part of the recording offline",
+    "[webkit] › tests/integration.spec.ts:122:1 › B C D E H I · propulsion, targets, gain, motor isolation and articulated 3D outputs",
+    "[webkit] › tests/integration.spec.ts:203:1 › F G · genuine diagnostics, infinite controller watchdog and recovery",
+    "[firefox] › tests/depth-replay.spec.ts:79:1 › the installed course serves the requested part of the recording offline",
+    "[firefox] › tests/integration.spec.ts:122:1 › B C D E H I · propulsion, targets, gain, motor isolation and articulated 3D outputs",
+    "[firefox] › tests/integration.spec.ts:203:1 › F G · genuine diagnostics, infinite controller watchdog and recovery"
+  ],
+  "replay": [
+    "chromium recording position 0.898771",
+    "chromium completed with recording",
+    "webkit recording position 0.009933833323884755",
+    "webkit completed with captions",
+    "firefox recording position 1.280473",
+    "firefox completed with recording"
+  ],
+  "samples": {
+    "first": [
+      {
+        "heading": "75.4948218041518",
+        "depth": "6.4",
+        "speed": "1.5",
+        "rudder": "8.810401981175627",
+        "command": "8.82247046141166",
+        "time": "0.8500000000000001",
+        "physics": "beginner",
+        "buildMs": "7627.0999999940395",
+        "memory": "262144",
+        "calls": "17",
+        "runtimeMs": "3.399999998509884"
+      },
+      {
+        "heading": "75.15880566387636",
+        "depth": "6.4",
+        "speed": "1.5",
+        "rudder": "8.654460969309705",
+        "command": "8.988644305010268",
+        "time": "0.5",
+        "physics": "beginner",
+        "buildMs": "7006.5",
+        "memory": "262144",
+        "calls": "10",
+        "runtimeMs": "3.2999999970197678"
+      },
+      {
+        "heading": "75.69201792283536",
+        "depth": "6.4",
+        "speed": "1.5",
+        "rudder": "8.808027952438827",
+        "command": "8.801784346267937",
+        "time": "1",
+        "physics": "beginner",
+        "buildMs": "4103",
+        "memory": "262144",
+        "calls": "20",
+        "runtimeMs": "6.399999983608723"
+      },
+      {
+        "heading": "75.32869878112916",
+        "depth": "6.4",
+        "speed": "1.5",
+        "rudder": "8.822298961484623",
+        "command": "8.8994008353117",
+        "time": "0.7000000000000001",
+        "physics": "beginner",
+        "buildMs": "4734",
+        "memory": "262144",
+        "calls": "14",
+        "runtimeMs": "2"
+      },
+      {
+        "heading": "75.55719257446412",
+        "depth": "6.4",
+        "speed": "1.5",
+        "rudder": "8.813754336796746",
+        "command": "8.82247046141166",
+        "time": "0.9",
+        "physics": "beginner",
+        "buildMs": "21191",
+        "memory": "262144",
+        "calls": "18",
+        "runtimeMs": "3"
+      }
+    ],
+    "isolation": [
+      {
+        "isolated": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+      },
+      {
+        "isolated": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+      },
+      {
+        "isolated": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.0.0 Safari/537.36"
+      },
+      {
+        "isolated": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"
+      },
+      {
+        "isolated": false,
+        "agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:162.0) Gecko/20100101 Firefox/162.0"
+      }
+    ],
+    "reference": [
+      [
+        "REMUS · coast · 7.91e-13",
+        "REMUS · circle · 1.72e-12",
+        "REMUS · current · 6.22e-13",
+        "REMUS · feedback · 9.44e-13",
+        "Nautilus · coast · 7.92e-13",
+        "Nautilus · circle · 8.95e-13",
+        "Nautilus · current · 6.14e-13",
+        "Nautilus · feedback · 7.32e-13"
+      ],
+      [
+        "REMUS · coast · 7.91e-13",
+        "REMUS · circle · 1.73e-12",
+        "REMUS · current · 6.22e-13",
+        "REMUS · feedback · 9.44e-13",
+        "Nautilus · coast · 7.92e-13",
+        "Nautilus · circle · 8.81e-13",
+        "Nautilus · current · 6.14e-13",
+        "Nautilus · feedback · 7.32e-13"
+      ],
+      [
+        "REMUS · coast · 7.91e-13",
+        "REMUS · circle · 1.73e-12",
+        "REMUS · current · 6.22e-13",
+        "REMUS · feedback · 9.44e-13",
+        "Nautilus · coast · 7.92e-13",
+        "Nautilus · circle · 8.81e-13",
+        "Nautilus · current · 6.14e-13",
+        "Nautilus · feedback · 7.32e-13"
+      ]
+    ],
+    "changed": [
+      {
+        "heading": "80.61961433009088",
+        "depth": "6.3690769250758725",
+        "speed": "1.496799521016296",
+        "rudder": "5.844023423924863",
+        "command": "5.714054091409662",
+        "time": "4",
+        "physics": "engineering",
+        "buildMs": "834.8999999985099",
+        "memory": "262144",
+        "calls": "40",
+        "runtimeMs": "15.900000028312206"
+      },
+      {
+        "heading": "80.61961433009088",
+        "depth": "6.3690769250758725",
+        "speed": "1.496799521016296",
+        "rudder": "5.844023423924863",
+        "command": "5.714054091409662",
+        "time": "4",
+        "physics": "engineering",
+        "buildMs": "1039",
+        "memory": "262144",
+        "calls": "40",
+        "runtimeMs": "11"
+      },
+      {
+        "heading": "80.61961433009088",
+        "depth": "6.3690769250758725",
+        "speed": "1.496799521016296",
+        "rudder": "5.844023423924863",
+        "command": "5.714054091409662",
+        "time": "4",
+        "physics": "engineering",
+        "buildMs": "1746",
+        "memory": "262144",
+        "calls": "40",
+        "runtimeMs": "16"
+      }
+    ],
+    "console": [
+      "Build successful.\nMASC-01 connected\nController paused\nDepth, temperature, salinity\n6.4027013382659215\n12.99949962192753\n33.02880960708185",
+      "Build successful.\nMASC-01 connected\nController paused\nDepth, temperature, salinity\n6.4027013382659215\n12.99949962192753\n33.02880960708185",
+      "Build successful.\nMASC-01 connected\nController paused\nDepth, temperature, salinity\n6.4027013382659215\n12.99949962192753\n33.02880960708185"
+    ],
+    "propulsion": {
+      "heading": "89.79031652318429",
+      "depth": "6.26222074863137",
+      "speed": "2.0001058408124677",
+      "rudder": "17.99999999788242",
+      "command": "18",
+      "time": "4",
+      "physics": "engineering",
+      "buildMs": "1000.8000000044703",
+      "memory": "262144",
+      "calls": "80",
+      "runtimeMs": "5.5999999940395355"
+    },
+    "actuators": {
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+      "clearance": "1.1565636784379274",
+      "quality": "2",
+      "ready": "15",
+      "scan": "0.8726646259971648",
+      "light": "0.6200000000000001",
+      "plane": "0.08726646258945019",
+      "angle": "0.3141592653220206",
+      "shaft": "5.734182184432202",
+      "t": "4",
+      "triangles": "483400",
+      "fps": "59.4"
+    },
+    "coast": {
+      "heading": "75.00033333501892",
+      "depth": "6.3378728056151985",
+      "speed": "0.829749362756789",
+      "rudder": "0",
+      "command": "0",
+      "time": "4",
+      "physics": "engineering",
+      "buildMs": "1064.5",
+      "memory": "262144",
+      "calls": "80",
+      "runtimeMs": "10.69999998062849"
+    },
+    "baseline": {
+      "heading": "89.76687287336392",
+      "depth": "6.053208399378027",
+      "speed": "1.50213431982753",
+      "rudder": "0.14202469037986012",
+      "command": "0.1304617115010842",
+      "time": "30",
+      "physics": "engineering",
+      "buildMs": "825.5",
+      "memory": "262144",
+      "calls": "600",
+      "runtimeMs": "40.00000002980232"
+    },
+    "low gain": {
+      "heading": "82.5559670411402",
+      "depth": "6.052863791196537",
+      "speed": "1.5018512972630143",
+      "rudder": "0.7492728462910505",
+      "command": "0.7455722913824389",
+      "time": "30",
+      "physics": "engineering",
+      "buildMs": "1108",
+      "memory": "262144",
+      "calls": "600",
+      "runtimeMs": "52.00000002235174"
+    },
+    "target180": {
+      "heading": "179.79595346110023",
+      "depth": "5.730218995070479",
+      "speed": "1.5021604403976712",
+      "rudder": "0.1237488617756603",
+      "command": "0.15196493509988612",
+      "time": "60",
+      "physics": "engineering",
+      "buildMs": "683.6000000014901",
+      "memory": "262144",
+      "calls": "1200",
+      "runtimeMs": "51.5"
+    },
+    "recovery": {
+      "heading": "75.69642395208888",
+      "depth": "6.396831976064817",
+      "speed": "1.4994482156001276",
+      "rudder": "8.797700685226234",
+      "command": "8.800466755848856",
+      "time": "1",
+      "physics": "engineering",
+      "buildMs": "957.1000000014901",
+      "memory": "262144",
+      "calls": "20",
+      "runtimeMs": "4.400000013411045"
+    }
+  }
+}
