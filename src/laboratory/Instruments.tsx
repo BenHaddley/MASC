@@ -265,8 +265,8 @@ export function Graph({
                 Heading step · overshoot {round(peak)}° · settled inside ±4°{' '}
                 {lastOutside < all.length - 1 ? round(all[lastOutside + 1].t) + ' s' : 'pending'} ·
                 rudder limited{' '}
-                {round((all.filter((v) => Math.abs(v.RUDDER) >= 0.999).length / all.length) * 100)}%. Use
-                only for a fixed target.
+                {round((all.filter((v) => Math.abs(v.RUDDER) >= 0.999).length / all.length) * 100)}%.
+                Use only for a fixed target.
               </p>
             </>
           )}
@@ -525,10 +525,11 @@ export function Settings({ p, c, desk, edit, tank }: Context) {
       <label>
         <input
           type="checkbox"
-          checked={c.spatial}
+          checked={c.engineering || c.spatial}
+          disabled={c.engineering}
           onChange={(e) => patch({ spatial: e.target.checked })}
         />
-        Six degrees of freedom
+        {c.engineering ? 'Six degrees of freedom · Engineering' : 'Six degrees of freedom'}
       </label>
       <label>
         <input type="checkbox" checked={c.pair} onChange={(e) => patch({ pair: e.target.checked })} />
@@ -558,8 +559,9 @@ export function Settings({ p, c, desk, edit, tank }: Context) {
         <details>
           <summary>Custom scheduler · {c.hooks.length || 'exercise defaults'}</summary>
           <p>
-            Select files for the next launch. The source order in main.cpp determines which command wins.
-            Assessment uses the standard exercise sequence and the current program on both vehicles.
+            Select files for the next launch. The source order in main.cpp determines which command
+            wins. Assessment uses the standard exercise sequence and the current program on both
+            vehicles.
           </p>
           {tasks.slice(1).map((t) => (
             <label key={t.id}>
@@ -579,8 +581,8 @@ export function Settings({ p, c, desk, edit, tank }: Context) {
         </details>
       )}
       <p>
-        {summary}. All locations are fictional. Restart for geometry and launch changes. Gains, setpoints
-        and flow update live.
+        {summary}. All locations are fictional. Restart for geometry and launch changes. Gains,
+        setpoints and flow update live.
       </p>
       {Object.entries(fields).map(([g, keys]) => (
         <details key={g} open={g === 'Control and current'}>
@@ -630,7 +632,10 @@ export function Settings({ p, c, desk, edit, tank }: Context) {
                 patch({
                   hardware: {
                     ...c.hardware,
-                    [sensor]: { ...s, [k]: typeof v === 'boolean' ? e.target.checked : +e.target.value },
+                    [sensor]: {
+                      ...s,
+                      [k]: typeof v === 'boolean' ? e.target.checked : +e.target.value,
+                    },
                   },
                 })
               }

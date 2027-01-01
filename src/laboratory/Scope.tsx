@@ -11,6 +11,15 @@ export const instruments: Record<string, string[]> = {
   Battery: ['battery', '%', '', 'Power budget', 'battery'],
   'Heading error': ['error', '°', '', 'Compass'],
   Rudder: ['rudderDeg', '°', 'command', 'Servo'],
+  'Shaft speed': ['rpm', 'rpm', '', 'Motor'],
+  'Sway velocity': ['sway', 'm/s', '', 'Hull'],
+  'Depth rate': ['w', 'm/s', '', 'Hull'],
+  'Pitch rate': ['q', '°/s', '', 'Hull'],
+  'Roll rate': ['p', '°/s', '', 'Hull'],
+  'Propeller thrust': ['force', 'N', '', 'Motor'],
+  'Axial drag': ['drag', 'N', '', 'Hull'],
+  'Sensor azimuth': ['scan', '°', 'SCAN', 'Servo'],
+  'Science lamps': ['lights', 'fraction', 'LIGHTS', 'Power budget'],
   Motor: ['motor', 'fraction', 'MOTOR', 'Motor'],
   'Controller output': ['command', '°', '', 'Servo'],
   'Sensor noise': ['compassNoise', '°', '', 'Compass'],
@@ -238,7 +247,13 @@ export function Scope({
               strokeDasharray="4 4"
               d={`M${x(hover.t)} 53V193M89 ${y(traces[0][range.indexOf(hover)][1])}H1042`}
             />
-            <text x={clip(x(hover.t), 200, 930)} y={48} fontSize={14} fill="#89fff2" textAnchor="middle">
+            <text
+              x={clip(x(hover.t), 200, 930)}
+              y={48}
+              fontSize={14}
+              fill="#89fff2"
+              textAnchor="middle"
+            >
               {round(hover.t)} s · {round(hover[key])} {unit}
               {goal ? ' / ' + round(hover[goal]) : ''}
             </text>
@@ -290,7 +305,9 @@ export function Scope({
           >
             Reset zoom
           </button>
-          <button onClick={() => freeze(held ? undefined : data)}>{held ? 'Unfreeze' : 'Freeze'}</button>
+          <button onClick={() => freeze(held ? undefined : data)}>
+            {held ? 'Unfreeze' : 'Freeze'}
+          </button>
           <button disabled={!previous?.length} aria-pressed={compare} onClick={() => overlay(!compare)}>
             Compare
           </button>
@@ -364,7 +381,7 @@ export function Sensors({
         <p>
           {key === 'latency'
             ? 'Packet driven. The latest delay includes queue time, packet transmission and sound travel. Send a packet in the Channel exercise to measure it.'
-            : 'This simulated channel is exact at the 20 Hz control tick and has no added sensor noise, latency or calibration offset.'}
+            : 'This simulated channel is exact at the 20 Hz instrument clock and has no added sensor noise, latency or calibration offset.'}
         </p>
       )}
       <details>

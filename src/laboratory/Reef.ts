@@ -39,6 +39,15 @@ export function lighting(renderer: T.WebGLRenderer, scene: T.Scene, level: numbe
     set: (p: T.Vector3, t: number) => {
       sun.position.set(p.x + 1.8 + Math.sin(0.42 * t) * 0.2, p.y + 6, p.z + 1.35)
       sun.target.position.copy(p)
+      const depth = Math.max(0, -p.y - 6.4)
+      sun.color.setRGB(
+        Math.exp(-0.102 * depth),
+        0.923 * Math.exp(-0.032 * depth),
+        0.68 * Math.exp(-0.011 * depth),
+      )
+      rim.intensity = 1.8 * Math.exp(-0.041 * depth)
+      fill.intensity = 1.06 * Math.exp(-0.024 * depth)
+      scene.environmentIntensity = 0.32 * Math.exp(-0.034 * depth)
       sun.intensity = 1.9 * Math.exp(Math.min(0, p.y + 5) * 0.041)
     },
     dispose: () => {
@@ -106,6 +115,8 @@ export function reef(scene: T.Scene, c: Config, level: number) {
   const rng = random(c.seed),
     uniforms = {
       t: { value: 0 },
+      surveyLight: { value: 0 },
+      pitch: { value: 0 },
       drift: { value: c.current * 0.21 },
       clarity: { value: Math.max(2, c.visibility) },
       vessel: { value: new T.Vector3() },
@@ -251,6 +262,8 @@ export function reef(scene: T.Scene, c: Config, level: number) {
   scene.add(motes)
   return (f: Frame, pos: T.Vector3) => {
     uniforms.t.value = f.t
+    uniforms.surveyLight.value = f.lights ?? 0.65
+    uniforms.pitch.value = f.pitch * rad
     uniforms.vessel.value.copy(pos)
     uniforms.course.value.set(Math.cos(f.h * rad), -Math.sin(f.h * rad))
     sky.position.copy(pos)

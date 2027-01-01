@@ -21,7 +21,7 @@ export const parts: Record<string, string[]> = {
   Rudder: [
     'f4',
     '0–4 W',
-    'setRudder(−1…1)',
+    'setRudder · ±30° in heading_controller.cpp, ±1 in course hooks',
     'The vertical fin redirects the slipstream. Positive commands turn right. Read heading and gyro to check the response. It loses authority at low speed.',
   ],
   Planes: [
@@ -50,9 +50,9 @@ export const parts: Record<string, string[]> = {
   ],
   Cameras: [
     'l14',
-    '3 W shared',
-    'Camera → Scientific',
-    'A forward optical viewport shows what the imager faces. Scattering shortens usable range. This stream is visual only and supplies no image classification to C++.',
+    '0–14 W lamps',
+    'setScienceLights(0…1) · setScanAngle(−65…65°)',
+    'The forward camera has dimmable survey lamps. The dome scans at up to 90 degrees per second. Plot Sensor azimuth to check its position. Scattering shortens usable range. This stream is visual only and supplies no image classification to C++.',
   ],
   Modem: [
     'modem',

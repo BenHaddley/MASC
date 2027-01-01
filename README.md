@@ -8,6 +8,10 @@ The browser course, chart, simulated instruments, assignments and exams require 
 
 ## Build Nautilus
 
+[Start the 190-lesson path](https://benhaddley.github.io/MASC/#/learn). For a controlled comparison, open [Heading control](https://benhaddley.github.io/MASC/#/lab/heading) and select **Run and debug → Dynamics → Engineering**. Open **Try a controlled turn** to predict a response, change your C++ and measure the result. **Compare with Python** runs eight recorded reference trials locally. Return to **Beginner** for the original course exercises. Your files remain in the same project.
+
+The [repository matrix](docs/REPOSITORY_INTEGRATION.md) records the engineering decisions and [software notices](docs/THIRD_PARTY_LICENSES.md).
+
 Try [03 / Heading control](https://benhaddley.github.io/MASC/#/lab/heading). A new project starts with a 75° approach. Change the C++ target to 180°, press **Build & Run** and watch the compass, rudder and measured graph. Click the lesson title for the guided steps, the plot title for graph controls, and the third rail icon for project and mission tools. See the [workspace guide](docs/VirtualLab/INTERFACE_SPECIFICATION.md) and [vehicle interface](docs/VirtualLab/VEHICLE_API.md).
 
 Open [Meet your submarine](https://benhaddley.github.io/MASC/#/lab/inspection) and use Inspect to rotate and separate the components. Use Manual to drive the motor, then select First program. Edit inside the function braces. Compile checks your C++ and Build & Run starts a mission. The initial compiler download is approximately 26 MB. Assess runs a separate pair of measured trials. Follow the exercise list in order to build the capabilities that later missions use.
