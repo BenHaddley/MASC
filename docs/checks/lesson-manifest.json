@@ -19386,8 +19386,8 @@
    "masc-186",
    "l24"
   ],
-  "watchFor": "What pattern does the vehicle follow over the seabed?",
-  "transition": "We could not check the words in this clip, so go by the pictures. Nautilus flies the same kind of fixed pattern through water.",
+  "watchFor": "Which part of the baseline route should stay fixed when the thermometer misses a reading?",
+  "transition": "There is no clip for this run. Follow the five planned legs in the survey and check the raw log. A missing temperature changes a flag in the log. The next waypoint stays the same.",
   "primary": null,
   "candidate": null,
   "openReason": "No matching excerpt",

@@ -421,8 +421,8 @@ int main() {
     matters: 'This matters because every later claim about the front rests on these numbers.',
     needs: ['l26', 'masc-186', 'l24'],
     success: 'Nautilus flies all five legs and comes home, and the log is complete, honest and repeatable.',
-    watch: 'What pattern does the vehicle follow over the seabed?',
-    after: 'We could not check the words in this clip, so go by the pictures. Nautilus flies the same kind of fixed pattern through water.',
+    watch: 'Which part of the baseline route should stay fixed when the thermometer misses a reading?',
+    after: 'There is no clip for this run. Follow the five planned legs in the survey and check the raw log. A missing temperature changes a flag in the log. The next waypoint stays the same.',
     explain: [
       'This is the first run of everything together. Your plan gives the route. `bearingTo` turns the next waypoint into a heading, `rudder` steers, and `distanceTo` decides when to move on.',
       'There is one trap, and you have met it before. The legs run north, and north is both 0° and 360°. At 359° with a command of 1°, direct subtraction gives −358°. Your new controller wraps that difference to +2°. An older controller may still turn the long way round.',
