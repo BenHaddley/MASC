@@ -728,8 +728,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-025', 'masc-028'],
     success: 'Routes of any length get a 25 m leg home. An empty route stays empty and is never read.',
-    watch: 'Which notation makes room for several cars under one name?',
-    after: 'Replace cars with route legs. Keep the order and check the length before asking for a leg.',
+    watch: 'How does an index let you choose one value when many share a name?',
+    after: 'A single string holds one car name. An array can hold a sequence. Replace the names with route lengths and use an index to select a leg.',
     explain: [
       'A vector holds many values of one type in order. `std::vector<double> legs = {40, 60};` stores two legs. Counting starts at 0, so `legs[0]` is 40 and `legs[1]` is 60.',
       '`legs.push_back(25)` adds a value to the end. `legs.size()` tells you how many there are. `legs.empty()` is true when there are none.',
@@ -811,8 +811,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-028', 'masc-029'],
     success: 'You report the first reading over the limit, or -1 if there is none, for any number of readings.',
-    watch: 'What control over the counter do you give up in a range-based loop?',
-    after: 'Reading every value is convenient. To report the first crossing position you also need the sample number and a way to stop.',
+    watch: 'Which three pieces does the ordinary loop use to visit the names?',
+    after: 'The index, condition and update let you choose where to start and stop. Reading every value with a range loop is convenient. To report a crossing you also need its position.',
     explain: [
       'A transect is a straight line you sample along. Here readings holds one temperature for each metre, so a reading’s place in the vector is also its distance.',
       'To visit each one, loop i from 0 while i is less than the number of readings. Take the number from `readings.size()`, so the loop follows the data. A fixed number either misses readings or runs past the end and compares whatever is in memory.',
@@ -1570,8 +1570,8 @@ int main() {
     minutes: '20–30',
     needs: ['masc-026', 'masc-030', 'masc-035'],
     success: 'The monitor keeps fresh readings in range, counts the rest as refused, and gives a safe average.',
-    watch: 'What can go wrong if any caller can write the stove temperature directly?',
-    after: 'Let the monitor decide which measurements enter its total. Expose the result without letting callers rewrite the count.',
+    watch: 'Which operation can read a private attribute, and which can change it?',
+    after: 'A setter can reject an impossible temperature before changing the object. A getter can expose the current result without giving a caller permission to rewrite it.',
     explain: [
       'This puts the module together. You have used comparisons, &&, classes, constructors and safe division. Here they work in one class that you can take to another program.',
       'Members after `private:` can only be changed by the class itself. Other code calls a method such as `accepted()` to read a count. Nobody outside can set it to a wrong number by mistake.',

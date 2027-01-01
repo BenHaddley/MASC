@@ -15,7 +15,7 @@ Open [the dashboard](https://benhaddley.github.io/MASC/) and select **Continue L
 | Lesson | Experiment | Evidence to keep |
 | --- | --- | --- |
 | [Pick the platform](https://benhaddley.github.io/MASC/#/learn/f1) | Compare a live tether with autonomous sampling below the surface. | Give one reason to change platform if the scientist needs live control. |
-| [Range to a waypoint](https://benhaddley.github.io/MASC/#/learn/l2) | Compare a 30 m east and 40 m north detour with a diagonal. Reverse the east component. | Both straight routes measure 50 m. A 45 m radius excludes the vehicle. A 55 m radius accepts it. |
+| [Range to a waypoint](https://benhaddley.github.io/MASC/#/learn/l2) | Compare a 30 m east and 40 m north detour with a diagonal. Reverse the east component. | The direct distance is 50 m on either side of north. A 45 m radius excludes the vehicle. A 55 m radius accepts it. |
 | [Close the feedback loop](https://benhaddley.github.io/MASC/#/learn/f4) | Compare 70° with 90°, then try crossing north. | The first error is +20°. The proportional demand is +12° at a gain of 0.6. A new reading of 84° reduces it to +3.6°. |
 | [Time the acoustic reply](https://benhaddley.github.io/MASC/#/learn/l12) | Send a request 3 km and wait for the immediate reply. | Each crossing takes two seconds. A retry at three seconds is early even with zero payload time. |
 | [Research mission](https://benhaddley.github.io/MASC/#/learn/l26) | Bring the range, coordinate, control and sampling code together. | Retain the revision, seed, track and raw measurements. Compare runs with the same software. |
@@ -32,7 +32,7 @@ The application keeps lesson drafts, notes, scores and passing snapshots in the 
 
 ## Guided, Video, Focus and Laboratory
 
-The two guided panes scroll independently. Drag their divider or use the keyboard on the separator. On a phone, switch between Instructions and Workspace. Changing mode pauses media and preserves the active exercise. Full laboratory mode mounts a separate project and suspends it while hidden. A successful heading program can open in a working copy, leaving the lab project intact. Returning to Guided preserves the last result and paused simulation. A full browser reload restores saved files and positions. It cannot restore a running compiler or a live physics process.
+The two guided panes scroll independently. Drag their divider or use the keyboard on the separator. On a phone, switch between Lesson and Workspace. Changing mode pauses media and preserves the active exercise. Full laboratory mode mounts a separate project and suspends it while hidden. A successful heading program can open in a working copy, leaving the lab project intact. Returning to Guided preserves the last result and paused simulation. A full browser reload restores saved files and positions. It cannot restore a running compiler or a live physics process.
 
 Listen through course advances across previously passed work. On new work, it stops at the prediction. Each paragraph can be repeated. To hear arbitrary selected text or an explanation of selected code, use a browser with a working speech voice. YouTube and the reader pause each other.
 

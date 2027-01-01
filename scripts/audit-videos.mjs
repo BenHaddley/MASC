@@ -60,6 +60,11 @@ function verify(c, a, remote = false) {
   if (remote) {
     assert(a.skip && a.seeks === 0 && a.watched > 0, c.id + ' missing public playback evidence')
     assert(a.passes > 0 && a.attempts >= a.passes, c.id + ' missing public attempt count')
+    if (a.normalPasses)
+      assert(
+        a.rate === 1 && a.requestedRate === 1 && a.normalAttempts >= a.normalPasses && a.passes >= a.normalPasses,
+        c.id + ' mismatched rate',
+      )
   }
   if (a.watched != null) assert(a.watched >= 0.95 * (c.end - c.start) - 1.5)
 }
@@ -161,6 +166,7 @@ const fields = [
   'MASC first / unresolved',
   'Failed HTTP candidates',
   'Pages passed',
+  'Pages passed at 1×',
   'Pages unresolved among assigned',
 ]
 const group = (name, rr) => {
@@ -175,6 +181,7 @@ const group = (name, rr) => {
     rr.filter(pending).length,
     rr.filter(failed).length,
     yes.filter((r) => live(r)?.ok).length,
+    yes.filter((r) => live(r)?.normalPasses).length,
     yes.filter((r) => !live(r)?.ok).length,
   ]
 }
@@ -280,19 +287,43 @@ const play = (a) =>
   a?.ok
     ? 'Pass · ' + [a.first, a.advanced, a.held, a.last, a.replayed].map((x) => Number(x.toFixed(2))).join(' / ')
     : a?.error || 'Untested'
+const gapReasons = [...new Set(rows.filter(pending).map((r) => originals[r.id].reason))]
+const details = table(
+  ['Why the MASC demo opens first', 'Lessons', 'Lesson IDs'],
+  gapReasons.map((reason) => {
+    const cohort = rows.filter((r) => originals[r.id]?.reason === reason)
+    return [reason, cohort.length, cohort.map((r) => r.id).join(', ')]
+  }),
+)
+const lengths = online.map((r) => clips[r.n - 1].end - clips[r.n - 1].start)
 emit('VIDEO_VERIFICATION', [
   '# Video verification',
   lead,
   evidence,
   aggregate,
+  '## Unresolved video coverage',
+  'Each lesson below has a single primary reason. Some unreviewed clips also failed playback. Do not add the HTTP failure count to these groups. A working MASC demonstration earns no YouTube credit.',
+  details,
+  online.length
+    ? 'Assigned excerpts run from ' +
+      Math.min(...lengths) +
+      ' to ' +
+      Math.max(...lengths) +
+      ' seconds at normal speed. ' +
+      lengths.filter((s) => s >= 60 && s <= 150).length +
+      ' meet the preferred 60–150 second range.'
+    : 'No verified YouTube excerpts yet.',
+  '## Reading the evidence',
+  'A Pages pass requires an entire source interval, including tests using the supported 2× control. The separate 1× count requires an explicit normal-speed run and the native media rate measured after resuming. Older logs without this measurement cannot count as 1×. Mixed results include failures before a successful retry.',
   'Numbers after a pass are source seconds at first movement, later playback, the pause hold, the endpoint and replay. The offline column requires a fresh installation, offline reload and wrong then correct quiz choices in both viewports. A sampled seek or a simulated player cannot earn a pass.',
   '[HTTP observations](../src/core/verification.json) · [Published observations](checks/production.json) · [Route evidence](checks/routes.json). Run `FULL=1 ROUTE=learn BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs --assigned`. The test uses a fresh context and records results in test-results/results.jsonl.',
   all('HTTP verified introductions', (r) => !pending(r)),
   all('Pages verified introductions', (r) => !pending(r) && live(r)?.ok),
   all('Assigned with no complete Pages pass', (r) => !pending(r) && !live(r)?.ok),
+  all('Assigned without a measured normal-speed Pages pass', (r) => !pending(r) && !live(r)?.normalPasses),
   all('Mixed results on Pages', (r) => live(r)?.ok && live(r).attempts > live(r).passes),
   all('Unresolved YouTube introductions', pending),
-  all('Failed primary checks', failed),
+  all('Failed HTTP candidate checks', failed),
   table(
     [
       'Lesson',
@@ -303,6 +334,7 @@ emit('VIDEO_VERIFICATION', [
       'Content review',
       'HTTP playback',
       'Pages playback',
+      'Measured 1× on Pages',
       'Fallback',
       'Assigned',
     ],
@@ -318,6 +350,7 @@ emit('VIDEO_VERIFICATION', [
         v?.contentVerified ? 'Caption review' : 'Pending',
         play(records[r.id]),
         play(live(r)) + (live(r) ? ' (' + live(r).passes + '/' + live(r).attempts + ' passed)' : ''),
+        live(r)?.normalAttempts ? live(r).normalPasses + '/' + live(r).normalAttempts + ' passed' : 'Unverified',
         checked.has(r.id) ? 'Pass' : 'Pending',
         pending(r) ? 'MASC' : 'YouTube',
       ]
@@ -352,7 +385,7 @@ emit('VIDEO_LIBRARY', [
         pending(r) ? 'MASC · ' + originals[id].reason : 'YouTube',
         c.note.startsWith('Opens') ? 'Opening caption located. Full explanation still needs review.' : c.note,
         extra
-          ? (extra.id ? '[' + extra.channel + '](' + sourceUrl(extra.id) + ') · ' : '') + extra.outcome
+          ? (extra.id ? '[' + extra.channel + ' · ' + extra.title + '](' + sourceUrl(extra.id) + ') · ' : '') + extra.outcome
           : (intros[id]?.alternatives || []).map((a) => a.reason).join(' ') || 'See primary review',
       ]
     }),

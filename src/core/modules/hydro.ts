@@ -170,7 +170,7 @@ int main() {
     minutes: '10–15',
     needs: ['masc-055', 'masc-056'],
     success: 'The ballast is right in salt and fresh water, and a negative answer tells you to take weight off.',
-    watch: 'After the main ballast tanks flood, what do the smaller trim tanks do?',
+    watch: 'Compare the weight of the hull with the water it displaces. After the main tanks flood, what do the smaller trim tanks do?',
     after: 'The submarine in the video changes its weight during a dive. Nautilus has no tanks, so its ballast is set before launch.',
     explain: [
       'Water pushes up on Nautilus with a force equal to the weight of the water it displaces. That is the water its sealed volume pushes aside. Flooded spaces do not count, because water fills them.',
@@ -1252,8 +1252,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-057', 'masc-064', 'masc-065'],
     success: 'Your estimate of k is within 5% for different hulls and masses, and the drag coefficient follows from it.',
-    watch: 'Which force in the coast-down model grows with speed squared?',
-    after: 'Tyre friction belongs to the car. Keep the idea of a decaying speed trace and estimate water resistance from your own run.',
+    watch: 'How does the car slow down when the engine stops driving it, and which force is treated as constant?',
+    after: 'Tyre resistance is approximately constant in this model. Fluid drag changes with speed. In the tank you will estimate drag from the way Nautilus slows down after the thrust stops.',
     explain: [
       'In a coast-down test you reach a steady speed, cut the motor and log the speed. Only drag is left, so the slowing tells you how big the drag is.',
       'Newton’s second law gives the force. Drag equals mass × deceleration. Use the mass plus the added mass, 132 kg for Nautilus, because the water around it has to slow down too.',

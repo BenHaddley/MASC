@@ -1,5 +1,13 @@
 {
  "base": "https://benhaddley.github.io/MASC/",
+ "matchedPassages": {
+  "desktop": 5576,
+  "mobile": 5576
+ },
+ "maxOverflow": {
+  "desktop": 0,
+  "mobile": 0
+ },
  "desktop": [
   "f1",
   "masc-002",

@@ -1192,7 +1192,7 @@ int main() {
     minutes: '15–20',
     needs: ['masc-030', 'masc-057'],
     success: 'The largest error is right whichever way it goes, and its cause is named correctly.',
-    watch: 'What two different questions can the team ask before building a prototype?',
+    watch: 'When would the team discover a problem if they only tested a finished prototype?',
     after: 'Verification checks the implementation against a rule. Validation compares its predictions with the real vehicle in the conditions of interest.',
     explain: [
       'Some models can be solved on paper. The formula gives an exact, or analytical, answer. A simulator of the same model should land close to it. The gap that is left is called the residual error.',

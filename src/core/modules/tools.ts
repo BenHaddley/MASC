@@ -301,7 +301,7 @@ export const tools: CoreLesson[] = [
     needs: ['f5'],
     success: 'Your commit holds one changed line, and the earlier version is still in the history.',
     watch: 'Which command selects files for a snapshot, and which command saves the snapshot?',
-    after: 'The example starts an empty repository. Yours already contains a working controller. Inspect the change before staging it so you can explain the difference after a dive.',
+    after: 'A clean working directory tells you the staged version is recorded and the files agree with it. Inspect the gain change before staging so you can explain the difference after a dive.',
     explain: [
       'A gain is a number in the controller. It says how hard to push the rudder for each degree of error. You’ll meet it properly later. Here it is one number to change.',
       '`git diff` compares your files with what you last added or committed. Lines starting with − were removed and lines starting with + were added. A changed line shows up as both.',

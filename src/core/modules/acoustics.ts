@@ -1193,7 +1193,7 @@ int main() {
     minutes: '20–30',
     needs: ['masc-034', 'masc-135', 'masc-142'],
     success: 'You recover the true sound speed and the clock error from two trials, and name the cause in five different cases.',
-    watch: 'Which two readings does the probe record, and why is a deep cast slow?',
+    watch: 'How does the operator lower the portable probe? Why must the vessel stop?',
     after: 'The survey crew measure the water to get its sound speed. You’ll work the speed out from travel times, then see what is left over.',
     explain: [
       'A prediction is range ÷ speed. Measured time minus predicted time is called the residual. One residual tells you something is wrong. It cannot tell you what.',

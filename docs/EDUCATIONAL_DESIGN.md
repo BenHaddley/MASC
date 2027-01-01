@@ -77,6 +77,19 @@ The freeCodeCamp transcript checks covered 8:44 (project setup before Hello Worl
 
 A named lead in this table is a research direction. Some searches supplied no suitable original channel or no time-bounded example. Refer to the per-lesson record for the exact assigned source.
 
+### Comparing alternative explanations
+
+The second search covered all 130 lessons that open with a MASC demonstration. See the [queries and outcomes](checks/research.json). A search lead is an unapproved candidate. As of this review 68 of those lessons still have a secondary lead without a complete example and playback review. A viewer can study the MASC demonstration immediately.
+
+| Lesson | Evidence that affected the decision |
+| --- | --- |
+| Close the feedback loop | [Brian Douglas](https://www.youtube.com/watch?v=UR0hOmjaHp0) begins with open-loop motion. [Educational Simulation](https://www.youtube.com/watch?v=j3HPZVOf_6M) illustrates shower temperature, and [VIZZYBEES](https://www.youtube.com/watch?v=P1XJ7GQC9Hc) identifies sensor and actuator roles. Scio Zone gives the signed subtraction and returns to the measurement within the first 50 seconds. That prepares the student to implement the loop. |
+| Navigation in the shell | [Nathan Backman](https://www.youtube.com/watch?v=dzHscTzpAME) motivates the working directory, while [Veronica Explains](https://www.youtube.com/watch?v=gwo--XHaz7s) introduces directory listings. The selected cut shows the three commands needed to locate the mission. |
+| Read a mission log | [Corey Schafer](https://www.youtube.com/watch?v=VGgTmxXp7xQ) begins by searching a file of names. The opening alone cannot demonstrate how to count matching warning lines through a pipeline. The built-in activity includes the expected count. |
+| Track a change | The [GitHub lesson](https://www.youtube.com/watch?v=rE2zRhZdjFU) begins with configuration. The course shell already has a practice repository. The Fireship chapter allows a direct comparison between a staged change and a saved snapshot. |
+| Bounded iteration | The clip stops after the inclusive comparison. Identify the first and last values, supply the increment and change the starting point to zero. An extra sample is observable in the count and the average. |
+| Sound and packets | One revised example stops after counting cycles per second. The reading names the unit. The other stops after the mandatory header fields. The link budget then includes overhead even for an empty payload. |
+
 ## Teaching software and recorded speech
 
 The MOOS lab runs educational models in the browser. To compare with a native installation, see [MIT’s uPokeDB documentation](https://oceanai.mit.edu/ivpman/apps/uPokeDB/). In a running test community, `uPokeDB alpha.moos NAV_DEPTH=12.5` reads the connection settings and posts a known numeric value. Compare the prior and subsequent values, timestamps and writer. A later sensor publication can replace the test value. The student should identify the source before treating a number as a measurement. The scope, launch order, relay and watchdog lessons use [dedicated narration](../src/core/fieldNotes.ts) aligned to [reference program output](../src/core/scenes.json). They demonstrate the browser model. They do not claim to install or run the native daemons.

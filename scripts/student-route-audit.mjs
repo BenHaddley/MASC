@@ -1,6 +1,7 @@
 import { chromium } from 'playwright'
 import { rows } from '../src/core/catalogue.ts'
 import { authored } from '../src/core/lessons.ts'
+import { material } from '../src/core/speechPlan.ts'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const { BASE = 'http://127.0.0.1:4198/MASC/', OUT = 'test-results/offline', DEV, MOBILE } = process.env
@@ -26,10 +27,15 @@ try {
       l = authored[i]
     await page.evaluate((id) => (location.hash = '#/learn/' + id), r.id)
     await page.waitForFunction((title) => document.querySelector('.read h1')?.textContent === title, r.title)
-    const trial = await page.evaluate(() => {
+    const trial = await page.evaluate((recorded) => {
       const node = (selector) => document.querySelector(selector)
       const count = (selector) => document.querySelectorAll(selector).length
+      const lines = Array.from(document.querySelectorAll('.read [data-narrate]'), (el) =>
+        (el.dataset.speech || el.textContent || '').replaceAll(String.fromCharCode(96), '').trim(),
+      )
       return {
+        passages: lines.length,
+        missing: lines.filter((line) => !recorded.includes(line)),
         intro: count('.intro .walkthrough svg[role=img],.intro .depthReplay svg[role=img]'),
         frame: count('iframe'),
         speak: count('[data-narrate=lesson]'),
@@ -42,12 +48,14 @@ try {
           ...['.read', '.work'].map((s) => node(s).scrollWidth - node(s).clientWidth),
         ),
       }
-    })
+    }, material(l))
     const ok =
       trial.intro >= 1 &&
       trial.frame === 0 &&
       trial.speak > 3 &&
       trial.voice === 1 &&
+      trial.missing.length === 0 &&
+      trial.overflow <= 1 &&
       trial.questions === l.predict.choices.length &&
       trial.steps === l.steps.length &&
       trial.work === 1 &&

@@ -1155,7 +1155,7 @@ if submitting():
     minutes: '15–20',
     needs: ['roc', 'masc-025', 'masc-031'],
     success: 'Your threshold comes from the stakes, both choices are worth the same exactly on it, and Nautilus goes when they are equal.',
-    watch: 'Which error costs five times as much, and which mistakes increase if the cutoff drops?',
+    watch: 'Which mistake costs five times as much? Predict what lowering the threshold would do to it.',
     after: 'A false diversion costs energy. Missing a real front costs a scientific opportunity. Use the values for your mission when choosing the threshold.',
     explain: [
       'The detector says there is a 30% chance of a front to the east. Should Nautilus go? That depends on what each outcome is worth, in points that you choose before the mission.',

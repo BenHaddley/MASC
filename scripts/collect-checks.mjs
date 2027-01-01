@@ -8,30 +8,41 @@ const base = 'https://benhaddley.github.io/MASC/'
 const save = (name, data) => writeFileSync('docs/checks/' + name + '.json', JSON.stringify(data, null, 1) + '\n')
 mkdirSync('docs/checks', { recursive: true })
 if (process.env.DESKTOP && process.env.MOBILE) {
-  const out = { base }
+  const out = { base, matchedPassages: {}, maxOverflow: {} }
   for (const name of ['desktop', 'mobile']) {
     const check = parse(process.env[name.toUpperCase()])
     assert(check.base === base && check.reloadOffline && check.mobile === (name === 'mobile'))
     const ids = check.checks
-      .filter((c) => c.ok && c.overflow <= 1 && !c.frame && c.intro && c.voice && !c.errors.length)
+      .filter(
+        (c) =>
+          c.ok && c.overflow <= 1 && !c.frame && c.intro && c.voice && !c.errors.length && c.passages > 0 && !c.missing.length,
+      )
       .map((c) => c.id)
     assert.deepEqual(
       ids,
       rows.map((r) => r.id),
     )
     out[name] = ids
+    out.matchedPassages[name] = check.checks.reduce((n, c) => n + c.passages, 0)
+    out.maxOverflow[name] = Math.max(...check.checks.map((c) => c.overflow))
   }
+  assert.equal(out.matchedPassages.desktop, out.matchedPassages.mobile)
   save('routes', out)
 }
 const files = process.argv.slice(2)
 if (!files.length) process.exit()
 const entries = files.flatMap((f) =>
-  readFileSync(f, 'utf8')
-    .split('\n')
-    .filter(Boolean)
-    .map((line) => JSON.parse(line)),
+  f.endsWith('.json')
+    ? parse(f)
+    : readFileSync(f, 'utf8')
+        .split('\n')
+        .filter(Boolean)
+        .map((line) => JSON.parse(line)),
 )
-const sorted = entries.sort((a, b) => a.date.localeCompare(b.date))
+// Identify the same observation when a saved log and a new export overlap.
+const sorted = Array.from(new Map(entries.map((r) => [[r.date, r.url, r.video, r.start, r.end].join('|'), r])).values()).sort(
+  (a, b) => a.date.localeCompare(b.date),
+)
 const publish = {}
 for (const c of clips) {
   const runs = sorted.filter(
@@ -56,12 +67,21 @@ for (const c of clips) {
     }
   }
   const complete = runs.filter((r) => r.ok)
-  const chosen = complete.at(-1) || runs.at(-1)
-  publish[c.id] = { ...chosen, attempts: runs.length, passes: complete.length }
+  const normal = runs.filter((r) => r.requestedRate === 1)
+  const normalComplete = normal.filter((r) => r.ok && r.rate === 1)
+  const chosen = normalComplete.at(-1) || complete.at(-1) || runs.at(-1)
+  publish[c.id] = {
+    ...chosen,
+    attempts: runs.length,
+    passes: complete.length,
+    normalAttempts: normal.length,
+    normalPasses: normalComplete.length,
+  }
 }
 save('production', publish)
 save('attempts', sorted)
 console.log(Object.values(publish).filter((r) => r.ok).length, 'passed of', Object.keys(publish).length, 'tested')
+console.log(Object.values(publish).filter((r) => r.normalPasses).length, 'passed at measured normal speed')
 console.log(
   'Retry',
   Object.entries(publish)

@@ -19,6 +19,7 @@ const capture = async (name) => {
   console.log(name)
 }
 const errors = []
+let steering
 const visit = async (id) => {
   await page.goto(BASE + '#/learn/' + id, { waitUntil: 'domcontentloaded', timeout: 85000 })
   await heading(rows.find((r) => r.id === id).title).waitFor()
@@ -109,14 +110,29 @@ try {
     await button('Laboratory').click()
     await button('Open my controller in a copy').click({ timeout: 80000 })
     await button('Build & Run').click()
-    await page.waitForFunction(() => Number(document.querySelector('[data-heading]')?.getAttribute('data-heading')) > 76, null, {
+    await page.waitForFunction(
+      () => Number(document.querySelector('[data-heading]')?.getAttribute('data-heading')) > 76,
+      null,
+      {
+        timeout: 150000,
+      },
+    )
+    // Observe a sustained response on the simulation clock, even if a software
+    // WebGL renderer is slower than real time. Capture the running vehicle.
+    await page.waitForFunction(() => Number(document.querySelector('[data-heading]')?.getAttribute('data-time')) >= 20, null, {
       timeout: 150000,
     })
-    await page.waitForTimeout(1600)
+    await capture('06-simulation')
     await button('Pause or resume').click()
     const compass = page.locator('[data-heading]').first()
     const held = await compass.getAttribute('data-heading')
-    await capture('06-simulation')
+    steering = await compass.evaluate((el) => ({
+      heading: Number(el.dataset.heading),
+      command: Number(el.dataset.command),
+      seconds: Number(el.dataset.time),
+    }))
+    assert(Math.abs(steering.heading - 90) <= 2, JSON.stringify(steering))
+    console.log('Heading check', steering)
     await page
       .locator('.learningLab')
       .getByRole('button', { name: /← Lesson/ })
@@ -143,7 +159,10 @@ try {
   await page.locator('figcaption').filter({ hasText: 'no needless retry' }).waitFor()
   await capture('12-link')
   assert.deepEqual(errors, [])
-  writeFileSync(OUT + '/tour.json', JSON.stringify({ BASE, visited, errors, date: new Date().toISOString(), lab: !SKIP_LAB }))
+  writeFileSync(
+    OUT + '/tour.json',
+    JSON.stringify({ BASE, visited, errors, date: new Date().toISOString(), lab: !SKIP_LAB, steering }),
+  )
 } catch (err) {
   console.log('Failed at', page.url(), errors)
   await page.screenshot({ path: OUT + '/failure.png', timeout: 10000 }).catch(() => {})

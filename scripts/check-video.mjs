@@ -4,7 +4,7 @@ import { chromium, firefox, webkit } from 'playwright'
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { originals } from '../src/core/videos.ts'
 import { clips } from '../src/core/catalogue.ts'
-import { faults, usable } from '../src/core/segment.ts'
+import { faults, stamp, usable } from '../src/core/segment.ts'
 const { BASE = 'http://127.0.0.1:4199/MASC/', ROUTE = 'review', OUT = 'test-results', FULL, WORKERS = '2' } = process.env
 const selected = process.argv.includes('--assigned')
   ? clips.filter((c) => !originals[c.id]).map((c) => c.id)
@@ -22,7 +22,15 @@ async function probe(c) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, serviceWorkers: 'block' })
   const url = BASE + '#/' + ROUTE + '/' + c.id
   page.setDefaultTimeout(10000)
-  const log = { id: c.id, video: c.v, start: c.start, end: c.end, url, date: new Date().toISOString(), engine: browser.browserType().name() }
+  const log = {
+    id: c.id,
+    video: c.v,
+    start: c.start,
+    end: c.end,
+    url,
+    date: new Date().toISOString(),
+    engine: browser.browserType().name(),
+  }
   const box = page.locator('.clip')
   const button = (name) => box.getByRole('button', { name })
   const state = async () =>
@@ -40,6 +48,10 @@ async function probe(c) {
   try {
     if (faults(c).length) throw Error(faults(c).join())
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 })
+    await button('Play clip').waitFor()
+    const boundary = (s) => stamp(s).replace(/^00:/, '')
+    const label = await box.locator('.clipFacts span').innerText()
+    if (!label.endsWith(boundary(c.start) + ' to ' + boundary(c.end))) throw Error('Stale segment boundaries')
     await button('Play clip').click()
     await box.scrollIntoViewIfNeeded()
     if ((await box.getAttribute('data-source')) !== c.v) throw Error('Stale version')
@@ -60,8 +72,10 @@ async function probe(c) {
     await button('Resume video').click()
     await wait((d) => d.phase === 'playing' && d.t > log.held + 0.35)
     const speeds = box.locator('select')
-    if (!process.env.NORMAL_SPEED && await speeds.locator('option[value="2"]').count()) await speeds.selectOption('2')
-    log.rate = await speeds.inputValue()
+    log.requestedRate = !process.env.NORMAL_SPEED && (await speeds.locator('option[value="2"]').count()) ? 2 : 1
+    if (log.requestedRate === 2) await speeds.selectOption('2')
+    await page.waitForTimeout(500)
+    log.rate = await frame.evaluate(() => document.querySelector('video')?.playbackRate)
     if (!FULL && c.end - c.start > 16) {
       // Use the supported IFrame API. A sampled endpoint is NOT a full viewing.
       log.sampled = await box.locator('iframe').evaluate((frame, to) => {
@@ -87,7 +101,10 @@ async function probe(c) {
       }
     }
     if (ROUTE === 'review') {
-      const history = await page.evaluate((id) => JSON.parse(localStorage.getItem('masc-clip-review-1'))[id]?.plays.at(-1), c.id)
+      const history = await page.evaluate(
+        (id) => JSON.parse(localStorage.getItem('masc-clip-review-1'))[id]?.plays.at(-1),
+        c.id,
+      )
       log.last = history?.last
       log.watched = history?.watched
       log.seeks = history?.seeks
