@@ -1,0 +1,150 @@
+// node --experimental-strip-types scripts/audit-videos.mjs [--write] [--require-audio]
+// Source, timestamp and local route evidence are joined by lesson ID. Never carry a
+// player result across a change of URL, clip boundary or lesson.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs'
+import { authored, original, python } from '../src/core/lessons.ts'
+import { clips, rows, strands } from '../src/core/catalogue.ts'
+import { intros, originals } from '../src/core/videos.ts'
+import { faults, sourceUrl, overlaps, stamp, usable } from '../src/core/segment.ts'
+import { material, track } from '../src/core/speechPlan.ts'
+import explainers from '../src/core/explainers.json' with {type:'json'}
+import scenes from '../src/core/scenes.json' with {type:'json'}
+import records from '../src/core/verification.json' with {type:'json'}
+
+const load=file=>existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{}
+const route=load('docs/checks/routes.json')
+const publicTests=load('docs/checks/production.json')
+const secondary=load('docs/checks/research.json')
+const base='https://benhaddley.github.io/MASC/'
+const online=rows.filter(r=>!originals[r.id])
+const ids=rows.map(l=>l.id)
+const range=c=>stamp(c.start)+'–'+stamp(c.end)
+const key=c=>c.v+'@'+c.start+'-'+c.end
+const unique=a=>new Set(a).size
+const idPattern=/^[\w-]{11}$/
+const timeline={}
+const checked=new Set(), recorded=new Set()
+const pending=r=>!!originals[r.id]
+const failed=r=>records[r.id]?.error && !records[r.id]?.ok
+const cmd=r=>r.id==='masc-086'?'Timed dive':scenes[r.id]?.samples?'Run trace':scenes[r.id]?'Code & output':authored[r.n-1].task.kind==='shell'?'Shell':'Simulation'
+const exact=(c,a)=>a && a.video===c.v&&a.start===c.start&&a.end===c.end
+const live=r=>exact(clips[r.n-1],publicTests[r.id])?publicTests[r.id]:undefined
+
+function verify(c,a,remote=false){
+  assert(exact(c,a),c.id+' outdated observation')
+  const page=new URL(a.url)
+  assert(['http://127.0.0.1','http://localhost','https://benhaddley.github.io'].includes(page.protocol+'//'+page.hostname))
+  assert([ '#/learn/'+c.id,'#/review/'+c.id ].includes(page.hash))
+  if(remote)assert.equal(a.url,base+'#/learn/'+c.id)
+  assert(Number.isFinite(Date.parse(a.date)))
+  if(!a.ok)return
+  assert(!a.sampled && !a.seeks && !a.error,c.id+' incomplete test')
+  assert(a.first>=c.start-.2 && a.first<c.start+2.1 && a.advanced>a.first+1 && a.media>0,c.id+' movement')
+  assert(Math.abs(a.paused-a.held)<=.26,c.id+' pause')
+  assert(Math.abs(a.last-c.end)<=1.2 && a.replayed>a.replay && Math.abs(a.replay-c.start)<=2.1,c.id+' boundary')
+  if(page.hash.startsWith('#/learn/'))assert.equal(a.continue,true)
+  if(a.watched!=null)assert(a.watched>=.95*(c.end-c.start)-1.5)
+}
+assert.equal(ids.length,unique(ids))
+assert.deepEqual(authored.map(l=>l.id),ids)
+assert.deepEqual(clips.map(l=>l.id),ids)
+assert.deepEqual(overlaps(clips.filter(usable)),[])
+for(const id of [...Object.keys(explainers),...Object.keys(records),...Object.keys(originals)])assert(ids.includes(id),id)
+for(const [i,l] of authored.entries()){
+  const {id}=l,r=rows[i],c=clips[i],v=intros[id],a=records[id]
+  assert.equal(r.n,i+1)
+  assert(strands[r.mod] && l.will && l.matters && l.success && l.gained && l.steps.length && l.hints.length && l.task,id)
+  assert(l.explain.length>1 && l.predict.choices.length>=2 && l.predict.choices.filter(x=>x.right).length===1 && l.predict.choices.every(x=>x.why),id)
+  assert(track(l).length===3 && material(l).every(t=>t.trim()),id)
+  if(l.task.kind==='code')assert(scenes[id]?.proof.length && scenes[id].output.length,id)
+  if(a)verify(c,a)
+  if(live(r))verify(c,live(r),true)
+  if(!v)assert(originals[id]&&!usable(c))
+  else{
+    assert.equal(v.exerciseId,id)
+    assert.equal(v.moduleId,r.mod)
+    assert.deepEqual(faults(c),[],id)
+    assert(v.sourceUrl===sourceUrl(c.v)&&v.creator&&v.title&&v.runtime>=v.endSeconds&&v.watchFor&&v.reviewEvidence,id)
+    assert.equal(v.embeddingVerified,!!a?.ok)
+    for(const alt of v.alternatives)assert(alt.id!==v.youtubeId && idPattern.test(alt.id) && alt.reason.length>24,id)
+    if(!originals[id])assert(v.status==='playback-verified'&&c.embed && v.contentVerified&&v.embeddingVerified&&c.end-c.start>=30,id)
+  }
+  if(route.desktop?.includes(id)&&route.mobile?.includes(id))checked.add(id)
+  const path='public/narration/course/'+id
+  if(existsSync(path+'.json')&&existsSync(path+'.mp3')){
+    const cue=load(path+'.json')
+    if(cue.length===material(l).length+1 && statSync(path+'.mp3').size>10000){
+      assert(cue[0]===0&&cue.every((t,j)=>!j||t>cue[j-1]),id)
+      const file=readFileSync(path+'.mp3')
+      // CBR at 32 kbit/s. Check the media length as well as the cue count.
+      assert(Math.abs(file.length/4000-cue.at(-1))<.3,id+' length')
+      const end=material(l).length-(explainers[id]?.steps.length||0)
+      const demo=cue.slice(end-3,end).map((from,index)=>Math.max(10,Math.round(10*(cue[end-2+index]-from))/10))
+      assert(demo.reduce((a,b)=>a+b,0)<=180,id+' demo duration')
+      timeline[id]={demo,revision:createHash('sha256').update(JSON.stringify(material(l))).update(file).update(JSON.stringify(cue)).digest('hex').slice(0,16)}
+      recorded.add(id)
+    }
+  }
+}
+if(process.argv.includes('--require-audio'))assert.equal(recorded.size,rows.length,'Incomplete recording or mismatched cue count')
+if(process.argv.includes('--index-audio') && recorded.size===rows.length)writeFileSync('src/core/audioIndex.json',JSON.stringify(timeline,null,1)+'\n')
+if(process.argv.includes('--require-audio'))assert.deepEqual(timeline,load('src/core/audioIndex.json'),'Changed narration, text or cue points. Regenerate the affected audio and index.')
+const normalize=s=>String(s).replaceAll('|','&#124;').replaceAll('\n',' ').replaceAll('<','&lt;')
+const table=(headers,body)=>[headers,headers.map(()=> '---'), ...body].map(line=>'| '+line.map(normalize).join(' | ')+' |').join('\n')
+const link=r=>'['+r.id+']('+base+'#/learn/'+r.id+')'
+const source=c=>usable(c)?'['+c.channel+']('+sourceUrl(c.v,c.start)+') · '+c.v:'None'
+const fields=['Module','Lessons','Assigned YouTube','Unique sources','Distinct verified cuts','MASC first / unresolved','Failed primary tests','Pages passed']
+const group=(name,rr)=>{
+ const yes=rr.filter(r=>!pending(r)), cs=yes.map(r=>clips[r.n-1])
+ return [name,rr.length,yes.length,unique(cs.map(c=>c.v)),unique(cs.map(key)),rr.filter(pending).length,rr.filter(failed).length,yes.filter(r=>live(r)?.ok).length]
+}
+const overall=group('All',rows)
+console.log(fields.map((f,i)=>f+' '+overall[i]).join(' · '),'· recorded',recorded.size,'· offline exercise checks',checked.size)
+if(!process.argv.includes('--write'))process.exit(0)
+const aggregate=table(fields,[overall,...strands.map(m=>group(m.i+' · '+m.title,rows.filter(r=>r.mod===m.i)))])
+const emit=(name,parts)=>writeFileSync('docs/'+name+'.md',parts.join('\n\n')+'\n')
+const lead='Generated from the current curriculum with `npm run audit:videos -- --write`. Numbers cover the interactive path. The original reader overlaps this catalogue.'
+const evidence='A primary clip needs content review, a matching public source with embedding allowed, a full HTTP playback test with pause and replay, and no conflicting use of the excerpt. Pages results are recorded separately. A failed test counts a current excerpt that failed here. A creator block or a missing demonstration can leave a gap without a playback attempt.'
+const all=(name,condition)=>'**'+name+'**  '+(rows.filter(condition).map(r=>r.id).join(', ')||'None')
+emit('LESSON_COVERAGE',[
+ '# Lesson coverage',lead,aggregate,evidence,
+ rows.length+' lessons have written instruction, a three-step animated alternative or timed dive, sentence reading, a prediction with explained options, a practical task, hints, assessment and a stated capability. '+recorded.size+' have a matching recorded track. '+checked.size+' passed the local desktop and mobile offline route and quiz checks. The practical task earns progress. A row with an open video gap is still usable.',
+ 'The '+rows.filter(r=>original(r.id)).length+' original reading IDs include all 26 MIT sessions. [Original session and source mapping](../COURSE_COVERAGE.md) · [Assignments and first actions](INTERACTIVE_ASSIGNMENTS.md) · [Playback evidence](VIDEO_VERIFICATION.md).',
+ ...strands.flatMap(m=>{
+  const rr=rows.filter(r=>r.mod===m.i)
+  return ['## '+m.i+' · '+m.title,
+    'Open video gaps · '+(rr.filter(pending).map(r=>r.id).join(', ')||'None')+'. Failed tests · '+(rr.filter(failed).map(r=>r.id).join(', ')||'None')+'.',
+    table(['Lesson','Learning objective','Primary introduction','Text (words)','Animated alternative','Listen','Check / task','Test evidence target','Capability','State'],rr.map(r=>{
+     const i=r.n-1,l=authored[i],c=clips[i]
+     return [link(r)+' '+r.title,l.will,pending(r)?'MASC':source(c)+' '+range(c)+' · '+(c.end-c.start)+'s',l.explain.join(' ').split(/\s+/).length,cmd(r),recorded.has(l.id)?'Recorded + device':'Device',l.predict.choices.length+' choices · '+l.task.kind,l.success,l.gained,(checked.has(l.id)?'Offline checked':'Offline pending')+' · '+(pending(r)?originals[r.id].reason:live(r)?.ok?'Pages verified':'HTTP verified')]
+    }))]
+ })])
+const play=a=>a?.ok?'Pass · '+[a.first,a.advanced,a.held,a.last,a.replayed].map(x=>Number(x.toFixed(2))).join(' / '):a?.error||'Untested'
+emit('VIDEO_VERIFICATION',[
+ '# Video verification',lead,evidence,aggregate,
+ 'Numbers after a pass are source seconds at first movement, later playback, the pause hold, the endpoint and replay. The offline column requires a fresh installation, offline reload and wrong then correct quiz choices in both viewports. A sampled seek or a simulated player cannot earn a pass.',
+ '[HTTP observations](../src/core/verification.json) · [Published observations](checks/production.json) · [Route evidence](checks/routes.json). Run `FULL=1 ROUTE=learn BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs --assigned`. The test uses a fresh context and records results in test-results/results.jsonl.',
+ all('Verified introductions',r=>!pending(r)),all('Unresolved YouTube introductions',pending),all('Failed primary checks',failed),
+ table(['Lesson','Source or research candidate','Start','End','Seconds','Content review','HTTP playback','Pages playback','Fallback','Assigned'],rows.map((r,i)=>{
+  const v=intros[r.id],c=clips[i]
+  return [link(r),source(c),v?stamp(c.start):'—',v?stamp(c.end):'—',v?c.end-c.start:'—',v?.contentVerified?'Caption review':'Pending',play(records[r.id]),play(live(r)),checked.has(r.id)?'Pass':'Pending',pending(r)?'MASC':'YouTube']
+ }))])
+emit('VIDEO_LIBRARY',[
+ '# Video library',lead,aggregate,evidence,
+ 'The [typed manifest](../src/core/videos.ts) joins sources to stable course IDs. The queue below includes rejected and contextual material. Only rows labelled YouTube open the player by default. All times use the original source clock. No two registered cuts overlap. The local clips use no third-party video assets.',
+ '## Earlier MASC explainers',Object.entries(explainers).map(([id,e])=>'- '+id+' · '+e.title).join('\n'),
+ 'The original '+Object.keys(explainers).length+' explainers are revision activities. They contribute zero to the count of YouTube videos. See [research decisions](EDUCATIONAL_DESIGN.md) for the source shortlist and chapter review.',
+ '## Primary assignments and working queue',
+ table(['Lesson','Creator / source','Title','Interval','Opening','Review note','Additional search or comparison'],rows.map((r,i)=>{
+  const id=r.id,c=clips[i],extra=secondary[id]
+  return [link(r),source(c),c.title,usable(c)?range(c):'—',pending(r)?'MASC · '+originals[id].reason:'YouTube',c.note.startsWith('Opens')?'Opening caption located. Full explanation still needs review.':c.note,extra?(extra.id?'['+extra.channel+']('+sourceUrl(extra.id)+') · ':'')+extra.outcome:(intros[id]?.alternatives||[]).map(a=>a.reason).join(' ')||'See primary review']
+ }))])
+const kind=t=>({rig:'Experiment',pilot:'Pilot',parts:'Identify components',shell:'Practice terminal',link:'Link simulator',defence:'Defence',code:t.kind==='code'&&python(t)?'Python':'C++'})[t.kind]
+emit('INTERACTIVE_ASSIGNMENTS',[
+ '# Interactive assignments',lead,
+ 'Run previews an experiment. Submit evaluates the current attempt and explains failed checks. The last successful files remain available after editing. A passing assessment records the capability and recommends the next lesson. Browser models and shell exercises are educational emulations.',
+ table(['Mode','Count'],[...new Set(authored.map(l=>kind(l.task)))].map(k=>[k,authored.filter(l=>kind(l.task)===k).length])),
+ table(['Module','Lesson','First action','Why Nautilus needs it','Prediction','Workspace','Acceptance criteria','Review after an error'],authored.map((l,i)=>[rows[i].mod,link(rows[i]),l.steps[0],l.matters,l.predict.ask,kind(l.task),l.success,l.hints[0]]))])
+

@@ -16,11 +16,16 @@ const sh = (cmd, args, cwd, input = '') => new Promise((ok) => {
   p.stdin.on('error', () => {})
   p.stdin.end(input)
 })
-async function fly(id, kept = {}) {
+async function fly(id, kept = {}, direct = false) {
   const t = lesson(id).task
   const at = path.join(dir, String(made++))
   fs.mkdirSync(at)
-  for (const [name, text] of Object.entries(program(t, solutions(t), kept))) fs.writeFileSync(path.join(at, name), text)
+  const files = solutions(t)
+  if (direct) {
+    const name = Object.keys(files).find(f=>files[f].includes('heading + turnTo(wanted, heading)'))
+    files[name] = files[name].replace('heading + turnTo(wanted, heading)', 'wanted')
+  }
+  for (const [name, text] of Object.entries(program(t, files, kept))) fs.writeFileSync(path.join(at, name), text)
   if (python(t)) return read((await sh('python3', ['main.py'], at, 'submit\n')).out)
   const built = await sh('c++', ['-std=c++17', 'main.cpp', '-o', 'run'], at)
   assert.equal(built.code, 0, built.err)
@@ -36,6 +41,12 @@ test('the expedition', { concurrency: 4 }, (t) =>
       assert.notEqual(slow.files['adaptive.csv'], worked.files['adaptive.csv'], 'a different controller must fly a different track')
       assert.match(slow.files['adaptive.csv'], new RegExp('revision=' + revision(lesson('masc-188').task.freeze, mine(steer.replace('0.6', '0.3')))))
       assert(!good(dead) && dead.checks.find((c) => c.name === 'Every waypoint is reached').ok === false, 'a controller that does nothing must fail the survey')
+    }),
+    t.test('north crossings need compensation with a legacy controller that subtracts angles directly', async () => {
+      const old = mine('double rudder(double command, double heading){return (command-heading)*0.02;}')
+      assert(good(await fly('masc-187', old)))
+      const unchecked = await fly('masc-187', old, true)
+      assert(!good(unchecked), 'unwrapped north crossing must still fail with a legacy controller')
     }),
     t.test('a plan made before the code changed is refused', async () => {
       const old = solutions(lesson('l26').task)['mission.cpp'].replace('m.revision = now', 'm.revision = "00000000"')

@@ -425,22 +425,22 @@ int main() {
     after: 'We could not check the words in this clip, so go by the pictures. Nautilus flies the same kind of fixed pattern through water.',
     explain: [
       'This is the first run of everything together. Your plan gives the route. `bearingTo` turns the next waypoint into a heading, `rudder` steers, and `distanceTo` decides when to move on.',
-      'There is one trap, and you have met it before. The legs run north, and north is both 0° and 360°. Your controller subtracts one heading from another, so at 359° with a command of 1° it sees an error of −358° and turns the long way round.',
-      'You do not have to change the controller. Give it a command it can handle. `turnTo` says how far to turn the short way. Add that to the heading you have now, and the error inside the controller is right.',
+      'There is one trap, and you have met it before. The legs run north, and north is both 0° and 360°. At 359° with a command of 1°, direct subtraction gives −358°. Your new controller wraps that difference to +2°. An older controller may still turn the long way round.',
+      'To support both controllers, give each a nearby command. `turnTo` says how far to turn the short way. Add that to the heading you have now, and the error inside the controller is right.',
       'The thermometer misses a few readings in every hundred. Its value is then 0, which means nothing. Water at 0° would look like a huge front. Leave the place empty and write `missing` as the flag.',
       'The log’s first line records the survey, your code revision and the seed. Anyone with those three can make the same file again.',
     ],
     predict: {
-      ask: 'Nautilus is heading 358° and the next waypoint is at 2°. What command should you give your controller?',
+      ask: 'Nautilus is heading 358° and the next waypoint is at 2°. Which equivalent command gives a +4° error even with plain subtraction?',
       choices: [
-        { text: '2°', why: 'The controller works out 2 − 358, which is −356, and turns hard to port.' },
+        { text: '2°', why: 'Your wrapped controller accepts 2°. Plain subtraction gives 2 − 358 = −356°, so an older controller would turn hard to port.' },
         { text: '362°', right: true, why: 'Yes. 358 + 4. The controller sees an error of 4° and eases to starboard.' },
         { text: '0°', why: 'That is not the way to the waypoint, and the error is still −358°.' },
       ],
     },
     steps: [
       'Press Run. Look at the track, and at the lowest temperature in the log.',
-      'Fix the call to `rudder` so a leg that runs north stays straight.',
+      'Pass a nearby command to `rudder`. Compare it with the direct call. A controller with internal wrapping should follow the same track.',
       'Fix `record` so a missing reading has no number. Run again and download the log.',
       'Submit. The survey is flown twice, and the two logs must match.',
     ],
@@ -450,7 +450,7 @@ int main() {
       '`rudder(heading + turnTo(wanted, heading), heading)` and `if (t.valid) { log << t.value << ",good\\n"; } else { log << ",missing\\n"; }`',
     ],
     cause: { text: 'If Nautilus circles at the start of a leg that runs north, the heading is going the long way round. Go back to', lesson: 'masc-052' },
-    gained: 'Nautilus has flown its first complete survey, steered by code you wrote in Module 2.',
+    gained: 'Nautilus has flown its first complete survey, using your range function and saved steering controller.',
     task: {
       kind: 'code',
       file: 'survey.cpp',

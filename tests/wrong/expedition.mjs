@@ -10,7 +10,7 @@ export const wrong = [
   ['first fault only', 'masc-186', [['  if (std::fabs(r.clock - r.gps) > 0.1) {', '  if (found.empty() && std::fabs(r.clock - r.gps) > 0.1) {']], ['Finds two']],
   ['one round', 'masc-186', [['round < 3', 'round < 1']], ['Tries the clock', 'Stops trying']],
   ['a while loop', 'masc-186', [['for (int round = 0; round < 3; round++) {', 'int round = 0;\n  while (round++ < 3) {']], []],
-  ['long way round', 'masc-187', [['heading + turnTo(wanted, heading)', 'wanted']], ['It fits']],
+  ['equivalent direct command with a wrapped controller', 'masc-187', [['heading + turnTo(wanted, heading)', 'wanted']], []],
   ['false zeros', 'masc-187', [['if (t.valid) {', 'if (true) {']], ['Missing readings', 'No false zeros']],
   ['missing samples left out', 'masc-187', [['    log << ",missing\\n";', '    log.seekp(0, std::ios::end);\n    log << "0,good\\n";']], ['Missing readings', 'No false zeros']],
   ['wrapped the other way', 'masc-187', [['rudder(heading + turnTo(wanted, heading), heading)', 'rudder(wanted, wanted - turnTo(wanted, heading))']], []],
