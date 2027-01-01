@@ -251,3 +251,16 @@ dialog.studyWindow {
 .studyWindow .studyPlot summary {
   color: #abe7ef;
 }
+.studyWindow .studyJump {
+  display: none;
+}
+@media (max-width: 780px) {
+  .studyWindow .studyJump {
+    display: flex;
+    width: 100%;
+    margin: 8px 0 14px;
+    color: var(--teal);
+    background: var(--highlight);
+    border-color: var(--teal);
+  }
+}

@@ -975,8 +975,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-052', 'masc-053', 'masc-054'],
     success: 'The current is right in both parts, and the drift angle is right when it crosses north.',
-    watch: 'What do you add to a dead reckoning position to get an estimated position?',
-    after: 'The video takes the tide from a tidal atlas and adds it. You’ll go the other way and find the current from two velocities.',
+    watch: 'DR marks the position predicted from motion through the water. Which two properties of the tide move that mark to the estimated position?',
+    after: 'Set is the direction the water moves towards. Drift is its speed. At 3 knots towards 110°, the tide moves a boat 1.5 nautical miles in half an hour. In the exercise, work backwards in metres per second. Subtract the through-water velocity from the ground velocity to find the current.',
     explain: [
       'Nautilus has two velocities. Its velocity through the water comes from its heading and its speed sensor. Its velocity over the ground is what GPS shows at the surface. In still water they are the same.',
       'The difference is the current. Take the water velocity away from the ground velocity, east from east and north from north. You have already added a current to a velocity. This is the same sum turned round.',

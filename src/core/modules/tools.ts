@@ -178,8 +178,8 @@ export const tools: CoreLesson[] = [
     minutes: '10–15',
     needs: ['f5'],
     success: 'Your line prints only the number of depth warnings, and still works on another log.',
-    watch: 'What does the vertical bar do between `cat` and `grep`?',
-    after: 'The video searches a settings file for a port. You’ll search a dive log for warnings.',
+    watch: 'The command is spelt grep. Which lines appear when you give it a filename directly, and which appear when you pipe in the same file?',
+    after: 'Both commands print four matching lines. Try the same comparison with grep WARN dive.log and cat dive.log | grep WARN. A pipe becomes useful when the next command has a different job. Add | wc -l to count matching lines.',
     explain: [
       '`grep word file` prints only the lines that contain the word. Capital letters count, so WARN and warn are different.',
       'A pipe, `|`, sends the output of one command into the next. `grep WARN dive.log | wc -l` finds the lines and then counts them. `wc -l` means word count, lines only.',

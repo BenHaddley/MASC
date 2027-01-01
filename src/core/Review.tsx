@@ -10,10 +10,39 @@ import './core.css'
 type Entry = { verdict?: 'fits' | 'wrong'; reviewer?: string; first?: string; last?: string; notes?: string; plays: Play[] }
 function saved(): Record<string, Entry> {
   try {
-    return JSON.parse(localStorage.getItem(KEY) || '{}')
+    const data = JSON.parse(localStorage.getItem(KEY) || '{}')
+    return Object.fromEntries(
+      Object.entries(data).filter(
+        ([key, entry]) => /^[\w-]+@[\w-]+@\d+@\d+$/.test(key) && Array.isArray((entry as Entry)?.plays),
+      ),
+    ) as Record<string, Entry>
   } catch {
     return {}
   }
+}
+function exportReviews(log: Record<string, Entry>) {
+  const cuts = Object.entries(log).map(([key, entry]) => {
+    const [id, v, start, end] = key.split('@')
+    const interval = { v, start: Number(start), end: Number(end) }
+    const selected = clips.find((c) => evidenceKey(c) === key)
+    const gap = !selected && v === 'null'
+    return {
+      lessonId: id,
+      fallbackId: id,
+      discovery: lead(id),
+      sourceId: gap ? null : v,
+      start: gap ? null : interval.start,
+      end: gap ? null : interval.end,
+      embedAllowed: selected?.embed ?? null,
+      reviewer: entry.reviewer?.trim() || null,
+      firstTeachingPoint: entry.first?.trim() || null,
+      lastTeachingPoint: entry.last?.trim() || null,
+      fit: entry.verdict ?? null,
+      notes: entry.notes ?? null,
+      plays: entry.plays.map((p) => ({ ...p, complete: passed(interval, p) })),
+    }
+  })
+  return { exported: new Date().toISOString(), origin: location.origin, log, cuts }
 }
 const label = {
   captions: 'Captions read',
@@ -38,7 +67,7 @@ export default function Review({ id }: { id: string }) {
   const c = manual?.id === normal.id ? manual : normal
   const k = evidenceKey(c)
   const d = lead(c.id)
-  const rec = readingFor(c.id)
+  const rec = readingFor(c.id)?.video === c.v ? readingFor(c.id) : undefined
   const e = log[k] ?? { plays: [] }
   const [issue, tell] = useState('')
   useEffect(() => {
@@ -99,13 +128,7 @@ export default function Review({ id }: { id: string }) {
           ))}
         </select>
         <button onClick={() => go(i + 1)}>Next</button>
-        <button
-          onClick={() =>
-            download('masc-clip-review.json', { exported: new Date().toISOString(), origin: location.origin, log })
-          }
-        >
-          Export log
-        </button>
+        <button onClick={() => download('masc-clip-review.json', exportReviews(log))}>Export log</button>
       </div>
       <h2>
         {c.n} · {rows[i].title}
@@ -200,18 +223,21 @@ export default function Review({ id }: { id: string }) {
               : 'Current lesson clip'}
       </h3>
       <p>
-        <span className={'tag ' + c.review}>{label[c.review]}</span> {c.note}
+        <span className={'tag ' + c.review}>
+          {c.note.startsWith('Opens') ? 'Opening only · review pending' : label[c.review]}
+        </span>{' '}
+        {c.note}
       </p>
       {usable(c) ? (
         <>
           {!problems.length && <ClipPlayer key={k} clip={c} onPlay={add} />}
           <p>
-            <strong>Watch for.</strong> {lesson(c.id)?.watch}
+            <strong>{manual?.id === normal.id ? 'Compare with the lesson question' : 'Watch for'} </strong>{' '}
+            {lesson(c.id)?.watch}
           </p>
           <p>
             Cut {stamp(c.start)} to {stamp(c.end)}, {c.end - c.start} seconds.
-            {c.action !== 'kept' &&
-              ` Was ${stamp(c.assigned[0])} to ${stamp(c.assigned[1])}${c.action === 'replaced' ? ' in another video' : ''}.`}
+            {c.action === 'replaced' && ' This is a different source from the original lead.'}
           </p>
           {problems.map((p) => (
             <p key={p} className="no">

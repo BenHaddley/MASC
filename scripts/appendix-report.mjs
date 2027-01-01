@@ -9,11 +9,14 @@ import { lead, readingFor, reviewClips } from '../src/core/research.ts'
 import { sourceUrl, stamp, passed } from '../src/core/segment.ts'
 const parse = (f) => JSON.parse(readFileSync(f, 'utf8'))
 const published = parse('docs/checks/production.json')
+const alternatives = parse('research/alternate-cuts.json')
 const testsFile = 'docs/checks/appendix-plays.json'
 const attempts = existsSync(testsFile) ? parse(testsFile) : []
 const tests = attempts.filter((a) => a.ok)
 for (const a of tests) {
-  const c = reviewClips.find((c) => c.id === a.id)
+  const trial = alternatives[a.id]
+  const c =
+    trial?.video === a.video ? { v: trial.video, start: trial.start, end: trial.end } : reviewClips.find((c) => c.id === a.id)
   assert.equal(c.v, a.video)
   assert.equal(c.start, a.start)
   assert.equal(c.end, a.end)
@@ -88,10 +91,17 @@ const match = (r) => {
 }
 const label = (r) => r.i + ' · ' + r.title
 const inModule = (m) => rows.filter((r) => r.mod === m.i)
-const both = (r) =>
-  ['http://127.0.0.1:', 'https://benhaddley.github.io/'].every((origin) =>
-    tests.some((a) => a.id === r.id && a.url.startsWith(origin)),
+const both = (r) => {
+  const c = clips[r.n - 1]
+  return (
+    !originals[r.id] &&
+    ['http://127.0.0.1:', 'https://benhaddley.github.io/'].every((origin) =>
+      tests.some(
+        (a) => a.id === r.id && a.url.startsWith(origin) && a.video === c.v && c.start === a.start && c.end === a.end,
+      ),
+    )
   )
+}
 const count = (name, list) => [
   name,
   list.length,
@@ -100,9 +110,17 @@ const count = (name, list) => [
   list.filter(match).length,
   list.filter(both).length,
 ]
-const participants = rows.filter((r) => readingFor(r.id))
-const testLabel = (r, base) => {
-  const runs = attempts.filter((a) => a.id === r.id && a.url.startsWith(base))
+const participants = rows.flatMap((r) => [readingFor(r.id), alternatives[r.id]].filter(Boolean).map((v) => ({ r, v })))
+const testLabel = (r, base, v) => {
+  const runs = attempts.filter(
+    (a) =>
+      a.id === r.id &&
+      a.url.startsWith(base) &&
+      a.video === v.video &&
+      a.start === v.start &&
+      a.end === v.end &&
+      a.url.includes('#/review/'),
+  )
   const passes = runs.filter((a) => a.ok)
   return !runs.length
     ? 'Untested'
@@ -123,20 +141,20 @@ const queue = [
   'A review uses public English transcript cues, including surrounding text. Each teaching point is an editorial paraphrase. Cut lengths are whole seconds. The source runtime on the watch page and the observed player duration are separate quantities. These selections remain isolated from the course until they pass. Unknown legacy reviewers and endpoints of unreviewed leads remain null in the [lesson manifest](checks/lesson-manifest.json).',
   table(
     ['Lesson', 'Interval', 'First point', 'Final point', 'Limitation', 'HTTP', 'Pages'],
-    participants.map((r) => {
-      const v = readingFor(r.id)
+    participants.map(({ r, v }) => {
       return [
-        '[' + r.id + '](' + app + 'review/' + r.id + ')',
+        '[' + r.id + '](' + app + 'review/' + r.id + ')' + (v.title ? ' · alternative' : ''),
         '[' + stamp(v.start) + '–' + stamp(v.end) + '](' + sourceUrl(v.video, v.start) + ')',
         v.first,
         v.last,
         v.limit,
-        testLabel(r, 'http://'),
-        testLabel(r, 'https://'),
+        testLabel(r, 'http://', v),
+        testLabel(r, 'https://', v),
       ]
     }),
   ),
   '## Editorial and playback records',
+  '[Alternate source evidence](../research/alternate-cuts.json) · [Search decisions and remaining gaps](RESEARCH_NOTES.md)',
   '[Discovery file](../research/appendix-c.json) · [Transcript evidence and reviewer](../research/transcript-cuts.json) · [Course evidence by ID](checks/lesson-manifest.json) · [Prior and current public lesson attempts](checks/attempts.json)' +
     (attempts.length ? ' · [New test attempts](checks/appendix-plays.json)' : ''),
   'The review player uses the [YouTube IFrame API](https://developers.google.com/youtube/iframe_api_reference) after a Play action. It records the reported video identity, measured duration, PLAYING event, movement near the start, elapsed content, jumps, stop point and errors. Loading, mismatched identities and implausible jumps cannot supply play time. The automated probe pauses, checks the held position, resumes and waits for the endpoint. It changes speed and seeks on a separate replay. A manual log is keyed by lesson, source and both times within one origin. Its two-play review also needs a named reviewer and both teaching points. Local browser notes never publish a clip.',

@@ -82,3 +82,36 @@ test('Timing, navigation, acoustic scheduling and field comparisons change for t
       route.xy.slice(1).forEach(([x, y], i) => assert.equal(Math.hypot(x - route.xy[i][0], y - route.xy[i][1]), 1))
     }
 })
+
+import { approvedAttempt, reviewedPair } from '../scripts/clip-approval.mjs'
+import selections from '../research/alternate-cuts.json' with { type: 'json' }
+import attempts from '../docs/checks/appendix-plays.json' with { type: 'json' }
+test('The same reviewed interval needs independent, uninterrupted local and Pages evidence', () => {
+  const id = 'masc-069',
+    source = selections[id]
+  const clip = { id, v: source.video, start: source.start, end: source.end }
+  const record = reviewedPair(clip, source, attempts)
+  assert(record)
+  const { local, pages } = record
+  assert.equal(reviewedPair(clip, source, [local, local]), undefined)
+  assert.equal(reviewedPair(clip, source, [pages, pages]), undefined)
+  assert.equal(reviewedPair(clip, { ...source, reviewer: null }, [local, pages]), undefined)
+  assert.equal(reviewedPair({ ...clip, start: clip.start + 1 }, source, [local, pages]), undefined)
+  for (const change of [
+    { observedId: 'another' },
+    { duration: 0 },
+    { referrer: '' },
+    { first: null },
+    { nearStart: 2.9 },
+    { playing: false },
+    { seeks: 1 },
+    { replayRate: 1 },
+    { watched: 0 },
+    { sampled: true },
+    { url: local.url },
+    { held: 0 },
+    { replaySeek: 0 },
+  ]) {
+    assert.equal(approvedAttempt(clip, { ...pages, ...change }, 'pages'), false, JSON.stringify(change))
+  }
+})

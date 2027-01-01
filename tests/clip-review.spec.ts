@@ -24,7 +24,7 @@ test('A lead is isolated from the lesson, old reviews, and different start or en
   await form.locator('summary').click()
   await expect(form.getByLabel('Video ID')).toHaveValue('')
   await page.getByLabel('Lesson', { exact: true }).selectOption('l2')
-  const notes = page.getByRole('textbox', {name:'Notes',exact:true})
+  const notes = page.getByRole('textbox', { name: 'Notes', exact: true })
   await expect(notes).toHaveValue('')
   await notes.fill('check first cut')
   await form.locator('summary').click()
@@ -39,21 +39,34 @@ test('A lead is isolated from the lesson, old reviews, and different start or en
   await expect(notes).toHaveValue('check first cut')
   const data = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), reviewStore)
   expect(Object.keys(data)).toHaveLength(2)
+  const saved = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export log' }).click()
+  const file = await (await saved).path()
+  const { readFile } = await import('node:fs/promises')
+  const exportData = JSON.parse(await readFile(file!, 'utf8'))
+  expect(exportData.cuts).toHaveLength(2)
+  expect(exportData.cuts.find((v: { start: number }) => v.start === 62)).toMatchObject({
+    lessonId: 'l2',
+    fallbackId: 'l2',
+    end: 76,
+    firstTeachingPoint: null,
+    reviewer: null,
+    plays: [],
+    notes: 'check different cut',
+  })
   await expect(page.locator('iframe')).toHaveCount(0)
 })
 
 test('A blocked start and an embed refusal are distinct diagnostics', async ({ page }) => {
-  await page.route('https://www.youtube.com/**', (r) =>
-    r.fulfill({
-      contentType: 'text/javascript',
-      body: `window.YT={Player:class{
+  // An isolated API fixture for the error UI, independent of service worker navigation.
+  await page.addInitScript({
+    content: `window.YT={Player:class{
     constructor(n,o){this.el=n;this.events=o.events;setTimeout(()=>this.events.onReady(),20)}
     getIframe(){return this.el} getPlayerState(){return -1} getCurrentTime(){return 0}
     loadVideoById(){this.events.onAutoplayBlocked();setTimeout(()=>this.events.onError({data:150}),280)}
     destroy(){}
-  }};window.onYouTubeIframeAPIReady()`,
-    }),
-  )
+  }}`,
+  })
   await page.goto('#/review/l2')
   await page.getByRole('button', { name: 'Play clip' }).click()
   await expect(page.locator('.review table')).toContainText('Autoplay blocked')

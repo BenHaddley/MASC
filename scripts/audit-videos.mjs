@@ -7,6 +7,8 @@ import { existsSync, readFileSync, writeFileSync, statSync, readdirSync } from '
 import { record } from '../src/core/manifest.ts'
 import { lead as discoveryLead, reviewClips,readingFor } from '../src/core/research.ts'
 import queue from '../research/appendix-c.json' with {type:'json'}
+import alternatives from '../research/alternate-cuts.json' with {type:'json'}
+import {reviewedPair} from './clip-approval.mjs'
 import { references } from '../src/core/sources.ts'
 import { authored, original, python } from '../src/core/lessons.ts'
 import { clips, rows, strands } from '../src/core/catalogue.ts'
@@ -20,6 +22,7 @@ import records from '../src/core/verification.json' with { type: 'json' }
 const load = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {})
 const route = load('docs/checks/routes.json')
 const publicTests = load('docs/checks/production.json')
+const appendixTests = load('docs/checks/appendix-plays.json')
 const secondary = load('docs/checks/research.json')
 const base = 'https://benhaddley.github.io/MASC/'
 const online = rows.filter((r) => !originals[r.id])
@@ -121,6 +124,13 @@ for (const [i, l] of authored.entries()) {
   assert(track(l).length === 3 && material(l).every((t) => t.trim()), id)
   if (l.task.kind === 'code') assert(scenes[id]?.proof.length && scenes[id].output.length, id)
   if (a) verify(c, a)
+  if(c.basis==='Reviewed alternative'||alternatives[id]?.video===c.v){
+    const selected=alternatives[id]
+    const approval=reviewedPair(c,selected,appendixTests)
+    assert(approval && selected.screen && selected.transition,id+' needs editorial, local and Pages checks')
+    const historical=reviewedPair(c,selected,[a,a.pagesReview])
+    assert(historical && appendixTests.some(t=>t.date===a.date&&t.id===id) && appendixTests.some(t=>t.date===a.pagesReview.date&&t.id===id),id+' evidence missing from review ledger')
+  }
   if (live(r)) verify(c, live(r), true)
   if (!v) assert(originals[id] && !usable(c))
   else {
@@ -230,7 +240,15 @@ console.log(
   '· offline exercise checks',
   checked.size,
 )
-const manifest=rows.map((r,i)=>record(i,live(r),secondary[r.id]))
+const manifest=rows.map((r,i)=>({
+  ...record(i,live(r),secondary[r.id]),
+  reviewAttempts:appendixTests.filter(a=>a.id===r.id).map(a=>({
+    origin:new URL(a.url).origin,route:a.url,date:a.date,video:a.video,start:a.start,end:a.end,
+    fallbackId:r.id,observedId:a.observedId??null,duration:a.duration??null,advancingNearStart:a.nearStart??null,
+    watched:a.watched??null,endedAt:a.last??null,playing:a.playing??null,autoplayBlocked:a.autoplayBlocked??null,
+    result:a.ok?'pass':'unverified',reason:a.error??null,errorCode:a.errorCode??null
+  }))
+}))
 const reader=readdirSync('src/content').filter(f=>f.endsWith('.md')).sort().flatMap(file=>
   Array.from(readFileSync('src/content/'+file,'utf8').matchAll(/^## (\S+) .*? \| (.*)$/gm),m=>({id:m[1],title:m[2],file})))
 assert.equal(reader.length,64)

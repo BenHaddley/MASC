@@ -22,11 +22,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "f1"
   },
   "primary": {
@@ -153,6 +156,46 @@
     "checked": "2027-01-02",
     "extra": null
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/f1",
+    "date": "2027-01-01T20:34:33.903Z",
+    "video": "l8QMKAIXiSs",
+    "start": 23,
+    "end": 53,
+    "fallbackId": "f1",
+    "observedId": "l8QMKAIXiSs",
+    "duration": 2237.341,
+    "advancingNearStart": 5.650274952316284,
+    "watched": 29.651224146865847,
+    "endedAt": 52.98027119264221,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   },
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/f1",
+    "date": "2027-01-01T20:47:44.851Z",
+    "video": "l8QMKAIXiSs",
+    "start": 23,
+    "end": 53,
+    "fallbackId": "f1",
+    "observedId": "l8QMKAIXiSs",
+    "duration": 2237.341,
+    "advancingNearStart": 5.555514809265137,
+    "watched": 29.554930952316287,
+    "endedAt": 52.956757205993654,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   }
   ]
  },
  {
@@ -180,11 +223,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-002"
   },
   "primary": {
@@ -319,7 +365,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-003",
@@ -346,11 +393,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-003"
   },
   "primary": {
@@ -476,7 +526,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-004",
@@ -503,11 +554,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-004"
   },
   "primary": {
@@ -639,7 +693,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-005",
@@ -667,11 +722,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-005"
   },
   "primary": {
@@ -797,7 +855,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "f2",
@@ -824,11 +883,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "f2"
   },
   "primary": {
@@ -954,7 +1016,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-007",
@@ -993,11 +1056,14 @@
    "observedSourceDuration": 1085.841,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": null,
   "editorial": {
    "reviewer": "Codex · public English transcript",
    "firstTeachingPoint": "Radio penetration limits the depth of this build.",
    "lastTeachingPoint": "The fixed aerial tube limits how far this ROV can dive.",
    "source": "FTUiUOcFtWg",
+   "start": 272,
+   "end": 296,
    "fallbackId": "masc-007"
   },
   "primary": null,
@@ -1086,6 +1152,46 @@
     "checked": "2027-01-02",
     "extra": null
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-007",
+    "date": "2027-01-01T20:28:16.985Z",
+    "video": "FTUiUOcFtWg",
+    "start": 272,
+    "end": 296,
+    "fallbackId": "masc-007",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-007",
+    "date": "2027-01-01T20:31:02.631Z",
+    "video": "FTUiUOcFtWg",
+    "start": 272,
+    "end": 296,
+    "fallbackId": "masc-007",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
   ]
  },
  {
@@ -1113,11 +1219,29 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": {
+   "video": "6T86ytUX0Ak",
+   "title": "Amp Hours and Watt Hours Explained in Solar Power Systems (Ah and Wh)",
+   "channel": "Cleversolarpower by Nick",
+   "start": 0,
+   "end": 45,
+   "reviewer": "Codex · public English transcript",
+   "checked": "2027-01-02",
+   "first": "An amp-hour represents charge delivered over time.",
+   "last": "Three 100 Ah batteries have different energies at 12, 24 and 48 volts.",
+   "limit": "Convert charge to nominal energy before budgeting. The steady-voltage approximation omits voltage sag.",
+   "observedSourceDuration": 256.061,
+   "basis": "English cues at 0, 9, 18, 25, 34 and 42 seconds. End after the three battery ratings are compared.",
+   "screen": "The opening shows a battery labelled with its voltage and charge. English captions accompany the three examples.",
+   "transition": "Multiply nominal voltage by charge to estimate watt-hours, then protect a reserve before choosing survey time."
+  },
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-008"
   },
   "primary": null,
@@ -1206,6 +1330,65 @@
     "checked": "2027-01-02",
     "extra": null
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:42761",
+    "route": "http://127.0.0.1:42761/MASC/#/review/masc-008",
+    "date": "2027-01-01T20:39:15.449Z",
+    "video": "6T86ytUX0Ak",
+    "start": 0,
+    "end": 45,
+    "fallbackId": "masc-008",
+    "observedId": "6T86ytUX0Ak",
+    "duration": 256.061,
+    "advancingNearStart": 3.2186988569488526,
+    "watched": 43.83866911444092,
+    "endedAt": null,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   },
+   {
+    "origin": "http://127.0.0.1:42761",
+    "route": "http://127.0.0.1:42761/MASC/#/review/masc-008",
+    "date": "2027-01-01T20:44:22.305Z",
+    "video": "6T86ytUX0Ak",
+    "start": 0,
+    "end": 45,
+    "fallbackId": "masc-008",
+    "observedId": "6T86ytUX0Ak",
+    "duration": 256.061,
+    "advancingNearStart": 3.3159171373291016,
+    "watched": 44.4319594081726,
+    "endedAt": null,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   },
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-008",
+    "date": "2027-01-01T20:45:13.847Z",
+    "video": "6T86ytUX0Ak",
+    "start": 0,
+    "end": 45,
+    "fallbackId": "masc-008",
+    "observedId": "6T86ytUX0Ak",
+    "duration": 256.061,
+    "advancingNearStart": 5.767104102996826,
+    "watched": 44.86050007247924,
+    "endedAt": 44.98083302098083,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   }
   ]
  },
  {
@@ -1234,11 +1417,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-009"
   },
   "primary": null,
@@ -1335,7 +1521,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-010",
@@ -1363,11 +1550,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-010"
   },
   "primary": {
@@ -1496,7 +1686,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l1",
@@ -1523,11 +1714,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l1"
   },
   "primary": null,
@@ -1606,7 +1800,8 @@
     "adaptation": "Compare the current sequence of software development, simulation and field work with the 2012 activities."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "f5",
@@ -1633,11 +1828,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "f5"
   },
   "primary": {
@@ -1746,7 +1944,8 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-013",
@@ -1759,8 +1958,8 @@
   "prerequisites": [
    "f5"
   ],
-  "watchFor": "What does the vertical bar do between `cat` and `grep`?",
-  "transition": "The video searches a settings file for a port. You’ll search a dive log for warnings.",
+  "watchFor": "The command is spelt grep. Which lines appear when you give it a filename directly, and which appear when you pipe in the same file?",
+  "transition": "Both commands print four matching lines. Try the same comparison with grep WARN dive.log and cat dive.log | grep WARN. A pipe becomes useful when the next command has a different job. Add | wc -l to count matching lines.",
   "discovery": {
    "order": 13,
    "category": "Boundaries",
@@ -1784,37 +1983,55 @@
    "observedSourceDuration": 896.541,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": {
+   "video": "-eo8Td8NC-M",
+   "title": "Linux Crash Course: The grep Command in Ubuntu",
+   "channel": "Delft Stack",
+   "start": 0,
+   "end": 44,
+   "reviewer": "Codex · public English transcript",
+   "checked": "2027-01-02",
+   "first": "Use grep to isolate matching lines in a text file.",
+   "last": "The direct command and piping the file into grep yield the same four lines.",
+   "limit": "Use a pipe to process filtered output, then count the matching warnings. The captions misrecognise the command name.",
+   "observedSourceDuration": 162.041,
+   "basis": "English cues from 0, 8, 15, 23, 25 and 36 seconds. End after the two results agree. Verify the screen spelling.",
+   "screen": "The Ubuntu terminal shows text output. The terminal text is small and automatic captions can mishear grep. The lesson spells out both commands.",
+   "transition": "Filter a dive log with grep, then pipe the matching lines into a counter."
+  },
   "editorial": {
    "reviewer": "Codex · public English transcript",
-   "firstTeachingPoint": "Reading every line of a file makes finding one setting difficult.",
-   "lastTeachingPoint": "Piping output through grep selects the matching setting.",
-   "source": "Tc_jntovCM0",
+   "firstTeachingPoint": "Use grep to isolate matching lines in a text file.",
+   "lastTeachingPoint": "The direct command and piping the file into grep yield the same four lines.",
+   "source": "-eo8Td8NC-M",
+   "start": 0,
+   "end": 44,
    "fallbackId": "masc-013"
   },
-  "primary": null,
-  "candidate": {
-   "videoId": "Tc_jntovCM0",
-   "segmentId": "Tc_jntovCM0@123-238",
-   "creator": "Learn Linux TV",
-   "title": "Linux Crash Course - The grep Command",
-   "watchUrl": "https://www.youtube.com/watch?v=Tc_jntovCM0&t=123s",
-   "url": "https://www.youtube.com/watch?v=Tc_jntovCM0",
-   "sourceSeconds": 897,
-   "startSeconds": 123,
-   "endSeconds": 238,
-   "durationSeconds": 115,
-   "start": "00:02:03",
-   "end": "00:03:58",
-   "duration": "00:01:55",
+  "primary": {
+   "videoId": "-eo8Td8NC-M",
+   "segmentId": "-eo8Td8NC-M@0-44",
+   "creator": "Delft Stack",
+   "title": "Linux Crash Course: The grep Command in Ubuntu",
+   "watchUrl": "https://www.youtube.com/watch?v=-eo8Td8NC-M",
+   "url": "https://www.youtube.com/watch?v=-eo8Td8NC-M",
+   "sourceSeconds": 162,
+   "startSeconds": 0,
+   "endSeconds": 44,
+   "durationSeconds": 44,
+   "start": "00:00:00",
+   "end": "00:00:44",
+   "duration": "00:00:44",
    "embedAllowed": true,
    "captions": true,
-   "language": "en-US",
+   "language": "en",
    "review": "captions",
-   "reviewed": false,
-   "notes": "Opens “so what exactly is grep well grep stands for…”",
-   "checked": "2027-01-01"
+   "reviewed": true,
+   "notes": "Use grep to isolate matching lines in a text file. The direct command and piping the file into grep yield the same four lines. The Ubuntu terminal shows text output. The terminal text is small and automatic captions can mishear grep. The lesson spells out both commands. Use a pipe to process filtered output, then count the matching warnings. The captions misrecognise the command name.",
+   "checked": "2027-01-02"
   },
-  "openReason": "Visual review pending",
+  "candidate": null,
+  "openReason": null,
   "fallbackId": "masc-013",
   "alternateSources": [],
   "otherResearch": {
@@ -1825,26 +2042,88 @@
    "channel": "Computerphile"
   },
   "http": {
-   "origin": "http://127.0.0.1:4199",
-   "outcome": "failed",
-   "error": "This browser could not play the video.",
-   "date": "2027-01-01T15:09:36.779Z",
+   "origin": "http://127.0.0.1:42761",
+   "outcome": "pass",
+   "error": null,
+   "date": "2027-01-01T20:38:23.802Z",
    "evidence": {
-    "video": "Tc_jntovCM0",
-    "start": 123,
-    "end": 238,
-    "url": "http://127.0.0.1:4199/MASC/#/review/masc-013",
-    "date": "2027-01-01T15:09:36.779Z",
-    "error": "This browser could not play the video.",
-    "state": {
-     "phase": "failed",
-     "t": 123,
-     "ready": false
+    "id": "masc-013",
+    "video": "-eo8Td8NC-M",
+    "start": 0,
+    "end": 44,
+    "url": "http://127.0.0.1:42761/MASC/#/review/masc-013",
+    "date": "2027-01-01T20:38:23.802Z",
+    "engine": "chromium",
+    "manualPreview": true,
+    "first": 0.19,
+    "advanced": 3.55,
+    "observedId": "-eo8Td8NC-M",
+    "duration": 162.041,
+    "playing": true,
+    "nearStart": 5.52540079019165,
+    "autoplayBlocked": false,
+    "referrer": "http://127.0.0.1:42761/",
+    "media": 3.595378,
+    "paused": 3.81,
+    "held": 3.81,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 43.993667872207645,
+    "watched": 43.56424645259094,
+    "seeks": 0,
+    "replay": 0.18,
+    "replayed": 0.75,
+    "replayRate": 1.5,
+    "replaySeek": 39.3,
+    "ok": true,
+    "pagesReview": {
+     "id": "masc-013",
+     "video": "-eo8Td8NC-M",
+     "start": 0,
+     "end": 44,
+     "url": "https://benhaddley.github.io/MASC/#/review/masc-013",
+     "date": "2027-01-01T20:42:23.026Z",
+     "engine": "chromium",
+     "manualPreview": true,
+     "first": 0.05,
+     "advanced": 3.3,
+     "observedId": "-eo8Td8NC-M",
+     "duration": 162.041,
+     "playing": true,
+     "nearStart": 5.681106893188477,
+     "autoplayBlocked": false,
+     "referrer": "https://benhaddley.github.io/",
+     "media": 3.415728,
+     "paused": 3.56,
+     "held": 3.56,
+     "requestedRate": 1,
+     "rate": 1,
+     "last": 44.00253,
+     "watched": 43.60395510681152,
+     "seeks": 0,
+     "replay": 0.03,
+     "replayed": 0.63,
+     "replayRate": 1.5,
+     "replaySeek": 39.26,
+     "ok": true
+    },
+    "previousAttempt": {
+     "video": "Tc_jntovCM0",
+     "start": 123,
+     "end": 238,
+     "url": "http://127.0.0.1:4199/MASC/#/review/masc-013",
+     "date": "2027-01-01T15:09:36.779Z",
+     "error": "This browser could not play the video.",
+     "state": {
+      "phase": "failed",
+      "t": 123,
+      "ready": false
+     }
     }
    }
   },
   "pages": null,
-  "lastVerified": null,
+  "lastVerified": "2027-01-01T20:38:23.802Z",
   "sources": [
    {
     "document": "MIT Missing Semester · The Shell, 2020",
@@ -1857,7 +2136,85 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-013",
+    "date": "2027-01-01T20:29:19.554Z",
+    "video": "Tc_jntovCM0",
+    "start": 180,
+    "end": 210,
+    "fallbackId": "masc-013",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-013",
+    "date": "2027-01-01T20:32:09.291Z",
+    "video": "Tc_jntovCM0",
+    "start": 180,
+    "end": 210,
+    "fallbackId": "masc-013",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   },
+   {
+    "origin": "http://127.0.0.1:42761",
+    "route": "http://127.0.0.1:42761/MASC/#/review/masc-013",
+    "date": "2027-01-01T20:38:23.802Z",
+    "video": "-eo8Td8NC-M",
+    "start": 0,
+    "end": 44,
+    "fallbackId": "masc-013",
+    "observedId": "-eo8Td8NC-M",
+    "duration": 162.041,
+    "advancingNearStart": 5.52540079019165,
+    "watched": 43.56424645259094,
+    "endedAt": 43.993667872207645,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   },
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-013",
+    "date": "2027-01-01T20:42:23.026Z",
+    "video": "-eo8Td8NC-M",
+    "start": 0,
+    "end": 44,
+    "fallbackId": "masc-013",
+    "observedId": "-eo8Td8NC-M",
+    "duration": 162.041,
+    "advancingNearStart": 5.681106893188477,
+    "watched": 43.60395510681152,
+    "endedAt": 44.00253,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "masc-014",
@@ -1884,11 +2241,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-014"
   },
   "primary": {
@@ -2000,7 +2360,8 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-015",
@@ -2027,11 +2388,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-015"
   },
   "primary": {
@@ -2143,7 +2507,8 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "bench",
@@ -2170,11 +2535,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "bench"
   },
   "primary": null,
@@ -2243,7 +2611,8 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-017",
@@ -2270,11 +2639,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-017"
   },
   "primary": {
@@ -2387,7 +2759,8 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-018",
@@ -2415,11 +2788,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-018"
   },
   "primary": null,
@@ -2488,7 +2864,8 @@
     "adaptation": "Compare working files, commits and history. The browser models a limited Git workflow."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-019",
@@ -2515,11 +2892,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-019"
   },
   "primary": null,
@@ -2603,7 +2983,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-020",
@@ -2630,11 +3011,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-020"
   },
   "primary": {
@@ -2760,7 +3144,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-021",
@@ -2787,11 +3172,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-021"
   },
   "primary": {
@@ -2909,7 +3297,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-022",
@@ -2936,11 +3325,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-022"
   },
   "primary": {
@@ -3061,7 +3453,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-023",
@@ -3089,11 +3482,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-023"
   },
   "primary": {
@@ -3211,7 +3607,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l2",
@@ -3239,11 +3636,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l2"
   },
   "primary": {
@@ -3375,7 +3775,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-025",
@@ -3402,11 +3803,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-025"
   },
   "primary": {
@@ -3527,7 +3931,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-026",
@@ -3554,11 +3959,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-026"
   },
   "primary": {
@@ -3676,7 +4084,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-027",
@@ -3704,11 +4113,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-027"
   },
   "primary": {
@@ -3826,7 +4238,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-028",
@@ -3854,11 +4267,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-028"
   },
   "primary": {
@@ -3979,7 +4395,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-029",
@@ -4007,11 +4424,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-029"
   },
   "primary": {
@@ -4132,7 +4552,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-030",
@@ -4160,11 +4581,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-030"
   },
   "primary": {
@@ -4285,7 +4709,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-031",
@@ -4313,11 +4738,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-031"
   },
   "primary": {
@@ -4440,7 +4868,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-032",
@@ -4467,11 +4896,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-032"
   },
   "primary": {
@@ -4589,7 +5021,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-033",
@@ -4617,11 +5050,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-033"
   },
   "primary": {
@@ -4739,7 +5175,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-034",
@@ -4767,11 +5204,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-034"
   },
   "primary": {
@@ -4892,7 +5332,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-035",
@@ -4920,11 +5361,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-035"
   },
   "primary": {
@@ -5045,7 +5489,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-036",
@@ -5073,11 +5518,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-036"
   },
   "primary": null,
@@ -5161,7 +5609,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "objects",
@@ -5189,11 +5638,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "objects"
   },
   "primary": null,
@@ -5277,7 +5729,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-038",
@@ -5306,11 +5759,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-038"
   },
   "primary": {
@@ -5431,7 +5887,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-039",
@@ -5458,11 +5915,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-039"
   },
   "primary": {
@@ -5597,7 +6057,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-040",
@@ -5625,11 +6086,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-040"
   },
   "primary": {
@@ -5767,7 +6231,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-041",
@@ -5794,11 +6259,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-041"
   },
   "primary": {
@@ -5936,7 +6404,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-042",
@@ -5964,11 +6433,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-042"
   },
   "primary": {
@@ -6103,7 +6575,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-043",
@@ -6131,11 +6604,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-043"
   },
   "primary": {
@@ -6291,7 +6767,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-044",
@@ -6319,11 +6796,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-044"
   },
   "primary": {
@@ -6469,7 +6949,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-045",
@@ -6497,11 +6978,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-045"
   },
   "primary": null,
@@ -6613,7 +7097,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-046",
@@ -6641,11 +7126,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-046"
   },
   "primary": {
@@ -6801,7 +7289,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-047",
@@ -6829,11 +7318,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-047"
   },
   "primary": null,
@@ -6945,7 +7437,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-048",
@@ -6984,11 +7477,14 @@
    "observedSourceDuration": 487.961,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": null,
   "editorial": {
    "reviewer": "Codex · public English transcript",
    "firstTeachingPoint": "A repeatable notebook needs a stable source of input data.",
    "lastTeachingPoint": "A personal link can disappear and prevent a rerun.",
    "source": "-9qSUJTuec8",
+   "start": 75,
+   "end": 102,
    "fallbackId": "masc-048"
   },
   "primary": null,
@@ -7100,6 +7596,46 @@
     "checked": "2027-01-02",
     "extra": null
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-048",
+    "date": "2027-01-01T20:28:37.843Z",
+    "video": "-9qSUJTuec8",
+    "start": 75,
+    "end": 102,
+    "fallbackId": "masc-048",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-048",
+    "date": "2027-01-01T20:31:25.315Z",
+    "video": "-9qSUJTuec8",
+    "start": 75,
+    "end": 102,
+    "fallbackId": "masc-048",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
   ]
  },
  {
@@ -7128,11 +7664,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-049"
   },
   "primary": null,
@@ -7228,7 +7767,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "f3",
@@ -7257,11 +7797,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "f3"
   },
   "primary": {
@@ -7393,7 +7936,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-051",
@@ -7422,11 +7966,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-051"
   },
   "primary": {
@@ -7552,7 +8099,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-052",
@@ -7581,11 +8129,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-052"
   },
   "primary": null,
@@ -7671,7 +8222,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-053",
@@ -7700,11 +8252,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-053"
   },
   "primary": {
@@ -7837,7 +8392,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-054",
@@ -7865,11 +8421,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-054"
   },
   "primary": {
@@ -8002,7 +8561,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-055",
@@ -8030,11 +8590,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-055"
   },
   "primary": {
@@ -8160,7 +8723,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-056",
@@ -8189,11 +8753,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-056"
   },
   "primary": {
@@ -8325,7 +8892,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-057",
@@ -8353,11 +8921,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-057"
   },
   "primary": null,
@@ -8446,7 +9017,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-058",
@@ -8475,11 +9047,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-058"
   },
   "primary": {
@@ -8602,7 +9177,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-059",
@@ -8631,11 +9207,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-059"
   },
   "primary": {
@@ -8768,7 +9347,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-060",
@@ -8796,11 +9376,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-060"
   },
   "primary": {
@@ -8957,7 +9540,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-061",
@@ -8986,11 +9570,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-061"
   },
   "primary": {
@@ -9130,7 +9717,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-062",
@@ -9158,11 +9746,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-062"
   },
   "primary": {
@@ -9319,7 +9910,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-063",
@@ -9348,11 +9940,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-063"
   },
   "primary": {
@@ -9516,7 +10111,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-064",
@@ -9544,11 +10140,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-064"
   },
   "primary": {
@@ -9699,7 +10298,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-065",
@@ -9727,11 +10327,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-065"
   },
   "primary": {
@@ -9880,7 +10483,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-066",
@@ -9908,11 +10512,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-066"
   },
   "primary": null,
@@ -10018,7 +10625,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-067",
@@ -10047,11 +10655,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-067"
   },
   "primary": {
@@ -10201,7 +10812,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-068",
@@ -10241,11 +10853,14 @@
    "observedSourceDuration": 365.681,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": null,
   "editorial": {
    "reviewer": "Codex · public English transcript",
    "firstTeachingPoint": "Forward motion carries water over the diving planes.",
    "lastTeachingPoint": "Changing plane angle changes pitch and the direction of depth change.",
    "source": "-AiUnUbL5hA",
+   "start": 81,
+   "end": 113,
    "fallbackId": "masc-068"
   },
   "primary": null,
@@ -10351,6 +10966,46 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-068",
+    "date": "2027-01-01T20:27:55.846Z",
+    "video": "-AiUnUbL5hA",
+    "start": 81,
+    "end": 113,
+    "fallbackId": "masc-068",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-068",
+    "date": "2027-01-01T20:30:40.244Z",
+    "video": "-AiUnUbL5hA",
+    "start": 81,
+    "end": 113,
+    "fallbackId": "masc-068",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
   ]
  },
  {
@@ -10366,8 +11021,8 @@
    "masc-053",
    "masc-054"
   ],
-  "watchFor": "What do you add to a dead reckoning position to get an estimated position?",
-  "transition": "The video takes the tide from a tidal atlas and adds it. You’ll go the other way and find the current from two velocities.",
+  "watchFor": "DR marks the position predicted from motion through the water. Which two properties of the tide move that mark to the estimated position?",
+  "transition": "Set is the direction the water moves towards. Drift is its speed. At 3 knots towards 110°, the tide moves a boat 1.5 nautical miles in half an hour. In the exercise, work backwards in metres per second. Subtract the through-water velocity from the ground velocity to find the current.",
   "discovery": {
    "order": 69,
    "category": "Boundaries",
@@ -10391,37 +11046,55 @@
    "observedSourceDuration": 769.021,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": {
+   "video": "A5WLDJYFDvM",
+   "title": "Estimated position",
+   "channel": "SkipperCheck",
+   "start": 5,
+   "end": 41,
+   "reviewer": "Codex · public English transcript",
+   "checked": "2027-01-02",
+   "first": "Combine a dead reckoning position with the motion of the tide.",
+   "last": "The chart example uses set towards 110° and a drift of three knots.",
+   "limit": "The tide example is in knots. The Nautilus exercise uses metres per second to recover a current vector.",
+   "observedSourceDuration": 143.901,
+   "basis": "English cues at 5, 13, 21, 27 and 36 seconds. Stop before the parallel ruler construction.",
+   "screen": "On the chart a cross marked DR 1130 identifies the position before the tidal correction. The chart and English captions are visible.",
+   "transition": "Recover the east and north components of current by subtracting velocity through water from velocity over ground."
+  },
   "editorial": {
    "reviewer": "Codex · public English transcript",
-   "firstTeachingPoint": "Dead reckoning gives a position from the track through water.",
-   "lastTeachingPoint": "Adding tidal displacement gives an estimated position.",
-   "source": "sIjtn8DfL1c",
+   "firstTeachingPoint": "Combine a dead reckoning position with the motion of the tide.",
+   "lastTeachingPoint": "The chart example uses set towards 110° and a drift of three knots.",
+   "source": "A5WLDJYFDvM",
+   "start": 5,
+   "end": 41,
    "fallbackId": "masc-069"
   },
-  "primary": null,
-  "candidate": {
-   "videoId": "sIjtn8DfL1c",
-   "segmentId": "sIjtn8DfL1c@85-172",
-   "creator": "City Sailing",
-   "title": "Estimated Position vs Dead Reckoning: What's the Difference?",
-   "watchUrl": "https://www.youtube.com/watch?v=sIjtn8DfL1c&t=85s",
-   "url": "https://www.youtube.com/watch?v=sIjtn8DfL1c",
-   "sourceSeconds": 769,
-   "startSeconds": 85,
-   "endSeconds": 172,
-   "durationSeconds": 87,
-   "start": "00:01:25",
-   "end": "00:02:52",
-   "duration": "00:01:27",
+  "primary": {
+   "videoId": "A5WLDJYFDvM",
+   "segmentId": "A5WLDJYFDvM@5-41",
+   "creator": "SkipperCheck",
+   "title": "Estimated position",
+   "watchUrl": "https://www.youtube.com/watch?v=A5WLDJYFDvM&t=5s",
+   "url": "https://www.youtube.com/watch?v=A5WLDJYFDvM",
+   "sourceSeconds": 143,
+   "startSeconds": 5,
+   "endSeconds": 41,
+   "durationSeconds": 36,
+   "start": "00:00:05",
+   "end": "00:00:41",
+   "duration": "00:00:36",
    "embedAllowed": true,
    "captions": true,
-   "language": "en-US",
+   "language": "en",
    "review": "captions",
-   "reviewed": false,
-   "notes": "Opens “so there we go there's our water track on…”",
-   "checked": "2027-01-01"
+   "reviewed": true,
+   "notes": "Combine a dead reckoning position with the motion of the tide. The chart example uses set towards 110° and a drift of three knots. On the chart a cross marked DR 1130 identifies the position before the tidal correction. The chart and English captions are visible. The tide example is in knots. The Nautilus exercise uses metres per second to recover a current vector.",
+   "checked": "2027-01-02"
   },
-  "openReason": "Visual review pending",
+  "candidate": null,
+  "openReason": null,
   "fallbackId": "masc-069",
   "alternateSources": [],
   "otherResearch": {
@@ -10432,26 +11105,88 @@
    "channel": "Physics with Professor Matt Anderson"
   },
   "http": {
-   "origin": "http://127.0.0.1:4199",
-   "outcome": "failed",
-   "error": "This browser could not play the video.",
-   "date": "2027-01-01T15:27:43.335Z",
+   "origin": "http://127.0.0.1:42761",
+   "outcome": "pass",
+   "error": null,
+   "date": "2027-01-01T20:37:39.541Z",
    "evidence": {
-    "video": "sIjtn8DfL1c",
-    "start": 85,
-    "end": 172,
-    "url": "http://127.0.0.1:4199/MASC/#/review/masc-069",
-    "date": "2027-01-01T15:27:43.335Z",
-    "error": "This browser could not play the video.",
-    "state": {
-     "phase": "failed",
-     "t": 85,
-     "ready": false
+    "id": "masc-069",
+    "video": "A5WLDJYFDvM",
+    "start": 5,
+    "end": 41,
+    "url": "http://127.0.0.1:42761/MASC/#/review/masc-069",
+    "date": "2027-01-01T20:37:39.541Z",
+    "engine": "chromium",
+    "manualPreview": true,
+    "first": 5.06,
+    "advanced": 8.5,
+    "observedId": "A5WLDJYFDvM",
+    "duration": 143.901,
+    "playing": true,
+    "nearStart": 5.604111301361084,
+    "autoplayBlocked": false,
+    "referrer": "http://127.0.0.1:42761/",
+    "media": 8.627838,
+    "paused": 9.01,
+    "held": 9.01,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 41.035629919891356,
+    "watched": 35.71352512207031,
+    "seeks": 0,
+    "replay": 5.21,
+    "replayed": 5.87,
+    "replayRate": 1.5,
+    "replaySeek": 36.28,
+    "ok": true,
+    "pagesReview": {
+     "id": "masc-069",
+     "video": "A5WLDJYFDvM",
+     "start": 5,
+     "end": 41,
+     "url": "https://benhaddley.github.io/MASC/#/review/masc-069",
+     "date": "2027-01-01T20:41:00.705Z",
+     "engine": "chromium",
+     "manualPreview": true,
+     "first": 5.1,
+     "advanced": 8.42,
+     "observedId": "A5WLDJYFDvM",
+     "duration": 143.901,
+     "playing": true,
+     "nearStart": 5.620171752044676,
+     "autoplayBlocked": false,
+     "referrer": "https://benhaddley.github.io/",
+     "media": 8.545455,
+     "paused": 8.66,
+     "held": 8.66,
+     "requestedRate": 1,
+     "rate": 1,
+     "last": 41.02991417547607,
+     "watched": 35.73915793705749,
+     "seeks": 0,
+     "replay": 5.19,
+     "replayed": 5.79,
+     "replayRate": 1.5,
+     "replaySeek": 36.09,
+     "ok": true
+    },
+    "previousAttempt": {
+     "video": "sIjtn8DfL1c",
+     "start": 85,
+     "end": 172,
+     "url": "http://127.0.0.1:4199/MASC/#/review/masc-069",
+     "date": "2027-01-01T15:27:43.335Z",
+     "error": "This browser could not play the video.",
+     "state": {
+      "phase": "failed",
+      "t": 85,
+      "ready": false
+     }
     }
    }
   },
   "pages": null,
-  "lastVerified": null,
+  "lastVerified": "2027-01-01T20:37:39.541Z",
   "sources": [
    {
     "document": "Fossen · Marine craft model",
@@ -10501,6 +11236,84 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-069",
+    "date": "2027-01-01T20:29:40.422Z",
+    "video": "sIjtn8DfL1c",
+    "start": 85,
+    "end": 134,
+    "fallbackId": "masc-069",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-069",
+    "date": "2027-01-01T20:32:30.579Z",
+    "video": "sIjtn8DfL1c",
+    "start": 85,
+    "end": 134,
+    "fallbackId": "masc-069",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   },
+   {
+    "origin": "http://127.0.0.1:42761",
+    "route": "http://127.0.0.1:42761/MASC/#/review/masc-069",
+    "date": "2027-01-01T20:37:39.541Z",
+    "video": "A5WLDJYFDvM",
+    "start": 5,
+    "end": 41,
+    "fallbackId": "masc-069",
+    "observedId": "A5WLDJYFDvM",
+    "duration": 143.901,
+    "advancingNearStart": 5.604111301361084,
+    "watched": 35.71352512207031,
+    "endedAt": 41.035629919891356,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   },
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-069",
+    "date": "2027-01-01T20:41:00.705Z",
+    "video": "A5WLDJYFDvM",
+    "start": 5,
+    "end": 41,
+    "fallbackId": "masc-069",
+    "observedId": "A5WLDJYFDvM",
+    "duration": 143.901,
+    "advancingNearStart": 5.620171752044676,
+    "watched": 35.73915793705749,
+    "endedAt": 41.02991417547607,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   }
   ]
  },
  {
@@ -10530,11 +11343,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-070"
   },
   "primary": null,
@@ -10622,7 +11438,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-071",
@@ -10651,11 +11468,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-071"
   },
   "primary": {
@@ -10798,7 +11618,8 @@
      "https://hdl.handle.net/1721.1/7582"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-072",
@@ -10827,11 +11648,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-072"
   },
   "primary": null,
@@ -10930,7 +11754,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l3",
@@ -10958,11 +11783,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l3"
   },
   "primary": {
@@ -11124,7 +11952,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "b1",
@@ -11152,11 +11981,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "b1"
   },
   "primary": null,
@@ -11259,7 +12091,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "b2",
@@ -11287,11 +12120,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "b2"
   },
   "primary": null,
@@ -11376,7 +12212,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "b3",
@@ -11404,11 +12241,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "b3"
   },
   "primary": null,
@@ -11493,7 +12333,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "b4",
@@ -11521,11 +12362,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "b4"
   },
   "primary": null,
@@ -11610,7 +12454,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "b5",
@@ -11638,11 +12483,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "b5"
   },
   "primary": null,
@@ -11727,7 +12575,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "b6",
@@ -11755,11 +12604,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "b6"
   },
   "primary": null,
@@ -11844,7 +12696,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-080",
@@ -11872,11 +12725,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-080"
   },
   "primary": null,
@@ -11961,7 +12817,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l4",
@@ -11989,11 +12846,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l4"
   },
   "primary": null,
@@ -12088,7 +12948,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-082",
@@ -12116,11 +12977,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-082"
   },
   "primary": null,
@@ -12205,7 +13069,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "tester",
@@ -12233,11 +13098,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "tester"
   },
   "primary": null,
@@ -12322,7 +13190,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-084",
@@ -12351,11 +13220,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-084"
   },
   "primary": null,
@@ -12440,7 +13312,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-085",
@@ -12468,11 +13341,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-085"
   },
   "primary": null,
@@ -12557,7 +13433,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-086",
@@ -12587,11 +13464,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-086"
   },
   "primary": null,
@@ -12655,7 +13535,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-087",
@@ -12683,11 +13564,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-087"
   },
   "primary": {
@@ -12837,7 +13721,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-088",
@@ -12865,11 +13750,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-088"
   },
   "primary": null,
@@ -12982,7 +13870,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-089",
@@ -13011,11 +13900,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-089"
   },
   "primary": {
@@ -13165,7 +14057,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-090",
@@ -13194,11 +14087,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-090"
   },
   "primary": null,
@@ -13304,7 +14200,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-091",
@@ -13332,11 +14229,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-091"
   },
   "primary": null,
@@ -13442,7 +14342,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-092",
@@ -13470,11 +14371,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-092"
   },
   "primary": {
@@ -13624,7 +14528,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-093",
@@ -13652,11 +14557,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-093"
   },
   "primary": {
@@ -13799,7 +14707,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-094",
@@ -13839,11 +14748,14 @@
    "observedSourceDuration": 1094.661,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": null,
   "editorial": {
    "reviewer": "Codex · public English transcript",
    "firstTeachingPoint": "A Python launch file defines a function with a prescribed name.",
    "lastTeachingPoint": "The function must return a launch description.",
    "source": "xJ3WAs8GndA",
+   "start": 249,
+   "end": 300,
    "fallbackId": "masc-094"
   },
   "primary": null,
@@ -13949,6 +14861,46 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-094",
+    "date": "2027-01-01T20:30:01.292Z",
+    "video": "xJ3WAs8GndA",
+    "start": 249,
+    "end": 300,
+    "fallbackId": "masc-094",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-094",
+    "date": "2027-01-01T20:32:51.968Z",
+    "video": "xJ3WAs8GndA",
+    "start": 249,
+    "end": 300,
+    "fallbackId": "masc-094",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
   ]
  },
  {
@@ -13978,11 +14930,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-095"
   },
   "primary": {
@@ -14131,7 +15086,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-096",
@@ -14160,11 +15116,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-096"
   },
   "primary": null,
@@ -14270,7 +15229,8 @@
      "https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html#compatibility-of-qos-profiles"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "f4",
@@ -14298,11 +15258,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "f4"
   },
   "primary": {
@@ -14457,7 +15420,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-098",
@@ -14485,11 +15449,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-098"
   },
   "primary": null,
@@ -14592,7 +15559,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-099",
@@ -14620,11 +15588,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-099"
   },
   "primary": null,
@@ -14727,7 +15698,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-100",
@@ -14742,8 +15714,8 @@
    "masc-034",
    "masc-099"
   ],
-  "watchFor": "Which tuning method does the video say is used most, and what should the trend line look like when you finish?",
-  "transition": "The video tunes a running plant, so you ask before you touch a gain. Nautilus is in a simulator, so you can try a gain that swings.",
+  "watchFor": "A motor moves a sliding rack. What number multiplies the distance still to travel?",
+  "transition": "That multiplier is the gain. Nautilus uses the signed angle left to turn. With 10° left, doubling the gain doubles the steering demand until the actuator reaches its limit. Keep the start fixed and look for a larger swing past the target.",
   "discovery": {
    "order": 100,
    "category": "Boundaries",
@@ -14767,37 +15739,55 @@
    "observedSourceDuration": 522.641,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
+  "alternateSelection": {
+   "video": "Y1sMxQKHR6c",
+   "title": "Robotics 1 U3 (Motion Control) S5 (PID) P1 (Time (Step) Response)",
+   "channel": "Angela Sodemann",
+   "start": 13,
+   "end": 44,
+   "reviewer": "Codex · public English transcript",
+   "checked": "2027-01-02",
+   "first": "The P in PID means proportional control.",
+   "last": "The controller multiplies a rack position error by a constant called gain.",
+   "limit": "This is a sliding joint. A heading controller needs a wrapped angular error and a different gain unit.",
+   "observedSourceDuration": 981.081,
+   "basis": "English teaching cues around 9, 16, 25, 33 and 41 seconds. Stop as the lecturer moves on to integral and derivative terms.",
+   "screen": "An English lecture over the PID time-response title slide explains proportional gain. There is no submarine footage or plotted step response in this excerpt.",
+   "transition": "Multiply signed heading error by gain. Compare runs that change only the gain and measure the first peak."
+  },
   "editorial": {
    "reviewer": "Codex · public English transcript",
-   "firstTeachingPoint": "Trial and error is a common way to tune a feedback loop.",
-   "lastTeachingPoint": "Read the trend for unwanted oscillations.",
-   "source": "IB1Ir4oCP5k",
+   "firstTeachingPoint": "The P in PID means proportional control.",
+   "lastTeachingPoint": "The controller multiplies a rack position error by a constant called gain.",
+   "source": "Y1sMxQKHR6c",
+   "start": 13,
+   "end": 44,
    "fallbackId": "masc-100"
   },
-  "primary": null,
-  "candidate": {
-   "videoId": "IB1Ir4oCP5k",
-   "segmentId": "IB1Ir4oCP5k@284-359",
-   "creator": "RealPars",
-   "title": "How to Tune a PID Controller",
-   "watchUrl": "https://www.youtube.com/watch?v=IB1Ir4oCP5k&t=284s",
-   "url": "https://www.youtube.com/watch?v=IB1Ir4oCP5k",
-   "sourceSeconds": 523,
-   "startSeconds": 284,
-   "endSeconds": 359,
-   "durationSeconds": 75,
-   "start": "00:04:44",
-   "end": "00:05:59",
-   "duration": "00:01:15",
+  "primary": {
+   "videoId": "Y1sMxQKHR6c",
+   "segmentId": "Y1sMxQKHR6c@13-44",
+   "creator": "Angela Sodemann",
+   "title": "Robotics 1 U3 (Motion Control) S5 (PID) P1 (Time (Step) Response)",
+   "watchUrl": "https://www.youtube.com/watch?v=Y1sMxQKHR6c&t=13s",
+   "url": "https://www.youtube.com/watch?v=Y1sMxQKHR6c",
+   "sourceSeconds": 981,
+   "startSeconds": 13,
+   "endSeconds": 44,
+   "durationSeconds": 31,
+   "start": "00:00:13",
+   "end": "00:00:44",
+   "duration": "00:00:31",
    "embedAllowed": true,
    "captions": true,
-   "language": "en-US",
+   "language": "en",
    "review": "captions",
-   "reviewed": false,
-   "notes": "Opens “few. Because of the inherent difficulty in tuning the…”",
-   "checked": "2027-01-01"
+   "reviewed": true,
+   "notes": "The P in PID means proportional control. The controller multiplies a rack position error by a constant called gain. An English lecture over the PID time-response title slide explains proportional gain. There is no submarine footage or plotted step response in this excerpt. This is a sliding joint. A heading controller needs a wrapped angular error and a different gain unit.",
+   "checked": "2027-01-02"
   },
-  "openReason": "Visual review pending",
+  "candidate": null,
+  "openReason": null,
   "fallbackId": "masc-100",
   "alternateSources": [],
   "otherResearch": {
@@ -14808,26 +15798,88 @@
    "channel": "Brian Douglas"
   },
   "http": {
-   "origin": "http://127.0.0.1:4199",
-   "outcome": "failed",
-   "error": "This browser could not play the video.",
-   "date": "2027-01-01T15:34:48.339Z",
+   "origin": "http://127.0.0.1:42761",
+   "outcome": "pass",
+   "error": null,
+   "date": "2027-01-01T20:40:03.904Z",
    "evidence": {
-    "video": "IB1Ir4oCP5k",
-    "start": 284,
-    "end": 359,
-    "url": "http://127.0.0.1:4199/MASC/#/review/masc-100",
-    "date": "2027-01-01T15:34:48.339Z",
-    "error": "This browser could not play the video.",
-    "state": {
-     "phase": "failed",
-     "t": 284,
-     "ready": false
+    "id": "masc-100",
+    "video": "Y1sMxQKHR6c",
+    "start": 13,
+    "end": 44,
+    "url": "http://127.0.0.1:42761/MASC/#/review/masc-100",
+    "date": "2027-01-01T20:40:03.904Z",
+    "engine": "chromium",
+    "manualPreview": true,
+    "first": 13.05,
+    "advanced": 16.26,
+    "observedId": "Y1sMxQKHR6c",
+    "duration": 981.081,
+    "playing": true,
+    "nearStart": 5.560290925613401,
+    "autoplayBlocked": false,
+    "referrer": "http://127.0.0.1:42761/",
+    "media": 16.345724,
+    "paused": 16.56,
+    "held": 16.56,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 43.978949120162966,
+    "watched": 30.639784047683715,
+    "seeks": 0,
+    "replay": 13.07,
+    "replayed": 13.61,
+    "replayRate": 1.5,
+    "replaySeek": 39.28,
+    "ok": true,
+    "pagesReview": {
+     "id": "masc-100",
+     "video": "Y1sMxQKHR6c",
+     "start": 13,
+     "end": 44,
+     "url": "https://benhaddley.github.io/MASC/#/review/masc-100",
+     "date": "2027-01-01T20:41:45.500Z",
+     "engine": "chromium",
+     "manualPreview": true,
+     "first": 13.05,
+     "advanced": 16.45,
+     "observedId": "Y1sMxQKHR6c",
+     "duration": 981.081,
+     "playing": true,
+     "nearStart": 5.611679135421753,
+     "autoplayBlocked": false,
+     "referrer": "https://benhaddley.github.io/",
+     "media": 16.526342,
+     "paused": 16.72,
+     "held": 16.72,
+     "requestedRate": 1,
+     "rate": 1,
+     "last": 44.0026,
+     "watched": 30.57133710299683,
+     "seeks": 0,
+     "replay": 13.01,
+     "replayed": 13.54,
+     "replayRate": 1.5,
+     "replaySeek": 39.3,
+     "ok": true
+    },
+    "previousAttempt": {
+     "video": "IB1Ir4oCP5k",
+     "start": 284,
+     "end": 359,
+     "url": "http://127.0.0.1:4199/MASC/#/review/masc-100",
+     "date": "2027-01-01T15:34:48.339Z",
+     "error": "This browser could not play the video.",
+     "state": {
+      "phase": "failed",
+      "t": 284,
+      "ready": false
+     }
     }
    }
   },
   "pages": null,
-  "lastVerified": null,
+  "lastVerified": "2027-01-01T20:40:03.904Z",
   "sources": [
    {
     "document": "MIT 6.832 · Spring 2022",
@@ -14874,6 +15926,84 @@
     "checked": "2027-01-02",
     "extra": null
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-100",
+    "date": "2027-01-01T20:28:58.676Z",
+    "video": "IB1Ir4oCP5k",
+    "start": 298,
+    "end": 321,
+    "fallbackId": "masc-100",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": null,
+    "watched": null,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-100",
+    "date": "2027-01-01T20:31:48.017Z",
+    "video": "IB1Ir4oCP5k",
+    "start": 298,
+    "end": 321,
+    "fallbackId": "masc-100",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   },
+   {
+    "origin": "http://127.0.0.1:42761",
+    "route": "http://127.0.0.1:42761/MASC/#/review/masc-100",
+    "date": "2027-01-01T20:40:03.904Z",
+    "video": "Y1sMxQKHR6c",
+    "start": 13,
+    "end": 44,
+    "fallbackId": "masc-100",
+    "observedId": "Y1sMxQKHR6c",
+    "duration": 981.081,
+    "advancingNearStart": 5.560290925613401,
+    "watched": 30.639784047683715,
+    "endedAt": 43.978949120162966,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   },
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-100",
+    "date": "2027-01-01T20:41:45.500Z",
+    "video": "Y1sMxQKHR6c",
+    "start": 13,
+    "end": 44,
+    "fallbackId": "masc-100",
+    "observedId": "Y1sMxQKHR6c",
+    "duration": 981.081,
+    "advancingNearStart": 5.611679135421753,
+    "watched": 30.57133710299683,
+    "endedAt": 44.0026,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   }
   ]
  },
  {
@@ -14903,11 +16033,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-101"
   },
   "primary": {
@@ -15054,7 +16187,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-102",
@@ -15082,11 +16216,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-102"
   },
   "primary": null,
@@ -15189,7 +16326,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-103",
@@ -15217,11 +16355,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-103"
   },
   "primary": {
@@ -15368,7 +16509,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-104",
@@ -15396,11 +16538,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-104"
   },
   "primary": null,
@@ -15503,7 +16648,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-105",
@@ -15531,11 +16677,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-105"
   },
   "primary": {
@@ -15682,7 +16831,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-106",
@@ -15711,11 +16861,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-106"
   },
   "primary": null,
@@ -15800,7 +16953,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-107",
@@ -15829,11 +16983,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-107"
   },
   "primary": {
@@ -15980,7 +17137,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-108",
@@ -16010,11 +17168,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-108"
   },
   "primary": {
@@ -16173,7 +17334,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-109",
@@ -16202,11 +17364,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-109"
   },
   "primary": null,
@@ -16295,7 +17460,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-110",
@@ -16323,11 +17489,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-110"
   },
   "primary": {
@@ -16459,7 +17628,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-111",
@@ -16489,11 +17659,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-111"
   },
   "primary": {
@@ -16626,7 +17799,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-112",
@@ -16655,11 +17829,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-112"
   },
   "primary": null,
@@ -16730,7 +17907,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-113",
@@ -16758,11 +17936,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-113"
   },
   "primary": {
@@ -16894,7 +18075,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-114",
@@ -16923,11 +18105,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-114"
   },
   "primary": {
@@ -17061,7 +18246,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-115",
@@ -17090,11 +18276,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-115"
   },
   "primary": null,
@@ -17187,7 +18376,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l21",
@@ -17216,11 +18406,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l21"
   },
   "primary": {
@@ -17359,7 +18552,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-117",
@@ -17389,11 +18583,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-117"
   },
   "primary": null,
@@ -17482,7 +18679,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-118",
@@ -17511,11 +18709,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-118"
   },
   "primary": {
@@ -17647,7 +18848,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-119",
@@ -17676,11 +18878,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-119"
   },
   "primary": null,
@@ -17769,7 +18974,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-120",
@@ -17798,11 +19004,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-120"
   },
   "primary": null,
@@ -17891,7 +19100,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-121",
@@ -17920,11 +19130,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-121"
   },
   "primary": {
@@ -18057,7 +19270,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-122",
@@ -18087,11 +19301,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-122"
   },
   "primary": null,
@@ -18180,7 +19397,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l6",
@@ -18210,11 +19428,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l6"
   },
   "primary": null,
@@ -18306,7 +19527,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l16",
@@ -18335,11 +19557,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l16"
   },
   "primary": null,
@@ -18456,7 +19681,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l15",
@@ -18484,11 +19710,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l15"
   },
   "primary": null,
@@ -18598,7 +19827,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "alpha",
@@ -18629,11 +19859,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "alpha"
   },
   "primary": null,
@@ -18715,7 +19948,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "bravo",
@@ -18745,11 +19979,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "bravo"
   },
   "primary": null,
@@ -18831,7 +20068,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l18",
@@ -18860,11 +20098,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l18"
   },
   "primary": null,
@@ -18956,7 +20197,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "zig",
@@ -18986,11 +20228,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "zig"
   },
   "primary": null,
@@ -19072,7 +20317,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l11",
@@ -19102,11 +20348,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l11"
   },
   "primary": null,
@@ -19219,7 +20468,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-131",
@@ -19250,11 +20500,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-131"
   },
   "primary": {
@@ -19400,7 +20653,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "recovery",
@@ -19432,11 +20686,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "recovery"
   },
   "primary": {
@@ -19581,7 +20838,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-133",
@@ -19612,11 +20870,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-133"
   },
   "primary": null,
@@ -19719,7 +20980,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-134",
@@ -19750,11 +21012,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-134"
   },
   "primary": {
@@ -19902,7 +21167,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-135",
@@ -19930,11 +21196,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-135"
   },
   "primary": {
@@ -20066,7 +21335,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-136",
@@ -20094,11 +21364,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-136"
   },
   "primary": {
@@ -20224,7 +21497,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-137",
@@ -20252,11 +21526,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-137"
   },
   "primary": {
@@ -20389,7 +21666,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-138",
@@ -20428,11 +21706,14 @@
    "observedSourceDuration": 350.981,
    "basis": "English cues at 216, 224, 231 and 239 seconds. Stop before the discussion of seafloor reflectivity at 247 seconds."
   },
+  "alternateSelection": null,
   "editorial": {
    "reviewer": "Codex · public English transcript",
    "firstTeachingPoint": "With the ping disabled, passive sensors hear vessel and animal noise.",
    "lastTeachingPoint": "Active ranging waits for an echo. Passive listening sends no pulse of its own.",
    "source": "v4BMwZOeVmY",
+   "start": 216,
+   "end": 247,
    "fallbackId": "masc-138"
   },
   "primary": null,
@@ -20521,6 +21802,27 @@
     "checked": "2027-01-02",
     "extra": null
    }
+  ],
+  "reviewAttempts": [
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-138",
+    "date": "2027-01-01T20:34:11.660Z",
+    "video": "v4BMwZOeVmY",
+    "start": 216,
+    "end": 247,
+    "fallbackId": "masc-138",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
   ]
  },
  {
@@ -20549,11 +21851,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-139"
   },
   "primary": {
@@ -20690,7 +21995,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-140",
@@ -20718,11 +22024,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-140"
   },
   "primary": {
@@ -20859,7 +22168,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-141",
@@ -20887,11 +22197,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-141"
   },
   "primary": null,
@@ -20991,7 +22304,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-142",
@@ -21019,11 +22333,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-142"
   },
   "primary": {
@@ -21163,7 +22480,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l5",
@@ -21191,11 +22509,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l5"
   },
   "primary": null,
@@ -21305,7 +22626,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "ray",
@@ -21334,11 +22656,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "ray"
   },
   "primary": {
@@ -21484,7 +22809,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-145",
@@ -21513,11 +22839,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-145"
   },
   "primary": {
@@ -21663,7 +22992,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-146",
@@ -21692,11 +23022,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-146"
   },
   "primary": {
@@ -21836,7 +23169,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l12",
@@ -21864,11 +23198,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l12"
   },
   "primary": {
@@ -22022,7 +23359,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-148",
@@ -22051,11 +23389,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-148"
   },
   "primary": {
@@ -22198,7 +23539,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "modem",
@@ -22227,11 +23569,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "modem"
   },
   "primary": null,
@@ -22316,7 +23661,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l13",
@@ -22345,11 +23691,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l13"
   },
   "primary": null,
@@ -22447,7 +23796,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "codec",
@@ -22476,11 +23826,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "codec"
   },
   "primary": null,
@@ -22586,7 +23939,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "goby",
@@ -22615,11 +23969,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "goby"
   },
   "primary": null,
@@ -22704,7 +24061,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-153",
@@ -22733,11 +24091,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-153"
   },
   "primary": {
@@ -22887,7 +24248,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-154",
@@ -22916,11 +24278,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-154"
   },
   "primary": {
@@ -23060,7 +24425,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "policy",
@@ -23089,11 +24455,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "policy"
   },
   "primary": null,
@@ -23195,7 +24564,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-156",
@@ -23224,11 +24594,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-156"
   },
   "primary": {
@@ -23371,7 +24744,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l7",
@@ -23400,11 +24774,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l7"
   },
   "primary": null,
@@ -23485,7 +24862,8 @@
      "https://oceanai.mit.edu/2.680/pmwiki/pmwiki.php?n=Lab.ClassMultivAutonomy"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l8",
@@ -23514,11 +24892,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l8"
   },
   "primary": null,
@@ -23620,7 +25001,8 @@
      "https://oceanai.mit.edu/2.680/pmwiki/pmwiki.php?n=Lab.ClassMultivAutonomy"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l9",
@@ -23649,11 +25031,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l9"
   },
   "primary": null,
@@ -23748,7 +25133,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "bridge",
@@ -23777,11 +25163,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "bridge"
   },
   "primary": null,
@@ -23852,7 +25241,8 @@
      "https://oceanai.mit.edu/2.680/pmwiki/pmwiki.php?n=Lab.ClassMultivAutonomy"
     ]
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "paths",
@@ -23881,11 +25271,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "paths"
   },
   "primary": {
@@ -24028,7 +25421,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "replan",
@@ -24057,11 +25451,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "replan"
   },
   "primary": null,
@@ -24146,7 +25543,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l10",
@@ -24175,11 +25573,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l10"
   },
   "primary": {
@@ -24329,7 +25730,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "share",
@@ -24358,11 +25760,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "share"
   },
   "primary": {
@@ -24511,7 +25916,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-165",
@@ -24540,11 +25946,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-165"
   },
   "primary": null,
@@ -24647,7 +26056,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "competition",
@@ -24677,11 +26087,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "competition"
   },
   "primary": null,
@@ -24790,7 +26203,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-167",
@@ -24819,11 +26233,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-167"
   },
   "primary": {
@@ -24934,7 +26351,8 @@
     "adaptation": "Test how a disturbance changes motion before tackling stability and optimisation."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l19",
@@ -24963,11 +26381,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l19"
   },
   "primary": {
@@ -25106,7 +26527,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "field",
@@ -25135,11 +26557,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "field"
   },
   "primary": null,
@@ -25231,7 +26656,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l20",
@@ -25259,11 +26685,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l20"
   },
   "primary": {
@@ -25390,7 +26819,8 @@
     "adaptation": "Follow the handout and update links for the original assignments. Session 1 has no handout."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l14",
@@ -25419,11 +26849,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l14"
   },
   "primary": null,
@@ -25507,7 +26940,8 @@
     "adaptation": "Follow the handout and update links for the original assignments. Session 1 has no handout."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "queue",
@@ -25536,11 +26970,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "queue"
   },
   "primary": {
@@ -25651,7 +27088,8 @@
     "adaptation": "Test how a disturbance changes motion before tackling stability and optimisation."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "roc",
@@ -25680,11 +27118,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "roc"
   },
   "primary": {
@@ -25798,7 +27239,8 @@
     "adaptation": "Test how a disturbance changes motion before tackling stability and optimisation."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "threshold",
@@ -25827,11 +27269,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "threshold"
   },
   "primary": {
@@ -25945,7 +27390,8 @@
     "adaptation": "Test how a disturbance changes motion before tackling stability and optimisation."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l17",
@@ -25974,11 +27420,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l17"
   },
   "primary": null,
@@ -26062,7 +27511,8 @@
     "adaptation": "Follow the handout and update links for the original assignments. Session 1 has no handout."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "fuse",
@@ -26091,11 +27541,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "fuse"
   },
   "primary": {
@@ -26213,7 +27666,8 @@
     "adaptation": "Test how a disturbance changes motion before tackling stability and optimisation."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "anneal",
@@ -26241,11 +27695,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "anneal"
   },
   "primary": {
@@ -26362,7 +27819,8 @@
     "adaptation": "Use the dynamics and feedback chapters for the theory behind reduced-order experiments."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "adapt",
@@ -26391,11 +27849,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "adapt"
   },
   "primary": {
@@ -26557,7 +28018,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l22",
@@ -26586,11 +28048,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l22"
   },
   "primary": {
@@ -26718,7 +28183,8 @@
     "adaptation": "Follow the handout and update links for the original assignments. Session 1 has no handout."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "region",
@@ -26748,11 +28214,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "region"
   },
   "primary": {
@@ -26878,7 +28347,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l23",
@@ -26907,11 +28377,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l23"
   },
   "primary": {
@@ -27043,7 +28516,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l24",
@@ -27072,11 +28546,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l24"
   },
   "primary": {
@@ -27219,7 +28696,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l25",
@@ -27249,11 +28727,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l25"
   },
   "primary": null,
@@ -27356,7 +28837,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "logs",
@@ -27386,11 +28868,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "logs"
   },
   "primary": null,
@@ -27461,7 +28946,8 @@
     "adaptation": "Use the dynamics and feedback chapters for the theory behind reduced-order experiments."
    }
   ],
-  "investigations": []
+  "investigations": [],
+  "reviewAttempts": []
  },
  {
   "lessonId": "l26",
@@ -27490,11 +28976,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "l26"
   },
   "primary": {
@@ -27640,7 +29129,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-186",
@@ -27669,11 +29159,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-186"
   },
   "primary": null,
@@ -27758,7 +29251,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-187",
@@ -27787,11 +29281,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-187"
   },
   "primary": null,
@@ -27842,7 +29339,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-188",
@@ -27871,11 +29369,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-188"
   },
   "primary": {
@@ -27997,7 +29498,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "masc-189",
@@ -28026,11 +29528,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "masc-189"
   },
   "primary": null,
@@ -28151,7 +29656,8 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  },
  {
   "lessonId": "defence",
@@ -28179,11 +29685,14 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
+  "alternateSelection": null,
   "editorial": {
    "reviewer": null,
    "firstTeachingPoint": null,
    "lastTeachingPoint": null,
    "source": null,
+   "start": null,
+   "end": null,
    "fallbackId": "defence"
   },
   "primary": {
@@ -28323,6 +29832,7 @@
     "checked": "2027-01-02",
     "extra": null
    }
-  ]
+  ],
+  "reviewAttempts": []
  }
 ]

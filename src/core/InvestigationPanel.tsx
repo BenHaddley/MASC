@@ -205,6 +205,15 @@ function LinkDiagram({ v }: { v: Settings }) {
 }
 function Activity({ id, lesson, close }: { id: StudyId; lesson: string; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const inputs = useRef<HTMLDivElement>(null)
+  const readings = useRef<HTMLDivElement>(null)
+  function jump(to: HTMLDivElement | null) {
+    const panel = dialog.current
+    if (!panel || !to) return
+    to.focus({ preventScroll: true })
+    const header = panel.querySelector('header')!
+    panel.scrollTop += to.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 12
+  }
   const { core, save } = useCore()
   const record = core.studies?.[id]
   const [values, change] = useState<Settings>(() =>
@@ -283,7 +292,7 @@ function Activity({ id, lesson, close }: { id: StudyId; lesson: string; close: (
           <h3>Why this matters</h3>
           <p>{paper.why}</p>
           <p className="studyTask">{paper.tryIt}</p>
-          <div className="studyInputs">
+          <div className="studyInputs" ref={inputs} tabIndex={-1} role="group" aria-label="Trial settings">
             {fields[id].map((f) => (
               <label key={f.key}>
                 {f.label}
@@ -323,6 +332,9 @@ function Activity({ id, lesson, close }: { id: StudyId; lesson: string; close: (
               </label>
             ))}
           </div>
+          <button className="studyJump" onClick={() => jump(readings.current)}>
+            {blank ? 'Rebuild run' : result.title} · See results ↓
+          </button>
           {lock && (
             <p role="status">
               Match the target to the command, the compass to the measurement and the current to the disturbance to unlock
@@ -356,7 +368,10 @@ function Activity({ id, lesson, close }: { id: StudyId; lesson: string; close: (
             {paper.limit}
           </p>
         </div>
-        <div className="studyOutput">
+        <div className="studyOutput" ref={readings} tabIndex={-1} role="group" aria-label="Trial results">
+          <button className="studyJump" onClick={() => jump(inputs.current)}>
+            ↑ Change settings
+          </button>
           {id === 'notebook' && (
             <div className="studyInputs">
               <div className="row">

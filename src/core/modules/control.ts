@@ -281,8 +281,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-030', 'masc-034', 'masc-099'],
     success: 'Both trials start from the same heading, and your second gain passes the setpoint by less than 6° and settles by 10 s.',
-    watch: 'Which tuning method does the video say is used most, and what should the trend line look like when you finish?',
-    after: 'The video tunes a running plant, so you ask before you touch a gain. Nautilus is in a simulator, so you can try a gain that swings.',
+    watch: 'A motor moves a sliding rack. What number multiplies the distance still to travel?',
+    after: 'That multiplier is the gain. Nautilus uses the signed angle left to turn. With 10° left, doubling the gain doubles the steering demand until the actuator reaches its limit. Keep the start fixed and look for a larger swing past the target.',
     explain: [
       'Overshoot is how far the heading goes past the setpoint before it turns back. Nautilus carries its turn rate with it, and the rudder takes a moment to move. With a high gain it arrives at the setpoint turning fast, so it overshoots further.',
       'To compare two gains, keep everything else the same. That means the same starting heading, the same turn rate and the same setpoint. These are the initial state. In the starter, one trial turns 30° and the other turns 5°. A small turn has a small overshoot with almost any gain, so that comparison says nothing about the gain.',

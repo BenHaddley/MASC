@@ -1,13 +1,30 @@
 // Real YouTube, no request interception, fake clock, fabricated player events or altered headers.
 // Run with BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs l2 f1 l12
 import { chromium, firefox, webkit } from 'playwright'
-import { appendFileSync, mkdirSync } from 'node:fs'
+import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { originals } from '../src/core/videos.ts'
 import { clips as course } from '../src/core/catalogue.ts'
 import { reviewClips, evidenceKey, reviewStore } from '../src/core/research.ts'
 import { faults, stamp, usable, passed } from '../src/core/segment.ts'
 const { BASE = 'http://127.0.0.1:4199/MASC/', ROUTE = 'review', OUT = 'test-results', FULL } = process.env
-const clips = ROUTE === 'review' ? reviewClips : course
+const trials = process.env.CANDIDATES ? JSON.parse(readFileSync(process.env.CANDIDATES, 'utf8')) : {}
+if (process.env.CANDIDATES && ROUTE !== 'review') throw Error('Alternate sources can only run on the review page.')
+const clips =
+  ROUTE === 'review'
+    ? reviewClips.map((c) => {
+        const lead = trials[c.id]
+        if (!lead) return c
+        return {
+          ...c,
+          v: lead.video,
+          start: lead.start,
+          end: lead.end,
+          runtime: lead.observedSourceDuration,
+          review: 'captions',
+          embed: null,
+        }
+      })
+    : course
 const selected = process.argv.includes('--assigned')
   ? clips.filter((c) => !originals[c.id]).map((c) => c.id)
   : process.argv.slice(2)
@@ -50,6 +67,17 @@ async function probe(c) {
   try {
     if (faults(c).length) throw Error(faults(c).join())
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 })
+    if (trials[c.id]) {
+      const form = page.locator('.leadCard')
+      await form.locator('summary').click()
+      await form.getByLabel('Video ID').fill(c.v)
+      await form.getByLabel('Start (s)').fill(String(c.start))
+      await form.getByLabel('End (s)').fill(String(c.end))
+      await form.getByRole('button', { name: 'Load interval' }).click()
+      await form.getByRole('button', { name: 'Return to selected cut' }).waitFor()
+      await form.locator('summary').click()
+      log.manualPreview = true
+    }
     await button('Play clip').waitFor()
     const boundary = (s) => stamp(s).replace(/^00:/, '')
     const label = await box.locator('.clipFacts span').innerText()
@@ -88,6 +116,12 @@ async function probe(c) {
     if (log.requestedRate === 2) await speeds.selectOption('2')
     await page.waitForTimeout(500)
     log.rate = await frame.evaluate(() => document.querySelector('video')?.playbackRate)
+    if (FULL && process.env.SHOTS?.split(',').includes(c.id) && c.end - c.start > 12) {
+      await page.mouse.move(20, 100)
+      const moment = c.start + 0.77 * (c.end - c.start)
+      await wait((d) => d.phase === 'playing' && d.t >= moment, (c.end - c.start + 12) * 1000)
+      await page.screenshot({ path: OUT + '/' + c.id + '-example.png' })
+    }
     if (!FULL && c.end - c.start > 16) {
       // Use the supported IFrame API. A sampled endpoint is NOT a full viewing.
       log.sampled = await box.locator('iframe').evaluate((frame, to) => {

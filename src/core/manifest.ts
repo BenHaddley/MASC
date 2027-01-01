@@ -7,6 +7,7 @@ import { sourceUrl, stamp, usable } from './segment.ts'
 import { reading } from './sources.ts'
 import { forLesson, studies, supplements } from './fieldStudies.ts'
 import { lead, readingFor } from './research.ts'
+import alternatives from '../../research/alternate-cuts.json' with { type: 'json' }
 
 type Test = Observation & { attempts?: number; passes?: number; normalPasses?: number }
 function test(a?: Test) {
@@ -20,6 +21,8 @@ export function record(index: number, production?: Test, other?: unknown) {
     l = authored[index]
   const v = intros[r.id],
     reason = originals[r.id]?.reason
+  const alternate = alternatives[r.id as keyof typeof alternatives]
+  const selected = alternate?.video === c.v ? alternate : readingFor(r.id)
   const source =
     usable(c) && c.v
       ? {
@@ -58,11 +61,14 @@ export function record(index: number, production?: Test, other?: unknown) {
     transition: l.after,
     discovery: lead(r.id),
     transcriptSelection: readingFor(r.id) ?? null,
+    alternateSelection: alternate ?? null,
     editorial: {
-      reviewer: readingFor(r.id)?.reviewer ?? null,
-      firstTeachingPoint: readingFor(r.id)?.first ?? null,
-      lastTeachingPoint: readingFor(r.id)?.last ?? null,
-      source: readingFor(r.id)?.video ?? null,
+      reviewer: selected?.reviewer ?? null,
+      firstTeachingPoint: selected?.first ?? null,
+      lastTeachingPoint: selected?.last ?? null,
+      source: selected?.video ?? null,
+      start: selected?.start ?? null,
+      end: selected?.end ?? null,
       fallbackId: r.id,
     },
     primary: reason ? null : source,
