@@ -4,16 +4,16 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 
 | Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages passed at 1× | Pages unresolved among assigned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 110 | 110 | 110 | 80 | 49 | 106 | 106 | 4 |
-| 0 · Marine robotics fundamentals | 10 | 8 | 8 | 8 | 2 | 2 | 7 | 7 | 1 |
-| 1 · Linux, Git and development tools | 8 | 5 | 5 | 5 | 3 | 3 | 4 | 4 | 1 |
+| All | 190 | 110 | 110 | 110 | 80 | 49 | 110 | 110 | 0 |
+| 0 · Marine robotics fundamentals | 10 | 8 | 8 | 8 | 2 | 2 | 8 | 8 | 0 |
+| 1 · Linux, Git and development tools | 8 | 5 | 5 | 5 | 3 | 3 | 5 | 5 | 0 |
 | 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
 | 4 · Physics and mathematics | 12 | 9 | 9 | 9 | 3 | 3 | 9 | 9 | 0 |
-| 5 · Submarine hydrodynamics | 12 | 8 | 8 | 8 | 4 | 2 | 7 | 7 | 1 |
+| 5 · Submarine hydrodynamics | 12 | 8 | 8 | 8 | 4 | 2 | 8 | 8 | 0 |
 | 6 · MOOS-IvP middleware | 14 | 1 | 1 | 1 | 13 | 1 | 1 | 1 | 0 |
 | 7 · ROS 2 robotics | 10 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 0 |
-| 8 · Feedback and PID control | 12 | 7 | 7 | 7 | 5 | 4 | 6 | 6 | 1 |
+| 8 · Feedback and PID control | 12 | 7 | 7 | 7 | 5 | 4 | 7 | 7 | 0 |
 | 9 · Navigation and sensor fusion | 14 | 7 | 7 | 7 | 7 | 6 | 7 | 7 | 0 |
 | 10 · Autonomous behaviours | 12 | 3 | 3 | 3 | 9 | 4 | 3 | 3 | 0 |
 | 11 · Underwater acoustics | 12 | 9 | 9 | 9 | 3 | 3 | 9 | 9 | 0 |

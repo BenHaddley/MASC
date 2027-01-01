@@ -2,11 +2,23 @@
 
 ## Nautilus project edition
 
-**Start here.** The dashboard and [learning path](https://benhaddley.github.io/MASC/#/learn) cover 190 practical lessons, including all 64 original IDs. Earlier release notes below describe the reader and historical test runs. See [reconciliation](docs/RECONCILIATION.md), [student evidence](docs/NAUTILUS_RELEASE.md), [save recovery](SAVE_FORMAT.md) and [next video work](docs/VIDEO_VERIFICATION.md#unresolved-video-coverage). The pre-change recovery branch is recovery/nautilus-aece666. Remote main at inspection was aece666 and lesson-explainers was 824368e.
+**Current deployment** · [Continue learning](https://benhaddley.github.io/MASC/#/learn) · [dcdab5a on GitHub Pages](https://github.com/BenHaddley/MASC/actions/runs/53198182168) · [Release report and screenshots](docs/APPENDIX_RELEASE.md)
+
+On 2 January 2027 NZDT the public entry matched `assets/index-CqbX92ol.js`. The 17 modules retain all 64 original lessons and 126 additions already in b26e7b7. The [crosswalk](docs/RECONCILIATION.md) links the 26 sessions and the [64 original links](docs/checks/reader-paths.json) reached the right exercises. Both fresh browser profiles also checked all 190 offline routes. See [progress and project recovery](SAVE_FORMAT.md). The recovery branch for this update is `recovery/appendices-b26e7b7`.
+
+The [21 field investigations](docs/FIELD_STUDIES.md) have 286 placements across 171 lessons. In lesson 1, save two preflight trials, transfer the project and restore the earlier settings in lesson 186. Keep these optional activities independent of XP, assessment results and video verification.
+
+**Next video** · [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) needs a relevant English example of changing from surface to submerged communications. Look for a dive sequence with radio and satellite position measurements. The [queue](docs/CLIP_QUEUE.md) distinguishes discovery, editorial review, public lesson evidence (110/190) and the stricter two-origin controls (5/190). Eight initial candidates failed. See [search and retry notes](docs/RESEARCH_NOTES.md). There are 80 local introductions still awaiting a verified match. The 105 earlier public successes outside the five also need the extra local and Pages measurements. Never infer missing timestamps or jump counts.
+
+Use one visible player at a time. Follow [these instructions](docs/RESEARCH_NOTES.md#what-the-tests-ruled-out) whenever the source or boundary changes. Preserve failed observations as well as passes. Run `npm run audit:videos -- --require-audio --write` and `node --experimental-strip-types scripts/appendix-report.mjs` after collecting any logs. Recheck spoken equations after changing their order. Physical phone checks, spoken pronunciation review and tests outside the current region remain open.
+
+## Earlier Nautilus release
+
+**Earlier baseline.** The dashboard and [learning path](https://benhaddley.github.io/MASC/#/learn) cover 190 practical lessons, including all 64 original IDs. Earlier release notes below describe the reader and historical test runs. See [reconciliation](docs/RECONCILIATION.md), [student evidence](docs/NAUTILUS_RELEASE.md), [save recovery](SAVE_FORMAT.md) and [next video work](docs/VIDEO_VERIFICATION.md#unresolved-video-coverage). The pre-change recovery branch is recovery/nautilus-aece666. Remote main at inspection was aece666 and lesson-explainers was 824368e.
 
 [Deployed 864f59f](https://github.com/BenHaddley/MASC/actions/runs/53191875830) on 2 January 2027 NZDT. The public bundle is `index--fhBeRnE.js`. [Release evidence](docs/NAUTILUS_RELEASE.md) covers 190 exercises, the 64 original routes, 380 offline checks and 106 verified public clips. This leaves 84 video gaps. The first open video slot is **masc-007**, surface and submerged links. Look for a dive sequence with on-screen measurements of radio and satellite position availability. The previous drag slot now illustrates force balance and l3 uses the MIT introduction to MOOS and the helm. Visual review is separate from transcript review. Rerun the official player whenever either time changes. Preserve all previous evidence when collecting additional attempts. Generate the register with `npm run audit:videos -- --require-audio --write`. Regenerate the equations track if the order or wording of spoken equations changes.
 
-## Current release
+## Earlier reader release
 
 Worktree and public repository use main. The [site](https://benhaddley.github.io/MASC/) is hosted by [BenHaddley/MASC](https://github.com/BenHaddley/MASC) through a GitHub Pages environment. The canonical student path is the overview, [Foundations](https://benhaddley.github.io/MASC/#/lesson/f1), [Nautilus lab](https://benhaddley.github.io/MASC/#/lab) and [capstone](https://benhaddley.github.io/MASC/#/lesson/l26). The original MIT class has grouped handouts. The course splits them across 64 independent study units and 26 calendar sessions.
 

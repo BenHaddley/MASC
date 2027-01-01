@@ -1,0 +1,4 @@
+2 January 2027 NZDT · https://benhaddley.github.io/MASC/#/learn/l2 · dcdab5a · scripts/study-media.mjs
+Playing recording Range to a waypoint
+Video paused 5.07 reading resumed You’ll calculate how far Nautilus is from its next waypoint.
+Independent video position 5 and cached narration after offline reload You’ll calculate how far Nautilus is from its next waypoint.

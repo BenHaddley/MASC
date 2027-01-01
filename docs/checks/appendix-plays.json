@@ -841,5 +841,74 @@
   "replayRate": 1.5,
   "replaySeek": 40.52,
   "ok": true
+ },
+ {
+  "id": "masc-013",
+  "video": "Tc_jntovCM0",
+  "start": 180,
+  "end": 210,
+  "url": "https://benhaddley.github.io/MASC/#/review/masc-013",
+  "date": "2027-01-01T20:53:02.951Z",
+  "engine": "chromium",
+  "manualPreview": true,
+  "error": "Playback stalled. Check the connection or the browser’s media permissions.",
+  "autoplayBlocked": false,
+  "errorCode": null,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 180,
+   "ready": false
+  },
+  "detail": "Playback stalled. Check the connection or the browser’s media permissions."
+ },
+ {
+  "id": "masc-069",
+  "video": "sIjtn8DfL1c",
+  "start": 85,
+  "end": 134,
+  "url": "https://benhaddley.github.io/MASC/#/review/masc-069",
+  "date": "2027-01-01T20:54:20.856Z",
+  "engine": "chromium",
+  "manualPreview": true,
+  "error": "Playback stalled. Check the connection or the browser’s media permissions.",
+  "autoplayBlocked": false,
+  "errorCode": null,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 85,
+   "ready": false
+  },
+  "detail": "Playback stalled. Check the connection or the browser’s media permissions."
+ },
+ {
+  "id": "masc-100",
+  "video": "IB1Ir4oCP5k",
+  "start": 298,
+  "end": 321,
+  "url": "https://benhaddley.github.io/MASC/#/review/masc-100",
+  "date": "2027-01-01T20:55:39.057Z",
+  "engine": "chromium",
+  "manualPreview": true,
+  "error": "Playback stalled. Check the connection or the browser’s media permissions.",
+  "autoplayBlocked": false,
+  "errorCode": null,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 298,
+   "ready": false
+  },
+  "detail": "Playback stalled. Check the connection or the browser’s media permissions."
  }
 ]

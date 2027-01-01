@@ -1,0 +1,143 @@
+{
+ "deployedCommit": "dcdab5adbc338eb55c30b06294b77cf4db38b588",
+ "workflow": "https://github.com/BenHaddley/MASC/actions/runs/53198182168",
+ "cold": [
+  {
+   "url": "https://benhaddley.github.io/MASC/",
+   "date": "2027-01-01T21:03:46.614Z",
+   "browser": "161.0.8219.4",
+   "ready": 931.454709,
+   "heap": 8565216,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-CqbX92ol.js",
+   "compiler": 0,
+   "title": "Course overview · MASC",
+   "coldDOMContentMs": 869
+  },
+  {
+   "url": "https://benhaddley.github.io/MASC/#/learn/l2",
+   "date": "2027-01-01T21:03:47.774Z",
+   "browser": "161.0.8219.4",
+   "ready": 1051.4387910000003,
+   "heap": 13370016,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-CqbX92ol.js",
+   "compiler": 0,
+   "title": "Range to a waypoint · Nautilus · MASC",
+   "coldDOMContentMs": 246.30000001192093
+  },
+  {
+   "url": "https://benhaddley.github.io/MASC/#/learn/f4",
+   "date": "2027-01-01T21:03:48.907Z",
+   "browser": "161.0.8219.4",
+   "ready": 1057.6191250000002,
+   "heap": 13145748,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-CqbX92ol.js",
+   "compiler": 0,
+   "title": "Close the feedback loop · Nautilus · MASC",
+   "coldDOMContentMs": 250.79999999701977
+  },
+  {
+   "url": "https://benhaddley.github.io/MASC/#/learn/l12",
+   "date": "2027-01-01T21:03:50.043Z",
+   "browser": "161.0.8219.4",
+   "ready": 1056.2433330000003,
+   "heap": 12729956,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-CqbX92ol.js",
+   "compiler": 0,
+   "title": "Budget an acoustic link · Nautilus · MASC",
+   "coldDOMContentMs": 244.79999999701977
+  },
+  {
+   "url": "https://benhaddley.github.io/MASC/#/learn/f1",
+   "date": "2027-01-01T21:03:51.173Z",
+   "browser": "161.0.8219.4",
+   "ready": 1047.7003749999994,
+   "heap": 11972512,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-CqbX92ol.js",
+   "compiler": 0,
+   "title": "Choose an AUV, ROV or USV · Nautilus · MASC",
+   "coldDOMContentMs": 246.1000000089407
+  }
+ ],
+ "measurement": "One new Chromium context per link. Workers blocked. From navigation to a visible main, plus the Guided control on lesson routes. Ready and DOM timings in ms. JS heap in bytes via Runtime.getHeapUsage, excluding other processes and GPU.",
+ "labMeasurement": "scripts/integration-benchmark.mjs on Pages from a separate new context. First lab navigation to 20 Hz controller in ms, then 60 simulated seconds with a 20 Hz engineering run.",
+ "lab": {
+  "url": "https://benhaddley.github.io/MASC/#/lab/heading",
+  "browser": "161.0.8219.4",
+  "wall": 5856.583958,
+  "first": {
+   "heading": "75.01120375886865",
+   "depth": "6.4",
+   "speed": "1.5",
+   "rudder": "5.610552026364914",
+   "command": "9.048624886795892",
+   "time": "0.15000000000000002",
+   "physics": "beginner",
+   "buildMs": "5010",
+   "memory": "262144",
+   "calls": "3",
+   "runtimeMs": "0.4000000059604645"
+  },
+  "files": [
+   {
+    "file": "bundle.js",
+    "assetBytes": 254250,
+    "wireBody": 28050,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm-resources.tar.bin",
+    "assetBytes": 4300576,
+    "wireBody": 4302445,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core.wasm.bin",
+    "assetBytes": 22594270,
+    "wireBody": 22667540,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core2.wasm.bin",
+    "assetBytes": 13789,
+    "wireBody": 14200,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core3.wasm.bin",
+    "assetBytes": 1597,
+    "wireBody": 1882,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core4.wasm.bin",
+    "assetBytes": 467,
+    "wireBody": 823,
+    "encoding": "gzip",
+    "worker": false
+   }
+  ],
+  "bytes": 27164949
+ },
+ "engineering": {
+  "end": {
+   "heading": "89.96823812850732",
+   "depth": "5.686388118482338",
+   "speed": "1.5023378203214908",
+   "rudder": "0.014007151343157833",
+   "command": "0.04479883448001374",
+   "time": "60",
+   "physics": "engineering",
+   "buildMs": "113.90000000596046",
+   "memory": "262144",
+   "calls": "1200",
+   "runtimeMs": "7.60000005364418"
+  },
+  "meanUs": 6.333333378036817
+ },
+ "archive": "Native archive verified 39"
+}

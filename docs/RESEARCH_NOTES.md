@@ -12,6 +12,22 @@ The initial trials used the [eight transcript selections](../research/transcript
 
 The [alternate selections](../research/alternate-cuts.json) use other creators. The [test ledger](checks/appendix-plays.json) records each observed interval, URL, browser, UTC timestamp, observed source duration when available, start, endpoint, advancement and control checks. Some first-attempt errors predate recording the numeric error field. Their original error text remains. No result was inferred from a video description, a thumbnail or a page that merely loaded. A replay with a deliberate speed change and seek is a separate control check. The measured main play has to complete without jumps. Attempts with no content movement remain failures. Earlier checks have missing fields where information was never collected.
 
+## What the tests ruled out
+
+All eight initial selections remained unverified on Pages. A stale-boundary guard also rejected three checks while the local catalogue was ahead of the deployed page. Each used a comparison of the two displayed clock values and stopped before Play. These entries are retained separately from the subsequent explicit checks of the earlier sources. The three original timed excerpts for grep, tidal drift and controller tuning all stalled on those checks. The replacement clips for those lessons passed.
+
+The battery replacement failed at 44.21 seconds in Chromium and 44.53 seconds in Firefox on the first two local attempts. The endpoint stayed at 45 seconds. A later Firefox trial reached 45.024 seconds on the development origin and 44.981 seconds in the deployed review player. The ledger retains both failures.
+
+On the deployed lesson pages, the new battery, tidal drift and gain excerpts each reached their endpoint. Two Chromium runs of masc-013 stopped at 43.21 and 42.29 seconds. A Firefox run reached 44.001 seconds, held its pause and passed replay, speed, seek and navigation checks. The error messages provided no evidence of a sign-in requirement or an embed restriction. These trials are in the [learner ledger](checks/attempts.json).
+
+Reproduce the [review workflow](../scripts/check-video.mjs) with a visible, user-initiated player. The example below runs one reviewed navigation source. It loads the exact alternative into the manual form. The saved JSON line includes content movement and the stop time. A zero process exit alone does not mean the video passed. Inspect the outcome and the captured screenshots.
+
+```sh
+BASE=https://benhaddley.github.io/MASC/ ROUTE=review CANDIDATES=research/alternate-cuts.json FULL=1 NORMAL_SPEED=1 CONTROLS=1 SHOTS=masc-069 OUT=test-results/navigation node scripts/check-video.mjs masc-069
+```
+
+For an assigned introduction use `ROUTE=learn` and omit `CANDIDATES`. That run checks the lesson continuation and Skip actions. The [release checks](../scripts/clip-approval.mjs) compare exact source, interval, origin, timestamps, elapsed content, referrer and replay controls. Each proposed substitution also has a recorded screen observation and transition to its task. All 106 previously working intervals were preserved.
+
 ## Further search decisions
 
 | Lesson or group | What a useful introduction must show | Research decision |

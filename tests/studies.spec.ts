@@ -90,3 +90,46 @@ for (const width of [1360, 390])
     expect(stored.passed).toEqual({})
     expect(errors).toEqual([])
   })
+
+test('Preflight records travel in a whole-project backup between isolated students', async ({ page, browser }) => {
+  const openTrial = async (p: typeof page, id: string) => {
+    await p.goto('#/learn/' + id)
+    await p.locator('.studyLinks>button').filter({ hasText: studies.trim.title }).click()
+    return p.locator('dialog.studyWindow')
+  }
+  const trial = await openTrial(page, 'f1')
+  const save = trial.getByRole('button', { name: 'Record preflight' })
+  await save.click()
+  const arm = trial.locator('input[type=range]')
+  await arm.focus()
+  for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowLeft')
+  await save.click()
+  await expect(trial.getByText('Previous · Hold the virtual launch')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await page.goto('#/learn')
+  const event = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Export project' }).click()
+  const file = await (await event).path()
+  const fresh = await browser.newPage()
+  try {
+    await fresh.goto(page.url())
+    await fresh
+      .getByLabel('Import project or path')
+      .setInputFiles({
+        name: 'trial.json',
+        mimeType: 'application/json',
+        buffer: await (await import('node:fs/promises')).readFile(file!),
+      })
+    await fresh.getByRole('button', { name: 'Restore backup' }).click()
+    await expect(fresh.locator('#backup')).toContainText('Project imported.')
+    await fresh.reload()
+    const restored = await openTrial(fresh, 'masc-186')
+    await expect(restored.locator('.trialResult')).toHaveText('Virtual preflight passed')
+    await restored.getByText('Previous · Hold the virtual launch').click()
+    await restored.getByRole('button', { name: 'Restore settings' }).click()
+    await expect(restored.locator('input[type=range]')).toHaveValue('6')
+    expect(await fresh.evaluate((k) => JSON.parse(localStorage.getItem(k)!).xp, KEY)).toBe(0)
+  } finally {
+    await fresh.close()
+  }
+})

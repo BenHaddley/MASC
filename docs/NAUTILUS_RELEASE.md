@@ -1,5 +1,7 @@
 # MASC-01 Nautilus · January 2027
 
+This page records the earlier 864f59f release. See the [latest field studies, playback results and remaining work](APPENDIX_RELEASE.md) for the subsequent release.
+
 [Course map](https://benhaddley.github.io/MASC/#/learn) · [Per-lesson evidence](LESSON_COVERAGE.md) · [Full source and video manifest](checks/lesson-manifest.json) · [Checks by module and every video gap](VIDEO_VERIFICATION.md)
 
 [Educational sources and permissions](../CONTENT_SOURCES.md) · [Software notices](THIRD_PARTY_LICENSES.md) · [2012 and 2026 teaching](RECONCILIATION.md) · [Physics comparison](PHYSICS_VALIDATION.md) · [Project backups](../SAVE_FORMAT.md)

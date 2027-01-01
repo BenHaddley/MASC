@@ -2,7 +2,9 @@
 
 **[Continue the Nautilus path](https://benhaddley.github.io/MASC/#/learn)** · [190 lesson records](docs/LESSON_COVERAGE.md) · [Reader and MIT crosswalk](docs/RECONCILIATION.md) · [Video evidence](docs/VIDEO_VERIFICATION.md) · [Back up the whole project](SAVE_FORMAT.md#whole-project-backups)
 
-See [the release and outstanding lessons by module](docs/NAUTILUS_RELEASE.md#results-by-module), [a video lesson](docs/student/19-inspection.png), [a guided assignment](docs/student/05-assignment.png) and [the running laboratory](docs/student/06-simulation.png).
+See [the release and outstanding lessons by module](docs/APPENDIX_RELEASE.md#results-by-module), [a video lesson](docs/student/23-video.png), [a guided assignment](docs/student/24-exercise.png) and [the running laboratory](docs/student/25-laboratory.png).
+
+Open [the first lesson](https://benhaddley.github.io/MASC/#/learn/f1), scroll to **Investigate further** and select **Balance Nautilus before launch**. Record a trial with the battery forward, move it to the centre, then inspect the result. The [field study guide](docs/FIELD_STUDIES.md) maps all 21 optional investigations to their lessons. The [video queue](docs/CLIP_QUEUE.md) separates proposed chapter positions from tested introductions.
 
 The map links 17 modules. The original 64 reading units remain available alongside their practical activities. Choose **Your work** at the bottom of the map to transfer the course, reader and lab together.
 
