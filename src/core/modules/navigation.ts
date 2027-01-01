@@ -526,8 +526,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-028', 'masc-055'],
     success: 'Depth is 0 at the surface on any day, and right at depth in fresh water and in the sea.',
-    watch: 'Which value in the code describes the water, and what does he change it to for the sea?',
-    after: 'There is no clip on surface offset yet. Setting the water density, which most depth sensor code asks for, is only half the job. You’ll also measure the pressure of the air before the dive.',
+    watch: 'What should the output be at zero pressure, and what does this sensor give instead?',
+    after: 'This factory sensor should give 4 milliamps at zero pressure and is slightly off. That error is its offset. Yours is on a vehicle with the air above it, so you’ll measure the offset at the surface and take it away in code.',
     explain: [
       'A pressure sensor on the hull feels the water and the air above it. At the surface it already reads about 101,325 pascals, and that is before any water is counted. Depth comes only from the extra pressure.',
       'The air pressure is not fixed. On a stormy day it can be 98,300 Pa. If the code always subtracts 101,325, Nautilus reads −0.3 m at the surface and stays 0.3 m wrong for the whole dive.',
@@ -634,8 +634,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-026', 'masc-030', 'masc-034'],
     success: 'You tell a good reading from a lost one, and report the longest dropout in any log.',
-    watch: 'The clip has music and no speech. Can you see what the vehicle holds its position against while it hovers?',
-    after: 'There is no clip on bottom lock yet. You’ll work from a short simulated log, with one line for every half second.',
+    watch: 'Down to what depth can it measure speed over the ground?',
+    after: 'This is a ship’s log. It measures speed over the ground only while the seabed is near enough. On an underwater vehicle that is called having bottom lock. You’ll work from a short simulated log, with one line for every half second.',
     explain: [
       'A Doppler velocity log, or DVL, sends four narrow sound beams at the seabed and listens to the echoes. Motion shifts the pitch of each echo, much like a police radar measures a car. The result is speed over the ground, in m/s.',
       'When enough echoes come back, the DVL has bottom lock. Three beams are enough to work out motion in three directions. With two or fewer it has to guess. Lock is lost when the seabed is too far away, too close, too steep or too soft.',
@@ -1576,8 +1576,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-033', 'masc-118', 'masc-120'],
     success: 'An 80 m jump is refused and changes nothing, and a good fix is accepted even after a long gap.',
-    watch: 'If the data sheet does not say how noisy a sensor is, how does the speaker suggest finding out?',
-    after: 'There is no clip on rejecting bad fixes yet. This runs on the Kalman filter you have already built, so it uses the filter’s own idea of how sure it is.',
+    watch: 'What does the filter work out before it accepts a GPS update?',
+    after: 'The clip is about false GPS signals sent to airliners. Nautilus has false echoes instead, and the same kind of gate. Three sigma means three standard deviations. You’ll add yours to the Kalman filter you have already built, so it uses the filter’s own idea of how sure it is.',
     explain: [
       'An outlier is a measurement that does not fit what you know. In acoustic positioning the pulse may bounce off a wall and take a longer path. The fix looks normal, and the filter would pull Nautilus towards it.',
       'Before you correct, look at the surprise, which is fix minus predicted position. How large is too large? The prediction and the fix are both unsure, so a fair surprise has a variance of both added together.',

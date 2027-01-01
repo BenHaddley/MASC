@@ -1781,8 +1781,8 @@ if submitting():
     minutes: '20–30',
     needs: ['masc-085', 'masc-089', 'masc-095'],
     success: 'Heights and times from both systems agree, a lost message does not upset the comparison, and no command crosses over.',
-    watch: 'There is no clip for this lesson. Before you start, ask yourself what would happen if two programs both told Nautilus which way to steer.',
-    after: 'There is no clip for this lesson. The one we found is the end of a camera tutorial, and nothing in it crosses between two systems.',
+    watch: 'He sends the take-off message from ROS 2. Which system is the drone running in?',
+    after: 'The clip joins ROS 1 and ROS 2 with a ready-made bridge and sends a command across. You’ll join MOOS and ROS 2, write the conversion yourself, and let only measurements cross.',
     explain: [
       'A bridge is a program that copies messages from one system to another. Here you write the part that converts them, and then you check it.',
       'Three things change. In MOOS, NAV_DEPTH is metres down. Robots in ROS usually measure height, called z, which is metres up. So z = −depth, and 12 m deep is z = −12.',
