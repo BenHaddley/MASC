@@ -31,7 +31,7 @@ export type Project = Snapshot & {
   runs: RecordRun[]
   branch: string
 }
-export type Store = { schema: 2; projects: Project[]; index: number; mode: string; advanced: boolean }
+export type Store = { schema: 2; projectId?:string; projects: Project[]; index: number; mode: string; advanced: boolean }
 export function create(): Store {
   return {
     schema: 2,
@@ -179,6 +179,9 @@ async function open() {
   })
 }
 let db: IDBDatabase
+export async function projectDatabase() {
+  return db ??= await open()
+}
 export async function load() {
   db ??= await open()
   const read = (key: string) =>

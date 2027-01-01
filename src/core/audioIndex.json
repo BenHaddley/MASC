@@ -1474,10 +1474,10 @@
  "l26": {
   "demo": [
    10,
-   11.8,
+   13.6,
    10
   ],
-  "revision": "f591f647522b4825"
+  "revision": "d556469240e55172"
  },
  "masc-186": {
   "demo": [
@@ -1497,26 +1497,29 @@
  },
  "masc-188": {
   "demo": [
-   10.3,
-   16.4,
+   10.6,
+   16.7,
    10
   ],
-  "revision": "eb22ed34a026d200"
+  "revision": "5b316df8c84e1e27"
  },
  "masc-189": {
   "demo": [
+   11.5,
    11.9,
-   12.4,
-   10.9
+   11.1
   ],
-  "revision": "d412ea9ee83cccc1"
+  "revision": "a769524b0aa02b01"
  },
  "defence": {
   "demo": [
    10,
-   10.7,
-   10.4
+   10.4,
+   10.6
   ],
-  "revision": "9b42c24a2ee7955e"
+  "revision": "71a601bd6a91c5aa"
+ },
+ "equations": {
+  "revision": "06a3be81e064cfec"
  }
 }

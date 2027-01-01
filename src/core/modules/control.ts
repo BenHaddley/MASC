@@ -1456,8 +1456,8 @@ int main() {
     minutes: '30–40',
     needs: ['masc-058', 'masc-098', 'masc-106', 'masc-107'],
     success: 'Nautilus holds all three setpoints on two missions within 60 s, and your report gives the right settling time and energy.',
-    watch: 'Watch the vehicle in the simulation. Can you see it change heading, depth or speed? Does it do more than one at once?',
-    after: 'We could not check the words in this clip, so go by the pictures. Its title says it is a basic AUV simulation. Yours has three controllers and two measurements.',
+    watch: 'Which thruster command changes in the terminal? What measurements would you need to prove the vehicle is holding course?',
+    after: 'In the simulation a pilot can change port and starboard thrust separately. The terminal shows actuator commands. To check that heading, depth and speed stay on target, collect measured responses too. Nautilus uses a rudder and planes for steering.',
     explain: [
       'You have built each controller on its own. Here they share one vehicle. The rudder and planes work only when Nautilus moves, so a weak speed controller spoils the other two. Start with what you know works.',
       'Each setpoint has a tolerance: 2° of heading, 0.5 m of depth and 0.05 m/s of speed. Divide each error by its tolerance and take the largest. The program does this and calls it the worst error. At 1 or below, all three are good enough.',

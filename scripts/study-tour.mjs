@@ -147,10 +147,11 @@ try {
       .click()
   }
   await results.locator('.won a').click()
-  await page
-    .getByText(/This runs your own code from/)
-    .first()
-    .waitFor()
+  const revision = await page.evaluate(() => JSON.parse(localStorage.getItem('masc-core-2')).checkpoints.f4.revision)
+  const dependency = page.locator('.revisionPanel').filter({ hasText: 'Your pass ' + revision })
+  await dependency.locator('summary').click()
+  assert((await dependency.locator('pre').first().innerText()).includes('std::remainder'))
+  await dependency.locator('summary').click()
   await page.setViewportSize({ width: 390, height: 844 })
   await visit('l12')
   await capture('11-mobile')

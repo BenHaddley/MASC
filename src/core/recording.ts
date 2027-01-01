@@ -1,5 +1,5 @@
 import { material } from './speechPlan'
-import type { CoreLesson } from './lessons'
+import { authored, type CoreLesson } from './lessons'
 import { get } from '../store'
 
 // One decoded lesson at a time. A complete GET also works through the offline
@@ -29,7 +29,8 @@ function recording(id: string) {
 
 export function excerpt(lesson: CoreLesson, text: string, rate: number, offset: number, end: () => void, missing: () => void) {
   if (get().pref.voice) return
-  const lines = material(lesson)
+  const formula=lesson.equation?.[1]===text
+  const lines = formula ? authored.flatMap(l=>l.equation?[l.equation[1]]:[]) : material(lesson)
   const index = lines.indexOf(text.replaceAll(String.fromCharCode(96), '').trim())
   if (index < 0) return
   const player = (audio ??= new Audio())
@@ -55,7 +56,7 @@ export function excerpt(lesson: CoreLesson, text: string, rate: number, offset: 
     timeout = window.setTimeout(fallback, 6500)
   }
   check()
-  recording(lesson.id)
+  recording(formula?'equations':lesson.id)
     .then(({ src, cues }) => {
       if (gone) return
       const from = cues[index],

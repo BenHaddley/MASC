@@ -39,7 +39,7 @@ export const fresh = {
 }
 export type Student = typeof fresh
 const key = 'masc-progress-1'
-function decode(json: string): Student {
+export function decodeReader(json: string): Student {
   const obj = JSON.parse(json)
   if (
     !obj ||
@@ -85,7 +85,7 @@ let user: Student = structuredClone(fresh)
 export let volatile = false
 try {
   const raw = localStorage.getItem(key)
-  if (raw) user = decode(raw)
+  if (raw) user = decodeReader(raw)
 } catch {
   volatile = true
 }
@@ -107,7 +107,12 @@ export function save(delta: Partial<Student>) {
   }
   listeners.forEach((f) => f())
 }
-export const restore = (value: string) => save(decode(value))
+export const restore = (value: string) => save(decodeReader(value))
+export function adoptReader(reader:Student) {
+  user=reader
+  volatile=false
+  listeners.forEach(f=>f())
+}
 export function pref(delta: Partial<Prefs>) {
   save({ pref: { ...user.pref, ...delta } })
 }

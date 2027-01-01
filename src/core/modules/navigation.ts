@@ -634,8 +634,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-026', 'masc-030', 'masc-034'],
     success: 'You tell a good reading from a lost one, and report the longest dropout in any log.',
-    watch: 'Down to what depth can it measure speed over the ground?',
-    after: 'This is a ship’s log. It measures speed over the ground only while the seabed is near enough. On an underwater vehicle that is called having bottom lock. You’ll work from a short simulated log, with one line for every half second.',
+    watch: 'Which speed can the Doppler log measure that the electromagnetic log cannot?',
+    after: 'The electromagnetic log measures motion through water. A Doppler log can also track the seabed. It measures speed over the ground only while the seabed is near enough. On an underwater vehicle that is called having bottom lock. You’ll work from a short simulated log, with one line for every half second.',
     explain: [
       'A Doppler velocity log, or DVL, sends four narrow sound beams at the seabed and listens to the echoes. Motion shifts the pitch of each echo, much like a police radar measures a car. The result is speed over the ground, in m/s.',
       'When enough echoes come back, the DVL has bottom lock. Three beams are enough to work out motion in three directions. With two or fewer it has to guess. Lock is lost when the seabed is too far away, too close, too steep or too soft.',

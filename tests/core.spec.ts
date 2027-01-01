@@ -247,6 +247,7 @@ test.describe('190-lesson path', () => {
     await page.getByLabel('Claim').fill('I would fly the adaptive survey next in this kind of water.')
     await page.getByLabel('Evidence').fill(`The adaptive survey had a mean error of ${numbers[1]} m and the baseline survey had ${numbers[0]} m in the same water.`)
     await page.getByLabel('Reasoning').fill('Both surveys used the same water, seed and controller, so the plan is the main thing that changed. This is a simple model with no current, so it does not show how either one would do at sea.')
+    await page.getByLabel(/I checked that my decision/).check()
     const file = page.waitForEvent('download')
     await page.getByRole('button', { name: 'Make the project file' }).click()
     const zip = unzipSync(new Uint8Array((await import('node:fs')).readFileSync(await (await file).path())))

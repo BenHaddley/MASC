@@ -13,7 +13,7 @@ export type Clip = {
   basis: string
   assigned: number[]
   action: 'kept' | 'recut' | 'replaced' | 'rejected'
-  review: 'captions' | 'unheard' | 'gap'
+  review: 'captions' | 'visual' | 'unheard' | 'gap'
   note: string
   watch: string | null
   checked: string

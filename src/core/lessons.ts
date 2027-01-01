@@ -269,8 +269,10 @@ int main() {
   std::cin >> mode;
   Result r = trial(70, 90, 90, true);
   std::cout << "Command 90 degrees, start 70 degrees\\nError after 40 s: " << std::round(r.end * 10) / 10 << " degrees\\n";
-  if (mode != "submit") return 0;
   double first = rudder(90, 70), next = rudder(90, 84);
+  std::cout << "@value|at70|" << first*30 << '\\n' << "@value|at84|" << next*30 << '\\n';
+  std::cout << "At 70 and 84 degrees your rudder requests " << first*30 << " and " << next*30 << " degrees. Expected 12 and 3.6.\\n";
+  if (mode != "submit") return 0;
   check("The rudder moves the vehicle", r.moved > 5, r.moved, " degrees turned", "The heading never changed. Check the gain is not zero.");
   check("A fresh reading eases the rudder", std::fabs(next) < std::fabs(first) && first > 0, next, " rudder at 84 degrees", "The command should shrink as the error falls from 20 to 6 degrees. Use measured in the error.");
   check("Turns right and settles on 90", r.end < 2, r.end, " degrees off", "Error is commanded minus measured. If it swings, lower the gain.");

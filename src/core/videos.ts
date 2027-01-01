@@ -123,7 +123,7 @@ for (const [i, r] of rows.entries()) {
     l = authored[i]
   const log = (records as Record<string, Observation>)[r.id]
   const observation = log?.video === c.v && log?.start === c.start && log?.end === c.end ? log : undefined
-  const reviewed = usable(c) && c.review === 'captions' && !!c.note && !c.note.startsWith('Opens')
+  const reviewed = usable(c) && ['captions','visual'].includes(c.review) && !!c.note && !c.note.startsWith('Opens')
   const gap = !usable(c)
     ? 'No matching excerpt'
     : c.embed === false

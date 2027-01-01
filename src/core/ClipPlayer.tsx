@@ -353,7 +353,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
           Watch full video <ExternalLink size={14} />
         </a>
       </div>
-      {open && <small>Use the player for captions, volume and fullscreen.</small>}
+      {open && <small>Use the player for available captions, volume and fullscreen.</small>}
       {c.embed === false && <p className="muted">Its owner only lets it play on YouTube. Stop at {time(c.end)}.</p>}
       {error && (
         <p role="status" className="no">

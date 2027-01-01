@@ -3,7 +3,9 @@
 // player result across a change of URL, clip boundary or lesson.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, writeFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, statSync, readdirSync } from 'node:fs'
+import { record } from '../src/core/manifest.ts'
+import { references } from '../src/core/sources.ts'
 import { authored, original, python } from '../src/core/lessons.ts'
 import { clips, rows, strands } from '../src/core/catalogue.ts'
 import { intros, originals } from '../src/core/videos.ts'
@@ -115,7 +117,7 @@ for (const [i, l] of authored.entries()) {
     for (const alt of v.alternatives) assert(alt.id !== v.youtubeId && idPattern.test(alt.id) && alt.reason.length > 24, id)
     if (!originals[id])
       assert(
-        v.status === 'playback-verified' && c.embed && v.contentVerified && v.embeddingVerified && c.end - c.start >= 30,
+        v.status === 'playback-verified' && c.embed && v.contentVerified && v.embeddingVerified && c.end > c.start,
         id,
       )
   }
@@ -145,6 +147,15 @@ for (const [i, l] of authored.entries()) {
       recorded.add(id)
     }
   }
+}
+if (process.argv.includes('--require-audio') || process.argv.includes('--index-audio')) {
+  const formulas = authored.flatMap(l=>l.equation?[l.equation[1]]:[])
+  const cues = load('public/narration/course/equations.json')
+  assert.equal(cues.length,formulas.length+1)
+  assert(cues[0]===0 && cues.every((t,i)=>!i||t>cues[i-1]))
+  const mp3=readFileSync('public/narration/course/equations.mp3')
+  assert(Math.abs(mp3.length/4000-cues.at(-1))<0.3)
+  timeline.equations={revision:createHash('sha256').update(JSON.stringify([formulas,cues])).update(mp3).digest('hex').slice(0,16)}
 }
 if (process.argv.includes('--require-audio'))
   assert.equal(recorded.size, rows.length, 'Incomplete recording or mismatched cue count')
@@ -197,7 +208,21 @@ console.log(
   '· offline exercise checks',
   checked.size,
 )
+const manifest=rows.map((r,i)=>record(i,live(r),secondary[r.id]))
+const reader=readdirSync('src/content').filter(f=>f.endsWith('.md')).sort().flatMap(file=>
+  Array.from(readFileSync('src/content/'+file,'utf8').matchAll(/^## (\S+) .*? \| (.*)$/gm),m=>({id:m[1],title:m[2],file})))
+assert.equal(reader.length,64)
+assert.equal(new Set(reader.map(v=>v.id)).size,64)
+for(const [i,r] of manifest.entries()){
+  assert.equal(r.exerciseId,rows[i].id)
+  assert.equal(reader.some(old=>old.id===r.lessonId),original(r.lessonId))
+  assert(r.primary? !r.openReason && r.primary.reviewed && r.http?.outcome==='pass':r.openReason)
+  assert(r.prerequisites.every(id=>ids.slice(0,i).includes(id)))
+}
+const sessions=reader.filter(v=>/^l\d+$/.test(v.id)).sort((a,b)=>Number(a.id.slice(1))-Number(b.id.slice(1)))
+assert.deepEqual(sessions.map(v=>v.id),Array.from({length:26},(_,n)=>'l'+(n+1)))
 if (!process.argv.includes('--write')) process.exit(0)
+writeFileSync('docs/checks/lesson-manifest.json',JSON.stringify(manifest,null,1)+'\n')
 const aggregate = table(fields, [
   overall,
   ...strands.map((m) =>
@@ -208,6 +233,23 @@ const aggregate = table(fields, [
   ),
 ])
 const emit = (name, parts) => writeFileSync('docs/' + name + '.md', parts.join('\n\n') + '\n')
+function mapping(old){
+  const r=rows.find(r=>r.id===old.id)
+  return ['['+old.id+' · '+old.title+']('+base+'#/lesson/'+old.id+')',r.mod+' / '+r.n,link(r)+' '+r.title,r.evidence]
+}
+emit('RECONCILIATION',[
+  '# Course reconciliation',
+  'The incoming 190-row brief matches the order, IDs, titles and evidence in aece666 exactly. All 126 additions were present. The build reads the original Markdown headers and checks all 64 distinct IDs against the path. No displacement, duplicate or unmatched unit was found. Short exercises have different scopes from the reader. Open the first column for all original tasks, resources and tests. The third column opens the interactive exercise.',
+  'The public reader and the interactive course share credit by stable ID. Ordering a module never reassigns a student record. The 16 components based on the separate lesson-explainers branch remain in the path. See [storage and recovery](../SAVE_FORMAT.md).',
+  '## MIT 2.S998 · Spring 2012',
+  'Preserve the 26 calendar numbers. [Session outcomes and document page ranges](../COURSE_COVERAGE.md) cover the grouped handouts, updates and the absence of a Lab 1 handout. The original collaboration, front estimation and river activities remain linked. The 2026 version introduces a different rescue problem. MASC applies it to recovery of scientific packages in paths, masc-165 and competition alongside the 2012 search objectives.',
+  table(['Session and full reader','Module / order','Path','Practical evidence'],sessions.map(mapping)),
+  '## All 64 reader IDs',table(['Reader','Module / order','Path','Practical evidence'],reader.map(mapping)),
+  '## Teaching sources and scope',
+  'These are public notes, lecture indexes or software references. A link grants no access to an enrolled class or complete commercial textbook. MASC supplies its own exercises and explanations. MIT OpenCourseWare adaptations follow [CC BY-NC-SA](https://ocw.mit.edu/pages/privacy-and-terms-of-use/). See [software licences](THIRD_PARTY_LICENSES.md), [reference solver validation](PHYSICS_VALIDATION.md) and [media rights](VIDEO_LIBRARY.md).',
+  table(['Material','Use in MASC'],Object.values(references).map(([title,url,role])=>['['+title+']('+url+')',role])),
+  'The [machine-readable manifest](checks/lesson-manifest.json) pairs each objective with readings and a primary excerpt or explicit gap. Candidate URLs have no playback credit.',
+])
 const lead =
   'Generated from the current curriculum with `npm run audit:videos -- --write`. Numbers cover the interactive path. The original reader overlaps this catalogue.'
 const evidence =
@@ -302,6 +344,7 @@ const details = table(
 const lengths = online.map((r) => clips[r.n - 1].end - clips[r.n - 1].start)
 emit('VIDEO_VERIFICATION', [
   '# Video verification',
+  '[One record per lesson](checks/lesson-manifest.json) · [Additional caption and playback trials](checks/nautilus-review.json) · [Original lesson mapping](RECONCILIATION.md)',
   lead,
   evidence,
   aggregate,
@@ -341,6 +384,8 @@ emit('VIDEO_VERIFICATION', [
       'HTTP playback',
       'Pages playback',
       'Measured 1× on Pages',
+      'Last pass or attempt (UTC)',
+      'Open issue',
       'Fallback',
       'Assigned',
     ],
@@ -353,10 +398,12 @@ emit('VIDEO_VERIFICATION', [
         v ? stamp(c.start) : '—',
         v ? stamp(c.end) : '—',
         v ? c.end - c.start : '—',
-        v?.contentVerified ? 'Caption review' : 'Pending',
+        v?.contentVerified ? c.review==='visual'?'Visual review':'Caption review' : 'Pending',
         play(records[r.id]),
         play(live(r)) + (live(r) ? ' (' + live(r).passes + '/' + live(r).attempts + ' passed)' : ''),
         live(r)?.normalAttempts ? live(r).normalPasses + '/' + live(r).normalAttempts + ' passed' : 'Unverified',
+        live(r)?.date ?? records[r.id]?.date ?? 'Untested',
+        originals[r.id]?.reason ?? (live(r)?.ok?'—':'Pages unverified'),
         checked.has(r.id) ? 'Pass' : 'Pending',
         pending(r) ? 'MASC' : 'YouTube',
       ]

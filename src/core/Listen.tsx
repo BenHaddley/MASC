@@ -18,7 +18,10 @@ function describe(selection: string, l: CoreLesson) {
       'This finds the signed residual after removing whole turns. The shorter way from 350 degrees to 10 degrees is plus 20 degrees.',
     ],
     [/getHeading/, 'Read the latest measured compass heading. The target is the heading you want.'],
-    [/setRudder/, 'Send a rudder demand in degrees to the simulated actuator. It has a physical limit and takes time to move.'],
+    [
+      /setRudder/,
+      'Send a rudder demand in degrees to the simulated actuator. It has a physical limit and takes time to move.',
+    ],
     [/\bNotify\b/, 'Publish the key and value to the database so registered processes can receive the update.'],
     [/\bRegister\b/, 'Register interest in this variable before expecting updates in your mail.'],
     [/^#include/, 'Ask the preprocessor to include declarations from this header before compilation.'],
@@ -67,6 +70,14 @@ export function Listen({ root, l, next, passed }: Props) {
   function play(i: number, mode = 'lesson', custom = '') {
     halt()
     const list = parts()
+    // Keep indices stable across preference changes and returning visits.
+    while (
+      !custom &&
+      list[i]?.dataset.narrate === mode &&
+      ((get().pref.skipEquation && list[i].dataset.read === 'equation') ||
+        (get().pref.skipCode && list[i].querySelector('code')))
+    )
+      i++
     const el = list[i]
     if (!custom && (!el || ((mode === 'lesson' || mode === 'question') && el.dataset.narrate !== mode))) {
       if (mode === 'lesson' && get().listen['path-auto'] && latest.current.passed && latest.current.next) {
@@ -116,6 +127,14 @@ export function Listen({ root, l, next, passed }: Props) {
       i = Math.max(0, i - 1)
     }
     if (d <= 0) while (i > 0 && list[i - 1].closest('[data-read]') === list[i].closest('[data-read]')) i--
+    if (d < 0) {
+      while (
+        i > 0 &&
+        ((get().pref.skipEquation && list[i].dataset.read === 'equation') ||
+          (get().pref.skipCode && list[i].querySelector('code')))
+      )
+        i--
+    }
     play(i)
   }
   useEffect(() => {
@@ -192,8 +211,20 @@ export function Listen({ root, l, next, passed }: Props) {
               </select>
             </label>
             <label>
-              <input type="checkbox" checked={settings.scroll} onChange={(e) => pref({ scroll: e.target.checked })} /> Follow the
-              current sentence
+              <input type="checkbox" checked={settings.scroll} onChange={(e) => pref({ scroll: e.target.checked })} /> Follow
+              the current sentence
+            </label>
+            <label>
+              <input type="checkbox" checked={settings.skipCode} onChange={(e) => pref({ skipCode: e.target.checked })} /> Skip
+              sentences containing code
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={settings.skipEquation}
+                onChange={(e) => pref({ skipEquation: e.target.checked })}
+              />{' '}
+              Skip spoken equations
             </label>
             <label>
               <input

@@ -48,7 +48,7 @@ try {
           ...['.read', '.work'].map((s) => node(s).scrollWidth - node(s).clientWidth),
         ),
       }
-    }, material(l))
+    }, [...material(l),...(l.equation?[l.equation[1]]:[])])
     const ok =
       trial.intro >= 1 &&
       trial.frame === 0 &&

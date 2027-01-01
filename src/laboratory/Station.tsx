@@ -1,4 +1,5 @@
 import {missionCopy, type PassingController} from './course'
+import {useCore} from '../core/shelf'
 type ReturnToLesson={active:boolean;leave:()=>void;controller?:PassingController}
 import { lazy, Suspense, useEffect, useState, useRef, useMemo } from 'react'
 import { Play, Pause, Square, ChevronRight, Check } from 'lucide-react'
@@ -79,12 +80,13 @@ function sourceOf(p: Pick<Project, 'id' | 'c'>) {
   return p.c.cruise ? controller : fileOf(p.id === 'inspection' ? 'startup' : p.id)
 }
 export default function Station({ id, course }: { id: string; course?:ReturnToLesson }) {
+  const {core}=useCore()
   const [data, open] = useState<Store>(),
     [notice, say] = useState('Opening project…')
   useEffect(() => {
     load()
       .then(({ desk, message }) => {
-        open(desk)
+        open({...desk,projectId:core.project?.id??desk.projectId})
         say(message)
       })
       .catch(() =>
@@ -1237,6 +1239,7 @@ function Workbench({ init, id, notice, course }: { init: Store; id: string; noti
                   <b>
                     {p.name} / {p.branch}
                   </b>
+                  {desk.projectId&&<p>Course project · {desk.projectId.slice(0,8)}</p>}
                   <p>
                     Scheduled ·{' '}
                     {[...activeFiles]

@@ -215,8 +215,8 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: ['f1'],
     success: 'You pick the right part for five jobs, without the names showing.',
-    watch: 'Why is the pressure hull round, and what do the diving planes do?',
-    after: 'The video builds a submarine with a crew. Nautilus has the same hull, propeller, planes and rudder, but its sealed section holds only batteries and a computer. Look at the drawing beside this text, then turn the real model round in the 3D inspector.',
+    watch: 'As the AUV takes shape, which end carries the propeller? Where do you see the instruments?',
+    after: 'The outline starts at the stern with the propeller and fins. Hull sections join, then the view turns to show the instruments underneath. Nautilus has a different instrument layout. Use the propeller to orient yourself before identifying the five parts.',
     explain: [
       'Nautilus is a tube 2 m long and 0.3 m across. The pressure housing is the sealed middle section. It keeps the batteries and computer dry and has to resist the water pressing in from all sides.',
       'The propeller is at the stern, which is the back. It pushes water backwards, so the vehicle goes forwards.',
@@ -655,8 +655,8 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: ['masc-007', 'masc-008'],
     success: 'The mission runs through all five phases, and you know which event ends each one.',
-    watch: 'What does the submarine do at each of its two waypoints before it carries on?',
-    after: 'A home-built submarine crosses a lake alone, and its builders can only wait. Its mission is a list of steps, and so is yours. You’ll decide what ends each one.',
+    watch: 'Which two links disappear when the submarine has to proceed on its own?',
+    after: 'Without radio or GPS, the next transition has to be decided on board. Its mission is a list of steps, and so is yours. You’ll decide what ends each one.',
     explain: [
       'A mission is split into phases, and Nautilus is always in exactly one of them. Launch: it is in the water and runs its checks. Transit: it travels to the site. Sample: it surveys. Return: it comes home. Recovery: it is on the surface, waiting to be lifted out.',
       'A phase ends when something happens, not when someone says so. Arriving at the site ends Transit. Storing the last sample ends Sample. These events have to be things Nautilus can measure for itself.',

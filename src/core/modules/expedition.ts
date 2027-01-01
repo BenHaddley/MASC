@@ -157,7 +157,7 @@ export const expedition: CoreLesson[] = [
     after: 'The operator combines instructions. You will specify movements and sampling in code, which lets a teammate reproduce your mission.',
     explain: [
       'You have built all the parts. Now they fly together. Nautilus will use your `rudder`, `distanceTo`, `bearingTo` and `turnTo` exactly as you last passed them.',
-      'The question is where the temperature front lies across an area 400 m wide. A fixed survey answers it first. That is the baseline, and the adaptive one has to beat it under the same conditions.',
+      'The question is where the temperature front lies across an area 400 m wide. A fixed survey answers it first. That is the baseline, and you will test the adaptive survey under the same conditions. A worse result is useful too.',
       'Your four files are stamped with a revision, an eight character code worked out from their contents. Change one letter and the revision changes. Store it in the mission when you plan. Later, compare it with the code you have then. If they differ, the plan is out of date.',
       'The legs run north and south. Anywhere between two legs is a guess, so keep them no more than 100 m apart. Closer legs cost more. At 1.5 m/s and 120 W, each 1,000 m takes 22 Wh. You may use 50 Wh, and that includes the trip home.',
       'The seed sets the sensor’s random error. With the same seed, a run repeats exactly.',
@@ -529,7 +529,7 @@ int main() {
     will: 'You’ll fly the survey again with two vehicles that follow the front and share their progress.',
     matters: 'This matters because samples taken far from the front say almost nothing about where it is.',
     needs: ['masc-187', 'adapt', 'share'],
-    success: 'The two vehicles meet in the middle, use no more energy than the baseline and place the front more accurately.',
+    success: 'The two vehicles cover the front together, produce a measurable estimate and leave at least 180 Wh of the 235 Wh mission allowance for recovery.',
     watch: 'What can a moving robot resolve that a fixed instrument cannot?',
     after: 'A mobile sensor can follow a changing feature. Your job is to steer towards a temperature boundary without spending the whole battery searching.',
     explain: [
@@ -537,7 +537,7 @@ int main() {
       'Turn too early and noise fools you. One reading can be wrong by 0.15°, and readings near the front are close to 13.5 anyway. So wait until the last three good readings are all at least 0.6° past 13.5. Going north that is below 12.9, and going south it is above 14.1. Skip missing readings. They tell you nothing.',
       'MASC-02 is a second vehicle with the same code. It starts at the eastern end and works west. Every 30 s each sends how far it has got by acoustic modem, and some messages are lost.',
       'When you have reached the place your partner last reported, the whole front is covered and you can go home. The report has an age. If it is more than 90 s old, do not rely on it. Carry on, because a gap in the data is worse than some overlap.',
-      'Everything else stays the same as the baseline: the same water, sensor, sample interval and code revision. Without that, you could not say which change made the difference.',
+      'Keep the water, sensor model, sample interval and code revision fixed. This comparison changes both the number of vehicles and the route. It tests the combined strategy. Count energy for both boats against one shared budget.',
     ],
     predict: {
       ask: 'You are going north. The last three readings are 12.7, missing, 12.8. Should Nautilus turn back?',
@@ -715,8 +715,8 @@ int main() {
   check("Does not trust an old report", !finished(200, 190, 120, 1) && finished(200, 190, 90, 1), "120 s old and 90 s old", "Over 90 s old means carry on.");
   check("The same conditions as the baseline", fixed::sameCode(m, revision), std::string("revision ") + revision, "Your earlier code has changed since you planned. Submit Build the research mission again.");
   check("No part of the front is skipped", widestGap(found) <= 60 && r.meeting > -10, round1(widestGap(found)) + " m at the widest", "The vehicles stopped too soon, or turned back before they had crossed.");
-  check("No more energy than the baseline", r.energy <= auv.energy(), round1(r.energy) + " Wh against " + round1(auv.energy()), "Turning too late wastes distance. Three readings are enough.");
-  check("A better map of the front", error < before, round1(error) + " m against " + round1(before), "More crossings give a better map. Check turnBack going both ways.");
+  check("Recovery reserve", r.energy > 0 && 235 - r.energy >= 180, round1(235 - r.energy) + " Wh left, minimum 180 Wh", "Sum both vehicles. A long detour can breach the shared 55 Wh limit.");
+  check("Two measurable estimates", found.size() >= 2 && std::isfinite(error) && std::isfinite(before) && error >= 0 && before >= 0, round1(error) + " m against " + round1(before), "Check for crossings on both routes. Either strategy may win.");
 }
 `,
     },
@@ -727,14 +727,14 @@ int main() {
     will: 'You’ll work out how good each survey was from its raw log, and draw both fronts on one chart.',
     matters: 'This matters because “the adaptive one looked better” is an opinion, and a number from the log is evidence.',
     needs: ['masc-188', 'l25', 'masc-048'],
-    success: 'Four numbers for each survey come straight from the logs, and surveys that do not match are refused.',
+    success: 'You compare error, uncertainty, energy, coverage and recovery reserve from matching logs.',
     watch: 'What does the presenter say a picture of your data helps you to see?',
     after: 'The video introduces Matplotlib. Here the page draws the chart, from the numbers your functions return.',
     explain: [
       'You have two raw logs and a third file, `truth.csv`. It holds the real front from the model. At sea there is no such file, so this step is only possible in a simulation.',
       'Error is how far the estimate is from the truth. Take the size of each difference before you average. Otherwise 5 m too far north and 5 m too far south add up to a perfect score.',
       'Uncertainty is what you can say without the truth. The front was crossed somewhere between two samples. Put it at the crossing point, give or take half the distance between them. At 1.5 m/s and 5 s, samples are 7.5 m apart, so that is about ±3.8 m.',
-      'Energy has to count both vehicles. Each one starts its own clock at 0, so find the last time for each and add them. Coverage is how much of the width lies near a crossing.',
+      'Energy has to count both vehicles. Each one starts its own clock at 0, so find the last time for each and add them. Coverage is how much of the width lies near a crossing. Subtract total energy from the shared allowance of 235 watt-hours. At 41 watt-hours used, 194 remain. That leaves a margin of 14 above the recovery minimum.',
       'Compare only surveys with the same seed and the same revision. If either is different, you cannot say what caused the change.',
     ],
     equation: ['E=\\frac{1}{n}\\sum\\left|y_{\\rm estimate}-y_{\\rm true}\\right|', 'The mean error E is the average size of the difference between the estimated and the true position of the front.'],
@@ -826,6 +826,7 @@ for name in ('baseline', 'adaptive'):
         'coverage': round(analyse.coverage(points)),
         'crossings': len(points),
     }
+    print(f"{name:9} recovery reserve {235 - result[name]['energy']:.1f} Wh (minimum 180 Wh)")
     print(f"{name:9} error {result[name]['error']} m, give or take {result[name]['uncertainty']} m, {result[name]['energy']} Wh, {result[name]['coverage']}% covered, {len(points)} crossings")
 print('Revision', headers['baseline']['revision'], 'and', headers['adaptive']['revision'])
 for (e, n), a, b in zip(truth, drawn['adaptive'], drawn['baseline']):
@@ -866,7 +867,7 @@ if submit:
     explain: [
       'A claim answers a question in one or two sentences. Evidence is the numbers that support it. Reasoning says why those numbers support that claim, and what they cannot show.',
       'You have evidence. Your analysis gave an error, an uncertainty, an energy and a coverage for each survey. Quote the numbers with their units, and name the revision that made them.',
-      'Be exact about limits. This was a teaching model. The position was known, the current was zero and the front stood still. Your result says that the adaptive plan worked better in that water. It does not say how it would do in a real sea.',
+      'Be exact about limits. This was a teaching model. The position was known, the current was zero and the front stood still. A worse result can be just as useful. Use the adaptive strategy only if it reduces error and costs no more than half a watt-hour extra. That decision rule is for this experiment.',
       'Runs go wrong as well, and you have to say why. Find the first moment when something stopped behaving, and look at which signal it was. Everything after that is a result of it. A reading that goes perfectly flat is suspicious, because a live sensor always has a little noise.',
       'The page can check your numbers and your diagnosis. It cannot judge your writing. Ask someone to read it and tell you what you decided and why.',
     ],

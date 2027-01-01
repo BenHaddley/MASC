@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { strToU8, zipSync } from 'fflate'
 import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-react'
 import { row, rows, strands } from './catalogue'
 import { authored, lesson, original, program, solutions, starters, type CoreLesson, type Files } from './lessons'
@@ -8,7 +9,8 @@ import { streak, study } from './study'
 import { signal, save as settings, useStudent } from '../store'
 import './workspace.css'
 const Station = lazy(() => import('../laboratory/Station'))
-import { award, decode } from './progress'
+import { award } from './progress'
+import { ProjectBackup } from './ProjectBackup'
 import { useCore, usePath } from './shelf'
 import { fingerprint, good, type Check, type Report } from './report'
 import type { ShellTask } from './shell'
@@ -19,6 +21,9 @@ import { Parts, Pilot, Rig } from './Hands'
 import { Terminal } from './Terminal'
 import { Defence } from './Defence'
 import { Listen } from './Listen'
+import { FreshReading } from './FreshReading'
+import { RecoveryMission } from './RecoveryChallenge'
+import { reading as sourcesFor } from './sources'
 import { Explainer } from './Explainer'
 import Editor from './Editor'
 import { Equation } from '../ui/common'
@@ -29,18 +34,17 @@ export default function Learn({ id }: { id: string }) {
   return l ? <Lesson key={l.id} l={l} /> : <Index />
 }
 function Index() {
-  const { core, save, message } = useCore()
+  const { core, message } = useCore()
   const { done, before, next } = usePath()
-  const [error, fail] = useState('')
   const last = Object.entries(core.passed)
     .filter(([id]) => core.checkpoints[id] && row(id))
-    .sort(([, a], [, b]) => b.at.localeCompare(a.at))[0]
+    .sort(([, a], [, b]) => (b.tested || b.at).localeCompare(a.tested || a.at))[0]
   return (
     <div className="sheet core">
       <h1>The Nautilus path</h1>
       <p>
-        {strands.length} modules and {rows.length} lessons. Watch a short video or MASC demonstration, make a prediction and try one
-        practical task. The <a href="#/">original course</a> is still here too.
+        {strands.length} modules and {rows.length} lessons. Watch a short video or MASC demonstration, make a prediction and
+        try one practical task. The <a href="#/">original course</a> is still here too.
       </p>
       {message && (
         <p role="status" className="no">
@@ -48,8 +52,8 @@ function Index() {
         </p>
       )}
       <p>
-        {done.size} of {rows.length} complete{before.size > 0 && `, including ${before.size} from the original course`}. {core.xp}{' '}
-        XP.
+        {done.size} of {rows.length} complete{before.size > 0 && `, including ${before.size} from the original course`}.{' '}
+        {core.xp} XP.
       </p>
       <progress value={done.size} max={rows.length} aria-label="Lessons complete" />
       <h2>
@@ -62,9 +66,19 @@ function Index() {
       {last && (
         <p>
           Your last working code is from <a href={'#/learn/' + last[0]}>{row(last[0])!.title}</a>,{' '}
-          {new Date(last[1].at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' })}.
+          {new Date(last[1].tested || last[1].at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' })}.
         </p>
       )}
+      {core.bookmarks?.length ? (
+        <nav>
+          <h2>Bookmarks</h2>
+          {core.bookmarks.map((id) => (
+            <p key={id}>
+              <Earlier id={id} />
+            </p>
+          ))}
+        </nav>
+      ) : null}
       <h2>Modules</h2>
       {strands.map((m) => {
         const list = rows.filter((r) => r.mod === m.i)
@@ -92,32 +106,7 @@ function Index() {
           </details>
         )
       })}
-      <h2>Your work</h2>
-      <div className="row">
-        <button onClick={() => download('masc-nautilus-path.json', core)}>
-          <Download /> Export
-        </button>
-        <label className="button">
-          Import
-          <input
-            type="file"
-            accept=".json"
-            className="sr"
-            onChange={async (e) => {
-              const file = e.target.files?.[0]
-              if (!file) return
-              try {
-                const value = decode(await file.text())
-                save(() => value)
-                fail('Imported.')
-              } catch {
-                fail('That file is not a Nautilus path export. Nothing was changed.')
-              }
-            }}
-          />
-        </label>
-      </div>
-      {error && <p role="status">{error}</p>}
+      <ProjectBackup />
     </div>
   )
 }
@@ -175,6 +164,19 @@ function Lesson({ l }: { l: CoreLesson }) {
   const text = useRef<HTMLElement>(null)
   const out = useRef<HTMLDivElement>(null)
   const pass = core.passed[l.id]
+  const marked = core.bookmarks?.includes(l.id) ?? false
+  const prior = core.history?.[l.id] ?? []
+  const [undo, remember] = useState<Files>()
+  const [evaluated, stamp] = useState<Files>()
+  const draftChanged = evaluated && Object.keys(first).some((k) => files[k] !== evaluated[k])
+  function restoreFiles(source: Files) {
+    remember(files)
+    put(Object.fromEntries(Object.keys(first).map((k) => [k, source[k] ?? first[k]])))
+    grade(undefined)
+    show(undefined)
+    tell('')
+    stamp(undefined)
+  }
   const position = authored.indexOf(l)
   const after = authored[position + 1]
   useEffect(() => {
@@ -201,14 +203,21 @@ function Lesson({ l }: { l: CoreLesson }) {
     }
     grade(list)
     attempt((n) => n + 1)
-    if (good({ checks: list, series: [], values: {}, text: '' }))
+    const inputs = Object.fromEntries(Object.keys(kept).map((id) => [id, core.checkpoints[id]?.revision ?? 'reference']))
+    if (passed)
       save((s) =>
-        award(s, l.id, { at: new Date().toISOString(), revision, evidence: list.map((x) => x.name + ': ' + x.detail) }, source),
+        award(
+          s,
+          l.id,
+          { at: new Date().toISOString(), revision, inputs, evidence: list.map((x) => x.name + ': ' + x.detail) },
+          source,
+        ),
       )
   }
   async function go(mode: 'run' | 'submit') {
     if (t.kind !== 'code' || stage) return
     const source = { ...files }
+    stamp(source)
     grade(undefined)
     tell('')
     view('work')
@@ -221,7 +230,10 @@ function Lesson({ l }: { l: CoreLesson }) {
     } else {
       show(result.report)
       tell(result.log)
-      if (mode === 'submit') settle(result.report.checks, await fingerprint(source), { ...source, ...result.report.files })
+      if (mode === 'submit') {
+        const output = { ...source, ...result.report.files }
+        settle(result.report.checks, await fingerprint(output), output)
+      }
     }
     requestAnimationFrame(() => {
       out.current?.focus()
@@ -230,7 +242,46 @@ function Lesson({ l }: { l: CoreLesson }) {
   }
   function kit() {
     if (t.kind !== 'code') return
-    Object.entries(program(t, files, kept)).forEach(([name, text], i) => setTimeout(() => download(name, text), 300 * i))
+    const runFiles = program(t, files, kept)
+    const python = !!runFiles['main.py']
+    const start = python ? 'python3 main.py' : './trial'
+    const lines = [
+      '# ' + r.title,
+      '',
+      l.success,
+      '',
+      'This is the open draft. Build and run it in the extracted directory.',
+      python
+        ? 'Use Python 3. The test driver is main.py.'
+        : 'Use a C++17 compiler. The following command builds the driver and linked translation units into trial.',
+      '',
+      '```sh',
+      ...(python ? [] : ['c++ -std=c++17 -Wall main.cpp ' + (t.link ?? []).join(' ') + ' -o trial']),
+      'echo run | ' + start,
+      'echo submit | ' + start,
+      '```',
+      '',
+      'The first invocation runs the experiment. The second requests the assessment cases. The driver reads the mode from standard input.',
+      'Rows starting with @row contain plot data. @check names a check, followed by 1 for pass or 0 for retry, the observation and a repair suggestion. @file carries generated data.',
+      '',
+      '## Inputs',
+      '',
+      ...Object.keys(kept).map(
+        (id) => '- ' + row(id)?.title + ' · ' + (core.checkpoints[id]?.revision ?? 'MASC worked reference'),
+      ),
+      '',
+      'Project ' + core.project?.id,
+    ]
+    const archive = zipSync(
+      Object.fromEntries(
+        Object.entries({ ...runFiles, 'README.md': lines.join('\n') }).map(([name, body]) => [name, strToU8(body)]),
+      ),
+    )
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([archive as Uint8Array<ArrayBuffer>], { type: 'application/zip' }))
+    a.download = 'nautilus-' + l.id + '.zip'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000)
   }
   const failed = checks?.find((x) => !x.ok)
   return (
@@ -276,6 +327,18 @@ function Lesson({ l }: { l: CoreLesson }) {
           <article ref={text} className="read">
             <div className="crumb">
               <a href="#/learn">Course map</a> / {l.minutes} min
+              <button
+                className="link"
+                aria-pressed={marked}
+                onClick={() =>
+                  save((s) => ({
+                    ...s,
+                    bookmarks: marked ? s.bookmarks?.filter((id) => id !== l.id) : [...(s.bookmarks ?? []), l.id],
+                  }))
+                }
+              >
+                {marked ? 'Bookmarked' : 'Bookmark'}
+              </button>
             </div>
             <h1 data-read="title" data-narrate="lesson">
               {r.title}
@@ -287,7 +350,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             <h2 ref={reading} tabIndex={-1} data-read="heading" data-narrate="lesson">
               How it works
             </h2>
-            <Listen root={text} l={l} next={after?.id} passed={!!pass} />
+            <Listen root={text} l={l} next={after?.id} passed={complete.has(l.id)} />
             {l.needs.length > 0 && (
               <p className="muted">
                 Builds on{' '}
@@ -314,9 +377,28 @@ function Lesson({ l }: { l: CoreLesson }) {
                 ))}
               </p>
             ))}
-            {l.equation && <Equation text={l.equation.join(' | ')} />}
+            {l.equation && <Equation text={l.equation.join(' | ')} narrate />}
             {!['l1', 'l2', 'objects'].includes(l.id) && <Explainer id={l.id} />}
             <Further l={l} />
+            <details className="sources">
+              <summary>Sources and deeper study</summary>
+              {sourcesFor(r).map(([name, url, use]) => (
+                <p key={name}>
+                  <a href={url} target="_blank" rel="noopener">
+                    {name} ↗
+                  </a>
+                  <br />
+                  {use}
+                </p>
+              ))}
+              {original(l.id) && (
+                <p>
+                  <a href={'#/lesson/' + l.id}>Original objectives, exercises and references →</a>
+                </p>
+              )}
+            </details>
+            {(l.id === 'f2' || l.id === 'f4') && <FreshReading intro={l.id === 'f2'} report={report} />}
+            {['paths', 'masc-165', 'competition'].includes(l.id) && <RecoveryMission />}
             <h2 data-stop="">Predict</h2>
             <p data-narrate="question">
               <Prose text={l.predict.ask} />
@@ -456,13 +538,11 @@ function Lesson({ l }: { l: CoreLesson }) {
                     <strong>{t.file}</strong>
                   )}
                   <span className="grow" />
-                  <button onClick={() => put(first)} disabled={!!stage || same(first)}>
+                  <button onClick={() => restoreFiles(first)} disabled={!!stage || same(first)}>
                     <RotateCcw /> Reset to starter
                   </button>
                   {core.checkpoints[l.id] && !same(core.checkpoints[l.id].files) && (
-                    <button
-                      onClick={() => put(Object.fromEntries(Object.keys(first).map((k) => [k, core.checkpoints[l.id].files[k]])))}
-                    >
+                    <button disabled={!!stage} onClick={() => restoreFiles(core.checkpoints[l.id].files)}>
                       Last passing version
                     </button>
                   )}
@@ -481,14 +561,67 @@ function Lesson({ l }: { l: CoreLesson }) {
                     Submit
                   </button>
                 </div>
-                {t.uses?.map((id) => (
-                  <p key={id} className="muted">
-                    {kept[id]
-                      ? 'This runs your own code from'
-                      : 'You have not passed an earlier lesson yet, so this runs the worked solution from'}{' '}
-                    <Earlier id={id} />.
-                  </p>
-                ))}
+                {undo && (
+                  <button disabled={!!stage} onClick={() => restoreFiles(undo)}>
+                    Undo file replacement
+                  </button>
+                )}
+                {pass && (
+                  <details className="revisionPanel">
+                    <summary>
+                      Passing work · {pass.revision} · {prior.length + 1} saved
+                    </summary>
+                    {[{ ...pass, files: core.checkpoints[l.id]?.files, name: 'Current pass' }, ...prior].map((p, i) => (
+                      <section key={i}>
+                        <strong>
+                          {p.name} · {p.revision}
+                        </strong>{' '}
+                        · {new Date(p.tested ?? p.at).toLocaleString('en-NZ')}
+                        {p.files && (
+                          <button disabled={!!stage || same(p.files)} onClick={() => restoreFiles(p.files)}>
+                            Restore as draft
+                          </button>
+                        )}
+                        <ul>
+                          {p.evidence.map((e, j) => (
+                            <li key={j}>{e}</li>
+                          ))}
+                        </ul>
+                        {Object.entries(p.inputs ?? {}).map(([id, rev]) => (
+                          <p key={id}>
+                            <Earlier id={id} /> · {rev}
+                          </p>
+                        ))}
+                      </section>
+                    ))}
+                    <p>
+                      Restoring changes the editor. Later missions use the current pass until you submit a passing replacement.
+                    </p>
+                  </details>
+                )}
+                {t.uses?.map((id) => {
+                  const dependency = lesson(id)!.task
+                  const source = kept[id] ?? (dependency.kind === 'code' ? solutions(dependency) : {})
+                  return (
+                    <details key={id} className="revisionPanel">
+                      <summary>
+                        {kept[id] ? 'Your pass ' + core.checkpoints[id].revision : 'Worked reference'} · {row(id)?.title}
+                      </summary>
+                      <p>
+                        {kept[id]
+                          ? 'The last passing files are linked.'
+                          : 'Run and Submit use the reference below. Submit your own solution to replace it.'}{' '}
+                        <Earlier id={id} />
+                      </p>
+                      {Object.entries(source).map(([name, body]) => (
+                        <div key={name}>
+                          <strong>{name}</strong>
+                          <pre>{body}</pre>
+                        </div>
+                      ))}
+                    </details>
+                  )
+                })}
                 <Editor file={file} value={files[file]} change={edit} run={() => go('run')} log={log} />
                 {t.plot === 'chart' ? (
                   <RangeChart report={report} />
@@ -513,6 +646,14 @@ function Lesson({ l }: { l: CoreLesson }) {
               />
             )}
             <div className="results" ref={out} tabIndex={-1} role="status" aria-label="Results">
+              {draftChanged && (
+                <p className="no">
+                  The editor has changed. These results belong to the previous run. Submit the new draft to test it.
+                </p>
+              )}
+              {pass && (failed || (!report && log)) && (
+                <p>Previous pass {pass.revision} is safe. This attempt has no new credit.</p>
+              )}
               {stage && (
                 <p>
                   {stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}
@@ -551,7 +692,7 @@ function Lesson({ l }: { l: CoreLesson }) {
                   )}
                 </p>
               )}
-              {checks && !failed && (
+              {checks && checks.length > 0 && !failed && !draftChanged && (
                 <div className="won">
                   <p>
                     <strong>Passed.</strong> Lesson complete {savedXP > 0 && ' · +10 XP'}
@@ -570,14 +711,14 @@ function Lesson({ l }: { l: CoreLesson }) {
               )}
               {!checks && pass && !stage && (
                 <p className="yes">
-                  You passed this on {new Date(pass.at).toLocaleDateString('en-AU')}. Anything you change here keeps that version
-                  safe.
+                  You passed this on {new Date(pass.at).toLocaleDateString('en-AU')}. Anything you change here keeps that
+                  version safe.
                 </p>
               )}
             </div>
             {t.kind === 'code' && (
               <button className="link" onClick={kit}>
-                <Download size={16} /> Download {Object.keys(program(t, files, kept)).join(', ')} to run on your computer
+                <Download size={16} /> Download source, tests and local build guide (.zip)
               </button>
             )}
             <div className="lessonFooter row">
@@ -617,7 +758,10 @@ function Lesson({ l }: { l: CoreLesson }) {
       {loaded && (
         <div className="learningLab" hidden={mode !== 'Laboratory'}>
           <Suspense fallback={<div className="sheet">Launching the lab…</div>}>
-            <Station id="" course={{ active: mode === 'Laboratory', leave: () => move('Guided'), controller: courseController }} />
+            <Station
+              id=""
+              course={{ active: mode === 'Laboratory', leave: () => move('Guided'), controller: courseController }}
+            />
           </Suspense>
         </div>
       )}
@@ -668,7 +812,13 @@ const Prose = ({ text }: { text: string }) => <>{text.split('`').map((t, i) => (
 /** An earlier lesson, as a link once it is written. */
 function Earlier({ id }: { id: string }) {
   const title = row(id)!.title
-  return lesson(id) ? <a href={'#/learn/' + id}>{title}</a> : original(id) ? <a href={'#/lesson/' + id}>{title}</a> : <>{title}</>
+  return lesson(id) ? (
+    <a href={'#/learn/' + id}>{title}</a>
+  ) : original(id) ? (
+    <a href={'#/lesson/' + id}>{title}</a>
+  ) : (
+    <>{title}</>
+  )
 }
 function Diff({ name, from, to }: { name: string; from: string; to: string }) {
   const [open, set] = useState(false)

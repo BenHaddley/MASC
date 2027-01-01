@@ -117,3 +117,30 @@ test('the defence checks numbers and diagnosis, and says what it cannot judge', 
   }
 })
 test.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+
+import {provenance} from '../src/core/findings.ts'
+test('defence requires a matching software revision, accepts negative evidence and rejects numbers without units',()=>{
+  const kept = Object.fromEntries(['f4','l26','masc-187','masc-188','masc-189'].map(id=>{
+    const t=lesson(id).task
+    return [id,{...solutions(t),...t.made}]
+  }))
+  assert(!provenance({}).ok)
+  assert(provenance(kept).ok)
+  const copy=structuredClone(kept)
+  copy.f4['steer.cpp']+='// changed'
+  assert(!provenance(copy).ok)
+  const {r}=results(kept)
+  r.adaptive.error=r.baseline.error+1
+  kept['masc-189']['results.json']=JSON.stringify(r)
+  const a=answers(0,kept)
+  a.claim='I would fly the baseline survey on the next expedition.'
+  a.evidence='The adaptive survey gave '+r.adaptive.error+' m of error while the baseline gave '+r.baseline.error+' m.'
+  a.reasoning='We used identical model parameters and conditions and the fixed route estimated the front more accurately. We cannot infer the same advantage at sea because the model omits currents.'
+  assert.equal(a.next,'The baseline survey')
+  assert(defend(a,0,kept,true).every(c=>c.ok))
+  a.evidence=a.evidence.replaceAll(' m','')
+  assert(!defend(a,0,kept,true).find(c=>c.name==='Your evidence').ok)
+  const pack=project(a,kept,2)
+  assert.equal(pack['replay.csv'].trim().split('\n').length,122)
+  assert(pack['REPORT.md'].includes('Recovery reserve'))
+})

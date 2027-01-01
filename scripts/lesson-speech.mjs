@@ -40,6 +40,9 @@ try {
   const base = process.env.BASE || 'http://127.0.0.1:4198/MASC/'
   await page.goto(base + '#/learn/f1')
   await page.locator('.listen').waitFor()
+  await page.locator('.listen summary').click()
+  await page.getByLabel('Skip sentences containing code').uncheck()
+  await page.locator('.listen summary').click()
   const start = Date.now()
   if (process.env.THROUGH) {
     const ids = rows.filter((r) => r.mod === 0).map((r) => r.id)

@@ -18,17 +18,27 @@
   "ok": true
  },
  "masc-002": {
-  "video": "K9ls3aXGIf0",
-  "start": 152,
-  "end": 273,
-  "url": "http://127.0.0.1:4197/MASC/#/review/masc-002",
-  "date": "2027-01-01T15:42:35.299Z",
-  "error": "This browser could not play the video.",
-  "state": {
-   "phase": "failed",
-   "t": 152,
-   "ready": false
-  }
+  "id": "masc-002",
+  "video": "eR8TQ2rXTbE",
+  "start": 9,
+  "end": 39,
+  "url": "http://127.0.0.1:5194/MASC/#/review/masc-002",
+  "date": "2027-01-01T19:28:56.924Z",
+  "engine": "chromium",
+  "first": 9.02,
+  "advanced": 10.22,
+  "referrer": "http://127.0.0.1:5194/",
+  "media": 10.291913,
+  "paused": 10.32,
+  "held": 10.32,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 38.99654884550476,
+  "watched": 29.98078475204468,
+  "seeks": 0,
+  "replay": 9.07,
+  "replayed": 9.75,
+  "ok": true
  },
  "masc-003": {
   "video": "Y-7hEziRHlI",
@@ -130,17 +140,28 @@
   }
  },
  "masc-009": {
+  "id": "masc-009",
   "video": "nMnOE_XJ5O4",
-  "start": 1011,
-  "end": 1171,
-  "url": "http://127.0.0.1:4199/MASC/#/review/masc-009",
-  "date": "2027-01-01T15:09:09.254Z",
+  "start": 18,
+  "end": 56,
+  "url": "http://127.0.0.1:5194/MASC/#/review/masc-009",
+  "date": "2027-01-01T19:15:07.367Z",
+  "engine": "firefox",
+  "first": 18.24,
+  "advanced": 19.46,
+  "referrer": "http://127.0.0.1:5194/",
+  "media": 19.594875,
+  "paused": 19.68,
+  "held": 19.68,
+  "requestedRate": 1,
+  "rate": 1,
   "error": "This browser could not play the video.",
   "state": {
    "phase": "failed",
-   "t": 1011,
+   "t": 54.62,
    "ready": false
-  }
+  },
+  "detail": "This browser could not play the video."
  },
  "masc-010": {
   "video": "JmrcRl5Jna4",
@@ -1475,17 +1496,20 @@
   "ok": true
  },
  "masc-096": {
+  "id": "masc-096",
   "video": "LX-MHeqwiPI",
   "start": 455,
-  "end": 577,
-  "url": "http://127.0.0.1:4199/MASC/#/review/masc-096",
-  "date": "2027-01-01T15:36:59.995Z",
+  "end": 495,
+  "url": "http://127.0.0.1:5194/MASC/#/review/masc-096",
+  "date": "2027-01-01T19:10:57.323Z",
+  "engine": "chromium",
   "error": "This browser could not play the video.",
   "state": {
    "phase": "failed",
    "t": 455,
    "ready": false
-  }
+  },
+  "detail": "This browser could not play the video."
  },
  "f4": {
   "video": "iGM5Vk92PIM",
@@ -1698,17 +1722,27 @@
   "ok": true
  },
  "masc-114": {
+  "id": "masc-114",
   "video": "-uJd1xDVG_c",
-  "start": 343,
-  "end": 515,
-  "url": "http://127.0.0.1:4199/MASC/#/review/masc-114",
-  "date": "2027-01-01T15:36:37.043Z",
-  "error": "This browser could not play the video.",
-  "state": {
-   "phase": "failed",
-   "t": 343,
-   "ready": false
-  }
+  "start": 16,
+  "end": 39,
+  "url": "http://127.0.0.1:5194/MASC/#/review/masc-114",
+  "date": "2027-01-01T19:13:02.808Z",
+  "engine": "chromium",
+  "first": 16.04,
+  "advanced": 17.33,
+  "referrer": "http://127.0.0.1:5194/",
+  "media": 17.372976,
+  "paused": 17.41,
+  "held": 17.41,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 39.000947912261964,
+  "watched": 22.95895388937378,
+  "seeks": 0,
+  "replay": 16.02,
+  "replayed": 16.65,
+  "ok": true
  },
  "masc-115": {
   "video": "LjtgGiVFQVI",
@@ -1879,17 +1913,20 @@
   }
  },
  "l11": {
+  "id": "l11",
   "video": "IIt1LHIHYc4",
-  "start": 574,
-  "end": 662,
-  "url": "http://127.0.0.1:4199/MASC/#/review/l11",
-  "date": "2027-01-01T15:37:45.809Z",
+  "start": 573,
+  "end": 614,
+  "url": "http://127.0.0.1:5194/MASC/#/review/l11",
+  "date": "2027-01-01T19:11:18.495Z",
+  "engine": "chromium",
   "error": "This browser could not play the video.",
   "state": {
    "phase": "failed",
-   "t": 574,
+   "t": 573,
    "ready": false
-  }
+  },
+  "detail": "This browser could not play the video."
  },
  "masc-131": {
   "video": "ZVduCCEWiLc",
@@ -1914,24 +1951,27 @@
   "ok": true
  },
  "recovery": {
+  "id": "recovery",
   "video": "vhA0rTt_iUg",
-  "start": 9,
-  "end": 133,
-  "url": "http://127.0.0.1:4199/MASC/#/review/recovery",
-  "date": "2027-01-01T15:21:21.759Z",
-  "first": 9.12,
-  "advanced": 10.37,
-  "referrer": "http://127.0.0.1:4199/",
-  "media": 10.451083,
-  "paused": 10.5,
-  "held": 10.5,
-  "sampled": true,
-  "error": "This browser could not play the video.",
-  "state": {
-   "phase": "failed",
-   "t": 11.04,
-   "ready": false
-  }
+  "start": 22,
+  "end": 52,
+  "url": "http://127.0.0.1:5194/MASC/#/review/recovery",
+  "date": "2027-01-01T19:13:02.813Z",
+  "engine": "chromium",
+  "first": 22.05,
+  "advanced": 23.31,
+  "referrer": "http://127.0.0.1:5194/",
+  "media": 23.37259,
+  "paused": 23.41,
+  "held": 23.41,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 52.002125,
+  "watched": 29.890728089645382,
+  "seeks": 0,
+  "replay": 22.08,
+  "replayed": 22.8,
+  "ok": true
  },
  "masc-133": {
   "video": "8nCH-6cDtMk",
@@ -2383,17 +2423,20 @@
   }
  },
  "competition": {
+  "id": "competition",
   "video": "AGh66ZPpOSQ",
-  "start": 349,
-  "end": 505,
-  "url": "http://127.0.0.1:4199/MASC/#/review/competition",
-  "date": "2027-01-01T15:36:16.615Z",
+  "start": 398,
+  "end": 431,
+  "url": "http://127.0.0.1:5194/MASC/#/review/competition",
+  "date": "2027-01-01T19:11:58.879Z",
+  "engine": "chromium",
   "error": "This browser could not play the video.",
   "state": {
    "phase": "failed",
-   "t": 349,
+   "t": 398,
    "ready": false
-  }
+  },
+  "detail": "This browser could not play the video."
  },
  "masc-167": {
   "video": "NTCxu2XvBbI",
@@ -2434,17 +2477,20 @@
   "ok": true
  },
  "field": {
+  "id": "field",
   "video": "wJF_EKTDqiI",
-  "start": 171,
-  "end": 247,
-  "url": "http://127.0.0.1:4199/MASC/#/review/field",
-  "date": "2027-01-01T15:32:31.901Z",
+  "start": 170,
+  "end": 211,
+  "url": "http://127.0.0.1:5194/MASC/#/review/field",
+  "date": "2027-01-01T19:11:37.558Z",
+  "engine": "chromium",
   "error": "This browser could not play the video.",
   "state": {
    "phase": "failed",
-   "t": 171,
+   "t": 170,
    "ready": false
-  }
+  },
+  "detail": "This browser could not play the video."
  },
  "l20": {
   "video": "4hUHwfSHJ7E",
@@ -2841,6 +2887,98 @@
   "seeks": 0,
   "replay": 8.31,
   "replayed": 9.03,
+  "ok": true
+ },
+ "adapt": {
+  "id": "adapt",
+  "video": "LQe5giRitgY",
+  "start": 15,
+  "end": 43,
+  "url": "http://127.0.0.1:5190/MASC/#/review/adapt",
+  "date": "2027-01-01T19:28:02.281Z",
+  "engine": "chromium",
+  "first": 15.12,
+  "advanced": 16.44,
+  "referrer": "http://127.0.0.1:5190/",
+  "media": 16.449726,
+  "paused": 16.47,
+  "held": 16.47,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 42.95252098474121,
+  "watched": 27.86822912969971,
+  "seeks": 0,
+  "replay": 15.02,
+  "replayed": 15.71,
+  "ok": true
+ },
+ "masc-134": {
+  "id": "masc-134",
+  "video": "RtRvOviVQPw",
+  "start": 4,
+  "end": 35,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-134",
+  "date": "2027-01-01T19:28:02.291Z",
+  "engine": "chromium",
+  "first": 4.04,
+  "advanced": 5.17,
+  "referrer": "http://127.0.0.1:5190/",
+  "media": 5.277726,
+  "paused": 5.29,
+  "held": 5.29,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 35.007087,
+  "watched": 30.907611689102175,
+  "seeks": 0,
+  "replay": 4.06,
+  "replayed": 4.59,
+  "ok": true
+ },
+ "masc-064": {
+  "id": "masc-064",
+  "video": "oScfs0F4GFE",
+  "start": 4,
+  "end": 36,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-064",
+  "date": "2027-01-01T19:28:02.291Z",
+  "engine": "chromium",
+  "first": 4.1,
+  "advanced": 5.23,
+  "referrer": "http://127.0.0.1:5190/",
+  "media": 5.298824,
+  "paused": 5.31,
+  "held": 5.31,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 35.96858314305115,
+  "watched": 31.9162722117157,
+  "seeks": 0,
+  "replay": 4.01,
+  "replayed": 4.66,
+  "ok": true
+ },
+ "masc-108": {
+  "id": "masc-108",
+  "video": "J9xrZcnUjJc",
+  "start": 19,
+  "end": 41,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-108",
+  "date": "2027-01-01T19:28:36.551Z",
+  "engine": "chromium",
+  "first": 19.09,
+  "advanced": 20.26,
+  "referrer": "http://127.0.0.1:5190/",
+  "media": 20.354219,
+  "paused": 20.37,
+  "held": 20.37,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 41.00259,
+  "watched": 21.889083099182127,
+  "seeks": 0,
+  "replay": 19.14,
+  "replayed": 19.86,
   "ok": true
  }
 }

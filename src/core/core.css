@@ -137,3 +137,19 @@ body[data-theme='dark'] .review .tag.gap { color: #ffae94; }
 .clip .clipFrame { min-height:200px }
 .filmTime { font-variant-numeric:tabular-nums; white-space:nowrap; display:flex; gap:12px; align-items:center; font-size:13px; margin:10px 0 }
 .filmTime progress { flex:1; min-width:0 }
+
+.core .revisionPanel, .freshReading {
+  border: 1px solid var(--border, #7c9cad);
+  border-radius: .65rem;
+  padding: .8rem 1rem;
+  margin-block: .8rem;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.revisionPanel summary { cursor: pointer; font-weight: 600 }
+.revisionPanel pre { max-height: 15rem; overflow: auto; white-space: pre-wrap }
+.freshReading button { white-space: normal; text-align: left; margin: .25rem 0; height: auto }
+.freshReading label {display: grid; margin-block: .5rem }
+.freshReading .helmDial { display:block; width:100%; background:#0d253b; border-radius:.6rem; fill:#fff; font-size:14px }
+.freshReading input, #backup input {max-width: 100%; min-height: 2rem}
+#backup fieldset { min-width:0; border:1px solid #7793a2; border-radius:.65rem }

@@ -1397,8 +1397,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-008', 'masc-025', 'masc-035', 'f4', 'l6', 'l18'],
     success: 'Distance decides when to leave, the decision sticks, and Nautilus gets home at the surface with energy left.',
-    watch: 'At what battery level does the speaker turn for home, and what should happen if the link is lost?',
-    after: 'One fixed number, such as 35%, takes no account of how far away home is. You’ll use the energy rule from the first module, this time in code that runs on the vehicle.',
+    watch: 'What can still trigger a response after the remote link is lost?',
+    after: 'Borrow the idea of an on-board rule from the aircraft. Nautilus normally loses radio underwater, so decide from energy and distance instead. You’ll use the energy rule from the first module, this time in code that runs on the vehicle.',
     explain: [
       'A fixed limit such as 20% is a poor rule. Close to the boat it ends the survey too soon, and far away it is too late. What matters is whether the energy left will get Nautilus home.',
       'In this model Nautilus uses 0.04% of its battery for each metre, and we keep 10% spare. So it must leave when the battery falls to 10 + 0.04 × distance home. At 500 m that is 30%. At 1,000 m it is 50%.',
@@ -1798,8 +1798,8 @@ int main() {
     minutes: '20–30',
     needs: ['f4', 'objects', 'bravo', 'masc-131', 'recovery'],
     success: 'Nautilus runs all four phases in order, samples only at depth, and comes home whenever it is told to.',
-    watch: 'We could not get captions for this clip. Can you see a planned path and a vehicle following it? Look for the moment it finishes one part and starts the next.',
-    after: 'The clip shows a survey planned with MOOS-IvP. Your mission is smaller, but the rudder, the depth, the line keeping and the trip home are all your own code.',
+    watch: 'Watch the white track along the edge of the survey. What measurement would tell you that this leg has finished?',
+    after: 'The map shows a surface craft following a survey leg. Its position changes alongside the boundary. The chart alone cannot tell you which rule will end the leg. On Nautilus you will make that handover explicit in code.',
     explain: [
       'This puts the module together. `rudder` holds the heading and `DepthHold` holds the depth. `crossTrack` and `courseFor` keep the transit on its line. `Recovery` decides when it is time to go. They run here as you left them.',
       'Mission chooses the phase and turns it into a command. It runs once a second. The heading controller runs 20 times a second underneath it. This is the same split as a helm above a controller.',

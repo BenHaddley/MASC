@@ -14,7 +14,7 @@ function saved(): Record<string, Entry> {
     return {}
   }
 }
-const label = { captions: 'Captions read', unheard: 'Needs watching', gap: 'No suitable clip yet' }
+const label = { captions: 'Captions read', visual:'Visual demonstration checked', unheard: 'Needs watching', gap: 'No suitable clip yet' }
 /** Verified needs a person's yes and two complete plays, the second one being the replay. */
 const verified = (i: number, e?: Entry) => e?.verdict === 'fits' && (e.plays.filter((p) => passed(clips[i], p)).length ?? 0) >= 2
 export default function Review({ id }: { id: string }) {

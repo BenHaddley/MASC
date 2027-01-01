@@ -261,6 +261,16 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+const root=createRoot(document.getElementById('root')!)
+async function start(){
+  let interrupted = false
+  try { interrupted = !!localStorage.getItem('masc-pending-restore') } catch { /* private browsing */ }
+  if(interrupted){
+    try { await (await import('./core/archive')).recover() }
+    catch { root.render(<p role="alert">The interrupted restore could not finish. Free some browser storage and reload to retry. Your saved project is still in this browser.</p>); return }
+  }
+  root.render(<App />)
+}
+void start()
 if (import.meta.env.PROD && 'serviceWorker' in navigator)
   navigator.serviceWorker.register('./sw.js').catch(() => {})

@@ -230,3 +230,47 @@ test('acoustic reply times and the changing test links', () => {
   assert.equal(new Set(seen).size, 5)
 })
 test.after(() => fs.rmSync(dir, { recursive: true, force: true }))
+
+import { PREVIOUS } from '../src/core/progress.ts'
+import { reading } from '../src/core/sources.ts'
+import { scorePlan } from '../src/core/recoveryMission.ts'
+test('upgrade preserves project files by ID, checkpoints and evidence, even with reversed display order',()=>{
+  const before=open(shelf(),ids).core
+  delete before.project
+  before.notes={l2:'range'}
+  before.drafts={l2:{'range.cpp':'testing'}}
+  before.scores={l2:{best:3,total:4,latest:2,attempts:6}}
+  const first=award(before,'l2',{at:'first',revision:'alpha',evidence:['50 m']},{'range.cpp':'alpha'})
+  const raw=JSON.stringify(first)
+  const store=shelf({[KEY]:raw})
+  const after=open(store,[...ids].reverse()).core
+  assert.equal(store.getItem(PREVIOUS),raw)
+  assert.deepEqual(after,{...first,project:after.project})
+  const second=award(after,'l2',{at:'second',revision:'beta',evidence:['50.0 m']},{'range.cpp':'beta'})
+  assert.equal(second.xp,10)
+  assert.equal(second.history.l2[0].files['range.cpp'],'alpha')
+  assert.deepEqual(second.history.l2[0].evidence,['50 m'])
+  assert.equal(second.passed.l2.tested,'second')
+  const repeated=award(second,'l2',{at:'again',revision:'beta',evidence:['50.0 m']},{'range.cpp':'beta'})
+  assert.equal(repeated.history.l2.length,1)
+  assert.deepEqual(decode(JSON.stringify(repeated)),repeated)
+  for(const bad of [{history:{l2:[null]}},{notes:{l2:123}},{checkpoints:{l2:{files:{code:false}}}},{passed:{l2:1}},{guesses:{f4:{first:0}}}])
+    assert.throws(()=>decode(JSON.stringify({...after,...bad})))
+})
+test('every lesson has attributable sources, three hints and an earlier prerequisite graph',()=>{
+  for(const [i,r] of rows.entries()){
+    assert(reading(r).length>=2 && reading(r).every(([title,url,role])=>title && new URL(url).protocol==='https:' && role.length>20))
+    assert(authored[i].hints.length>=3,r.id)
+    for(const id of authored[i].needs) assert(rows.slice(0,i).some(prev=>prev.id===id),r.id+' prerequisite '+id)
+  }
+})
+test('scientific recovery includes return legs, exclusive allocation and a solvable power fault',()=>{
+  const routes=[[0,1,2],[3,4,5]]
+  assert(scorePlan({routes,fault:false}).ok)
+  assert(!scorePlan({routes,fault:true}).ok)
+  const transfer=scorePlan({routes:[[0,1],[2,4,3,5]],fault:true})
+  assert(transfer.ok)
+  assert.equal(transfer.craft[1].length.toFixed(1),'280.4')
+  assert.throws(()=>scorePlan({routes:[[0,1],[1,2]],fault:true}))
+  assert.deepEqual(scorePlan({routes:[[0,1],[2,4,3]],fault:true}).left,[5])
+})

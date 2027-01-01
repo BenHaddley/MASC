@@ -1,6 +1,6 @@
 // The last lesson: a surprise run to diagnose, a claim backed by the student's own numbers, and the whole project to keep.
 import { row } from './catalogue.ts'
-import { lesson, program, solutions, starters, type CodeTask, type Files } from './lessons.ts'
+import { lesson, program, revision, solutions, starters, type CodeTask, type Files } from './lessons.ts'
 import type { Check } from './report.ts'
 export const EARLY = ['f4', 'l2', 'f3', 'masc-052', 'l26', 'masc-187', 'masc-188', 'masc-189']
 export type Kept = Record<string, Files | undefined>
@@ -62,8 +62,11 @@ export function defend(a: Answers, attempt: number, kept: Kept, made: boolean): 
   const { r } = results(kept)
   const check = (name: string, ok: boolean, detail: string, advice: string): Check => ({ name, ok, detail: detail || 'no answer', advice })
   const n = (v: string) => (v.trim() === '' ? NaN : Number(v.replace('−', '-')))
-  const quoted = [...a.evidence.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]))
-  const used = asks.filter(([, f]) => quoted.includes(f(r))).length
+  const quoted = [...a.evidence.matchAll(/(?<![\d.−-])(\d+(?:\.\d+)?)\s*(Wh|m)\b/gi)]
+  const used = asks.filter(([, f, unit, tol])=>{
+    const i=quoted.findIndex(m=>m[2].toLowerCase()===unit.toLowerCase() && Math.abs(Number(m[1])-f(r))<=tol)
+    return i>=0 && quoted.splice(i,1).length===1
+  }).length
   return [
     check('When it went wrong', Math.abs(n(a.at) - s.at) <= 2, a.at && a.at + ' s', 'Find the earliest moment when a line stops doing what it should, to within 2 s.'),
     check('What failed', a.cause === causes[s.kind], a.cause, 'Ask which measurement went flat, or which command was ignored first.'),
@@ -77,9 +80,25 @@ export function defend(a: Answers, attempt: number, kept: Kept, made: boolean): 
     check('The project file', made, made ? 'made' : 'not made yet', 'Press Make the project file after your last change.'),
   ]
 }
+/** A practice defence can run on the worked survey. Only a coherent student
+ * expedition is eligible for credit. Check the raw log headers too. */
+export function provenance(kept: Kept) {
+  const required=['f4','l26','masc-187','masc-188','masc-189']
+  const missing=required.filter(id=>Object.keys(starters(lesson(id)!.task as CodeTask)).some(k=>!kept[id]?.[k]))
+  if(missing.length) return {ok:false,missing,reason:'Submit your own controller, plan, surveys and analysis first.'}
+  const stamp=revision((lesson('l26')!.task as CodeTask).freeze!,kept)
+  const {mine,r}=results(kept)
+  const same=['baseline','adaptive'].every((name,i)=>{
+    const header=kept[required[2+i]]?.[name+'.csv']?.split('\n')[0] || ''
+    const score=i?r.adaptive:r.baseline
+    return header.includes('revision='+stamp+' seed=190') && [score.energy,score.error,score.uncertainty,score.coverage,score.crossings].every(Number.isFinite) && score.energy>0 && score.energy<=55
+  })
+  const ok=mine && r.revision===stamp && same
+  return {ok,missing:ok?[]:required.slice(1),reason:ok?'Both surveys used revision '+stamp:'Software or survey evidence changed. Re-run the plan, both surveys and analysis together.'}
+}
 export function report(a: Answers, kept: Kept): string {
   const { r, mine } = results(kept)
-  const line = (name: string, s: Scores) => `| ${name} | ${s.error} m | ${s.uncertainty} m | ${s.energy} Wh | ${s.coverage}% | ${s.crossings} |`
+  const line = (name: string, s: Scores) => `| ${name} | ${s.error} m | ${s.uncertainty} m | ${s.energy} Wh | ${s.coverage}% | ${s.crossings} | ${(235-s.energy).toFixed(1)} Wh |`
   return `# Nautilus expedition report
 
 Vehicle MASC-01. Code revision ${r.revision}. Seed 190.${mine ? '' : '\n\nThese results came from the worked solution, because the analysis had not been passed when this file was made.'}
@@ -92,10 +111,16 @@ ${a.claim.trim() || '(not written yet)'}
 
 ${a.evidence.trim() || '(not written yet)'}
 
-| Survey | Mean error | Uncertainty | Energy | Coverage | Crossings |
-|---|---|---|---|---|---|
+| Survey | Mean error | Uncertainty | Energy | Coverage | Crossings | Recovery reserve |
+|---|---|---|---|---|---|---|
 ${line('Baseline', r.baseline)}
 ${line('Adaptive', r.adaptive)}
+
+Using 235 Wh shared across all participants with a minimum of 180 Wh remaining. The strategies differ in route and fleet size. The comparison cannot isolate either effect.
+
+## Replay diagnosis
+
+At ${a.at} s I identified ${a.cause}. Proposed response — ${a.action}.
 
 ## Reasoning
 
@@ -107,7 +132,7 @@ The vehicle, water and sensors are simple teaching models. The position was know
 `
 }
 /** Every program of the expedition, each in its own folder with all the files it needs. */
-export function project(a: Answers, kept: Kept): Files {
+export function project(a: Answers, kept: Kept, attempt=0): Files {
   const out: Files = {}
   const parts: [string, string][] = [['1-plan', 'l26'], ['2-baseline', 'masc-187'], ['3-adaptive', 'masc-188'], ['4-analysis', 'masc-189']]
   for (const [folder, id] of parts) {
@@ -118,6 +143,24 @@ export function project(a: Answers, kept: Kept): Files {
   }
   const from = [...new Set(parts.flatMap(([, id]) => [...((lesson(id)!.task as CodeTask).uses ?? []), id]))]
   out['REPORT.md'] = report(a, kept)
+  out['replay.csv'] = ['seconds,target_deg,compass_deg,rudder_command,rudder_measured,thrust_N,speed_mps',
+    ...surprise(attempt).rows.map(row => row.slice(0,7).join(','))].join('\n')+'\n'
+  out['analysis.json']=results(kept).mine?kept['masc-189']!['results.json']:JSON.stringify(results(kept).r)
+  out['4-analysis/plot.py']=`# Python standard library. Recreate the chart from the fresh analysis trace.
+from pathlib import Path
+rows = [list(map(float, line.split('|')[1:])) for line in Path('out.txt').read_text().splitlines() if line.startswith('@row|')]
+assert rows, 'Run the analysis first'
+svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 670"><rect width="100%" height="100%" fill="white"/>']
+for y in range(0,301,50):
+    svg.append(f'<path d="M60 {630-2*y}h800" stroke="#d7dfe4"/><text x="20" y="{635-2*y}">{y}</text>')
+for x in range(0,401,50):
+    svg.append(f'<text x="{55+2*x}" y="650">{x}</text>')
+for i,(label,col) in enumerate([("Adaptive","#007566"),("Model","#242544"),("Fixed","#b94a08")],1):
+    points=' '.join(f'{60+2*r[0]},{630-2*r[i]}' for r in rows)
+    svg.append(f'<polyline points="{points}" stroke="{col}" stroke-width="3" fill="none"/><text x="{200+i*150}" y="22" fill="{col}">{label}</text>')
+Path('front.svg').write_text(''.join(svg)+'<text x="20" y="22">North (m) ↑     East (m) →</text></svg>')
+`
+
   out['run.sh'] = `#!/bin/sh
 # Builds and runs the whole expedition. Needs a C++17 compiler and Python 3.
 set -e
@@ -132,7 +175,7 @@ sed -n 's/^@file|baseline.csv|//p' 2-baseline/out.txt > 4-analysis/baseline.csv
 sed -n 's/^@file|truth.csv|//p' 2-baseline/out.txt > 4-analysis/truth.csv
 sed -n 's/^@file|adaptive.csv|//p' 3-adaptive/out.txt > 4-analysis/adaptive.csv
 echo "== 4-analysis"
-(cd 4-analysis && echo submit | python3 main.py | tee out.txt | grep -v '^@')
+(cd 4-analysis && echo submit | python3 main.py > out.txt && python3 plot.py && cat out.txt | grep -v '^@')
 echo
 if grep -h '^@check|[^|]*|0|' */out.txt; then echo "Some checks failed."; exit 1; else echo "All checks passed."; fi
 `
@@ -151,7 +194,7 @@ Run everything with \`sh run.sh\`. It needs a C++17 compiler and Python 3, and n
 
 ${from.map((id) => `- ${Object.keys(starters(lesson(id)!.task as CodeTask)).join(', ')}, from "${row(id)!.title}"${kept[id] ? '' : ' (worked solution, not passed yet)'}`).join('\n')}
 
-Your findings are in REPORT.md.
+Open 4-analysis/front.svg for the regenerated chart. See replay.csv for the surprise trial, analysis.json for the submitted numbers and REPORT.md for your findings.
 `
   return out
 }

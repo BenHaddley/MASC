@@ -7,6 +7,10 @@ import { row, rows } from './rows'
 type Shelf = { core: Core; message: string }
 const unsaved = 'This browser is not saving. Export your work before you leave.'
 const listeners = new Set<() => void>()
+export function adoptPath(core: Core) {
+  shelf={core,message:''}
+  listeners.forEach(f=>f())
+}
 let shelf: Shelf | undefined
 function get() {
   if (!shelf) {

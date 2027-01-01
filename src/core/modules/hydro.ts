@@ -418,8 +418,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-056', 'masc-062'],
     success: 'The first acceleration includes the added mass, and you can say what percentage it takes away.',
-    watch: 'This clip has no captions, so nobody has checked what is said in it. What can you see being moved, and can you see the water around it move as well?',
-    after: 'The clip’s title says it is a lab on added mass and damping. You do not need it for the task. Everything you need is below.',
+    watch: 'Which part of the water moves as the model moves? Watch where the surface crosses the yellow marking.',
+    after: 'The test body moves water as well as its own structure. The changing waterline makes that interaction visible. A video alone cannot give the added mass. Compare two acceleration predictions with the same thrust.',
     explain: [
       'To speed up, Nautilus has to speed up some of the water around it too. That takes extra force, as if the vehicle had more mass. The extra is called added mass.',
       'So acceleration is net force divided by mass plus added mass. It is not real mass. It does not change the weight or the buoyancy. At a steady speed it has no effect, which makes it different from drag.',

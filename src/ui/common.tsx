@@ -91,10 +91,10 @@ export function Code({ lang, code }: { lang: string; code: string }) {
     </div>
   )
 }
-export function Equation({ text }: { text: string }) {
+export function Equation({ text, narrate }: { text: string; narrate?:boolean }) {
   const [formula, speech] = text.split(' | ')
   return (
-    <div className="formula" role="math" data-read="equation" data-speech={speech} aria-label={speech}>
+    <div className="formula" role="math" data-read="equation" data-narrate={narrate?'lesson':undefined} data-speech={speech} aria-label={speech}>
       <span
         dangerouslySetInnerHTML={{
           __html: katex.renderToString(formula, {

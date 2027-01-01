@@ -7,7 +7,7 @@ import { rows } from '../src/core/catalogue.ts'
 const hz = 8000
 let duration = 0,
   passages = 0
-for (const { id } of rows) {
+for (const { id } of [...rows,{id:'equations'}]) {
   const prefix = 'public/narration/course/' + id
   const cues = JSON.parse(readFileSync(prefix + '.json', 'utf8'))
   const audio = execFileSync(
@@ -45,4 +45,4 @@ for (const { id } of rows) {
   duration += seconds
   if (passages % 500 < cues.length) console.log(id, passages)
 }
-console.log(rows.length, 'recordings decoded,', passages, 'passages with signal,', Math.round(duration), 'seconds')
+console.log(rows.length, 'lessons plus equation track decoded,', passages, 'passages with signal,', Math.round(duration), 'seconds')

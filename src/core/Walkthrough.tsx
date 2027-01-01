@@ -233,7 +233,7 @@ function SceneView({ lesson: l, phase: p }: { lesson: CoreLesson; phase: number 
 
 export function Walkthrough({ l, done }: { l: CoreLesson; done: () => void }) {
   const captions = useMemo(() => track(l), [l])
-  const lengths = (timing as Record<string, { demo: number[] }>)[l.id].demo
+  const lengths = (timing as Record<string, { demo?: number[] }>)[l.id].demo!
   const [playing, set] = useState(false),
     [at, jump] = useState(0),
     [rate, speed] = useState(Math.max(0.75, get().pref.rate))

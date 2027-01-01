@@ -255,8 +255,8 @@ if submitting():
     minutes: '15–20',
     needs: ['l19', 'field', 'masc-036'],
     success: 'The next place depends only on the readings, and 12 readings find the front to within 5 m.',
-    watch: 'Look at where the vehicle goes. Can you tell whether its path was planned beforehand or chosen on the way?',
-    after: 'We could not check the words in this clip, so go by the pictures. Its title is about adaptive sampling in real water. You’ll adapt along one straight line, in made-up water.',
+    watch: 'When the red layer changes thickness, which green track spends more of its time inside it?',
+    after: 'The first path repeatedly crosses the layer. The second updates its path from turbidity, a measure of water cloudiness. Apply the same idea to a horizontal temperature transect. Use the latest sample to choose where to go next.',
     explain: [
       'A fixed survey decides every sampling place before it starts. An adaptive survey picks the next place from what it has measured so far.',
       'Say the water goes from 14 to 16 °C, so the level halfway is 15 °C. If Nautilus reads 14 °C at 1,000 m and 16 °C at 2,000 m, the front is somewhere between them. Call that pair a crossing. Sample in the middle, at 1,500 m. Whatever it reads, the front is now inside a gap of 500 m. Each new reading halves the gap again.',

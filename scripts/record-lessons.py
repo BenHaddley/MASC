@@ -12,7 +12,7 @@ import {authored} from './src/core/lessons.ts'
 import {material} from './src/core/speechPlan.ts'
 import {pronounce} from './src/core/pronounce.ts'
 const speak=s=>pronounce(s).replaceAll('std::','standard ').replaceAll('sqrt','square root').replace(/\\bhypot\\b/g,'hypotenuse').replaceAll('×',' times ').replaceAll('−',' minus ').replaceAll('÷',' divided by ').replaceAll('>=',' greater than or equal to ').replaceAll('<=',' less than or equal to ').replaceAll('==',' equals ').replaceAll('&&',' and ').replaceAll('||',' or ').replaceAll('°',' degrees ').replace(/\\bWh\\b/g,'watt hours').replace(/\\bIMU\\b/g,'I M U')
-console.log(JSON.stringify(Object.fromEntries(authored.map(l=>[l.id,material(l).map(speak)]))))
+console.log(JSON.stringify({...Object.fromEntries(authored.map(l=>[l.id,material(l).map(speak)])),equations:authored.filter(l=>l.equation).map(l=>speak(l.equation[1]))}))
 """]))
 model=sys.argv[1]
 settings=ort.SessionOptions()

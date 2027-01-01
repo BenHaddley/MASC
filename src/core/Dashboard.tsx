@@ -25,7 +25,7 @@ export default function Dashboard() {
     l = lesson(next.id)!,
     module = strands[next.mod]
   const count = rows.filter((r) => r.mod === next.mod && done.has(r.id)).length
-  const recent = Object.entries(core.passed).sort((a, b) => b[1].at.localeCompare(a[1].at))
+  const recent = Object.entries(core.passed).sort((a, b) => (b[1].tested||b[1].at).localeCompare(a[1].tested||a[1].at))
   const today = recent.filter(([, p]) => day(new Date(p.at)) === day()).length
   const video = intros[l.id]
   const revision = rows.filter(
@@ -95,6 +95,8 @@ export default function Dashboard() {
               </a>
             ))}
           </div>
+          {recent[0]&&<p>Last pass · <a href={'#/learn/'+recent[0][0]}>{row(recent[0][0])?.title}</a> · {recent[0][1].revision}</p>}
+          <a href="#/learn">Course map, bookmarks and backups</a>
         </section>
       </div>
       <details className="logbook">
