@@ -17,10 +17,8 @@ test('all 16 explainers open on their original lessons and answer their question
     await expect(box.getByRole('status')).toContainText('Yes. ')
   }
 })
-test('a path lesson without a clip opens its explainer, and it passes accessibility checks', async ({ page }) => {
+test('a path lesson keeps its explainer closed until asked, and it passes accessibility checks', async ({ page }) => {
   await page.route('https://www.youtube.com/**', (r) => r.abort())
-  await page.goto('#/learn/l7')
-  await expect(page.locator('.explainer li').first()).toBeVisible()
   await page.goto('#/learn/f2')
   await expect(page.locator('.explainer li').first()).toBeHidden()
   await page.locator('.explainer summary').click()

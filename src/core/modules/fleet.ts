@@ -10,8 +10,8 @@ export const fleet: CoreLesson[] = [
     minutes: '15–20',
     needs: ['l3', 'masc-034', 'masc-035'],
     success: 'Each vehicle keeps its own newest report, a late report never replaces a newer one, and an unknown vehicle gives nothing.',
-    watch: 'This clip describes a task at a seabed cage and does not explain communities. What is the task, and can you see more than one vehicle working on it?',
-    after: 'There is no clip for this lesson yet. You’ll build one part of a fleet mission, which is how the shore tells the vehicles’ reports apart.',
+    watch: 'What happens to a topic name that does not start with a slash?',
+    after: 'The clip uses ROS 2, where a namespace puts the drone’s name in front of each topic. MOOS keeps the variable names the same and puts the vehicle’s name inside its report. You’ll write the part on shore that tells the reports apart.',
     explain: [
       'A community is one database and the programs connected to it. Nautilus is one community and its companion, MASC-02, is another. The shore is a third. Inside each vehicle the depth is called NAV_DEPTH, and that causes no trouble because the databases are separate.',
       'A bridge copies chosen messages from a vehicle to the shore. If both arrive as NAV_DEPTH, each new one replaces the last. The shore then shows one vehicle that jumps between 12 m and 50 m.',
@@ -1286,8 +1286,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-041', 'masc-044', 'l9'],
     success: 'Each observation appears once, two vehicles measuring at the same moment still count as two, and both logs are unchanged.',
-    watch: 'This clip introduces a research group and does not explain how to join logs. What kinds of vehicle can you see that might share measurements?',
-    after: 'There is no clip for this lesson yet. You’ll do one job every team of robots needs, which is joining two logs without counting anything twice.',
+    watch: 'Which four questions do you have to answer before you remove duplicates?',
+    after: 'The clip joins two mailing lists and matches people by email address. You’ll join two vehicle logs, where each reading is known by its vehicle and its number.',
     explain: [
       'Nautilus and its companion each keep a log. They also send each other copies of what they measure. So Nautilus’s log holds its own readings and some of the companion’s, and the other way round.',
       'If you put the two logs end to end, the shared readings appear twice. Say one vehicle measured 14 °C and 14 °C, and a 17 °C reading was sent twice. The mean should be 15 °C. Counting the copy makes it 15.5 °C.',
@@ -1622,8 +1622,8 @@ int main() {
     minutes: '20–30',
     needs: ['masc-047', 'masc-118', 'l10', 'share'],
     success: 'Both strategies meet the same seeds, energy and area, rule-breaking runs score 0, and you report the mean difference with its error.',
-    watch: 'This clip introduces a speaker and does not compare strategies. Which vehicles, or groups of vehicles, can you see in it?',
-    after: 'There is no clip for this lesson yet. You’ll run the kind of fair trial you need before choosing how a group should survey.',
+    watch: 'Why is it fairer to give both coffees to the same person?',
+    after: 'Your pairs are patches of sea instead of people. Both strategies survey the same patch, and you look at the difference within each pair.',
     explain: [
       'A strategy is a rule for where to go. Lines runs parallel tracks. Wander turns at random. The score is how many features a run finds.',
       'Some patches of sea hold 10 features and some hold 50. If the two strategies get different patches, you measure the patches. The seed is the number that sets up a patch. Give both strategies the same seeds, the same energy and the same area. Each seed then makes a pair.',

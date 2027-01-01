@@ -462,8 +462,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-041', 'masc-047', 'competition'],
     success: 'Each of the six measures has a limit. A good run misses nothing, and each faulty run is caught for the right reason.',
-    watch: 'There is no clip for this lesson yet. Before you start, ask yourself how you would prove to someone else that a survey went well.',
-    after: 'There is no clip for this lesson yet. Read the brief at the top of the file instead. It is all you need.',
+    watch: 'What does an objective have that a goal does not?',
+    after: 'The examples are about public health. A survey needs the same thing, a number that shows whether you succeeded. Read the brief at the top of the file, which is all you need.',
     explain: [
       'The brief follows a class exercise from MIT on the Charles River. Two surface boats look for a temperature front. Only the boats were real. A computer on shore made up the front. Here the boats are simulated as well, and the limits are ours.',
       'A brief says what someone wants. An objective says how you will know. It needs a quantity, a limit, a unit and a side. Take “find the front accurately”. As an objective it is “the front position error is at most 10 m”.',
