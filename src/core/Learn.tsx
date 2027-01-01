@@ -3,7 +3,8 @@ import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-
 import { clip, row, rows, strands } from './catalogue'
 import { authored, lesson, original, program, solutions, starters, type CoreLesson, type Files } from './lessons'
 import { usable } from './segment'
-import { award, decode, finished, KEY, open, type Core } from './progress'
+import { award, decode } from './progress'
+import { useCore, usePath } from './shelf'
 import { fingerprint, good, type Check, type Report } from './report'
 import type { ShellTask } from './shell'
 import { dispose, run } from './runner'
@@ -15,76 +16,71 @@ import { Terminal } from './Terminal'
 import { Defence } from './Defence'
 import { Listen } from './Listen'
 import { Explainer } from './Explainer'
+import { DepthReplay } from './DepthReplay'
 import Editor from './Editor'
 import { Equation } from '../ui/common'
 import { download } from '../store'
 import './core.css'
-let core: Core | undefined
-let note = ''
-function shelf() {
-  if (!core) {
-    try {
-      ;({ core, note } = open(localStorage, rows.map((r) => r.id)))
-    } catch {
-      core = { version: 2, passed: {}, credited: [], drafts: {}, checkpoints: {}, guesses: {}, xp: 0, migrated: null }
-      note = 'This browser is not saving. Export your work before you leave.'
-    }
-  }
-  return core
-}
-function useCore() {
-  const [value, set] = useState(shelf)
-  const [message, say] = useState(note)
-  const save = (change: (c: Core) => Core) => {
-    core = change(shelf())
-    set(core)
-    try {
-      localStorage.setItem(KEY, JSON.stringify(core))
-    } catch {
-      say('This browser is not saving. Export your work before you leave.')
-    }
-  }
-  return { core: value, save, message }
-}
 export default function Learn({ id }: { id: string }) {
   const l = lesson(id)
   return l ? <Lesson key={l.id} l={l} /> : <Index />
 }
 function Index() {
   const { core, save, message } = useCore()
-  const done = finished(core)
-  const next = authored.find((l) => !core.passed[l.id]) ?? authored[0]
+  const { done, before, next } = usePath()
   const [error, fail] = useState('')
+  const last = Object.entries(core.passed)
+    .filter(([id]) => core.checkpoints[id] && row(id))
+    .sort(([, a], [, b]) => b.at.localeCompare(a.at))[0]
   return (
     <div className="sheet core">
       <h1>The Nautilus path</h1>
       <p>
-        Each lesson opens with a short clip, asks for one prediction and gives you one thing to build. {authored.length} of {rows.length}{' '}
-        lessons are ready. The original course has everything else.
+        {strands.length} modules and {rows.length} lessons. Most open with a short clip. Each asks for one prediction and gives you one thing to
+        build. The <a href="#/">original course</a> is still here too.
       </p>
       {message && <p role="status" className="no">{message}</p>}
-      <a className="button primary" href={'#/learn/' + next.id}>
-        {Object.keys(core.passed).length ? 'Continue' : 'Start'}: {row(next.id)!.title} <ArrowRight />
-      </a>
       <p>
-        {done.size} of {rows.length} complete{core.credited.length > 0 && `, including ${core.credited.length} from the original course`}. {core.xp} XP.
+        {done.size} of {rows.length} complete{before.size > 0 && `, including ${before.size} from the original course`}. {core.xp} XP.
       </p>
+      <progress value={done.size} max={rows.length} aria-label="Lessons complete" />
+      <h2>{done.size ? 'Next' : 'First'}: {row(next.id)!.title}</h2>
+      <p>{lesson(next.id)?.will}</p>
+      <a className="button primary" href={'#/learn/' + next.id}>
+        {done.size ? 'Continue' : 'Start'} <ArrowRight />
+      </a>
+      {last && (
+        <p>
+          Your last working code is from <a href={'#/learn/' + last[0]}>{row(last[0])!.title}</a>,{' '}
+          {new Date(last[1].at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long' })}.
+        </p>
+      )}
+      <h2>Modules</h2>
       {strands.map((m) => {
-        const ready = authored.filter((l) => row(l.id)!.mod === m.i)
-        return ready.length ? (
-          <section key={m.i}>
-            <h2>{m.title}</h2>
-            {ready.map((l) => (
-              <a key={l.id} href={'#/learn/' + l.id} className="lessonLink">
+        const list = rows.filter((r) => r.mod === m.i)
+        return (
+          <details key={m.i} className="strand" open={next.mod === m.i || undefined}>
+            <summary>
+              <span>{m.title}</span>
+              <span className="muted">
+                {list.filter((r) => done.has(r.id)).length} of {list.length}
+              </span>
+            </summary>
+            {list.map((r) => (
+              <a key={r.id} href={'#/learn/' + r.id} className="lessonLink">
                 <span>
-                  <strong>{row(l.id)!.title}</strong>
-                  {l.will}
+                  <strong>{r.title}</strong>
+                  {lesson(r.id)?.will}
                 </span>
-                {core.passed[l.id] && <span className="yes"><Tick size={17} /> Passed</span>}
+                {done.has(r.id) && (
+                  <span className="yes">
+                    <Tick size={17} /> {core.passed[r.id] ? 'Passed' : 'Done in the original course'}
+                  </span>
+                )}
               </a>
             ))}
-          </section>
-        ) : null
+          </details>
+        )
       })}
       <h2>Your work</h2>
       <div className="row">
@@ -204,6 +200,7 @@ function Lesson({ l }: { l: CoreLesson }) {
         </p>}
         {message && <p role="status" className="no">{message}</p>}
         <Listen root={text} />
+        {l.id === 'masc-086' && <DepthReplay />}
         {c && usable(c) && !skipped ? (
           <section>
             <ClipPlayer clip={c} />
@@ -213,7 +210,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             <p className="muted"><Prose text={l.after} /></p>
             <button className="link" onClick={() => skip(true)}>Skip the clip</button>
           </section>
-        ) : (
+        ) : l.id === 'masc-086' ? null : (
           <p className="muted">
             <Prose text={l.after} /> {skipped && <button className="link" onClick={() => skip(false)}>Show the clip</button>}
           </p>

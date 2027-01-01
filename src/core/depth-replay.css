@@ -1,0 +1,94 @@
+.core .depthReplay {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.core .depthReplay svg[role="img"] {
+  border-radius: 10px 10px 0 0;
+}
+.core .depthReplay svg text {
+  font:
+    600 14px Inter,
+    sans-serif;
+  fill: #ebf9ff;
+}
+.core .diveData {
+  display: grid;
+  grid-template-columns: 1fr 0.68fr 1.22fr;
+  background: #081e32;
+  border-radius: 0 0 10px 10px;
+  padding: 8px 2px 14px;
+  gap: 3px;
+}
+.core .diveData span {
+  font:
+    500 clamp(11px, 1vw, 13px) ui-monospace,
+    monospace;
+  text-align: center;
+  color: #b5d8ec;
+}
+.core .diveData b {
+  display: block;
+  margin-top: 5px;
+  font:
+    700 clamp(13px, 1.2vw, 17px) Inter,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.core .diveDecision {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.core .depthReplay input[type="range"] {
+  width: 100%;
+  margin: 3px 0 9px;
+}
+.core .depthReplay .row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.core .depthReplay button {
+  font-size: 14px;
+  padding: 7px 10px;
+}
+.core .depthReplay button[aria-pressed="true"] {
+  background: var(--highlight);
+  border-color: var(--teal);
+}
+.core .read .diveCaption {
+  min-height: 3.2em;
+  margin: 12px 0;
+  border-left: 3px solid var(--teal);
+  padding-left: 10px;
+  font-weight: 600;
+}
+.core .read .diveMath {
+  background: var(--soft);
+  border-radius: 8px;
+  margin: 10px 0;
+  padding: 10px;
+}
+.core .depthReplay label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.core .depthReplay input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.core .depthReplay summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+.core .depthReplay details p {
+  margin: 6px 0;
+  padding: 4px;
+}

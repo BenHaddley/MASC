@@ -1,0 +1,240 @@
+[
+  {
+    "run": "local3",
+    "release": "local production preview",
+    "url": "http://127.0.0.1:4191/MASC/#/lab/heading",
+    "browser": "161.0.8219.4",
+    "wall": 2326.5442499999995,
+    "first": {
+      "heading": "75.00482052717211",
+      "depth": "6.4",
+      "speed": "1.5",
+      "rudder": "4.288216310814538",
+      "command": "8.963755385186516",
+      "time": "0.1",
+      "physics": "beginner",
+      "buildMs": "1780.2999999970198",
+      "memory": "262144",
+      "calls": "2",
+      "runtimeMs": "0.7000000029802322"
+    },
+    "files": [
+      {
+        "file": "bundle.js",
+        "assetBytes": 254250,
+        "wireBody": 25454,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core.wasm.bin",
+        "assetBytes": 22594270,
+        "wireBody": 22594270,
+        "worker": false
+      },
+      {
+        "file": "llvm-resources.tar.bin",
+        "assetBytes": 4300576,
+        "wireBody": 4300576,
+        "worker": false
+      },
+      {
+        "file": "llvm.core2.wasm.bin",
+        "assetBytes": 13789,
+        "wireBody": 13789,
+        "worker": false
+      },
+      {
+        "file": "llvm.core3.wasm.bin",
+        "assetBytes": 1597,
+        "wireBody": 1597,
+        "worker": false
+      },
+      {
+        "file": "llvm.core4.wasm.bin",
+        "assetBytes": 467,
+        "wireBody": 467,
+        "worker": false
+      }
+    ],
+    "bytes": 27164949,
+    "end": {
+      "heading": "89.96823812850732",
+      "depth": "5.686388118482338",
+      "speed": "1.5023378203214908",
+      "rudder": "0.014007151343157833",
+      "command": "0.04479883448001374",
+      "time": "60",
+      "physics": "engineering",
+      "buildMs": "325.5",
+      "memory": "262144",
+      "calls": "1200",
+      "runtimeMs": "31.59999993443489"
+    },
+    "meanUs": 26.333333278695743,
+    "wireBodyBytes": 26936153,
+    "archive": "Native archive verified 39"
+  },
+  {
+    "run": "public",
+    "release": "3d64611",
+    "url": "https://benhaddley.github.io/MASC/#/lab/heading",
+    "browser": "161.0.8219.4",
+    "wall": 8746.605875000001,
+    "first": {
+      "heading": "75.38050730139571",
+      "depth": "6.4",
+      "speed": "1.5",
+      "rudder": "8.812695843336861",
+      "command": "8.78772773615268",
+      "time": "0.75",
+      "physics": "beginner",
+      "buildMs": "7272.20000000298",
+      "memory": "262144",
+      "calls": "15",
+      "runtimeMs": "3.6000000089406967"
+    },
+    "files": [
+      {
+        "file": "bundle.js",
+        "assetBytes": 254250,
+        "wireBody": 27877,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm-resources.tar.bin",
+        "assetBytes": 4300576,
+        "wireBody": 4302589,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core.wasm.bin",
+        "assetBytes": 22594270,
+        "wireBody": 22667429,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core2.wasm.bin",
+        "assetBytes": 13789,
+        "wireBody": 14206,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core3.wasm.bin",
+        "assetBytes": 1597,
+        "wireBody": 1987,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core4.wasm.bin",
+        "assetBytes": 467,
+        "wireBody": 719,
+        "encoding": "gzip",
+        "worker": false
+      }
+    ],
+    "bytes": 27164949,
+    "end": {
+      "heading": "89.96823812850732",
+      "depth": "5.686388118482338",
+      "speed": "1.5023378203214908",
+      "rudder": "0.014007151343157833",
+      "command": "0.04479883448001374",
+      "time": "60",
+      "physics": "engineering",
+      "buildMs": "971",
+      "memory": "262144",
+      "calls": "1200",
+      "runtimeMs": "146.90000000596046"
+    },
+    "meanUs": 122.41666667163372,
+    "wireBodyBytes": 27014807,
+    "archive": "Native archive verified 39"
+  },
+  {
+    "run": "final",
+    "release": "99bd2d0",
+    "url": "https://benhaddley.github.io/MASC/#/lab/heading",
+    "browser": "161.0.8219.4",
+    "wall": 8376.877958000001,
+    "first": {
+      "heading": "75.15880566387636",
+      "depth": "6.4",
+      "speed": "1.5",
+      "rudder": "8.654460969309705",
+      "command": "8.988644305010268",
+      "time": "0.5",
+      "physics": "beginner",
+      "buildMs": "6989.10000000149",
+      "memory": "262144",
+      "calls": "10",
+      "runtimeMs": "2.099999986588955"
+    },
+    "files": [
+      {
+        "file": "bundle.js",
+        "assetBytes": 254250,
+        "wireBody": 27873,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm-resources.tar.bin",
+        "assetBytes": 4300576,
+        "wireBody": 4302451,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core.wasm.bin",
+        "assetBytes": 22594270,
+        "wireBody": 22667495,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core2.wasm.bin",
+        "assetBytes": 13789,
+        "wireBody": 14205,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core3.wasm.bin",
+        "assetBytes": 1597,
+        "wireBody": 1855,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core4.wasm.bin",
+        "assetBytes": 467,
+        "wireBody": 692,
+        "encoding": "gzip",
+        "worker": false
+      }
+    ],
+    "bytes": 27164949,
+    "end": {
+      "heading": "89.96823812850732",
+      "depth": "5.686388118482338",
+      "speed": "1.5023378203214908",
+      "rudder": "0.014007151343157833",
+      "command": "0.04479883448001374",
+      "time": "60",
+      "physics": "engineering",
+      "buildMs": "465.8999999985099",
+      "memory": "262144",
+      "calls": "1200",
+      "runtimeMs": "25.700000010430813"
+    },
+    "meanUs": 21.41666667535901,
+    "wireBodyBytes": 27014571,
+    "archive": "Native archive verified 39"
+  }
+]
