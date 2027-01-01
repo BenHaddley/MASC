@@ -1,0 +1,30 @@
+name: Live site tests
+on:
+  push:
+    branches: [course-190-live]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    env:
+      MASC_URL: https://benhaddley.github.io/MASC/
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: core-1, browser: chromium, args: 'tests/core.spec.ts tests/explainer.spec.ts --shard 1/4' }
+          - { name: core-2, browser: chromium, args: 'tests/core.spec.ts tests/explainer.spec.ts --shard 2/4' }
+          - { name: core-3, browser: chromium, args: 'tests/core.spec.ts tests/explainer.spec.ts --shard 3/4' }
+          - { name: core-4, browser: chromium, args: 'tests/core.spec.ts tests/explainer.spec.ts --shard 4/4' }
+          - { name: core, browser: webkit, args: 'tests/core.spec.ts tests/explainer.spec.ts' }
+          - { name: core, browser: firefox, args: 'tests/core.spec.ts tests/explainer.spec.ts' }
+          - { name: original, browser: chromium, args: 'tests/site.spec.ts' }
+    name: ${{ matrix.browser }} ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test ${{ matrix.args }} --project ${{ matrix.browser }} --workers 2 --reporter list
