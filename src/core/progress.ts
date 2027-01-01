@@ -2,8 +2,10 @@
 import { validPlan, type RecoveryPlan } from './recoveryMission.ts'
 export type Pass = { at: string; revision: string; evidence: string[]; tested?: string; inputs?: Record<string, string> }
 export type Revision = Pass & { files: Record<string, string>; name: string }
+type RecordedTrial = { at: string; lesson: string; settings: Record<string, string>; result: string; log: string[] }
 export type Core = {
   version: 2
+  studies?: Record<string, RecordedTrial & { previous?: RecordedTrial }>
   project?: { id: string; edition: 3 }
   history?: Record<string, Revision[]>
   bookmarks?: string[]
@@ -52,6 +54,12 @@ const entry = (v: any) =>
   (v.tested === undefined || typeof v.tested === 'string') &&
   (v.inputs === undefined || files(v.inputs))
 export function decode(text: string): Core {
+  const trial = (v: RecordedTrial) =>
+    typeof v?.at === 'string' &&
+    typeof v.lesson === 'string' &&
+    files(v.settings) &&
+    typeof v.result === 'string' &&
+    strings(v.log)
   const o = JSON.parse(text)
   const ok =
     o?.version === 2 &&
@@ -70,6 +78,7 @@ export function decode(text: string): Core {
         (list) => Array.isArray(list) && list.every((v) => entry(v) && files(v.files) && typeof v.name === 'string'),
       )) &&
     (o.notes === undefined || files(o.notes)) &&
+    (o.studies === undefined || dict(o.studies, (v) => trial(v) && (v.previous === undefined || trial(v.previous)))) &&
     (o.bookmarks === undefined || strings(o.bookmarks)) &&
     (o.activity === undefined || dict(o.activity, Number.isFinite)) &&
     (o.scores === undefined ||
@@ -136,7 +145,10 @@ export function award(core: Core, id: string, pass: Pass, files: Record<string, 
   return {
     ...core,
     ...(changed && {
-      history: { ...core.history, [id]: [{ ...prev, files: checkpoint.files, name: 'Pass ' + (saved.length + 1) }, ...saved] },
+      history: {
+        ...core.history,
+        [id]: [{ ...prev, files: checkpoint.files, name: 'Pass ' + (saved.length + 1) }, ...saved],
+      },
     }),
     passed: { ...core.passed, [id]: { ...pass, at: prev?.at ?? pass.at, tested: pass.at } },
     checkpoints: Object.keys(files).length

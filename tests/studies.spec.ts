@@ -1,0 +1,78 @@
+import { test, expect } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { studyKeys, studies } from '../src/core/fieldStudies.ts'
+import { fields, defaults, experiment } from '../src/core/studyModels.ts'
+import { KEY } from '../src/core/progress.ts'
+
+for (const width of [1360, 390])
+  test('Optional investigations with a ' + width + ' px viewport', async ({ page }, info) => {
+    test.setTimeout(160000)
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 920 })
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    for (const id of studyKeys) {
+      const s = studies[id]
+      await page.goto('#/learn/' + s.ids[0])
+      const link = page.locator('.studyLinks>button').filter({ hasText: s.title })
+      await link.click()
+      const panel = page.locator('dialog.studyWindow')
+      await expect(panel).toBeVisible()
+      const config = defaults(id)
+      if (id === 'loop') {
+        await expect(panel.locator('input[type=range]')).toBeDisabled()
+        for (const [i, key] of ['command', 'measurement', 'disturbance'].entries()) {
+          const value = fields.loop[i].options![i + 1]
+          config[key] = value
+          await panel.locator('select').nth(i).selectOption({ label: value })
+        }
+        await expect(panel.locator('input[type=range]')).toBeEnabled()
+      }
+      const result = experiment(id, config)
+      await expect(panel.locator('.trialResult')).toHaveText(result.title)
+      expect(await panel.evaluate((d) => d.scrollWidth - d.clientWidth), id).toBeLessThanOrEqual(1)
+      if (['trim', 'bloom', 'nested', 'rays', 'turn'].includes(id)) {
+        await page.screenshot({ path: info.outputPath(id + '-' + width + '.png') })
+      }
+      if (id === 'trim' && width === 1360) {
+        const { violations } = await new AxeBuilder({ page }).include('dialog.studyWindow').analyze()
+        expect(violations.map((v) => [v.id, v.nodes.map((n) => n.target)])).toEqual([])
+      }
+      if (id === 'notebook') {
+        const ev = page.waitForEvent('download')
+        await panel.getByText('Export raw run').click()
+        const file = await (await ev).path()
+        await panel.getByRole('button', { name: 'Clear working memory' }).click()
+        await expect(panel.locator('.studyPlot')).toHaveCount(0)
+        const upload = panel.locator('input[type=file]')
+        await upload.setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
+        await expect(panel.getByText(/Cannot reproduce/)).toBeVisible()
+        await upload.setInputFiles(file!)
+        await expect(panel.getByText(/Reproduced all eight/)).toBeVisible()
+        await expect(panel.locator('.trialResult')).toHaveText(result.title)
+      }
+      await panel.locator('fieldset').getByRole('button', { name: result.alternatives[0], exact: true }).click()
+      await expect(panel.locator('.diagnosis')).toContainText('Try again.')
+      await panel.locator('fieldset').getByRole('button', { name: result.answer, exact: true }).click()
+      await expect(panel.locator('.diagnosis')).toContainText('Correct.')
+      if (id === 'trim') {
+        const slider = panel.locator('input[type=range]')
+        await slider.focus()
+        for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowLeft')
+        await expect(panel.locator('.trialResult')).toHaveText('Virtual preflight passed')
+      }
+      await panel.getByRole('button', { name: /Record (trial|preflight)/ }).click()
+      await expect(panel.getByText(/Trial recorded in/)).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(panel).toHaveCount(0)
+      await expect(link).toBeFocused()
+    }
+    await page.goto('#/learn/' + studies.trim.ids.at(-1))
+    await page.reload()
+    await page.locator('.studyLinks>button').filter({ hasText: studies.trim.title }).click()
+    await expect(page.locator('.trialResult')).toHaveText('Virtual preflight passed')
+    const stored = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), KEY)
+    expect(Object.keys(stored.studies)).toHaveLength(21)
+    expect(stored.xp).toBe(0)
+    expect(stored.passed).toEqual({})
+    expect(errors).toEqual([])
+  })

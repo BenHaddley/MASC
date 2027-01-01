@@ -22,6 +22,7 @@ import { Terminal } from './Terminal'
 import { Defence } from './Defence'
 import { Listen } from './Listen'
 import { FreshReading } from './FreshReading'
+import { FieldStudies } from './InvestigationPanel'
 import { RecoveryMission } from './RecoveryChallenge'
 import { reading as sourcesFor } from './sources'
 import { Explainer } from './Explainer'
@@ -380,6 +381,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             {l.equation && <Equation text={l.equation.join(' | ')} narrate />}
             {!['l1', 'l2', 'objects'].includes(l.id) && <Explainer id={l.id} />}
             <Further l={l} />
+            <FieldStudies lesson={l.id} />
             <details className="sources">
               <summary>Sources and deeper study</summary>
               {sourcesFor(r).map(([name, url, use]) => (
