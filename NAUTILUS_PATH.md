@@ -6,7 +6,9 @@ The Nautilus path is the 190-lesson version of MASC. It lives at `#/learn`, besi
 
 | Part | File |
 |---|---|
-| Lesson text, starters, solutions and checks | `src/core/lessons.ts` |
+| Lesson text, starters, solutions and checks | `src/core/modules/`, one file for each module, and `src/core/lessons.ts` |
+| Wrong answers every lesson must catch | `tests/wrong/` |
+| How to write a lesson | `research/AUTHORING.md` |
 | The 190 rows and 17 modules | `src/core/curriculum.json` |
 | The 190 clip records | `src/core/clips.json` |
 | Cut rules, player and error messages | `src/core/segment.ts`, `src/core/ClipPlayer.tsx` |
@@ -18,7 +20,7 @@ The Nautilus path is the 190-lesson version of MASC. It lives at `#/learn`, besi
 ## Adding a lesson
 
 1. Check its clip on `#/review/<id>`. Write a watch question only after reading or watching the cut.
-2. Add the lesson to `src/core/lessons.ts`. It needs a starter that runs but fails, a solution that passes, and checks that use inputs the student has not seen. Checks run the code. They never search the source for words.
+2. Add the lesson to its module file. It needs a starter that runs but fails, a solution that passes, and checks that use inputs the student has not seen. Checks run the code. They never search the source for words.
 3. Run `npm test`. Every C++ solution and starter is built natively, and the solution must pass while the starter fails.
 4. Run `node --experimental-strip-types research/docs.mjs` to update the coverage table.
 

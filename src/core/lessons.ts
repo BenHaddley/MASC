@@ -1,12 +1,24 @@
 // Authored lessons for the 190-lesson path. Only finished lessons belong here.
+import { rows } from './catalogue.ts'
+import { cpp } from './modules/cpp.ts'
+import { physics } from './modules/physics.ts'
+import { hydro } from './modules/hydro.ts'
+import { control } from './modules/control.ts'
+import { acoustics } from './modules/acoustics.ts'
+import { comms } from './modules/comms.ts'
 export type Choice = { text: string; right?: true; why: string }
+export type Graph = { x: string; y: string; lines: string[] }
 export type CodeTask = {
   kind: 'code'
   file: string
   starter: string
   harness: string
   solution: string
-  plot: 'chart' | 'heading'
+  plot?: 'chart' | 'heading' | Graph
+  /** More files the student edits. */
+  others?: { file: string; starter: string; solution: string }[]
+  /** Source files built separately and linked with main.cpp. */
+  link?: string[]
 }
 export type LinkTask = { kind: 'link' }
 export type CoreLesson = {
@@ -277,7 +289,12 @@ const link: CoreLesson = {
   gained: 'Nautilus can now wait the right amount of time for an acoustic reply.',
   task: { kind: 'link' },
 }
-export const authored: CoreLesson[] = [range, feedback, link]
+const place = (id: string) => rows.findIndex((r) => r.id === id)
+export const authored: CoreLesson[] = [range, feedback, link, ...cpp, ...physics, ...hydro, ...control, ...acoustics, ...comms].sort((a, b) => place(a.id) - place(b.id))
+export type Files = Record<string, string>
+export const starters = (t: CodeTask): Files => Object.fromEntries([[t.file, t.starter], ...(t.others ?? []).map((o) => [o.file, o.starter])])
+export const solutions = (t: CodeTask): Files => Object.fromEntries([[t.file, t.solution], ...(t.others ?? []).map((o) => [o.file, o.solution])])
+export const original = (id: string) => !id.startsWith('masc-')
 export const lesson = (id: string) => authored.find((l) => l.id === id)
 export type Link = { metres: number; speed: number; bytes: number; bps: number; processing: number }
 export const legs = (k: Link) => {

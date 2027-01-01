@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-react'
 import { clip, row, rows, strands } from './catalogue'
-import { authored, lesson, type CoreLesson } from './lessons'
+import { authored, lesson, original, solutions, starters, type CoreLesson, type Files } from './lessons'
+import { helper } from './modules/check'
 import { usable } from './segment'
 import { award, decode, finished, KEY, open, type Core } from './progress'
 import { fingerprint, good, type Check, type Report } from './report'
 import { dispose, run } from './runner'
 import { ClipPlayer } from './ClipPlayer'
-import { HeadingPlot, RangeChart } from './Plots'
+import { HeadingPlot, LineChart, RangeChart } from './Plots'
 import { LinkLab } from './LinkLab'
 import { Listen } from './Listen'
 import Editor from './Editor'
@@ -115,7 +116,9 @@ function Lesson({ l }: { l: CoreLesson }) {
   const r = row(l.id)!
   const c = clip(l.id)
   const t = l.task
-  const files = t.kind === 'code' ? (core.drafts[l.id] ?? { [t.file]: t.starter }) : {}
+  const first: Files = t.kind === 'code' ? starters(t) : {}
+  const files: Files = { ...first, ...core.drafts[l.id] }
+  const [file, pickFile] = useState(t.kind === 'code' ? t.file : '')
   const [tab, view] = useState<'read' | 'work'>('read')
   const [stage, say] = useState('')
   const [log, tell] = useState('')
@@ -132,9 +135,10 @@ function Lesson({ l }: { l: CoreLesson }) {
   const after = authored[position + 1]
   useEffect(() => dispose, [])
   const edit = (v: string) => {
-    if (t.kind !== 'code' || v === files[t.file]) return
-    save((s) => ({ ...s, drafts: { ...s.drafts, [l.id]: { [t.file]: v } } }))
+    if (v !== files[file]) put({ ...files, [file]: v })
   }
+  const put = (next: Files) => save((s) => ({ ...s, drafts: { ...s.drafts, [l.id]: next } }))
+  const same = (a: Files | undefined) => !!a && Object.keys(first).every((k) => a[k] === files[k])
   function settle(list: Check[], revision: string, source: Record<string, string>) {
     grade(list)
     attempt((n) => n + 1)
@@ -149,7 +153,7 @@ function Lesson({ l }: { l: CoreLesson }) {
     grade(undefined)
     tell('')
     view('work')
-    const result = await run({ ...source, 'main.cpp': t.harness }, mode + '\n', say)
+    const result = await run({ ...source, 'main.cpp': t.harness, 'check.hpp': helper }, mode + '\n', say, t.link)
     say('')
     if (result.kind !== 'ran') {
       // A failed build leaves the last checkpoint alone and never scores an older program.
@@ -157,14 +161,14 @@ function Lesson({ l }: { l: CoreLesson }) {
       tell(result.log)
     } else {
       show(result.report)
+      tell(result.log)
       if (mode === 'submit') settle(result.report.checks, await fingerprint(source), source)
     }
     out.current?.focus()
   }
   function kit() {
     if (t.kind !== 'code') return
-    download(t.file, files[t.file])
-    setTimeout(() => download('main.cpp', t.harness), 300)
+    Object.entries({ ...files, 'main.cpp': t.harness, 'check.hpp': helper }).forEach(([name, text], i) => setTimeout(() => download(name, text), 300 * i))
   }
   const failed = checks?.find((x) => !x.ok)
   return (
@@ -181,6 +185,16 @@ function Lesson({ l }: { l: CoreLesson }) {
         </p>
         <p className="muted">
           About {l.minutes} minutes. {l.success}
+        </p>
+        <p className="muted">
+          Builds on{' '}
+          {l.needs.map((id, i) => (
+            <span key={id}>
+              {i > 0 && (i === l.needs.length - 1 ? ' and ' : ', ')}
+              <Earlier id={id} />
+            </span>
+          ))}
+          .
         </p>
         {message && <p role="status" className="no">{message}</p>}
         <Listen root={text} />
@@ -200,11 +214,11 @@ function Lesson({ l }: { l: CoreLesson }) {
         )}
         <h2 data-read="heading">How it works</h2>
         {l.explain.map((p) => (
-          <p key={p} data-read="prose">{p}</p>
+          <p key={p} data-read="prose"><Prose text={p} /></p>
         ))}
         {l.equation && <Equation text={l.equation.join(' | ')} />}
         <h2 data-stop="">Predict</h2>
-        <p>{l.predict.ask}</p>
+        <p><Prose text={l.predict.ask} /></p>
         <div className="stack">
           {l.predict.choices.map((o, i) => (
             <button
@@ -216,59 +230,68 @@ function Lesson({ l }: { l: CoreLesson }) {
                 save((s) => (s.guesses[l.id] ? s : { ...s, guesses: { ...s.guesses, [l.id]: { first: i, right: !!o.right } } }))
               }}
             >
-              {o.text}
+              <Prose text={o.text} />
             </button>
           ))}
         </div>
         {pick !== undefined && (
-          <p role="status" className={l.predict.choices[pick].right ? 'yes' : 'no'}>{l.predict.choices[pick].why}</p>
+          <p role="status" className={l.predict.choices[pick].right ? 'yes' : 'no'}><Prose text={l.predict.choices[pick].why} /></p>
         )}
         <h2 data-stop="">{t.kind === 'code' ? 'Build it' : 'Try it'}</h2>
         <ol className="steps">
           {l.steps.map((s) => (
-            <li key={s}>{s}</li>
+            <li key={s}><Prose text={s} /></li>
           ))}
         </ol>
         {l.hints.slice(0, hint).map((h, i) => (
           <p key={h} className="hint">
-            <strong>Hint {i + 1}.</strong> {h}
+            <strong>Hint {i + 1}.</strong> <Prose text={h} />
           </p>
         ))}
         {hint < l.hints.length ? (
           <button onClick={() => reveal(hint + 1)}>{hint ? 'Next hint' : 'Show a hint'}</button>
         ) : (
-          t.kind === 'code' && <Diff from={files[t.file]} to={t.solution} />
+          t.kind === 'code' && Object.entries(solutions(t)).map(([name, text]) => <Diff key={name} name={name} from={files[name]} to={text} />)
         )}
-        <p className="muted">
-          <a href={'#/lesson/' + l.id}>Open the original lesson</a> for its exercises, references and notes.
-        </p>
+        {original(l.id) && (
+          <p className="muted">
+            <a href={'#/lesson/' + l.id}>Open the original lesson</a> for its exercises, references and notes.
+          </p>
+        )}
       </article>
       <section className="work" aria-label="Workspace">
         {t.kind === 'code' ? (
           <>
             <div className="row bar2">
-              <strong>{t.file}</strong>
+              {t.others ? (
+                Object.keys(first).map((name) => (
+                  <button key={name} aria-pressed={name === file} onClick={() => pickFile(name)}>{name}</button>
+                ))
+              ) : (
+                <strong>{t.file}</strong>
+              )}
               <span className="grow" />
-              <button onClick={() => edit(t.starter)} disabled={!!stage || files[t.file] === t.starter}>
+              <button onClick={() => put(first)} disabled={!!stage || same(first)}>
                 <RotateCcw /> Starter
               </button>
-              {core.checkpoints[l.id] && core.checkpoints[l.id].files[t.file] !== files[t.file] && (
-                <button onClick={() => edit(core.checkpoints[l.id].files[t.file])}>Last passing version</button>
+              {core.checkpoints[l.id] && !same(core.checkpoints[l.id].files) && (
+                <button onClick={() => put(core.checkpoints[l.id].files)}>Last passing version</button>
               )}
               <button onClick={() => go('run')} disabled={!!stage}>
                 <Play /> Run
               </button>
               <button className="primary" onClick={() => go('submit')} disabled={!!stage}>Submit</button>
             </div>
-            <Editor file={t.file} value={files[t.file]} change={edit} run={() => go('run')} log={log} />
-            {t.plot === 'chart' ? <RangeChart report={report} /> : <HeadingPlot report={report} />}
+            <Editor file={file} value={files[file]} change={edit} run={() => go('run')} log={log} />
+            {t.plot === 'chart' ? <RangeChart report={report} /> : t.plot === 'heading' ? <HeadingPlot report={report} /> : t.plot && <LineChart graph={t.plot} report={report} />}
           </>
         ) : (
           <LinkLab attempt={tried} onResult={(list) => settle(list, 'answers-' + (tried + 1), {})} />
         )}
         <div className="results" ref={out} tabIndex={-1} role="status" aria-label="Results">
           {stage && <p>{stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}</p>}
-          {log && <pre className="no">{log}</pre>}
+          {log && report && <p>The compiler built this with a warning. It is often worth fixing.</p>}
+          {log && <pre className={report ? '' : 'no'}>{log}</pre>}
           {report?.text && <pre>{report.text}</pre>}
           {checks?.map((x) => (
             <p key={x.name} className={x.ok ? 'yes' : 'no'}>
@@ -277,7 +300,7 @@ function Lesson({ l }: { l: CoreLesson }) {
           ))}
           {failed && (
             <p>
-              {l.cause.text} {row(l.cause.lesson)!.title}.
+              <Prose text={l.cause.text} /> <Earlier id={l.cause.lesson} />.
             </p>
           )}
           {checks && !failed && (
@@ -294,20 +317,27 @@ function Lesson({ l }: { l: CoreLesson }) {
         </div>
         {t.kind === 'code' && (
           <button className="link" onClick={kit}>
-            <Download size={16} /> Download {t.file} and main.cpp to build on your computer
+            <Download size={16} /> Download {Object.keys(first).join(', ')}, main.cpp and check.hpp to build on your computer
           </button>
         )}
       </section>
     </div>
   )
 }
-function Diff({ from, to }: { from: string; to: string }) {
+/** Text with code between backticks. */
+const Prose = ({ text }: { text: string }) => <>{text.split('`').map((t, i) => (i % 2 ? <code key={i}>{t}</code> : t))}</>
+/** An earlier lesson, as a link once it is written. */
+function Earlier({ id }: { id: string }) {
+  const title = row(id)!.title
+  return lesson(id) ? <a href={'#/learn/' + id}>{title}</a> : original(id) ? <a href={'#/lesson/' + id}>{title}</a> : <>{title}</>
+}
+function Diff({ name, from, to }: { name: string; from: string; to: string }) {
   const [open, set] = useState(false)
   const a = from.split('\n')
   const b = to.split('\n')
   return (
     <div>
-      <button aria-expanded={open} onClick={() => set(!open)}>{open ? 'Hide the worked solution' : 'Compare with a worked solution'}</button>
+      <button aria-expanded={open} onClick={() => set(!open)}>{open ? 'Hide the worked solution' : 'Compare with a worked solution'} <span className="muted">{name}</span></button>
       {open && (
         <pre className="diff">
           {a.filter((x) => x.trim() && !b.includes(x)).map((x, i) => <del key={'a' + i}>- {x}{'\n'}</del>)}

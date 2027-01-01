@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { authored, challenge, legs } from '../src/core/lessons.ts'
+import { authored, challenge, legs, solutions } from '../src/core/lessons.ts'
 const code = (id: string) => authored.find((l) => l.id === id)!.task as { solution: string; starter: string }
 // A stand-in for YouTube with a fast clock, so the cut rules are tested without the network.
 const fake = `window.YT={Player:class{constructor(el,o){this.f=document.createElement('iframe');el.replaceWith(this.f);this.p=0;this.s=-1;this.o=o;window.fake=this;
@@ -81,6 +81,43 @@ test.describe('190-lesson path', () => {
     await expect(page.getByLabel('Results')).toContainText('Passed.')
     expect(legs(b).reply).not.toBe(legs(d).reply)
   })
+  // Every C++ lesson goes through the compiler in the page, not only the native one.
+  const code2 = authored.filter((l) => l.task.kind === 'code' && !['l2', 'f4'].includes(l.id))
+  for (let n = 0; n < code2.length; n += 5)
+    test(`C++ lessons from ${code2[n].id} fail as given and pass when solved`, async ({ page }) => {
+      test.setTimeout(240000)
+      await stub(page)
+      for (const l of code2.slice(n, n + 5)) {
+        await page.goto('#/learn/' + l.id)
+        const results = page.getByLabel('Results')
+        await page.getByRole('button', { name: 'Submit' }).click()
+        await expect(results.locator('.no').first(), l.id).toBeVisible({ timeout: 120000 })
+        await expect(results).not.toContainText('Passed.')
+        for (const [name, text] of Object.entries(solutions(l.task as any))) {
+          const tab = page.getByRole('button', { name, exact: true })
+          if (await tab.count()) await tab.click()
+          await write(page, text)
+        }
+        await page.getByRole('button', { name: 'Submit' }).click()
+        await expect(results, l.id).toContainText('Passed.', { timeout: 60000 })
+        if ((l.task as any).plot) await expect(page.locator('figcaption')).not.toContainText('Run your code')
+      }
+    })
+  test('controller files: each build error names its own stage', async ({ page }) => {
+    test.setTimeout(150000)
+    await stub(page)
+    await page.goto('#/learn/masc-036')
+    const results = page.getByLabel('Results')
+    await page.getByRole('button', { name: 'Run', exact: true }).click()
+    await expect(results).toContainText('redefinition', { timeout: 120000 })
+    await write(page, solutions(authored.find((l) => l.id === 'masc-036')!.task as any)['controller.h'])
+    await page.getByRole('button', { name: 'Run', exact: true }).click()
+    await expect(results).toContainText('undefined symbol', { timeout: 60000 })
+    await page.getByRole('button', { name: 'controller.cpp', exact: true }).click()
+    await expect(page.locator('.cm-content')).toContainText('double error')
+    await page.reload()
+    await expect(page.locator('.cm-content')).toContainText('#pragma once')
+  })
   test('clip stops at its end even after a jump, then replays from the start', async ({ page }) => {
     await stub(page)
     await page.goto('#/review/masc-138')
@@ -147,10 +184,11 @@ test.describe('190-lesson path', () => {
     await expect(page.getByRole('button', { name: 'Completed · undo' })).toBeVisible()
   })
   test('lesson, path and review pages pass accessibility checks at three sizes', async ({ page }) => {
+    test.setTimeout(120000)
     await stub(page)
     for (const [w, h] of [[1672, 941], [820, 1100], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h })
-      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/review/l2', '#/review/masc-002']) {
+      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/learn/masc-030', '#/learn/masc-036', '#/review/l2', '#/review/masc-002']) {
         await page.goto(at)
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), at + ' ' + w).toBeLessThanOrEqual(0)

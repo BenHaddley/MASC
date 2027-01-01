@@ -1,6 +1,6 @@
 // A test program prints plain lines. Lines starting with @ carry measurements and results.
 export type Check = { name: string; ok: boolean; detail: string; advice: string }
-export type Report = { checks: Check[]; series: number[][]; values: Record<string, number>; text: string }
+export type Report = { checks: Check[]; series: number[][]; values: Record<string, number>; text: string; say?: string }
 export function read(out: string): Report {
   const r: Report = { checks: [], series: [], values: {}, text: '' }
   for (const line of out.split('\n')) {
@@ -8,9 +8,10 @@ export function read(out: string): Report {
     if (kind === '@check') r.checks.push({ name: rest[0], ok: rest[1] === '1', detail: rest[2] ?? '', advice: rest[3] ?? '' })
     else if (kind === '@row') r.series.push(rest.map(Number))
     else if (kind === '@value') r.values[rest[0]] = Number(rest[1])
+    else if (kind === '@say') r.say = rest.join('|')
     else r.text += line + '\n'
   }
-  r.text = r.text.trimEnd()
+  r.text = r.text.trim()
   return r
 }
 /** A submission passes only on its own fresh output. No checks means no pass. */

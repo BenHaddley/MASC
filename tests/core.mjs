@@ -7,7 +7,13 @@ import { promisify } from 'node:util'
 import { execFile, spawn } from 'node:child_process'
 import { rows, strands, clips } from '../src/core/catalogue.ts'
 import { faults, guard, overlaps, parseStamp, passed, stamp, usable } from '../src/core/segment.ts'
-import { authored, challenge, fits, legs } from '../src/core/lessons.ts'
+import { authored, challenge, fits, legs, solutions, starters } from '../src/core/lessons.ts'
+import { helper } from '../src/core/modules/check.ts'
+// MASC_ONLY=<module file name> checks one module while it is being written.
+const only = process.env.MASC_ONLY
+const lists = fs.readdirSync(new URL('./wrong/', import.meta.url)).filter((f) => !only || f === only + '.mjs')
+const wrong = (await Promise.all(lists.map((f) => import('./wrong/' + f)))).flatMap((m) => m.wrong)
+const mine = only ? Object.values(await import(`../src/core/modules/${only}.ts`))[0] : authored
 import { award, BACKUP, decode, finished, KEY, OLD, open } from '../src/core/progress.ts'
 import { good, read } from '../src/core/report.ts'
 const sh = promisify(execFile)
@@ -106,7 +112,7 @@ test('a pass is credited once and keeps its source', () => {
   assert.deepEqual(decode(JSON.stringify(c)), c)
 })
 test('authored lessons are complete and teach in order', () => {
-  for (const l of authored) {
+  for (const l of mine) {
     const n = rows.find((r) => r.id === l.id).n
     assert(l.will.startsWith('You’ll ') && l.matters.startsWith('This matters because '), l.id)
     const words = l.explain.join(' ').split(/\s+/).length
@@ -125,9 +131,9 @@ let made = 0
 async function attempt(task, code, mode = 'submit') {
   const at = path.join(dir, String(made++))
   fs.mkdirSync(at)
-  fs.writeFileSync(path.join(at, task.file), code)
-  fs.writeFileSync(path.join(at, 'main.cpp'), task.harness)
-  await sh('c++', ['-std=c++17', '-Wall', path.join(at, 'main.cpp'), '-o', path.join(at, 'out')])
+  const files = { ...solutions(task), ...(typeof code === 'string' ? { [task.file]: code } : code), 'main.cpp': task.harness, 'check.hpp': helper }
+  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(at, name), text)
+  await sh('c++', ['-std=c++17', '-Wall', ...['main.cpp', ...(task.link ?? [])].map((f) => path.join(at, f)), '-o', path.join(at, 'out')])
   const out = await new Promise((ok, fail) => {
     const p = spawn(path.join(at, 'out'))
     let text = ''
@@ -152,15 +158,37 @@ const cases = [
   ['steer backwards', f4, f4.solution.replace('commanded - measured', 'measured - commanded'), ['A fresh', 'Turns right', 'Turns left', 'Follows']],
   ['steer fixed target', f4, f4.solution.replace('commanded - measured', '90 - measured'), ['Turns left', 'Follows']],
 ]
-for (const [name, task, code, wrong] of cases)
-  test('C++ · ' + name, { concurrency: true }, async () => {
+for (const [name, id, edits, fails] of wrong) {
+  const task = authored.find((l) => l.id === id).task
+  const files = solutions(task)
+  for (const [from, to] of edits) {
+    const file = Object.keys(files).find((f) => files[f].includes(from))
+    assert(file, `${id} ${name}: nothing to change`)
+    files[file] = files[file].replace(from, to)
+  }
+  cases.push([id + ' ' + name, task, files, fails])
+}
+for (const l of mine.filter((l) => l.task.kind === 'code')) cases.push([l.id + ' worked solution', l.task, l.task.solution, []])
+test('every starter needs work, and its first failure is explained', { concurrency: 5 }, (t) =>
+  Promise.all(
+    mine.filter((l) => l.task.kind === 'code').map((l) =>
+      t.test(l.id, async () => {
+        const r = await attempt(l.task, starters(l.task)).catch((e) => ({ build: String(e.stderr ?? e) }))
+        if (r.build) return assert(l.id === 'masc-036' && r.build.includes('redefinition'), r.build)
+        assert(!good(r) && r.checks.some((c) => !c.ok && c.advice), l.id)
+        assert.equal(new Set(r.checks.map((c) => c.name)).size, r.checks.length)
+      }),
+    ),
+  ))
+test('C++ answers', { concurrency: 5 }, (t) => Promise.all(cases.map(([name, task, code, wrong]) =>
+  t.test(name, async () => {
     const r = await attempt(task, code)
     const failed = r.checks.filter((c) => !c.ok).map((c) => c.name)
     assert.equal(failed.length, wrong.length, failed.join(' | ') || 'all passed')
     wrong.forEach((w) => assert(failed.some((f) => f.startsWith(w)), `${w} should fail. Failed: ${failed}`))
     assert.equal(good(r), wrong.length === 0)
     r.checks.forEach((c) => assert(c.advice && c.detail))
-  })
+  }))))
 test('a run without submit gives no result to score, and repeats exactly', async () => {
   const a = await attempt(f4, f4.solution, 'run')
   assert.equal(good(a), false)

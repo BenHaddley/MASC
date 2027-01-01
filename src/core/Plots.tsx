@@ -1,4 +1,5 @@
 import type { Report } from './report'
+import type { Graph } from './lessons'
 /** The chart uses the range the learner's own code returned, next to the true position of the waypoint. */
 export function RangeChart({ report }: { report?: Report }) {
   const range = report?.values.range
@@ -74,6 +75,57 @@ export function HeadingPlot({ report }: { report?: Report }) {
       </svg>
       <figcaption>
         <i className="key trace" /> Measured heading <i className="key reach" /> Command. {words}
+      </figcaption>
+    </figure>
+  )
+}
+/** Round numbers inside the range, about four of them. */
+function ticks(low: number, high: number) {
+  const rough = (high - low) / 4
+  const unit = 10 ** Math.floor(Math.log10(rough))
+  const step = unit * ([1, 2, 5].find((k) => k * unit >= rough) ?? 10)
+  const list: number[] = []
+  for (let v = Math.ceil(low / step - 1e-9); v * step <= high + step * 1e-6; v++) list.push(+(v * step).toPrecision(6))
+  return list
+}
+/** Plots the rows a run printed. The caption comes from the program, so it always matches the data. */
+export function LineChart({ graph: g, report }: { graph: Graph; report?: Report }) {
+  const rows = report?.series.filter((r) => r.every(Number.isFinite)) ?? []
+  const words = rows.length ? (report?.say ?? '') : 'Run your code to draw the chart.'
+  const xs = rows.map((r) => r[0])
+  const ys = rows.flatMap((r) => r.slice(1))
+  const span = (v: number[]) => {
+    const [a, b] = v.length ? [Math.min(...v), Math.max(...v)] : [0, 1]
+    return a === b ? [a - 1, b + 1] : [a, b]
+  }
+  const [x0, x1] = span(xs)
+  const [low, high] = span(ys)
+  const [y0, y1] = [low - (high - low) * 0.06, high + (high - low) * 0.06]
+  const X = (v: number) => 52 + ((v - x0) / (x1 - x0)) * 352
+  const Y = (v: number) => 226 - ((v - y0) / (y1 - y0)) * 206
+  return (
+    <figure>
+      <svg viewBox="0 0 420 270" role="img" aria-label={`${g.y} against ${g.x}. ${words}`}>
+        <rect width="420" height="270" className="sea" />
+        {rows.length > 0 &&
+          ticks(low, high).map((v) => (
+            <g key={v} className="grid">
+              <line x1="52" x2="404" y1={Y(v)} y2={Y(v)} />
+              <text x="44" y={Y(v) + 4} textAnchor="end">{v}</text>
+            </g>
+          ))}
+        {rows.length > 0 && ticks(x0, x1).map((v) => <text key={v} x={X(v)} y="242" textAnchor="middle">{v}</text>)}
+        <text x="52" y="14">{g.y}</text>
+        <text x="404" y="260" textAnchor="end">{g.x}</text>
+        {g.lines.map((name, i) => (
+          <path key={name} className={i ? 'reach' : 'trace'} fill="none" d={rows.map((r, n) => (n ? 'L' : 'M') + X(r[0]).toFixed(1) + ' ' + Y(r[i + 1]).toFixed(1)).join('')} />
+        ))}
+      </svg>
+      <figcaption>
+        {g.lines.map((name, i) => (
+          <span key={name}><i className={'key ' + (i ? 'reach' : 'trace')} /> {name} </span>
+        ))}
+        <span className="said">{words}</span>
       </figcaption>
     </figure>
   )

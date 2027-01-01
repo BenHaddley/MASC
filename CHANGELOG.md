@@ -1,5 +1,10 @@
 # Changes
 
+## Nautilus path, C++ module
+
+- Finished Module 2, all 20 lessons of C++ for Nautilus, from a first program to a sample monitor. That makes 22 of 190 lessons.
+- Each one builds real C++ in the browser. Checks use inputs the student has not seen. Lessons can now have several files, a chart of the student's own output, and compiler warnings.
+
 ## Nautilus path, first lessons
 
 - Added the 190-lesson path at #/learn with three finished lessons: range to a waypoint, fresh readings for feedback, and late underwater replies. The other lessons stay hidden until they are finished.

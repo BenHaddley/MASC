@@ -27,6 +27,10 @@ body[data-theme='dark'] .core .no { color: #ffae94; }
 .core figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
 .core svg[role='img'] { width: 100%; max-height: 330px; border-radius: 9px; display: block; background: #0c2b40; }
 .core svg text { fill: #cfe4f1; font-size: 12px; }
+.core figcaption .said { display: block; margin-top: 3px; color: var(--text); font-size: 15px; }
+.core .bar2 button[aria-pressed='true'] { background: var(--highlight); border-color: var(--teal); }
+.core .read code, .core .results code { font: 0.9em/1.4 ui-monospace, Menlo, Consolas, monospace; background: var(--soft); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.core.sheet > .button.primary { justify-self: start; }
 .core .sea { fill: #0c2b40; }
 .core .grid line { stroke: #234a63; stroke-width: 1; }
 .core .legs { fill: none; stroke: #8fb2c7; stroke-width: 2; }
