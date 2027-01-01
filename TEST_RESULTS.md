@@ -73,3 +73,13 @@ The [foundation deployment](https://github.com/BenHaddley/MASC/actions/runs/5311
 - A repeat run exposed an extra sample when a simulation batch extended beyond recovery. Termination now happens inside the fixed-step loop. The default expedition ended at tick 1921 (96.05 s) with identical 82 observations at batch sizes 1, 17 and 50. The 83-observation archive from the earlier public release predates that fix.
 
 See [validation](SIMULATION_VALIDATION.md), [performance](PERFORMANCE_REPORT.md) and [open limits](KNOWN_LIMITATIONS.md).
+
+## Public acceptance audit of 218b620
+
+[Pages run 53121121972](https://github.com/BenHaddley/MASC/actions/runs/53121121972) passed its Ubuntu build, native exercise checks, deployment and public response check. The public module was index-Cp0w4Pe5.js, matching the local production build. GitHub noted older Node targets in the Pages actions and ran them on Node 24.
+
+The fresh reading profile followed all 64 lesson transitions on the live site. It checked for a practicum link in each lesson, advanced each diagram, deliberately chose an incorrect answer, corrected it, submitted the short answer and opened the teaching hints. Final state was 64/64 lessons, 26/26 sessions, 128/128 response checks and 10/10 modules. These are automated interaction results.
+
+The live independent lab profile exported the renamed project with 26 milestones including inspection and 25 C++ files. Its ordinary expedition ended at 96.05 simulated seconds with 82 observations, 87.5% grid coverage and a 2.27 m estimated range to launch. The five-page PDF contained the student note and the first front report at 26.5 s. Seeded assessment trials have different launch conditions and their own results in ASSESSMENT_COVERAGE.md. The final real speech pass observed all 12 heading stages and 13 completed utterances in 48 seconds with muted playback. Desktop and mobile-width inspection screenshots each resolved all 15 assemblies.
+
+The full live Playwright run completed in 2.2 minutes with 40 passes, zero failures and 14 browser-specific skips. The public offline compile, backup recovery and accessibility checks passed on Chromium. The actual editor, recompile, saved motor, invalid source, runtime trap and watchdog tests passed on Chromium, WebKit and Firefox.
