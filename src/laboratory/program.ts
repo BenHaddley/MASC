@@ -33,7 +33,9 @@ ${Object.entries(outputs).map(([k,v])=>`  void ${k}(double value) { writeChannel
   void takeOver() { writeChannel("TAKEOVER", 1); }
 };
 `
-export const order=tasks.slice(1).map(t=>t.id)
+// Planning and sensing precede guidance. Guidance supplies setpoints before control.
+const phases=['startup','sensors','publisher','reporter','collaboration','survey','filter','front','adaptive','expedition','navigation','behavior','fleet']
+export const order=[...phases,...tasks.slice(1).map(t=>t.id).filter(k=>!phases.includes(k))]
 export const entry=`#include "vehicle.hpp"
 ${order.map(id=>`#include "${fileOf(id)}"`).join('\n')}
 extern "C" void tick() {
@@ -62,20 +64,20 @@ export type Port={read:(k:string)=>number,write:(k:string,n:number)=>void,print:
 export function connect(mod:WebAssembly.Module,port:Port){
  let instance:WebAssembly.Instance
  const decode=new TextDecoder()
- const cache=new Map<number,string>()
+
  function name(p:number){
- if(cache.has(p))return cache.get(p)!
+
  const mem=(instance.exports.memory as WebAssembly.Memory).buffer
  const b=new Uint8Array(mem,p,Math.min(100,mem.byteLength-p)), n=b.indexOf(0)
  const str=decode.decode(n<0?b:b.subarray(0,n))
- if(cache.size<128)cache.set(p,str)
+
  return str
  }
  instance=new WebAssembly.Instance(mod,{env:{
  ...Object.fromEntries(['sin','cos','atan2','sqrt','pow','exp','tan','floor','round'].map(k=>[k,Math[k as 'sin']])),fabs:Math.abs,fmod:(a:number,b:number)=>a%b,
  active:(i:number)=>Number(port.active(order[i])),readChannel:(p:number)=>port.read(name(p)),
  writeChannel:(p:number,n:number)=>{if(!Number.isFinite(n)||Math.abs(n)>1e10)throw Error('Invalid value for '+name(p)+'. Check division and initialisation.');port.write(name(p),n)},
- printText:(p:number)=>{cache.delete(p);port.print(name(p))}, printNumber:(n:number)=>port.print(n)
+ printText:(p:number)=>{port.print(name(p))}, printNumber:(n:number)=>port.print(n)
  }})
  return instance.exports.tick as ()=>void
 }

@@ -374,7 +374,7 @@ export function Progress() {
         <h2>Transfer progress</h2>
         <p>
           Saved in this browser. Export before clearing site data. Import replaces the current record,
-          including notes, settings and lab code.
+          including notes, settings and the standalone heading exercise. Nautilus projects have a separate export under Versions in the Virtual Robotics Lab.
         </p>
         <div className="row">
           <button onClick={() => download('masc-progress.json', s)}>
@@ -590,7 +590,7 @@ export function SimsPage({ id }: { id?: Sim }) {
             <SimLinks />
           </div>
           <a className="labLink" href="#/lab">
-            Virtual Robotics Lab · 3D heading control
+            Virtual Robotics Lab · Nautilus
             <ArrowRight />
           </a>
         </>

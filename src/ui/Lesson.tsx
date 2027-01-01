@@ -1,3 +1,4 @@
+import {practicum} from '../laboratory/map'
 import { assessments } from '../content/assessment'
 import { unit } from '../course'
 import { Flow } from './Diagram'
@@ -629,6 +630,9 @@ export function LessonPage({ l, focus, onFocus }: { l: Lesson; focus: boolean; o
           Why it matters
         </h2>
         <Body l={l} />
+        <a className="labLink" href={'#/lab/'+practicum[l.id]}>
+         <GraduationCap/> Nautilus practicum · {practicum[l.id]} <ArrowRight/>
+        </a>
         {['f4', 'l2', 'objects', 'l6', 'l15', 'l16', 'zig', 'l26'].includes(l.id) && (
           <a href="#/heading" className="labLink">
             <GraduationCap />

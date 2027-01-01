@@ -71,7 +71,7 @@ function instruments(){
  const rows:Record<string,number[]>={
  'GPS':[1,.3,.3,1,.15],'Acoustic fix':[.5,.15,.4,3,200],'Compass':[10,.15,.1,.5,180],'Gyro':[20,.05,0,.6,180],
  'Accelerometer':[20,.01,0,.2,10],'IMU':[10,.1,.05,1,90],'Pressure':[10,.01,.1,.4,200],'DVL':[5,.005,.1,5,40],
- 'Altimeter':[2,.08,.2,2,60],'CTD':[2,.025,.2,3,200],'Water quality':[1,.05,.3,2,100],'Sonar':[2,.1,.25,7,25]}
+ 'Speed log':[5,.015,.1,.8,3],'Altimeter':[2,.08,.2,2,60],'CTD':[2,.025,.2,3,200],'Water quality':[1,.05,.3,2,100],'Sonar':[2,.1,.25,7,25]}
  return Object.fromEntries(Object.entries(rows).map(([k,[hz,noise,latency,watts,limit]])=>[k,{hz,noise,latency,watts,limit,bias:0,drift:0,accuracy:noise/2,failed:false}]))
 }
 export class Instruments {
@@ -105,6 +105,7 @@ export class Instruments {
  sample('Accelerometer',{ACCEL:a.ax},Math.abs(a.ax))
  sample('IMU',{PITCH:a.pitch,ROLL:a.roll},Math.abs(a.pitch))
  sample('Pressure',{NAV_DEPTH:a.z,VZ:a.w,PRESSURE:101.325+10.05525*a.z},a.z)
+ sample('Speed log',{WATER_SPEED:a.speed},a.speed)
  sample('DVL',{NAV_SPEED:a.speed,DVL_X:a.east,DVL_Y:a.north},bottom)
  sample('Altimeter',{ALTITUDE:bottom},bottom)
  sample('CTD',{TEMP:e.temp,SALINITY:e.salinity,CONDUCTIVITY:4.1+.1*(e.salinity-33)+.08*(e.temp-16)},a.z)
@@ -117,6 +118,9 @@ export class Instruments {
  this.ages[p.key]=t
  }
  this.queue=pending
+ if(m.TEMP==null||!m.CTD_OK){m.CTD_OK=0;delete m.TEMP;delete m.SALINITY;delete m.CONDUCTIVITY}
+ if(!m.GPS_OK){delete m.GPS_X;delete m.GPS_Y}
+ if(!m.DVL_OK){delete m.DVL_X;delete m.DVL_Y;m.NAV_SPEED=m.WATER_SPEED||0}
  return m
  }
 }

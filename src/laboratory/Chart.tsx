@@ -13,6 +13,8 @@ export default function Chart({c,f,frames,history,route,samples,onPoint}:ScenePr
  <radialGradient id="deep"><stop stopColor="#14475c"/><stop offset="1" stopColor="#092737"/></radialGradient></defs>
  <rect width="600" height="340" fill="url(#deep)"/><rect width="600" height="340" fill="url(#mesh)"/>
  <g fill="#b9d6e5" fontSize="12"><text x="16" y="24">N ↑　·　East →　·　5 m grid</text><text x="15" y="324">● Actual　 · · · Estimated</text></g>
+ {(onPoint||samples.length>0)&&<polygon points={points(c.polygon)} fill="#2a9ca52a" stroke="#9ae3fc" strokeDasharray="4 3"/>}
+ {c.site>=2&&Array.from({length:8},(_,i)=><path key={i} d={`M0 ${40*i}q140 -60 300 0t300 0`} fill="none" stroke="#4ed4d8" opacity=".16"/>)}
  <polyline points={points(route)} stroke="#ffd059" strokeDasharray="4 6" fill="none"/>
  {route.map(([a,b],i)=><g key={i} transform={`translate(${x(a)} ${y(b)})`}><path d="M-9 -5v10M9 -5v10" stroke={i<f.wp?'#4cffcc':'#ffd75a'} strokeWidth={4}/><text x="13" fill="#ffdf90" fontSize={11}>{i+1}</text></g>)}
  {samples.map((s,i)=><circle key={i} cx={x(s.x)} cy={y(s.y)} r={k*c.footprint} fill="#29efbc" opacity=".15"/>)}

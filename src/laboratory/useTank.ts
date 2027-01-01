@@ -61,8 +61,8 @@ export function useTank(onResult:(s:Snapshot,r:Report[])=>void){
  if(r.history.length)record(h=>h.concat(r.history).slice(-7200))
  if(r.logs.length)append(l=>l.concat(r.logs).slice(-200))
  if(r.samples?.length)collect(s=>s.concat(r.samples).slice(-3600))
- if(r.packets?.length)mail(s=>s.concat(r.packets).slice(-500))
- if(r.frames[0].t>=source.c.timeout||r.frames[0].battery<=0){kill();set('Finished')}
+ if(r.packets?.length)mail(s=>[...new Map(s.concat(r.packets).map(p=>[p.from+'-'+p.t,p])).values()].slice(-500))
+ if(r.frames[0].t>=source.c.timeout||r.frames[0].battery<=0||(r.frames[0].RETURN&&r.frames[0].COMPLETE&&source.id==='expedition')){kill();set('Finished')}
  }
  const checking=action==='Assess'
  set(checking?'Testing':'Running')
