@@ -91,6 +91,7 @@ export default function Review({ id }: { id: string }) {
     'Complete plays here': clips.filter((c) => log[evidenceKey(c)]?.plays.some((p) => passed(c, p))).length,
     'Reviewed twice here': clips.filter((c) => verified(c, log[evidenceKey(c)])).length,
     'Autoplay blocked': Object.values(log).filter((e) => e.plays.some((p) => p.autoplayBlocked)).length,
+    'Sign-in reported': Object.values(log).filter((e) => e.plays.some((p) => p.signInReported)).length,
   }
   return (
     <div className="sheet review">
@@ -231,6 +232,7 @@ export default function Review({ id }: { id: string }) {
       {usable(c) ? (
         <>
           {!problems.length && <ClipPlayer key={k} clip={c} onPlay={add} />}
+          {!problems.length && c.embed !== false && <p>Use <strong>Record sign-in request</strong> only when YouTube explicitly asks for an account. This closes the frame and leaves the attempt unverified. A slow start alone cannot establish an access restriction.</p>}
           <p>
             <strong>{manual?.id === normal.id ? 'Compare with the lesson question' : 'Watch for'} </strong>{' '}
             {lesson(c.id)?.watch}
