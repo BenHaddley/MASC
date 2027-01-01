@@ -27,7 +27,9 @@ The Nautilus path is the 190-lesson version of MASC. It lives at `#/learn`, besi
 | Final expedition | `src/core/modules/expedition.ts` and `expedition.sim.ts` |
 | The 16 short explainers | `src/core/Explainer.tsx` and `explainers.json` |
 | Surprise run, defence and report | `src/core/findings.ts`, `Defence.tsx` |
-| Progress and its backup | `src/core/progress.ts` |
+| Progress and its backup | `src/core/progress.ts`. `src/core/shelf.ts` shares it with the header, home page and progress page |
+| Module map, `#/learn` | `Index` in `src/core/Learn.tsx` |
+| Home page and search | `src/ui/Pages.tsx` |
 | Clip research scripts | `research/` |
 
 ## Adding a lesson
@@ -48,7 +50,7 @@ A lesson can name files from earlier lessons. The app fills in the version the s
 
 Two branches hold one extra workflow file each, so `main` keeps its single deploy workflow.
 
-- Merge your work into `course-190-check` and push. It builds the site and runs every browser test in nine parts.
+- Merge your work into `course-190-check` and push. It builds the site and runs every browser test in ten parts.
 - Push to `course-190-live` to run the lesson path and original course tests on the public site.
 
 ## Progress
