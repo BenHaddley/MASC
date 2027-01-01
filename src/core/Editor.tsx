@@ -24,7 +24,7 @@ export default function Editor(props: Props) {
         EditorView.theme({ '&, & .cm-gutters': { backgroundColor: '#0c1a27' } }, { dark: true }),
         oneDark,
         EditorView.lineWrapping,
-        EditorView.contentAttributes.of({ 'aria-label': (props.file.endsWith('.py') ? 'Python code, ' : /\.(c|h)(pp)?$/.test(props.file) ? 'C++ code, ' : 'Text, ') + props.file, spellcheck: 'false' }),
+        EditorView.contentAttributes.of({ 'aria-label': (props.file.endsWith('.py') ? 'Python code, ' : /\.(c|h)(pp)?$/.test(props.file) ? 'C++ code, ' : 'Text, ') + props.file, spellcheck: 'false', tabindex: '0' }),
         EditorView.updateListener.of((u) => u.docChanged && latest.current.change(u.state.doc.toString())),
       ],
     }))
