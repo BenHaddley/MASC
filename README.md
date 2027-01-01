@@ -15,6 +15,7 @@ The [repository matrix](docs/REPOSITORY_INTEGRATION.md) and [software notices](d
 - [Run the C++ experiment](docs/CPP_RUNTIME.md) and [follow a controller call through the workers](docs/WASM_ARCHITECTURE.md)
 - [Compare eight physics trials with Python](docs/PHYSICS_VALIDATION.md) and [inspect the underwater renderer](docs/UNDERWATER_RENDERING.md)
 - [See the live workstation and camera angles](docs/VISUAL_COMPARISON.md), [browser test results](docs/BROWSER_COMPATIBILITY.md) and [performance measurements](docs/PERFORMANCE_BENCHMARKS.md)
+- [Replay a depth sensor fault](https://benhaddley.github.io/MASC/#/learn/masc-086). Compare Silence with Jump, then disable pDepthRate and explain why the guard misses one fault.
 
 Try [03 / Heading control](https://benhaddley.github.io/MASC/#/lab/heading). A new project starts with a 75° approach. Change the C++ target to 180°, press **Build & Run** and watch the compass, rudder and measured graph. Click the lesson title for the guided steps, the plot title for graph controls, and the third rail icon for project and mission tools. See the [workspace guide](docs/VirtualLab/INTERFACE_SPECIFICATION.md) and [vehicle interface](docs/VirtualLab/VEHICLE_API.md).
 

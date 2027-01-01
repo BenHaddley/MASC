@@ -1,0 +1,49 @@
+{
+  "release": "694cc717a92c55b1ddf82ff0deeb63228e208bf3",
+  "url": "https://benhaddley.github.io/MASC/#/lab/heading",
+  "entry": "/MASC/assets/index-CGAaEzot.js",
+  "trials": [
+    {
+      "motor": 0,
+      "heading": "75.00033333501892",
+      "depth": "6.3378728056151985",
+      "speed": "0.829749362756789",
+      "rudder": "0",
+      "command": "0",
+      "time": "4",
+      "physics": "engineering",
+      "buildMs": "822.0999999940395",
+      "memory": "262144",
+      "calls": "80",
+      "runtimeMs": "5.399999991059303"
+    },
+    {
+      "motor": 0.65,
+      "heading": "74.9999944043173",
+      "depth": "6.3692319118280665",
+      "speed": "1.502108196547055",
+      "rudder": "0",
+      "command": "0",
+      "time": "4",
+      "physics": "engineering",
+      "buildMs": "603",
+      "memory": "262144",
+      "calls": "80",
+      "runtimeMs": "13.100000016391277"
+    },
+    {
+      "motor": 0.9,
+      "heading": "74.99590448183636",
+      "depth": "6.428077646714178",
+      "speed": "2.0408682131605707",
+      "rudder": "0",
+      "command": "0",
+      "time": "4",
+      "physics": "engineering",
+      "buildMs": "445.79999999701977",
+      "memory": "262144",
+      "calls": "80",
+      "runtimeMs": "4.700000017881393"
+    }
+  ]
+}
