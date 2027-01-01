@@ -1,0 +1,12 @@
+.explainer ol { display: grid; gap: 12px; margin: 14px 0 18px; padding: 0; list-style: none; }
+.explainer li { display: flex; gap: 14px; align-items: center; }
+.explainer li p { margin: 0; }
+.explainer li strong { display: block; color: var(--ink); }
+.explainer svg { flex: none; width: 60px; height: 60px; }
+.explainer circle { fill: #0d2b40; stroke: #548297; stroke-width: 2; }
+.explainer text { fill: #fff; font: 600 9px Inter, sans-serif; }
+.explainer path { fill: #55ecd0; }
+.explainer .stack { margin: 10px 0; }
+.explainer .stack button { justify-content: flex-start; text-align: left; }
+.explainer .right { border-color: #0a8a6c; background: var(--highlight); }
+.explainer .wrong { border-color: #c4573a; }

@@ -25,6 +25,7 @@ The Nautilus path is the 190-lesson version of MASC. It lives at `#/learn`, besi
 | Practice terminal | `src/core/shell.ts` is the engine, `shell.worker.ts` adds the real compiler, `Terminal.tsx` is the page |
 | Ballast, parts and pilot tasks | `src/core/Hands.tsx` |
 | Final expedition | `src/core/modules/expedition.ts` and `expedition.sim.ts` |
+| The 16 short explainers | `src/core/Explainer.tsx` and `explainers.json` |
 | Surprise run, defence and report | `src/core/findings.ts`, `Defence.tsx` |
 | Progress and its backup | `src/core/progress.ts` |
 | Clip research scripts | `research/` |
@@ -60,6 +61,6 @@ A clip counts as verified only after someone marks "It fits" on the review page 
 - Python needs a download of several megabytes on first use. Then the browser keeps it.
 - 17 lessons have no clip, 18 clips need someone to listen to them, and no clip has been approved by a person. Some clips fit their lesson loosely. The text under each one says what is different.
 - masc-070 has a clip that its owner does not allow on other sites, so the page shows a link.
-- The 16 local explainers on the `lesson-explainers` branch are not connected.
+- The 16 short explainers from the `lesson-explainers` branch are in `src/core/explainers.json`. All 16 show on their original lessons. The path shows 13, because l1, l2 and objects now cover a different topic there. They are never counted as clips.
 - YouTube often refuses automated browsers, so the tests use a stand-in player. Real playback has to be checked in a normal browser.
 - The vehicle’s numbers are teaching values. See the physics page.

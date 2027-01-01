@@ -14,6 +14,7 @@ import { Parts, Pilot, Rig } from './Hands'
 import { Terminal } from './Terminal'
 import { Defence } from './Defence'
 import { Listen } from './Listen'
+import { Explainer } from './Explainer'
 import Editor from './Editor'
 import { Equation } from '../ui/common'
 import { download } from '../store'
@@ -217,6 +218,8 @@ function Lesson({ l }: { l: CoreLesson }) {
             <Prose text={l.after} /> {skipped && <button className="link" onClick={() => skip(false)}>Show the clip</button>}
           </p>
         )}
+        {/* These three cover a different topic under the same ID here. They are on the original lesson pages. */}
+        {!['l1', 'l2', 'objects'].includes(l.id) && <Explainer key={l.id} id={l.id} open={!c || !usable(c)} />}
         <h2 data-read="heading">How it works</h2>
         {l.explain.map((p) => (
           <p key={p} data-read="prose"><Prose text={p} /></p>

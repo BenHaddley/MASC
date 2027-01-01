@@ -1,0 +1,401 @@
+{
+ "f1": {
+  "title": "Choose a vehicle",
+  "steps": [
+   [
+    "ROV, Tether",
+    "A pilot steers from the surface. A cable carries commands down and images back."
+   ],
+   [
+    "AUV, Stored route",
+    "Load waypoints before launch. The onboard computer can steer between them without a continuous link."
+   ],
+   [
+    "Measure → decide → move",
+    "At each waypoint, compare the estimated position with the goal. Inside the arrival radius, select the next point."
+   ]
+  ],
+  "ask": "An ROV takes orders through a tether. An AUV carries its instructions on board. Imagine the shore link drops halfway through a dive. Which vehicle can finish a preloaded transect without a pilot?",
+  "answers": [
+   "A tethered ROV under manual control",
+   "An AUV with a stored route"
+  ],
+  "right": 1,
+  "why": "The AUV can check its own position against each waypoint. The tethered ROV needs the pilot."
+ },
+ "f2": {
+  "title": "Close the control loop",
+  "steps": [
+   [
+    "070° → 090°",
+    "The compass reads 70 degrees. The target is due east at 90 degrees. The controller measures a 20 degree gap."
+   ],
+   [
+    "084° → 090°",
+    "The rudder turns Nautilus to starboard. The next compass reading shows only 6 degrees left, so the controller reduces its command."
+   ],
+   [
+    "090° → 090°",
+    "The heading now matches the target. Keep sampling the compass so a current or disturbance triggers a fresh correction."
+   ]
+  ],
+  "ask": "A controller reads a sensor, chooses an action and checks what changed. A compass reports 70° when the desired heading is 90°. What should the controller read after moving the rudder?",
+  "answers": [
+   "The compass again",
+   "The original target alone"
+  ],
+  "right": 0,
+  "why": "Only a fresh measurement shows how the vehicle responded.",
+  "compass": [
+   70,
+   84,
+   90
+  ]
+ },
+ "f4": {
+  "title": "Take the shortest turn",
+  "steps": [
+   [
+    "355° → 005°",
+    "The bow points five degrees west of north. Your target is five degrees east of north."
+   ],
+   [
+    "5° + 5°",
+    "Split the turn at north. Steer five degrees to reach zero and another five to reach the target."
+   ],
+   [
+    "+10°",
+    "Use the shortest signed difference. A positive ten degree turn takes Nautilus to starboard."
+   ]
+  ],
+  "ask": "Heading wraps at north. From 355° to 005°, a controller that simply subtracts the angles requests a 350° turn to port. Which command gets there faster at the same turn rate?",
+  "answers": [
+   "350° to port",
+   "10° to starboard"
+  ],
+  "right": 1,
+  "why": "Five degrees gets you to north and five more reaches the target.",
+  "compass": [
+   355,
+   0,
+   5
+  ]
+ },
+ "l1": {
+  "title": "Start a MOOS community",
+  "steps": [
+   [
+    "Build",
+    "A compiler turns the source files into programs that can run on your computer."
+   ],
+   [
+    "Launch MOOSDB",
+    "Start the message database with the mission configuration. It needs to stay running while clients connect."
+   ],
+   [
+    "Connect a client",
+    "Open a second terminal and connect a client to the same host and port. Check its connection status."
+   ]
+  ],
+  "ask": "WSL provides a Linux workspace on Windows. On macOS use the course’s native setup instead. A successful build creates programs, but other applications still need a running message database. What confirms the community is available?",
+  "answers": [
+   "A client connects to the running MOOSDB",
+   "A source folder exists"
+  ],
+  "right": 0,
+  "why": "Files on disk cannot exchange messages. The database has to be running, and a client has to reach it."
+ },
+ "l2": {
+  "title": "Store a measurement",
+  "steps": [
+   [
+    "double depth = 6.4;",
+    "Give a sensor reading a name. A double can store a depth with a fractional part."
+   ],
+   [
+    "depth += 2.0;",
+    "When positive depth points down, add the distance descended to the previous reading."
+   ],
+   [
+    "depth = 8.4",
+    "The updated value represents metres below the surface. State the unit whenever you display a measurement."
+   ]
+  ],
+  "ask": "A variable gives a measurement a name. Start with double depth = 6.4. After a 2 m descent, what value should depth hold if positive points down?",
+  "answers": [
+   "4.4",
+   "8.4"
+  ],
+  "right": 1,
+  "why": "Depth increases downwards in this convention, so a descent adds to it."
+ },
+ "objects": {
+  "title": "Write a reusable function",
+  "steps": [
+   [
+    "3 m east and 4 m north",
+    "Route legs often have two perpendicular offsets. Adding them measures a path around the corner."
+   ],
+   [
+    "3² + 4² = 25",
+    "For a straight line, square each offset and add the results."
+   ],
+   [
+    "std::hypot(3, 4)",
+    "The square root gives five metres. A function lets the next leg use the same calculation with new inputs."
+   ]
+  ],
+  "ask": "A function lets every leg of a route use the same calculation. A distance function receives east and north offsets in metres. What should it return for offsets of 3 and 4?",
+  "answers": [
+   "5 metres",
+   "7 metres"
+  ],
+  "right": 0,
+  "why": "The offsets form a right triangle, so the straight line is 5 metres. 7 metres is the way round the corner."
+ },
+ "l3": {
+  "title": "Follow a message",
+  "steps": [
+   [
+    "Publish",
+    "The compass sends a measurement named NAV_HEADING to the vehicle database."
+   ],
+   [
+    "MOOSDB",
+    "The database receives the named value. A process interested in that value registers for updates."
+   ],
+   [
+    "Subscribe",
+    "The helm and a separate display can each subscribe. Changing the display leaves the compass code alone."
+   ]
+  ],
+  "ask": "A compass process publishes NAV_HEADING to MOOSDB. The helm subscribes to that name. If a second display also needs heading, what should you do?",
+  "answers": [
+   "Make the helm forward every reading",
+   "Subscribe the display to NAV_HEADING"
+  ],
+  "right": 1,
+  "why": "Both clients can receive the same variable on their own. The helm does not need to know about the display."
+ },
+ "l6": {
+  "title": "Recognise overshoot",
+  "steps": [
+   [
+    "Target 90°",
+    "The helm requests a heading. Watch the maximum heading during the turn as well as the final reading."
+   ],
+   [
+    "Peak 98°",
+    "The vehicle passes the target before it settles. Subtract the target from this peak to measure overshoot."
+   ],
+   [
+    "Final 90°",
+    "The final error is zero even though the peak overshoot was eight degrees. Compare both figures after tuning."
+   ]
+  ],
+  "ask": "The helm chooses a target. A lower-level controller steers towards it. If a 90° target produces a peak of 98° before settling at 90°, how much overshoot occurred?",
+  "answers": [
+   "8°",
+   "0°"
+  ],
+  "right": 0,
+  "why": "98 less 90 is 8. The peak error and the final error describe different parts of the turn.",
+  "compass": [
+   90,
+   98,
+   90
+  ]
+ },
+ "l7": {
+  "title": "Coordinate two vehicles",
+  "steps": [
+   [
+    "A, NAV_X = 12",
+    "Nautilus reports its east position in its own local database."
+   ],
+   [
+    "B, NAV_X = 47",
+    "The second vehicle uses the same variable name in a different database."
+   ],
+   [
+    "A: 12 m    B: 47 m",
+    "At shore, label each observation with its source so that a new arrival cannot overwrite the other vehicle’s position."
+   ]
+  ],
+  "ask": "Two vehicles can each publish NAV_X locally. If both reports arrive ashore under the same name, one can overwrite the other. What preserves identity?",
+  "answers": [
+   "Increase the update rate",
+   "Include the vehicle name in each report"
+  ],
+  "right": 1,
+  "why": "The shore station has to know where each report came from."
+ },
+ "l10": {
+  "title": "Plan overlapping tracks",
+  "steps": [
+   [
+    "10 m swath",
+    "Imagine a sensor covering five metres on each side of a straight track."
+   ],
+   [
+    "2 m overlap",
+    "The neighbouring pass should cover the last two metres of the previous strip."
+   ],
+   [
+    "8 m spacing",
+    "Subtract the overlap from the swath width to find the distance between parallel tracks."
+   ]
+  ],
+  "ask": "A sensor sees a 10 m strip centred on its track. You want neighbouring passes to share 2 m of coverage. How far apart should the track centres be?",
+  "answers": [
+   "8 m",
+   "12 m"
+  ],
+  "right": 0,
+  "why": "Take the overlap from the full width. 10 less 2 is 8."
+ },
+ "l12": {
+  "title": "Budget an acoustic link",
+  "steps": [
+   [
+    "3,000 m",
+    "A modem sends a pulse across three kilometres of water. Consider propagation alone."
+   ],
+   [
+    "1,500 m/s",
+    "In this exercise the pulse travels fifteen hundred metres each second."
+   ],
+   [
+    "2 s one way",
+    "Divide distance by speed. A reply needs another two seconds of travel plus processing and transmission time."
+   ]
+  ],
+  "ask": "For this exercise sound travels at 1,500 m/s. A modem sends a short message to a receiver 3 km away. Ignore airtime. How long until the first signal arrives?",
+  "answers": [
+   "4 seconds",
+   "2 seconds"
+  ],
+  "right": 1,
+  "why": "Divide 3,000 m by 1,500 m/s. Four seconds would cover the return trip too."
+ },
+ "threshold": {
+  "title": "Turn a rule into code",
+  "steps": [
+   [
+    "score = 0.7",
+    "A survey rule flags a sample if its score reaches a threshold of zero point seven."
+   ],
+   [
+    "score > 0.7",
+    "A strict comparison rejects a score equal to the threshold."
+   ],
+   [
+    "score >= 0.7",
+    "Include equality to accept the boundary value. Test the rule with scores on both sides."
+   ]
+  ],
+  "ask": "Suppose a survey flag should be raised at a score of 0.7 or higher. Test the boundary itself. Which condition includes a reading of exactly 0.7?",
+  "answers": [
+   "score >= 0.7",
+   "score > 0.7"
+  ],
+  "right": 0,
+  "why": "At exactly 0.7, a strict > is false. Test a rule just below, at and just above its limit."
+ },
+ "l19": {
+  "title": "Find an ocean front",
+  "steps": [
+   [
+    "14.0 → 14.1 °C",
+    "Two nearby readings differ by a tenth of a degree. Record their separation too."
+   ],
+   [
+    "14.1 → 16.0 °C",
+    "Across the same distance the next pair differs by almost two degrees."
+   ],
+   [
+    "Repeat the crossing",
+    "The second interval has a much steeper gradient. A repeat pass helps distinguish a front from a single noisy reading."
+   ]
+  ],
+  "ask": "A front can appear as a rapid change in temperature over distance. A probe reads 14.0, 14.1 and 16.0 °C at equally spaced points. Which interval deserves another pass?",
+  "answers": [
+   "The second interval",
+   "The first interval"
+  ],
+  "right": 0,
+  "why": "A rise of 1.9 °C over the same distance is much steeper."
+ },
+ "l21": {
+  "title": "Navigate between fixes",
+  "steps": [
+   [
+    "Speed bias +0.1 m/s",
+    "Suppose the speed sensor consistently reads a tenth of a metre per second too high."
+   ],
+   [
+    "100 seconds",
+    "The estimate gains another tenth of a metre each second during a straight run."
+   ],
+   [
+    "10 m ahead",
+    "Multiply the bias by elapsed time. A fresh independent position fix reveals the accumulated error."
+   ]
+  ],
+  "ask": "Between surface fixes, an underwater vehicle estimates movement from speed and direction. If speed reads 0.1 m/s too high for 100 seconds on a straight run, how far ahead is the estimate?",
+  "answers": [
+   "1 m",
+   "10 m"
+  ],
+  "right": 1,
+  "why": "0.1 m/s for 100 s is 10 m. A small bias adds up over time."
+ },
+ "adapt": {
+  "title": "Adapt a transect",
+  "steps": [
+   [
+    "Cold ↔ Warm",
+    "The vehicle crosses a temperature boundary. Two samples bracket the transition."
+   ],
+   [
+    "Sample halfway",
+    "Return to the midpoint and take a fresh reading. Compare it with the two endpoints."
+   ],
+   [
+    "Narrow the interval",
+    "Keep the pair that still brackets the transition. Repeat while conditions remain stable and energy allows."
+   ]
+  ],
+  "ask": "When two neighbouring readings straddle a sharp temperature change, a closer sample can narrow the location of the front. Where would you sample next?",
+  "answers": [
+   "Halfway between the two readings",
+   "Back at the launch point"
+  ],
+  "right": 0,
+  "why": "A reading in the middle splits the uncertain gap in half."
+ },
+ "l26": {
+  "title": "Prove the mission worked",
+  "steps": [
+   [
+    "Run A, Fixed",
+    "Record the estimation error and energy consumption for a regularly spaced survey."
+   ],
+   [
+    "Run B, Adaptive",
+    "Use the same environmental field, starting position and battery allowance. Let the observations guide the route."
+   ],
+   [
+    "Compare the runs",
+    "Compare accuracy and energy together. A more detailed map may cost more time or leave less reserve."
+   ]
+  ],
+  "ask": "A research mission needs evidence that changing course improved its observations. How can you compare adaptive sampling against fixed tracks fairly?",
+  "answers": [
+   "Change the current and battery for the second run",
+   "Use the same field, starting state and energy budget"
+  ],
+  "right": 1,
+  "why": "If the conditions change too, you cannot say what made the difference."
+ }
+}
