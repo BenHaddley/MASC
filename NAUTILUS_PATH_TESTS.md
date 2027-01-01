@@ -32,6 +32,14 @@ One of these puts a faulty heading controller, written in Module 8, into the fin
 - One test goes from an early controller through all four expedition lessons, the defence and the downloaded project.
 - Lesson, path and review pages pass automatic accessibility checks at 1672, 820 and 390 pixels wide. No one has tried the path with a screen reader.
 
+Later runs of the same tests:
+
+| Run | What was new | Result |
+|---|---|---|
+| [53148647265](https://github.com/BenHaddley/MASC/actions/runs/53148647265) | 16 more clips | All parts passed |
+| [53150400629](https://github.com/BenHaddley/MASC/actions/runs/53150400629) | The lab update in 3d64611 | The path passed. Three laboratory tests failed in Chromium |
+| [53153087068](https://github.com/BenHaddley/MASC/actions/runs/53153087068) | The lab updates up to 99bd2d0 | All ten parts passed, including those three |
+
 ## Live site
 
 | Run | Published commit | Result |
