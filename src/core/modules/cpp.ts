@@ -1456,7 +1456,7 @@ int main() {
       'The compiler may warn about an unused variable. Read its warnings when something makes no sense.',
       'Print the value you suspect in every update. If it should grow and it does not, you have found the place.',
     ],
-    equation: ['u=0.1\\,e+0.01\\sum e', 'The plane command u equals 0.1 times the present error plus 0.01 times the sum of every error so far.'],
+    equation: ['u=0.1\\,e+0.01\\sum e', 'The vertical thruster command u equals 0.1 times the present error plus 0.01 times the sum of every error so far.'],
     predict: {
       ask: 'The error is 2 m for three updates in a row. What should total be after the third?',
       choices: [
@@ -1494,7 +1494,7 @@ class DepthHold {
     wanted = depth;
   }
 
-  // Returns the plane command. Positive pushes down.
+  // Returns the vertical thruster command. Positive pushes down.
   double update(double depth) {
     double error = wanted - depth;
     double total = 0;
@@ -1520,7 +1520,7 @@ class DepthHold {
     wanted = depth;
   }
 
-  // Returns the plane command. Positive pushes down.
+  // Returns the vertical thruster command. Positive pushes down.
   double update(double depth) {
     double error = wanted - depth;
     total = total + error;

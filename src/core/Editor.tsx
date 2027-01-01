@@ -19,12 +19,12 @@ export default function Editor(props: Props) {
         // Tab is left alone so the keyboard can leave the editor.
         keymap.of([{ key: 'Mod-Enter', run: () => (latest.current.run(), true) }]),
         basicSetup,
-        props.file.endsWith('.py') ? python() : cpp(),
+        props.file.endsWith('.py') ? python() : /\.(c|h)(pp)?$/.test(props.file) ? cpp() : [],
         // A darker ground keeps comments readable.
         EditorView.theme({ '&, & .cm-gutters': { backgroundColor: '#0c1a27' } }, { dark: true }),
         oneDark,
         EditorView.lineWrapping,
-        EditorView.contentAttributes.of({ 'aria-label': (props.file.endsWith('.py') ? 'Python' : 'C++') + ' code, ' + props.file, spellcheck: 'false' }),
+        EditorView.contentAttributes.of({ 'aria-label': (props.file.endsWith('.py') ? 'Python code, ' : /\.(c|h)(pp)?$/.test(props.file) ? 'C++ code, ' : 'Text, ') + props.file, spellcheck: 'false' }),
         EditorView.updateListener.of((u) => u.docChanged && latest.current.change(u.state.doc.toString())),
       ],
     }))
@@ -38,7 +38,7 @@ export default function Editor(props: Props) {
   useLayoutEffect(() => {
     const v = view.current!
     const found: Diagnostic[] = []
-    for (const m of props.log.matchAll(/([\w.]+):(\d+):(\d+): (error|warning): (.+)/g)) {
+    for (const m of props.log.matchAll(/(?:^|[\s/])([\w.]+):(\d+):(\d+): (error|warning): (.+)/g)) {
       if (m[1] !== props.file || +m[2] < 1 || +m[2] > v.state.doc.lines) continue
       const line = v.state.doc.line(+m[2])
       const from = Math.min(line.to, line.from + +m[3] - 1)

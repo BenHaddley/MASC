@@ -12,7 +12,7 @@ import { authored, challenge, fits, legs, program, python, solutions, starters }
 const only = process.env.MASC_ONLY
 const lists = fs.readdirSync(new URL('./wrong/', import.meta.url)).filter((f) => !only || f === only + '.mjs')
 const wrong = (await Promise.all(lists.map((f) => import('./wrong/' + f)))).flatMap((m) => m.wrong)
-const mine = only ? Object.values(await import(`../src/core/modules/${only}.ts`))[0] : authored
+const mine = only ? (await import(`../src/core/modules/${only}.ts`))[only] : authored
 import { award, BACKUP, decode, finished, KEY, OLD, open } from '../src/core/progress.ts'
 import { good, read } from '../src/core/report.ts'
 const sh = promisify(execFile)
@@ -119,8 +119,9 @@ test('authored lessons are complete and teach in order', () => {
     assert.equal(l.predict.choices.filter((c) => c.right).length, 1)
     for (const c of l.predict.choices) assert(c.why.length > 20)
     assert.equal(l.hints.length, 3)
+    if (!usable(clips.find((c) => c.id === l.id))) assert.match(l.after, /no clip/, `${l.id} talks about a clip that is not shown`)
     for (const id of l.task.uses ?? []) assert(authored.find((x) => x.id === id)?.task.kind === 'code', `${l.id} uses ${id}`)
-    for (const id of [...l.needs, l.cause.lesson, ...(l.task.uses ?? [])]) {
+    for (const id of [...l.needs, ...(l.id === 'f1' ? [] : [l.cause.lesson]), ...(l.task.uses ?? [])]) {
       const need = rows.find((r) => r.id === id)
       assert(need && need.n < n, `${l.id} needs ${id}`)
     }

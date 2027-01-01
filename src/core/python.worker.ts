@@ -3,6 +3,8 @@ const RUN = `
 def masc_run(files, typed):
     import io, os, runpy, shutil, sys, traceback
     home = '/masc'
+    # The folder from the last run cannot be deleted while it is the current one.
+    os.chdir('/')
     shutil.rmtree(home, ignore_errors=True)
     os.makedirs(home)
     for name, text in files.items():

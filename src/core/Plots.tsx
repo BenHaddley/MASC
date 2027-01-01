@@ -89,10 +89,10 @@ function ticks(low: number, high: number) {
   return list
 }
 /** Plots the rows a run printed. The caption comes from the program, so it always matches the data. */
-export function LineChart({ graph, report }: { graph: Graph; report?: Report }) {
+export function LineChart({ graph, report, idle = 'Run your code to draw the chart.' }: { graph: Graph; report?: Report; idle?: string }) {
   const g = { ...graph, ...(report?.axes && { x: report.axes[0], y: report.axes[1] }) }
   const rows = report?.series.filter((r) => r.every(Number.isFinite)) ?? []
-  const words = rows.length ? (report?.say ?? '') : 'Run your code to draw the chart.'
+  const words = rows.length ? (report?.say ?? '') : idle
   const xs = rows.map((r) => r[0])
   const ys = rows.flatMap((r) => r.slice(1))
   const span = (v: number[]) => {
@@ -119,12 +119,12 @@ export function LineChart({ graph, report }: { graph: Graph; report?: Report }) 
         <text x="52" y="14">{g.y}</text>
         <text x="404" y="260" textAnchor="end">{g.x}</text>
         {g.lines.map((name, i) => (
-          <path key={name} className={i ? 'reach' : 'trace'} fill="none" d={rows.map((r, n) => (n ? 'L' : 'M') + X(r[0]).toFixed(1) + ' ' + Y(r[i + 1]).toFixed(1)).join('')} />
+          <path key={name} className={['trace', 'reach', 'third'][i] ?? 'third'} fill="none" d={rows.map((r, n) => (n ? 'L' : 'M') + X(r[0]).toFixed(1) + ' ' + Y(r[i + 1]).toFixed(1)).join('')} />
         ))}
       </svg>
       <figcaption>
         {g.lines.map((name, i) => (
-          <span key={name}><i className={'key ' + (i ? 'reach' : 'trace')} /> {name} </span>
+          <span key={name}><i className={'key ' + (['trace', 'reach', 'third'][i] ?? 'third')} /> {name} </span>
         ))}
         <span className="said">{words}</span>
       </figcaption>

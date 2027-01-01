@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && node scripts/kit.mjs && vite build && node scripts/cache.mjs",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test tests/models.mjs tests/core.mjs tests/nautilus.mjs",
+    "test": "node --experimental-strip-types --test tests/models.mjs tests/core.mjs tests/hands.mjs tests/expedition.mjs tests/nautilus.mjs",
     "test:browser": "playwright test",
     "prebuild": "node scripts/compiler.mjs && node scripts/python.mjs",
     "predev": "node scripts/compiler.mjs && node scripts/python.mjs"

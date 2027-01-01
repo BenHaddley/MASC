@@ -195,7 +195,7 @@ export function ClipPlayer({ clip: c, onPlay }: { clip: Clip; onPlay?: (p: Play)
         <progress max={length} value={Math.min(length, Math.max(0, now - c.start))} aria-label="Clip progress" />
       )}
       <div className="row">
-        {(phase === 'idle' || phase === 'failed' || phase === 'ended') && (
+        {c.embed !== false && (phase === 'idle' || phase === 'failed' || phase === 'ended') && (
           <button className={phase === 'idle' ? 'primary' : ''} onClick={play}>
             {phase === 'ended' ? <RotateCcw /> : <PlayIcon />}
             {phase === 'ended' ? 'Replay' : phase === 'failed' ? 'Try again' : 'Play clip'}
@@ -205,6 +205,7 @@ export function ClipPlayer({ clip: c, onPlay }: { clip: Clip; onPlay?: (p: Play)
           Open on YouTube <ExternalLink size={14} />
         </a>
       </div>
+      {c.embed === false && <p className="muted">Its owner only lets it play on YouTube. Stop at {stamp(c.end).replace(/^00:/, '')}.</p>}
       {error && (
         <p role="status" className="no">
           {error} You can keep going without it. The explanation below covers the same idea.

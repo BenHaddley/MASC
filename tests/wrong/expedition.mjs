@@ -1,2 +1,25 @@
-// See cpp.mjs for the format.
-export const wrong = []
+// name, lesson, edits to the worked answer, and the start of each check that must fail
+export const wrong = [
+  ['typed revision', 'l26', [['m.revision = now', 'm.revision = "19dec313"']], ['It records today']],
+  ['any code accepted', 'l26', [['return m.revision == now', 'return m.revision.size() == now.size()']], ['It notices changed code']],
+  ['legs too close', 'l26', [['spacing = 90', 'spacing = 45']], ['It fits the energy']],
+  ['legs too far apart', 'l26', [['spacing = 90', 'spacing = 120']], ['No gap over 100 m']],
+  ['six legs, which also fit', 'l26', [['spacing = 90', 'spacing = 72']], []],
+  ['sign matters', 'masc-186', [['std::fabs(r.thermometer - r.reference)', '(r.thermometer - r.reference)']], ['Finds a cold', 'Keeps the broken', 'Stops trying']],
+  ['no second reading', 'masc-186', [['return faults(dock.read(), needed).empty();', 'return true;']], ['Keeps the broken']],
+  ['first fault only', 'masc-186', [['  if (std::fabs(r.clock - r.gps) > 0.1) {', '  if (found.empty() && std::fabs(r.clock - r.gps) > 0.1) {']], ['Finds two']],
+  ['one round', 'masc-186', [['round < 3', 'round < 1']], ['Tries the clock', 'Stops trying']],
+  ['a while loop', 'masc-186', [['for (int round = 0; round < 3; round++) {', 'int round = 0;\n  while (round++ < 3) {']], []],
+  ['long way round', 'masc-187', [['heading + turnTo(wanted, heading)', 'wanted']], ['It fits']],
+  ['false zeros', 'masc-187', [['if (t.valid) {', 'if (true) {']], ['Missing readings', 'No false zeros']],
+  ['missing samples left out', 'masc-187', [['    log << ",missing\\n";', '    log.seekp(0, std::ios::end);\n    log << "0,good\\n";']], ['Missing readings', 'No false zeros']],
+  ['wrapped the other way', 'masc-187', [['rudder(heading + turnTo(wanted, heading), heading)', 'rudder(wanted, wanted - turnTo(wanted, heading))']], []],
+  ['one reading', 'masc-188', [['return good == 3', 'return good >= 1'], ['good < 3', 'good < 1']], ['Waits near', 'Skips missing', 'A short leg']],
+  ['missing counts', 'masc-188', [['    if (!leg[i].valid) {\n      continue;\n    }\n', '']], ['Skips missing']],
+  ['one direction', 'masc-188', [['(partner - mine) * direction', '(partner - mine)']], ['Stops when they meet, going west']],
+  ['trusts old reports', 'masc-188', [['age <= 90 && ', '']], ['Does not trust']],
+  ['signed error', 'masc-189', [['abs(e - t)', '(e - t)']], ['Errors do not cancel']],
+  ['one vehicle', 'masc-189', [['sum(last.values())', 'max(last.values())']], ['Energy counts both']],
+  ['seed only', 'masc-189', [["a['seed'] == b['seed'] and a['revision'] == b['revision']", "a['seed'] == b['seed']"]], ['Refuses different code']],
+  ['a loop instead of sum', 'masc-189', [['    return sum(abs(e - t) for e, t in zip(estimate, truth)) / len(truth)', '    total = 0\n    for e, t in zip(estimate, truth):\n        total += abs(e - t)\n    return total / len(truth)']], []],
+]
