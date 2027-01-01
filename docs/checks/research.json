@@ -366,7 +366,7 @@
  },
  "masc-090": {
   "query": "ROS2 C++ publisher",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Cues at 2:44–3:18 describe a publisher and wall timer with a callback. Useful mechanism. A depth publication every 500 ms still needs the MASC trace. This interval has no complete player test.",
   "id": "rGsyQHwWObA",
   "title": "ROS2 Publisher and Subscriber Package C++",
   "channel": "Kevin Wood | Robotics & AI"
@@ -426,7 +426,7 @@
  },
  "masc-100": {
   "query": "Brian Douglas proportional gain overshoot",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "At 4:32–4:47 the example links proportional output to error and gain. The segment does not compare the peak heading of two gains from the same start. Keep the two instrumented trials.",
   "id": "UR0hOmjaHp0",
   "title": "PID Control - A brief introduction",
   "channel": "Brian Douglas"
@@ -674,7 +674,7 @@
  },
  "masc-145": {
   "query": "underwater multipath acoustic channels",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "At 6:36–7:05 the simulator lists the multipath model with Doppler and noise. That passage does not show how to pair received timestamps with one transmission. Use the timed arrivals in the MASC exercise.",
   "id": "5HN3zJ3jNG0",
   "title": "Design of a MATLAB-Based Underwater Acoustic Communication Simulator",
   "channel": "WiredWhite"

@@ -1,0 +1,29 @@
+[
+ {
+  "reason": "Version mismatch during rollout. The test expected an end at 38 s, while the public lesson still had an end at 58 s. This attempt cannot verify either cut.",
+  "attempt": {
+   "id": "paths",
+   "video": "1pmBjIZ20pE",
+   "start": 8,
+   "end": 38,
+   "url": "https://benhaddley.github.io/MASC/#/learn/paths",
+   "date": "2027-01-01T18:25:18.683Z",
+   "engine": "firefox",
+   "first": 8.12,
+   "advanced": 9.23,
+   "referrer": "https://benhaddley.github.io/",
+   "media": 9.263312,
+   "paused": 9.3,
+   "held": 9.3,
+   "requestedRate": 1,
+   "rate": 1,
+   "error": "This browser could not play the video.",
+   "state": {
+    "phase": "failed",
+    "t": 53.26,
+    "ready": false
+   },
+   "detail": "This browser could not play the video."
+  }
+ }
+]

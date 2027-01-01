@@ -79,7 +79,7 @@ A named lead in this table is a research direction. Some searches supplied no su
 
 ### Comparing alternative explanations
 
-The second search covered all 130 lessons that open with a MASC demonstration. See the [queries and outcomes](checks/research.json). A search lead is an unapproved candidate. As of this review 68 of those lessons still have a secondary lead without a complete example and playback review. A viewer can study the MASC demonstration immediately.
+The second search covered all 130 lessons that open with a MASC demonstration. See the [queries and outcomes](checks/research.json). A search lead is an unapproved candidate. As of this review 65 of those lessons still have a secondary lead without a complete example and playback review. A viewer can study the MASC demonstration immediately.
 
 | Lesson | Evidence that affected the decision |
 | --- | --- |
