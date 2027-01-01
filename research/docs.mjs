@@ -63,6 +63,8 @@ ${[...videos.values()].sort((a, b) => String(a.channel).localeCompare(String(b.c
 | Pyodide 314.0.8 | Runs Python | MPL-2.0 |
 | CodeMirror, React, KaTeX, fflate, Playwright | Editor, page, equations, zip files, tests | See package-lock.json |
 
+Licence texts ship with the site in [public/licenses](public/licenses). [Nautilus-path.txt](public/licenses/Nautilus-path.txt) covers Python, fflate and KaTeX, and [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) covers the rest.
+
 The git, cmake and shell commands in Module 1, and the MOOS and ROS 2 parts in Modules 6, 7, 10 and 13, are small teaching versions written for this course. None of them contains code from the real projects.
 
 ## Lesson text
