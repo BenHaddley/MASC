@@ -61,7 +61,7 @@ return <div key={i} className={warn?'warn':failure?'bad':s.startsWith('✓')?'go
 export function narrationSteps({p}:Context){return p.c.cruise?coaching.map(([,a,b])=>a+'. '+b):walkthrough(task(p.id))}
 export function AudioPanel({ctx,explain,read}:{ctx:Context,explain:()=>void,read:(n:number,all:boolean)=>void}){
 const {pref:settings}=useStudent(),[voices,set]=useState<SpeechSynthesisVoice[]>([]),s=window.speechSynthesis
-useEffect(()=>{if(!s)return;const refresh=()=>set(s.getVoices());refresh();s.addEventListener('voiceschanged',refresh);return()=>s.removeEventListener('voiceschanged',refresh)},[])
+useEffect(()=>{if(!s)return;const refresh=()=>set(s.getVoices());refresh();s.addEventListener?.('voiceschanged',refresh);return()=>s.removeEventListener?.('voiceschanged',refresh)},[])
 if(!s)return <p>Speech unavailable in this browser. Open Guide to read the transcript.</p>
 return <><button className="dprimary" onClick={()=>read(0,true)}>Read laboratory instructions</button>
 <button onClick={()=>read(ctx.p.instruction?.[ctx.c.cruise?'cruise':ctx.p.id]||0,true)}>Read from current step</button>

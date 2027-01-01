@@ -228,7 +228,7 @@ export function Planner(props: Context) {
   const { c, edit, samples, f, view } = props
   const [target, set] = useState<'polygon' | 'route'>('polygon')
   const pts = c[target],
-    put = (next: Point[]) => edit({ c: { ...c, [target]: next } })
+    put = (next: Point[]) => {edit({ c: { ...c, [target]: next } });props.tank.update(target==='route'?{route:next}:{control:{polygon:next}})}
   const a = coverage(c, samples)
   return (
     <>

@@ -56,6 +56,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     clock: 0,
     carry: 0,
   }).current
+  const until=useRef(0), tick=useRef(0)
   const factor = useRef(1)
   factor.current = rate
   function kill() {
@@ -97,6 +98,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     message('Reset · Source retained.')
   }
   function update(patch: Delta) {
+    if(patch.route)path(patch.route)
     Object.assign(state.delta, patch)
   }
   function send(payload: object, limit = 2200) {
@@ -118,7 +120,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     const n = Math.min(100,Math.floor(state.carry))
     if (n > 0 && !state.busy) {
       state.carry -= n
-      send({ count: n })
+      send({ count: until.current>tick.current?Math.min(n,until.current-tick.current):n })
     }
     state.timer = window.setTimeout(next, 32)
   }
@@ -139,6 +141,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     state.source = source
     state.delta = {}
     state.carry = 0
+    tick.current=0
     clear()
     function fail(s: string) {
       kill()
@@ -169,6 +172,8 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
           set(r.reports.every((r) => r.passed) ? 'Passed' : 'Retry')
           return
         }
+        tick.current=Math.round(r.frames[0].t*20)
+        if(until.current&&tick.current>=until.current){until.current=0;if(!state.paused)toggle()}
         show(r.frames)
         path(r.route)
         if (r.history.length) record((h) => h.concat(r.history).slice(-7200))
@@ -249,6 +254,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     })
   }
   return {
+    pauseAt:(seconds:number)=>{until.current=Math.round(seconds*20)},
     status,
     log,
     reports,

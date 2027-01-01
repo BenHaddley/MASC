@@ -267,7 +267,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
     edit({}, { index, projects })
     const first=sourceOf(projects[index])
     update({...restoreUI('MASC-desk:'+index),file:first,files:[first,'main.cpp']})
-    open('');say('Branch opened')
+    open('Versions');say('Branch opened')
   }
   function select(name:string){
     update(u=>({...u,file:name,files:u.files.includes(name)?u.files:[...u.files,name]}))
@@ -443,7 +443,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
       <Choice label="Simulation speed" value={tank.rate+'×'} options={[.25,.5,1,2,5,10].map(n=>n+'×')} change={s=>tank.speed(parseFloat(s))}/>
      </div>
      <div className={'dview '+(tab==='Planner'?'planning':'')}>
-      {tab==='Chart'||(quality==='2D'&&hasSea)?<Chart {...ctx} interactive={tab==='Chart'} />:tab==='Graphs'?<div className="dscroll"><Graph history={tank.history} comparison={previous||p.runs.find(r=>r.history.length)?.history} preset={t.id==='depth'?'Depth':t.module>=8?'Science':'Heading'}/></div>:tab==='Sensors'?<Sensors ctx={ctx} name={measure} select={plot} meters={meters} set={m=>preference({meters:m})}/>:tab==='Instruments'?<Instruments {...ctx}/>:tab==='MOOS'?<Middleware {...ctx}/>:tab==='Planner'?<Planner {...ctx}/>:tab==='Science'?<Science {...ctx}/>:tab==='Channel'?<Channel {...ctx}/>:tab==='Replay'?<Replay {...ctx}/>:<Suspense fallback={<span>Opening ocean view…</span>}><Sea key={partKey} {...ctx} layers={ui.layers} boat={ui.boat} camera={camera} quality={quality} inspect={tab==='Inspect'} explode={explode} isolate={isolate} part={part} pick={k=>{pick(k);open('Inspect')}}/></Suspense>}
+      {tab==='Chart'||(quality==='2D'&&hasSea)?<Chart {...ctx} setPlan={(key,points)=>{edit({c:{...c,[key]:points}});tank.update(key==='route'?{route:points}:{control:{polygon:points}})}} interactive={tab==='Chart'} />:tab==='Graphs'?<div className="dscroll"><Graph history={tank.history} comparison={previous||p.runs.find(r=>r.history.length)?.history} preset={t.id==='depth'?'Depth':t.module>=8?'Science':'Heading'}/></div>:tab==='Sensors'?<Sensors ctx={ctx} name={measure} select={plot} meters={meters} set={m=>preference({meters:m})}/>:tab==='Instruments'?<Instruments {...ctx}/>:tab==='MOOS'?<Middleware {...ctx}/>:tab==='Planner'?<Planner {...ctx}/>:tab==='Science'?<Science {...ctx}/>:tab==='Channel'?<Channel {...ctx}/>:tab==='Replay'?<Replay {...ctx}/>:<Suspense fallback={<span>Opening ocean view…</span>}><Sea key={partKey} {...ctx} layers={ui.layers} boat={ui.boat} camera={camera} quality={quality} inspect={tab==='Inspect'} explode={explode} isolate={isolate} part={part} pick={k=>{pick(k);open('Inspect')}}/></Suspense>}
       {hasSea&&<>
         <div className="cam">
         <Choice label="Vehicle" value={ui.boat&&c.pair?'Vehicle B':'Nautilus'} options={['Nautilus',...(c.pair?['Vehicle B']:[]),'Vehicle settings','Graphics & overlays','Save screenshot']} change={v=>{
@@ -485,6 +485,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
    {navigation}
    <button onClick={()=>build('Compile')} disabled={busy}>Compile</button>
    <button onClick={tank.step} disabled={tank.status!=='Paused'}>Single step</button>
+   <label>Pause at mission second<input type="number" min="0" max={c.timeout} step=".05" onChange={e=>tank.pauseAt(+e.target.value)}/></label>
    <button onClick={tank.stop}>Stop</button>
    <button onClick={()=>{tank.reset();open('')}}>Reset</button>
    <button disabled={!tank.history.length} onClick={attach}>Record</button>
@@ -502,7 +503,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
    {desk.advanced&&ctx.frames.map((v,i)=><p key={i}>{i?'B':'A'} · East {round(v.NAV_X)} m · North {round(v.NAV_Y)} m · {round(v.rpm)} rpm · WP {v.wp} · Samples {v.samples} · RX {v.RX}</p>)}
    </>}
    {panel==='Graphics'&&<>
-   <label>Quality<select value={quality} onChange={e=>preference({quality:e.target.value})}>{['Auto','Low','Medium','High','Ultra','2D'].map(k=><option key={k}>{k}</option>)}</select></label>
+   <label>Quality<select aria-label="Quality" value={quality} onChange={e=>preference({quality:e.target.value})}>{['Auto','Low','Medium','High','Ultra','2D'].map(k=><option key={k}>{k}</option>)}</select></label>
    <button onClick={()=>recenter(partKey+1)}>Recenter</button>
    <h3>Navigation overlays</h3>
    {['Planned route','Previous track','Current waypoint','Heading vector','Estimated position','Actual position','Current direction','Sensor coverage','Scientific sampling points'].map(k=><label key={k}><input type="checkbox" checked={ui.layers.includes(k)} onChange={e=>preference({layers:e.target.checked?ui.layers.concat(k):ui.layers.filter(v=>v!==k)})}/>{k}</label>)}
@@ -586,6 +587,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
 </div></aside>}
    </div>
   <footer><button title="Save project" onClick={()=>commit()} className={saveMsg==='Saved'?'saved':''}>{saveMsg==='Saved'&&<Check/>}{saveMsg}</button>
+   {(p.name!=='MASC-01 Nautilus'||p.branch!=='main')&&<span>{p.name} · {p.branch}</span>}
    {issue&&<button className="bad" onClick={()=>open('Diagnostics')}>{tank.status==='Interrupted'?'Interrupted':'Build or runtime failed'}</button>}
    {tank.status==='Paused'&&<span>Paused</span>}
    {hidden&&<button onClick={()=>hide(false)}>Show console</button>}
