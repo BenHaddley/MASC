@@ -3,9 +3,11 @@
 import { chromium, firefox, webkit } from 'playwright'
 import { appendFileSync, mkdirSync } from 'node:fs'
 import { originals } from '../src/core/videos.ts'
-import { clips } from '../src/core/catalogue.ts'
-import { faults, stamp, usable } from '../src/core/segment.ts'
-const { BASE = 'http://127.0.0.1:4199/MASC/', ROUTE = 'review', OUT = 'test-results', FULL, WORKERS = '2' } = process.env
+import { clips as course } from '../src/core/catalogue.ts'
+import { reviewClips, evidenceKey, reviewStore } from '../src/core/research.ts'
+import { faults, stamp, usable, passed } from '../src/core/segment.ts'
+const { BASE = 'http://127.0.0.1:4199/MASC/', ROUTE = 'review', OUT = 'test-results', FULL } = process.env
+const clips = ROUTE === 'review' ? reviewClips : course
 const selected = process.argv.includes('--assigned')
   ? clips.filter((c) => !originals[c.id]).map((c) => c.id)
   : process.argv.slice(2)
@@ -56,7 +58,17 @@ async function probe(c) {
     await box.scrollIntoViewIfNeeded()
     if ((await box.getAttribute('data-source')) !== c.v) throw Error('Stale version')
     log.first = await wait((d) => d.ready && d.phase === 'playing' && d.t >= c.start - 0.15 && d.t > 0, 85000)
-    log.advanced = await wait((d) => d.phase === 'playing' && d.t > log.first + 1.1)
+    log.advanced = await wait((d) => d.phase === 'playing' && d.t > log.first + 3.2)
+    const identity = await box.evaluate((el) => ({
+      observedId: el.dataset.videoId ?? null,
+      duration: Number(el.dataset.duration) || null,
+      playing: el.dataset.playing === 'true',
+      nearStart: Number(el.dataset.nearStart) || 0,
+      autoplayBlocked: el.dataset.blocked === 'true',
+    }))
+    Object.assign(log, identity)
+    if (log.observedId !== c.v || !(log.duration >= c.end) || !log.playing)
+      throw Error('Unconfirmed playing identity or duration')
     const frame = page.frames().find((f) => f.url().startsWith('https://www.youtube.com/embed/' + c.v + '?'))
     if (!frame) throw Error('Missing official frame')
     log.referrer = await frame.evaluate(() => document.referrer)
@@ -86,6 +98,7 @@ async function probe(c) {
       }, c.end - 4)
     }
     log.last = await wait((d) => d.phase === 'ended', (c.end - c.start + 16) * 1000)
+    log.nearStart = Number(await box.getAttribute('data-near-start'))
     const observed = await box.getAttribute('data-observed')
     if (observed != null) log.last = Number(observed)
     if ((await box.getAttribute('data-watched')) != null) {
@@ -102,8 +115,8 @@ async function probe(c) {
     }
     if (ROUTE === 'review') {
       const history = await page.evaluate(
-        (id) => JSON.parse(localStorage.getItem('masc-clip-review-1'))[id]?.plays.at(-1),
-        c.id,
+        ([key, id]) => JSON.parse(localStorage.getItem(key))[id]?.plays.at(-1),
+        [reviewStore, evidenceKey(c)],
       )
       log.last = history?.last
       log.watched = history?.watched
@@ -112,12 +125,26 @@ async function probe(c) {
     await button('Replay segment').click()
     log.replay = await wait((d) => d.phase === 'playing' && d.t >= c.start && d.t <= c.start + 2, 85000)
     log.replayed = await wait((d) => d.phase === 'playing' && d.t > log.replay + 0.5)
+    if (process.env.CONTROLS) {
+      const other = box.locator('select')
+      await other.selectOption('1.5')
+      await page.waitForFunction(
+        () => window.YT.get?.(document.querySelector('.clip iframe').id)?.getPlaybackRate() === 1.5,
+        undefined,
+        { timeout: 5000 },
+      )
+      log.replayRate = 1.5
+      const target = c.end - 5
+      await box.locator('iframe').evaluate((iframe, to) => window.YT.get(iframe.id).seekTo(to, true), target)
+      log.replaySeek = await wait((d) => d.phase === 'playing' && Math.abs(d.t - target) < 2)
+    }
     if (ROUTE === 'learn') {
       await button('Pause video').click()
       await page.getByRole('button', { name: 'Skip video' }).click()
       log.skip = await page.getByRole('heading', { name: 'How it works' }).isVisible()
     }
     log.ok =
+      passed(c, { ...log, stop: 'end' }) &&
       Math.abs(log.first - c.start) <= 2 &&
       Math.abs(log.last - c.end) <= 1.2 &&
       Number.isFinite(log.media) &&
@@ -131,6 +158,22 @@ async function probe(c) {
       (log.watched == null || log.watched >= (c.end - c.start) * 0.95 - 1.5)
   } catch (e) {
     log.error = e.message.split('\n')[0].slice(0, 175)
+    const record =
+      ROUTE === 'review'
+        ? await page
+            .evaluate(
+              ([key, id]) => JSON.parse(localStorage.getItem(key) ?? '{}')[id]?.plays.at(-1),
+              [reviewStore, evidenceKey(c)],
+            )
+            .catch(() => null)
+        : null
+    log.autoplayBlocked =
+      record?.autoplayBlocked ?? (await box.getAttribute('data-blocked', { timeout: 500 }).catch(() => null)) === 'true'
+    log.errorCode = record?.errorCode ?? null
+    log.observedId ??= record?.observedId ?? null
+    log.duration ??= record?.duration ?? null
+    log.nearStart ??= record?.nearStart ?? null
+    log.watched ??= record?.watched ?? null
     log.state = await state().catch(() => null)
     log.detail = await box
       .locator('[role=status]')
@@ -151,11 +194,7 @@ async function probe(c) {
   }
 }
 try {
-  await Promise.all(
-    Array.from({ length: +WORKERS }, async () => {
-      while (queue.length) await probe(queue.shift())
-    }),
-  )
+  while (queue.length) await probe(queue.shift())
 } finally {
   await browser.close()
 }

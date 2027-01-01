@@ -6,6 +6,7 @@ import { intros, originals, type Observation } from './videos.ts'
 import { sourceUrl, stamp, usable } from './segment.ts'
 import { reading } from './sources.ts'
 import { forLesson, studies, supplements } from './fieldStudies.ts'
+import { lead, readingFor } from './research.ts'
 
 type Test = Observation & { attempts?: number; passes?: number; normalPasses?: number }
 function test(a?: Test) {
@@ -55,6 +56,15 @@ export function record(index: number, production?: Test, other?: unknown) {
     prerequisites: l.needs,
     watchFor: l.watch,
     transition: l.after,
+    discovery: lead(r.id),
+    transcriptSelection: readingFor(r.id) ?? null,
+    editorial: {
+      reviewer: readingFor(r.id)?.reviewer ?? null,
+      firstTeachingPoint: readingFor(r.id)?.first ?? null,
+      lastTeachingPoint: readingFor(r.id)?.last ?? null,
+      source: readingFor(r.id)?.video ?? null,
+      fallbackId: r.id,
+    },
     primary: reason ? null : source,
     candidate: reason ? source : null,
     openReason: reason ?? null,
@@ -65,9 +75,9 @@ export function record(index: number, production?: Test, other?: unknown) {
     pages: test(production),
     lastVerified: production?.ok ? production.date : (v?.lastVerified ?? null),
     sources: reading(r).map(([document, url, adaptation]) => ({ document, url, adaptation })),
-    investigations: forLesson(r.id).map(key=>{
-      const {ids, ...reading}=studies[key]
-      return {key, ...reading, extra:supplements[key]??null}
+    investigations: forLesson(r.id).map((key) => {
+      const { ids, ...reading } = studies[key]
+      return { key, ...reading, extra: supplements[key] ?? null }
     }),
   }
 }

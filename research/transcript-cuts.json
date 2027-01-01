@@ -1,0 +1,98 @@
+{
+ "masc-007": {
+  "video": "FTUiUOcFtWg",
+  "start": 272,
+  "end": 296,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "Radio penetration limits the depth of this build.",
+  "last": "The fixed aerial tube limits how far this ROV can dive.",
+  "limit": "The tube is a design constraint for this particular radio. It does not give a universal depth limit.",
+  "observedSourceDuration": 1085.841,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-048": {
+  "video": "-9qSUJTuec8",
+  "start": 75,
+  "end": 102,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "A repeatable notebook needs a stable source of input data.",
+  "last": "A personal link can disappear and prevent a rerun.",
+  "limit": "Identify the input by a stable reference. The exercise keeps the exact file and the run settings.",
+  "observedSourceDuration": 487.961,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-068": {
+  "video": "-AiUnUbL5hA",
+  "start": 81,
+  "end": 113,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "Forward motion carries water over the diving planes.",
+  "last": "Changing plane angle changes pitch and the direction of depth change.",
+  "limit": "The speaker describes upward lift. The force can act in either direction and depends on flow.",
+  "observedSourceDuration": 365.681,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-069": {
+  "video": "sIjtn8DfL1c",
+  "start": 85,
+  "end": 134,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "Dead reckoning gives a position from the track through water.",
+  "last": "Adding tidal displacement gives an estimated position.",
+  "limit": "The exercise reverses this chart example to estimate current.",
+  "observedSourceDuration": 769.021,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-100": {
+  "video": "IB1Ir4oCP5k",
+  "start": 298,
+  "end": 321,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "Trial and error is a common way to tune a feedback loop.",
+  "last": "Read the trend for unwanted oscillations.",
+  "limit": "This is a process-control analogy. Gain changes are made only in the simulation.",
+  "observedSourceDuration": 522.641,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-013": {
+  "video": "Tc_jntovCM0",
+  "start": 180,
+  "end": 210,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "Reading every line of a file makes finding one setting difficult.",
+  "last": "Piping output through grep selects the matching setting.",
+  "limit": "Treat the example as a text search. A configuration excerpt alone cannot establish the live setting.",
+  "observedSourceDuration": 896.541,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-094": {
+  "video": "xJ3WAs8GndA",
+  "start": 249,
+  "end": 300,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "A Python launch file defines a function with a prescribed name.",
+  "last": "The function must return a launch description.",
+  "limit": "The video demonstrates ROS 2 launch structure. The student checks an existing configuration.",
+  "observedSourceDuration": 1094.661,
+  "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
+ },
+ "masc-138": {
+  "video": "v4BMwZOeVmY",
+  "start": 216,
+  "end": 247,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "With the ping disabled, passive sensors hear vessel and animal noise.",
+  "last": "Active ranging waits for an echo. Passive listening sends no pulse of its own.",
+  "limit": "The recording contrasts modes. The exercise adds a quantitative detection threshold.",
+  "observedSourceDuration": 350.981,
+  "basis": "English cues at 216, 224, 231 and 239 seconds. Stop before the discussion of seafloor reflectivity at 247 seconds."
+ }
+}

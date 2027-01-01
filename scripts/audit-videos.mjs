@@ -5,6 +5,8 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync, statSync, readdirSync } from 'node:fs'
 import { record } from '../src/core/manifest.ts'
+import { lead as discoveryLead, reviewClips,readingFor } from '../src/core/research.ts'
+import queue from '../research/appendix-c.json' with {type:'json'}
 import { references } from '../src/core/sources.ts'
 import { authored, original, python } from '../src/core/lessons.ts'
 import { clips, rows, strands } from '../src/core/catalogue.ts'
@@ -71,6 +73,26 @@ function verify(c, a, remote = false) {
   if (a.watched != null) assert(a.watched >= 0.95 * (c.end - c.start) - 1.5)
 }
 assert.equal(ids.length, unique(ids))
+assert.deepEqual(Object.keys(queue),ids)
+assert.deepEqual(overlaps(reviewClips.filter(usable)),[])
+for(const [category,count] of Object.entries({'Start only':37,'Boundaries':90,'Whole':4,'Source only':37,Gap:22})){
+  assert.equal(Object.values(queue).filter(q=>q.category===category).length,count,category)
+}
+for (const r of rows) {
+  const q=discoveryLead(r.id), rec=readingFor(r.id)
+  assert.equal(q.order,r.n)
+  assert.equal(q.confirmedEnd,null)
+  assert.equal(q.marker===null,['Gap','Source only'].includes(q.category))
+  assert.equal(q.boundary!==null,['Whole','Boundaries'].includes(q.category))
+  if(q.category==='Start only')assert.equal(q.ceiling,q.marker+180)
+  else assert.equal(q.ceiling,null)
+  if(q.category==='Gap')assert(!q.possibleId && !q.possibleSource)
+  if(rec){
+    assert.equal(rec.video, q.possibleId)
+    assert.ok(rec.first&&rec.last&&rec.reviewer&&rec.checked&&rec.observedSourceDuration>=rec.end)
+    assert.deepEqual(faults(reviewClips[r.n-1]),[])
+  }
+}
 assert.deepEqual(
   authored.map((l) => l.id),
   ids,

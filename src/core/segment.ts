@@ -60,9 +60,16 @@ export const playerErrors: Record<number, string> = {
   100: 'The video was removed or made private.',
   101: 'The creator does not allow this video on other sites.',
   150: 'The creator does not allow this video on other sites.',
-  153: 'YouTube could not identify the page asking for the video.',
+  153: 'YouTube could not identify this page. Check the HTTP origin and the referrer sent by your browser.',
 }
 export type Play = {
+  observedId: string | null
+  duration: number | null
+  playing: boolean
+  nearStart: number
+  autoplayBlocked: boolean
+  errorCode?: number
+  route: string
   at: string
   origin: string
   first: number | null
@@ -73,8 +80,17 @@ export type Play = {
   error?: string
 }
 /** A pass needs real movement from the assigned start to the assigned end without jumping ahead. */
-export function passed(c: Pick<Clip, 'start' | 'end'>, p: Play) {
+export function passed(c: Pick<Clip, 'v' | 'start' | 'end'>, p: Play) {
   return (
+    !!c.v &&
+    p.observedId === c.v &&
+    p.playing &&
+    p.duration !== null &&
+    Number.isFinite(p.duration) &&
+    p.duration >= c.end &&
+    p.nearStart >= 3 &&
+    p.last !== null &&
+    Math.abs(p.last - c.end) <= 1.2 &&
     p.stop === 'end' &&
     p.first !== null &&
     Math.abs(p.first - c.start) <= 2 &&

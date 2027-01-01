@@ -81,9 +81,27 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       /* still playable */
     }
   }
+  function attempt(): Play {
+    return {
+      at: new Date().toISOString(),
+      origin: location.origin,
+      route: location.pathname + location.hash,
+      first: null,
+      last: null,
+      watched: 0,
+      seeks: 0,
+      stop: 'left',
+      observedId: null,
+      duration: null,
+      playing: false,
+      nearStart: 0,
+      autoplayBlocked: false,
+    }
+  }
   function close(stop: Play['stop'], text?: string) {
     const s = live.current
     if (!s.log) return
+    if (stop === 'error' || stop === 'stalled') seen({ ...s.log, stop, error: text })
     report.current?.({ ...s.log, stop, error: text })
     s.log = null
   }
@@ -156,6 +174,8 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     const p = s.player
     const t = p.getCurrentTime() as number
     const state = p.getPlayerState()
+    const id = p.getVideoData?.()?.video_id
+    const duration = p.getDuration?.()
     const clock = performance.now()
     // This clock is only a failure detector. Only media time can finish an excerpt.
     if (state === 2 || s.paused || (state === 1 && Number.isFinite(t) && Math.abs(t - s.sample) > 0.035)) {
@@ -165,7 +185,21 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       broken('Playback stalled. Check the connection or the browser’s media permissions.', true)
       return
     }
-    if (![1, 2, 0].includes(state) || !Number.isFinite(t)) return
+    if (![1, 2, 0].includes(state) || !Number.isFinite(t)) {
+      s.prev = null
+      return
+    }
+    // YouTube may still be changing videos. Never take credit for an advert,
+    // a buffering interval, or an unidentified playback clock.
+    if (id && id !== c.v) {
+      s.prev = null
+      return
+    }
+    const identified = id === c.v && Number.isFinite(duration) && duration > 0
+    if (state === 1 && s.log.playing && identified) {
+      s.log.observedId = id
+      s.log.duration = duration
+    }
     if (t < c.start - 0.15) {
       s.early ||= clock
       if (clock - s.early > 350) {
@@ -176,13 +210,16 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       return
     }
     s.early = 0
-    if (state === 1) {
+    if (state === 1 && s.log.playing && identified) {
       s.log.first ??= t
       if (s.prev !== null) {
         const moved = t - s.prev
-        const most = ((clock - s.clock) / 1000) * (p.getPlaybackRate?.() || 1) * 1.25 + 1
-        if (moved < -0.5 || moved > most) s.log.seeks++
-        else s.log.watched += Math.max(0, moved)
+        const most = Math.min(1.4, ((clock - s.clock) / 1000) * (p.getPlaybackRate?.() || 1) * 1.25 + 0.45)
+        if (moved < -0.45 || moved > most) s.log.seeks++
+        else if (moved > 0) {
+          s.log.watched += moved
+          if (s.prev >= c.start - 0.15 && t <= c.start + 6) s.log.nearStart += moved
+        }
       }
       s.prev = t
       s.clock = clock
@@ -194,10 +231,10 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
   }
   function begin(from: number) {
     const s = live.current
-    close('left')
+    if (s.player && s.log?.playing) close('left')
     set('loading')
     at(from)
-    s.log = { at: new Date().toISOString(), origin: location.origin, first: null, last: null, watched: 0, seeks: 0, stop: 'left' }
+    s.log ??= attempt()
     seen(undefined)
     s.ended = s.paused = false
     s.prev = null
@@ -212,6 +249,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     const s = live.current
     signal('pause')
     fail('')
+    s.log ??= attempt()
     if (!navigator.onLine) return broken('You are offline.')
     if (!/^https?:$/.test(location.protocol)) return broken('YouTube needs an HTTP or HTTPS page with a referrer.')
     if (s.player) return begin(from)
@@ -249,13 +287,17 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
           },
           onAutoplayBlocked: () => {
             if (s.token !== token) return
+            if (s.log) s.log.autoplayBlocked = true
             s.paused = true
             set('paused')
             fail('Press Play inside the YouTube player to give this browser permission.')
           },
           onPlaybackRateChange: (e: { data: number }) => token === s.token && speed(e.data),
-          onError: (e: { data: number }) =>
-            token === s.token && broken(playerErrors[e.data] ?? 'YouTube reported error ' + e.data + '.'),
+          onError: (e: { data: number }) => {
+            if (token !== s.token) return
+            if (s.log) s.log.errorCode = e.data
+            broken(playerErrors[e.data] ?? 'YouTube reported error ' + e.data + '.')
+          },
           onStateChange: (e: { data: number }) => {
             if (token !== s.token || !s.player) return
             if (s.ended) {
@@ -263,6 +305,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
               return
             }
             if (e.data === 1) {
+              if (s.log) s.log.playing = true
               signal('pause')
               s.paused = false
               fail('')
@@ -292,6 +335,11 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       data-phase={phase}
       data-ready={ready}
       data-observed={endpoint?.last}
+      data-video-id={(endpoint ?? live.current.log)?.observedId}
+      data-duration={(endpoint ?? live.current.log)?.duration}
+      data-playing={(endpoint ?? live.current.log)?.playing}
+      data-near-start={(endpoint ?? live.current.log)?.nearStart}
+      data-blocked={(endpoint ?? live.current.log)?.autoplayBlocked}
       data-watched={endpoint?.watched}
       data-seeks={endpoint?.seeks}
       data-time={now.toFixed(2)}
@@ -312,7 +360,10 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       </div>
       <div className="row">
         {c.embed !== false && !open && (
-          <button className={phase === 'idle' ? 'primary' : ''} onClick={() => play(phase === 'ended' ? c.start : Math.floor(now))}>
+          <button
+            className={phase === 'idle' ? 'primary' : ''}
+            onClick={() => play(phase === 'ended' ? c.start : Math.floor(now))}
+          >
             {phase === 'ended' ? <RotateCcw /> : <PlayIcon />}
             {phase === 'ended' ? 'Replay segment' : phase === 'failed' ? 'Try again' : 'Play clip'}
           </button>

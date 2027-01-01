@@ -11,7 +11,8 @@ const code = (id: string) => authored.find((l) => l.id === id)!.task as { soluti
 const fake = `window.YT={Player:class{constructor(el,o){this.f=document.createElement('iframe');el.replaceWith(this.f);this.p=0;this.s=-1;this.o=o;window.fake=this;
  setTimeout(()=>o.events.onReady({target:this}),20)}
  get t(){const n=performance.now();if(this.s===1)this.p+=(n-this.n)/100*(window.fakeRate||.1);this.n=n;return this.p} set t(v){this.p=v;this.n=performance.now()}
- getIframe(){return this.f} loadVideoById(v){this.t=v.startSeconds;this.playVideo()}
+ getVideoData(){return {video_id:this.video}} getDuration(){return 36000}
+ getIframe(){return this.f} loadVideoById(v){this.video=v.videoId;this.t=v.startSeconds;this.playVideo()}
  playVideo(){this.t=this.t;this.s=1;this.o.events.onStateChange({data:1})} pauseVideo(){this.t=this.t;this.s=2;this.o.events.onStateChange({data:2})}
  seekTo(t){this.t=t} getCurrentTime(){return this.t} getPlayerState(){return this.s} getPlaybackRate(){return 10*(window.fakeRate||.1)} destroy(){this.f.remove()}}};window.onYouTubeIframeAPIReady()`
 async function stub(page: Page, body = fake) {
@@ -282,15 +283,19 @@ test.describe('190-lesson path', () => {
     await page.waitForTimeout(600)
     await page.evaluate(() => ((window as any).fake.t = 5000))
     await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'ended')
-    await expect(page.locator('tbody tr').last()).toContainText('not all watched')
+    await expect(page.locator('tbody tr').last()).toContainText('Evidence incomplete')
     await page.evaluate(() => ((window as any).fakeRate = 0.5))
     await page.getByRole('button', { name: 'Replay' }).click()
     await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'ended', { timeout: 15000 })
     await expect(page.locator('tbody tr').last()).toContainText('Complete')
-    await expect(page.locator('[data-count=Verified]')).toHaveText('0')
+    const signed=page.locator('[data-count="Reviewed twice here"]')
+    await expect(signed).toHaveText('0')
     await page.getByRole('button', { name: 'It fits', exact: true }).click()
+    await page.getByLabel('Reviewer',{exact:true}).fill('Test reviewer')
+    await page.getByLabel('First teaching point').fill('Pulse sent')
+    await page.getByLabel('Last teaching point').fill('Return time measured')
     await page.getByRole('button', { name: 'Replay' }).click()
-    await expect(page.locator('[data-count=Verified]')).toHaveText('1', { timeout: 15000 })
+    await expect(signed).toHaveText('1', { timeout: 15000 })
   })
   test('clip moves to its start when YouTube ignores the start time', async ({ page }) => {
     await stub(page, fake.replace('this.t=v.startSeconds', 'this.t=window.warm?v.startSeconds:0;window.warm=1'))

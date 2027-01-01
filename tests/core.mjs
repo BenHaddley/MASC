@@ -56,8 +56,11 @@ test('clip rules at their edges', () => {
   assert.equal(guard(c, 189), 'stop')
   assert.equal(guard(c, 5000), 'stop')
   assert.equal(guard(c, 0), 'rewind')
-  const full = { first: 10.3, last: 189, watched: 178, seeks: 0, stop: 'end' }
+  const full = { first: 10.3, last: 189, watched: 178, seeks: 0, stop: 'end', observedId:c.v, duration:189, playing:true, nearStart:3.1 }
   assert(passed(c, full))
+  for(const fault of [{observedId:'different'},{duration:0},{duration:188},{playing:false},{nearStart:2.99},{last:null},{last:186}]){
+    assert(!passed(c,{...full,...fault}),JSON.stringify(fault))
+  }
   for (const miss of [{ seeks: 1 }, { watched: 20 }, { first: 60 }, { first: null }, { stop: 'error' }, { stop: 'stalled' }])
     assert(!passed(c, { ...full, ...miss }), JSON.stringify(miss))
 })

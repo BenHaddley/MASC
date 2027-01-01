@@ -65,7 +65,8 @@ test('audio is exclusive and reading and video remember independent positions', 
       body: `window.YT={Player:class{
  constructor(n,o){this.el=n;this.events=o.events;this.state=-1;setTimeout(()=>this.events.onReady({target:this}),30)}
  getIframe(){return this.el} getPlayerState(){return this.state} getCurrentTime(){return this.time}
- loadVideoById(v){this.time=v.startSeconds+4;this.playVideo()}
+ getVideoData(){return {video_id:this.video}} getDuration(){return 3600}
+ loadVideoById(v){this.video=v.videoId;this.time=v.startSeconds+4;this.playVideo()}
  playVideo(){this.state=1;this.events.onStateChange({data:1})}
  pauseVideo(){this.state=2;this.events.onStateChange({data:2})}
  destroy(){}
@@ -111,7 +112,8 @@ test('a delayed media error cannot replace a completed clip or break replay', as
       body: `window.YT={Player:class{
  constructor(n,o){this.el=n;this.events=o.events;this.state=-1;window.instances=(window.instances||0)+1;setTimeout(()=>this.events.onReady({target:this}),20)}
  getIframe(){return this.el} getPlayerState(){return this.state} getCurrentTime(){return this.time}
- loadVideoById(v){this.time=v.startSeconds+.5;this.state=1;this.events.onStateChange({data:1});
+ getVideoData(){return {video_id:this.video}} getDuration(){return 3600}
+ loadVideoById(v){this.video=v.videoId;this.time=v.startSeconds+.5;this.state=1;this.events.onStateChange({data:1});
  if(window.instances===1){
  setTimeout(()=>{this.time=v.endSeconds;this.events.onStateChange({data:0})},80)
  setTimeout(()=>{this.events.onError({data:5});window.late=true},300)

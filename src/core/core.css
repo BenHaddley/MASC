@@ -153,3 +153,10 @@ body[data-theme='dark'] .review .tag.gap { color: #ffae94; }
 .freshReading .helmDial { display:block; width:100%; background:#0d253b; border-radius:.6rem; fill:#fff; font-size:14px }
 .freshReading input, #backup input {max-width: 100%; min-height: 2rem}
 #backup fieldset { min-width:0; border:1px solid #7793a2; border-radius:.65rem }
+.review .leadCard {max-width: 800px; background:var(--soft);padding:14px 20px;border-radius:12px;margin:16px 0}
+.review .leadCard p {margin:6px 0}
+.review .leadCard form,.reviewEvidence {display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:15px 0}
+.review input {display:block;min-width:0;width:100%;padding:8px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+.review .leadCard input {max-width:162px}
+.review .reviewEvidence label {flex:1 1 185px}
+.review .leadCard summary {color:var(--teal);cursor:pointer;font-weight:600}

@@ -1,0 +1,327 @@
+[
+ {
+  "id": "masc-068",
+  "video": "-AiUnUbL5hA",
+  "start": 81,
+  "end": 113,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-068",
+  "date": "2027-01-01T20:27:55.846Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 81,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-007",
+  "video": "FTUiUOcFtWg",
+  "start": 272,
+  "end": 296,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-007",
+  "date": "2027-01-01T20:28:16.985Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 272,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-048",
+  "video": "-9qSUJTuec8",
+  "start": 75,
+  "end": 102,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-048",
+  "date": "2027-01-01T20:28:37.843Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 75,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-100",
+  "video": "IB1Ir4oCP5k",
+  "start": 298,
+  "end": 321,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-100",
+  "date": "2027-01-01T20:28:58.676Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 298,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-013",
+  "video": "Tc_jntovCM0",
+  "start": 180,
+  "end": 210,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-013",
+  "date": "2027-01-01T20:29:19.554Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 180,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-069",
+  "video": "sIjtn8DfL1c",
+  "start": 85,
+  "end": 134,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-069",
+  "date": "2027-01-01T20:29:40.422Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 85,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-094",
+  "video": "xJ3WAs8GndA",
+  "start": 249,
+  "end": 300,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-094",
+  "date": "2027-01-01T20:30:01.292Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "state": {
+   "phase": "failed",
+   "t": 249,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-068",
+  "video": "-AiUnUbL5hA",
+  "start": 81,
+  "end": 113,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-068",
+  "date": "2027-01-01T20:30:40.244Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 81,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-007",
+  "video": "FTUiUOcFtWg",
+  "start": 272,
+  "end": 296,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-007",
+  "date": "2027-01-01T20:31:02.631Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 272,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-048",
+  "video": "-9qSUJTuec8",
+  "start": 75,
+  "end": 102,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-048",
+  "date": "2027-01-01T20:31:25.315Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 75,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-100",
+  "video": "IB1Ir4oCP5k",
+  "start": 298,
+  "end": 321,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-100",
+  "date": "2027-01-01T20:31:48.017Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 298,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-013",
+  "video": "Tc_jntovCM0",
+  "start": 180,
+  "end": 210,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-013",
+  "date": "2027-01-01T20:32:09.291Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 180,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-069",
+  "video": "sIjtn8DfL1c",
+  "start": 85,
+  "end": 134,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-069",
+  "date": "2027-01-01T20:32:30.579Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 85,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-094",
+  "video": "xJ3WAs8GndA",
+  "start": 249,
+  "end": 300,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-094",
+  "date": "2027-01-01T20:32:51.968Z",
+  "engine": "firefox",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 249,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "masc-138",
+  "video": "v4BMwZOeVmY",
+  "start": 216,
+  "end": 247,
+  "url": "http://127.0.0.1:5190/MASC/#/review/masc-138",
+  "date": "2027-01-01T20:34:11.660Z",
+  "engine": "chromium",
+  "error": "This browser could not play the video.",
+  "autoplayBlocked": false,
+  "errorCode": 5,
+  "observedId": null,
+  "duration": null,
+  "nearStart": 0,
+  "watched": 0,
+  "state": {
+   "phase": "failed",
+   "t": 216,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "f1",
+  "video": "l8QMKAIXiSs",
+  "start": 23,
+  "end": 53,
+  "url": "http://127.0.0.1:5190/MASC/#/review/f1",
+  "date": "2027-01-01T20:34:33.903Z",
+  "engine": "chromium",
+  "first": 23.03,
+  "advanced": 26.33,
+  "observedId": "l8QMKAIXiSs",
+  "duration": 2237.341,
+  "playing": true,
+  "nearStart": 5.650274952316284,
+  "autoplayBlocked": false,
+  "referrer": "http://127.0.0.1:5190/",
+  "media": 26.370815,
+  "paused": 26.49,
+  "held": 26.49,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 52.98027119264221,
+  "watched": 29.651224146865847,
+  "seeks": 0,
+  "replay": 23.02,
+  "replayed": 23.64,
+  "replayRate": 1.5,
+  "replaySeek": 48.38,
+  "ok": true
+ }
+]
