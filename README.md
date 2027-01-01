@@ -6,6 +6,17 @@ Start in Foundations. Use Listen for continuous reading, then pause to run the e
 
 The browser course, chart, simulated instruments, assignments and exams require no account or hardware. Native C++ and MOOS work is optional for the browser exercises. Browser storage belongs to the current origin and device. Export JSON in My progress before clearing data or moving devices. A successful first production load caches the course and kit. External videos and some speech voices require connectivity.
 
+## Build Nautilus
+
+Open [Meet your submarine](https://benhaddley.github.io/MASC/#/lab/inspection) and use Inspect to rotate and separate the components. Use Manual to drive the motor, then select First program. Edit inside the function braces. Compile checks your C++ and Build & Run starts a mission. The initial compiler download is approximately 26 MB. Assess runs a separate pair of measured trials. Follow the exercise list in order to build the capabilities that later missions use.
+
+A branch belongs to the current browser. **Versions → Download project ZIP** includes your source, configuration, records, native C++ workbench and optional MOOS companion. My progress exports the reading and course activity separately. Use Replay for saved runs and Notebook for the scientific report. The [standalone heading demonstration](https://benhaddley.github.io/MASC/#/heading) remains available.
+
+- [Roadmap](VIRTUAL_LAB_MASTER_PLAN.md), [lesson mapping](LAB_CURRICULUM_MAPPING.md) and [feature tracker](EXERCISE_COVERAGE.md)
+- [Vehicle](VEHICLE_SPECIFICATION.md), [physics](PHYSICS_MODELS.md), [sensors](SENSOR_MODELS.md) and [programming API](PROGRAMMING_API.md)
+- [C++](CPP_COMPATIBILITY.md), [MOOS](MOOS_COMPATIBILITY.md) and [save format](SAVE_FORMAT.md)
+- [Assessment results](ASSESSMENT_COVERAGE.md), [validation](SIMULATION_VALIDATION.md), [performance](PERFORMANCE_REPORT.md) and [limitations](KNOWN_LIMITATIONS.md)
+
 ## Develop locally
 
 Use Node 24 and npm. Run `npm ci` to reproduce the locked dependencies, `npm run dev` for the editor preview, then open the printed URL under `/MASC/`. Run `npm test` for computations and content checks. Run `npm run build` to type-check, assemble the exercise archive, bundle the site and generate the offline cache. Run `npx playwright install chromium firefox webkit` once and `npm run test:browser` after the build. The browser suite uses the production preview unless MASC_URL is set.

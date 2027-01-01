@@ -1,7 +1,13 @@
 import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 const files = readdirSync('dist', { recursive: true }).filter(
-  (f) => statSync('dist/' + f).isFile() && !f.endsWith('.ttf') && !f.endsWith('.woff') && f !== 'sw.js' && !f.startsWith('toolchain-') && !f.endsWith('.glb'),
+  (f) =>
+    statSync('dist/' + f).isFile() &&
+    !f.endsWith('.ttf') &&
+    !f.endsWith('.woff') &&
+    f !== 'sw.js' &&
+    !f.startsWith('toolchain-') &&
+    !f.endsWith('.glb'),
 )
 const key =
   'masc-v2-' +

@@ -1,5 +1,12 @@
 # Changes
 
+## Persistent Nautilus laboratory
+
+- Added original Blender model, simulation workers, Clang C++17, 25 programming exercises and a hardware inspection.
+- Integrated the same vehicle with the 64 lessons and 26 MIT calendar sessions. Added engineering panels, scientific field maps, modem timing, two-vehicle runs and adaptive recovery.
+- Added local branches, backups, portable source, a native MOOS companion, replay, Markdown portfolio and browser print layout.
+- Corrected early stopping, sensor restoration, mission return, guide position, native export and single-step display issues during testing. See TEST_RESULTS.md.
+
 ## 2027-01-01 · Study course and mission laboratory
 
 - Mapped the 26 calendar sessions and grouped MIT handouts before authoring the course. Retained the six introductory MOOS tutorials, lab corrections, archive provenance and unavailable clip register.

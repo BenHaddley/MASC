@@ -21,3 +21,9 @@ Use a fixed-step, seeded physics core independent of the display. Only observati
 The [OCW labs](https://ocw.mit.edu/courses/2-s998-marine-autonomy-sensing-and-communications-spring-2012/pages/labs/), [MOOS-IvP sources](https://github.com/moos-ivp/moos-ivp), [marine craft equations](https://www.fossen.biz/html/marineCraftModel.html) and [YoWASP](https://yowasp.org/) guide this work. See COURSE_COVERAGE.md for the original source audit. The new missions use fictional geometry and uncalibrated parameters.
 
 Track features and evidence in EXERCISE_COVERAGE.md and TEST_RESULTS.md. A successful bundle by itself proves no learning outcome.
+
+## Delivered increments
+
+The first production milestone was 2a15b7c. CodeMirror edits, execution, propulsion, reloading and interruption checks passed before the next increment. The linked visualisation, software, autonomy, science, communication, adaptive sampling, teaching and expedition systems shipped together in fd63ff2. The follow-up release incorporates student testing, per-hook guidance, separate fleet builds, schema validation, exact recovery timing and the portfolio audit. These are integrated releases of the nine roadmap stages.
+
+The [feature tracker](EXERCISE_COVERAGE.md) lists implementation and verification scope. [Lesson links](LAB_CURRICULUM_MAPPING.md) map the practicum to all 64 existing units. Consult [validation](SIMULATION_VALIDATION.md) and [limitations](KNOWN_LIMITATIONS.md) before interpreting a measured result.

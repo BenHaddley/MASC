@@ -97,7 +97,7 @@ function App() {
   if (page === 'lab' || page === 'heading')
     return (
       <Suspense fallback={<div className="sheet">Loading the robotics lab…</div>}>
-        {page==='heading'?<Lab/>:<Station id={id}/>}
+        {page === 'heading' ? <Lab /> : <Station id={id} />}
       </Suspense>
     )
   const content = inside ? (

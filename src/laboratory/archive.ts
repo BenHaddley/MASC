@@ -1,25 +1,99 @@
-import {strToU8,strFromU8,zipSync,unzipSync} from 'fflate'
-import {snapshot,migrate,type Store,type Project,type Version,type RecordRun} from './storage'
-import {entry,header,order} from './program'
-import {sequence} from './missions'
-import {fileOf,tasks} from './curriculum'
-import {sites} from './model'
-import {csv} from './Instruments'
-export function checkpoint(p:Project,title:string,description='',stable=false):Version{
- return {...snapshot(p),title,description,stable,date:new Date().toISOString()}
+import { strToU8, strFromU8, zipSync, unzipSync } from 'fflate'
+import { snapshot, migrate, type Store, type Project, type Version, type RecordRun } from './storage'
+import { entry, header, order } from './program'
+import { round } from './engine'
+import { sequence, coverage } from './missions'
+import { fileOf, tasks } from './curriculum'
+import { sites } from './model'
+import { csv } from './Instruments'
+export function checkpoint(p: Project, title: string, description = '', stable = false): Version {
+  return { ...snapshot(p), title, description, stable, date: new Date().toISOString() }
 }
-export function portfolio(p:Project){
- return ['# '+p.name,'Branch '+p.branch,'## Milestones',...tasks.map(t=>'- ['+(p.passed.includes(t.id)?'x':' ')+'] '+t.title),
- '## Software history',...p.versions.map(v=>'- '+v.date+' '+v.title+' '+v.description),
- ...Object.entries(p.notes).map(([k,v])=>'## '+k+'\n\n'+v),
- '## Sea trials',...p.runs.map(r=>[
- '### '+r.source.id+' · '+r.date,'Version '+r.version+' · '+sites[r.source.c.site]+' · seed '+r.source.c.seed,
- r.samples.length+' observations','Final frame','```json',JSON.stringify(r.history.at(-1),null,2),'```',
- ...r.reports.map(a=>'- '+(a.passed?'Pass':'Retry')+' · '+a.detail+' / '+a.expected)
- ].join('\n\n'))].join('\n\n')
+function observations(r: RecordRun) {
+  const f = r.history.at(-1),
+    c = r.source.c
+  if (!f) return ['Assessment trials with fixed starting conditions']
+  const temps = r.samples.map((s) => s.temp).filter(Number.isFinite)
+  const a = coverage(c, r.samples)
+  const detected = r.history.find((v) => v.CLASS)
+  return [
+    'Duration ' +
+      round(f.t) +
+      ' s · path ' +
+      round(f.distance) +
+      ' m · consumption ' +
+      round(f.energy) +
+      ' Wh · reserve ' +
+      round(f.battery) +
+      '%',
+    'Current ' +
+      c.current +
+      ' m/s east · tidal amplitude ' +
+      c.tide +
+      ' m/s · line spacing ' +
+      c.spacing +
+      ' m · sample interval ' +
+      c.interval +
+      ' s',
+    r.samples.length +
+      ' observations · ' +
+      round(a.percent) +
+      '% footprint coverage · ' +
+      a.repeat +
+      ' repeated cells',
+    ...(temps.length
+      ? ['Water temperature ' + round(Math.min(...temps)) + ' to ' + round(Math.max(...temps)) + ' °C']
+      : []),
+    ...(detected
+      ? [
+          'First front report at ' +
+            round(detected.t) +
+            ' s near E ' +
+            round(detected.NAV_X) +
+            ' m, N ' +
+            round(detected.NAV_Y) +
+            ' m',
+        ]
+      : []),
+    'Estimated range to launch ' +
+      round(f.HOME) +
+      ' m · final position error ' +
+      round(f.uncertainty) +
+      ' m',
+    ...(r.packets?.length
+      ? [
+          'Delivery count ' +
+            r.packets.filter((v) => v.done && v.success).length +
+            ' / ' +
+            r.packets.length,
+        ]
+      : []),
+  ]
 }
-export function configuration(p:Project){
- return `ServerHost = localhost
+export function portfolio(p: Project) {
+  return [
+    '# ' + p.name,
+    'Branch ' + p.branch,
+    '## Milestones',
+    ...tasks.map((t) => '- [' + (p.passed.includes(t.id) ? 'x' : ' ') + '] ' + t.title),
+    '## Software history',
+    ...p.versions.map((v) => '- ' + v.date + ' ' + v.title + ' ' + v.description),
+    ...Object.entries(p.notes).map(([k, v]) => '## ' + k + '\n\n' + v),
+    '## Sea trials',
+    ...p.runs.map((r) =>
+      [
+        '### ' + r.source.id + ' · ' + r.date,
+        'Version ' + r.version + ' · ' + sites[r.source.c.site] + ' · seed ' + r.source.c.seed,
+        ...observations(r),
+        ...r.reports.map(
+          (a) => '- ' + (a.passed ? 'Pass' : 'Retry') + ' · ' + a.detail + ' / ' + a.expected,
+        ),
+      ].join('\n\n'),
+    ),
+  ].join('\n\n')
+}
+export function configuration(p: Project) {
+  return `ServerHost = localhost
 ServerPort = 9023
 Community = Nautilus
 ProcessConfig = ANTLER
@@ -36,9 +110,9 @@ ProcessConfig = pNautilus
 // Subscriptions ${p.c.subscriptions.join(', ')}
 `
 }
-export function native(p:Project){
- const on=sequence(p.id)
- return String.raw`#include <map>
+export function native(p: Project) {
+  const on = p.c.hooks.length ? new Set(p.c.hooks) : sequence(p.id)
+  return String.raw`#include <map>
 #include <string>
 #include <iostream>
 #include <cmath>
@@ -53,7 +127,7 @@ extern "C" void writeChannel(const char* k,double v){db[k]=written[k]=v;}
 extern "C" void printText(const char* s){std::cout << s << '\n';}
 extern "C" void printNumber(double x){std::cout << x << '\n';}
 extern "C" int active(int i){
- static const bool enabled[]={${order.map(k=>on.has(k))}};
+ static const bool enabled[]={${order.map((k) => on.has(k))}};
  return i>=0 && i<${order.length} && enabled[i] && ((${order.indexOf('startup')}!=i && ${order.indexOf('sensors')}!=i)||db["TIME"]==0);
 }
 #ifdef USE_MOOS
@@ -89,25 +163,32 @@ int main(){
 #endif
 `
 }
-export function zipProject(p:Project,desk:Store){
- const files:Record<string,Uint8Array>={}
- const put=(k:string,v:string)=>files[k]=strToU8(v)
- put('project.json',JSON.stringify({...desk,projects:[p],index:0}))
- for(const k of order)put('src/'+fileOf(k),p.files[fileOf(k)])
- put('src/main.cpp',entry);put('include/vehicle.hpp',header);put('src/host.cpp',native(p))
- put('missions/training.moos',configuration(p))
- put('missions/waypoints.bhv',`// Educational waypoint fragment for a local simulator
+export function zipProject(p: Project, desk: Store) {
+  const files: Record<string, Uint8Array> = {}
+  const put = (k: string, v: string) => (files[k] = strToU8(v))
+  put('project.json', JSON.stringify({ ...desk, projects: [p], index: 0 }))
+  for (const k of order) put('src/' + fileOf(k), p.files[fileOf(k)])
+  put('src/main.cpp', entry)
+  put('include/vehicle.hpp', header)
+  put('src/host.cpp', native(p))
+  put('missions/training.moos', configuration(p))
+  put(
+    'missions/waypoints.bhv',
+    `// Educational waypoint fragment for a local simulator
 Behavior = BHV_Waypoint
 {
  name = nautilus
  speed = ${p.c.speed}
- points = ${p.c.route.map(pt=>pt.join(',')).join(':')}
+ points = ${p.c.route.map((pt) => pt.join(',')).join(':')}
  radius = 2.4
 }
-`)
- put('config/vehicle.json',JSON.stringify(p.c,null,2))
- put('PORTFOLIO.md',portfolio(p))
- put('CMakeLists.txt',`cmake_minimum_required(VERSION 3.16)
+`,
+  )
+  put('config/vehicle.json', JSON.stringify(p.c, null, 2))
+  put('PORTFOLIO.md', portfolio(p))
+  put(
+    'CMakeLists.txt',
+    `cmake_minimum_required(VERSION 3.16)
 project(Nautilus LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 include_directories(include)
@@ -120,9 +201,17 @@ if(MOOS_FOUND)
 endif()
 enable_testing()
 add_test(NAME bench COMMAND tank)
-`)
- p.runs.forEach((r,i)=>{put('logs/run-'+i+'.csv',csv(r.history));put('logs/science-'+i+'.csv',csv(r.samples));put('tests/trial-'+i+'.json',JSON.stringify(r.reports))})
- put('README.md',`# Nautilus local workbench
+`,
+  )
+  p.runs.forEach((r, i) => {
+    put('logs/run-' + i + '.csv', csv(r.history))
+    put('logs/science-' + i + '.csv', csv(r.samples))
+    if (r.packets?.length) put('logs/channel-' + i + '.csv', csv(r.packets))
+    put('tests/trial-' + i + '.json', JSON.stringify(r.reports))
+  })
+  put(
+    'README.md',
+    `# Nautilus local workbench
 
 Review code before running it locally. The native process has no browser sandbox.
 
@@ -132,14 +221,26 @@ Review code before running it locally. The native process has no browser sandbox
 4. Optionally start **MOOSDB missions/training.moos** in one terminal. Run **./build/pNautilus missions/training.moos** in another. In a local training community use uPokeDB to set NAV_HEADING and inspect LAB_RUDDER with uXMS. The bridge forwards numeric inputs and prefixes the student outputs with LAB_. It supplies no live vehicle drivers.
 5. Restore project.json or this ZIP in Versions. MONITOR uses 4 Hz telemetry. The .bhv is a fragment to adapt for a local IvP mission.
 
-Active exercise ${p.id}. Files in src are included by main.cpp in one translation unit. Do not compile each hook as a separate executable.`)
- const blob=new Blob([new Uint8Array(zipSync(files,{level:3}))],{type:'application/zip'})
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Nautilus.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+Active exercise ${p.id}. Files in src are included by main.cpp in one translation unit. Do not compile each hook as a separate executable.`,
+  )
+  const blob = new Blob([new Uint8Array(zipSync(files, { level: 3 }))], { type: 'application/zip' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = 'Nautilus.zip'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
-export async function readProject(file:File){
- if(file.size>32e6)throw Error('Archive exceeds 32 MB')
- const bytes=new Uint8Array(await file.arrayBuffer())
- const text=bytes[0]===80?strFromU8(unzipSync(bytes,{filter:f=>f.name==='project.json'&&f.originalSize<64e6})['project.json']):strFromU8(bytes)
- const s=migrate(JSON.parse(text))
- return s.projects[s.index]
+export async function readProject(file: File) {
+  if (file.size > 32e6) throw Error('Archive exceeds 32 MB')
+  const bytes = new Uint8Array(await file.arrayBuffer())
+  const text =
+    bytes[0] === 80
+      ? strFromU8(
+          unzipSync(bytes, { filter: (f) => f.name === 'project.json' && f.originalSize < 64e6 })[
+            'project.json'
+          ],
+        )
+      : strFromU8(bytes)
+  const s = migrate(JSON.parse(text))
+  return s.projects[s.index]
 }

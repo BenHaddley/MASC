@@ -1,0 +1,11 @@
+# Student project storage
+
+IndexedDB database MASC-Nautilus version 1 contains object store desk. The current and backup keys are written in one read-write transaction. A valid previous current becomes backup. A failed transaction leaves the previous state intact. Edits coalesce for 220 ms, and Save or Ctrl/Command S writes immediately. A page-hide flush is best effort. Wait for Saved before closing a tab. Avoid editing one profile from two tabs simultaneously.
+
+The top-level schema is 2 with projects, active index, mode and layout. Each branch stores name, id, source dictionary, configuration, inspection checks, assessment passes, Markdown entries, optional peer build, named versions and recent trial records. A saved version captures software and settings. A restored version opens a new branch, retaining later work. Automatic pass checkpoints also preserve exact submitted files. Switching exercises sets appropriate launch conditions. Use Sandbox to retain custom conditions when changing tasks.
+
+A run captures the submitted snapshot, clock, branch and version label, observations, telemetry, console messages and relevant results. The database retains the latest 16 records per branch including assessment reports. Live buffers retain 7,200 quarter-second frames, 3,600 observations, 500 packets and 200 recent log entries. Export before these limits matter. A browser refresh reopens the project at rest. Replay is sampled evidence and does not checkpoint a running wasm stack.
+
+Schema 1 migrates by adding newly introduced files and configuration defaults. Structural validation checks branches, source strings, sensor settings, points, versions and records. Invalid primary data falls back to the last valid backup. When neither copy can be read the page avoids overwriting the database. In Versions import a Nautilus project.json or the exported ZIP to open a new branch. A project ZIP includes one selected branch. Export separate branches separately. No executable bytecode is imported. A ZIP is limited to 32 MB and its project entry must be under 64 MB. Private windows, browser eviction and clearing storage can remove both local copies.
+
+Course reading, assessment and narration preferences continue to use the existing localStorage record. The dashboard progress download and the Nautilus export are separate.

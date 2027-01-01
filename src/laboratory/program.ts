@@ -1,11 +1,67 @@
-import {fileOf, tasks} from './curriculum.ts'
-export type Files=Record<string,string>
-export type Signals=Record<string,number>
-export const inputs={
- getHeading:'NAV_HEADING',getDepth:'NAV_DEPTH',getSpeed:'NAV_SPEED',getBatteryLevel:'BATTERY',getTemperature:'TEMP',getSalinity:'SALINITY',getPressure:'PRESSURE',getYawRate:'GYRO',getVerticalSpeed:'VZ',getEast:'NAV_X',getNorth:'NAV_Y',getTargetHeading:'DESIRED_HEADING',getTargetDepth:'DESIRED_DEPTH',getTargetSpeed:'DESIRED_SPEED',time:'TIME',dt:'DT',gain:'KP',integralGain:'KI',derivativeGain:'KD',bearing:'BEARING',range:'RANGE',index:'INDEX',id:'ID',teamSize:'TEAM',valid:'CTD_OK',distanceToPeer:'SEPARATION',inbox:'MAIL',received:'RX',home:'HOME',returning:'RETURN',complete:'COMPLETE',gradient:'GRADIENT',channelFree:'CLEAR',fault:'FAULT',remaining:'REMAINING',getPitch:'PITCH',getRoll:'ROLL',getAltitude:'ALTITUDE',getAcceleration:'ACCEL',getOxygen:'OXYGEN',getTurbidity:'TURBIDITY',getConductivity:'CONDUCTIVITY'
+import { fileOf, tasks } from './curriculum.ts'
+export type Files = Record<string, string>
+export type Signals = Record<string, number>
+export const inputs = {
+  getHeading: 'NAV_HEADING',
+  getDepth: 'NAV_DEPTH',
+  getSpeed: 'NAV_SPEED',
+  getBatteryLevel: 'BATTERY',
+  getTemperature: 'TEMP',
+  getSalinity: 'SALINITY',
+  getPressure: 'PRESSURE',
+  getYawRate: 'GYRO',
+  getVerticalSpeed: 'VZ',
+  getEast: 'NAV_X',
+  getNorth: 'NAV_Y',
+  getTargetHeading: 'DESIRED_HEADING',
+  getTargetDepth: 'DESIRED_DEPTH',
+  getTargetSpeed: 'DESIRED_SPEED',
+  time: 'TIME',
+  dt: 'DT',
+  gain: 'KP',
+  integralGain: 'KI',
+  derivativeGain: 'KD',
+  bearing: 'BEARING',
+  range: 'RANGE',
+  index: 'INDEX',
+  id: 'ID',
+  teamSize: 'TEAM',
+  valid: 'CTD_OK',
+  distanceToPeer: 'SEPARATION',
+  inbox: 'MAIL',
+  received: 'RX',
+  home: 'HOME',
+  returning: 'RETURN',
+  complete: 'COMPLETE',
+  gradient: 'GRADIENT',
+  channelFree: 'CLEAR',
+  fault: 'FAULT',
+  remaining: 'REMAINING',
+  getPitch: 'PITCH',
+  getRoll: 'ROLL',
+  getAltitude: 'ALTITUDE',
+  getAcceleration: 'ACCEL',
+  getOxygen: 'OXYGEN',
+  getTurbidity: 'TURBIDITY',
+  getConductivity: 'CONDUCTIVITY',
 }
-export const outputs={setPropeller:'MOTOR',setRudder:'RUDDER',setDivePlanes:'PLANES',setVerticalThrust:'THRUST',setHeading:'DESIRED_HEADING',setSpeed:'DESIRED_SPEED',setDepth:'DESIRED_DEPTH',setIntegral:'INTEGRAL',planSurvey:'PLAN',estimate:'FILTER',classify:'CLASS',setPriority:'PRIORITY',correctEast:'FIX_X',correctNorth:'FIX_Y'}
-export const header=`#pragma once
+export const outputs = {
+  setPropeller: 'MOTOR',
+  setRudder: 'RUDDER',
+  setDivePlanes: 'PLANES',
+  setVerticalThrust: 'THRUST',
+  setHeading: 'DESIRED_HEADING',
+  setSpeed: 'DESIRED_SPEED',
+  setDepth: 'DESIRED_DEPTH',
+  setIntegral: 'INTEGRAL',
+  planSurvey: 'PLAN',
+  estimate: 'FILTER',
+  classify: 'CLASS',
+  setPriority: 'PRIORITY',
+  correctEast: 'FIX_X',
+  correctNorth: 'FIX_Y',
+}
+export const header = `#pragma once
 extern "C" double readChannel(const char*);
 extern "C" void writeChannel(const char*, double);
 extern "C" void printText(const char*);
@@ -23,8 +79,12 @@ struct Vehicle {
   void print(double number) { printNumber(number); }
   double subscribe(const char* key) { return readChannel(key); }
   void publish(const char* key, double value) { writeChannel(key, value); }
-${Object.entries(inputs).map(([k,v])=>`  double ${k}() { return readChannel("${v}"); }`).join('\n')}
-${Object.entries(outputs).map(([k,v])=>`  void ${k}(double value) { writeChannel("${v}", value); }`).join('\n')}
+${Object.entries(inputs)
+  .map(([k, v]) => `  double ${k}() { return readChannel("${v}"); }`)
+  .join('\n')}
+${Object.entries(outputs)
+  .map(([k, v]) => `  void ${k}(double value) { writeChannel("${v}", value); }`)
+  .join('\n')}
   void advance() { writeChannel("ADVANCE", 1); }
   void sample() { writeChannel("SAMPLE", 1); }
   void send(double value, int bytes=16) { writeChannel("BYTES", bytes); writeChannel("TX", value); }
@@ -34,50 +94,137 @@ ${Object.entries(outputs).map(([k,v])=>`  void ${k}(double value) { writeChannel
 };
 `
 // Planning and sensing precede guidance. Guidance supplies setpoints before control.
-const phases=['startup','sensors','publisher','reporter','collaboration','survey','filter','front','adaptive','expedition','navigation','behavior','fleet']
-export const order=[...phases,...tasks.slice(1).map(t=>t.id).filter(k=>!phases.includes(k))]
-export const entry=`#include "vehicle.hpp"
-${order.map(id=>`#include "${fileOf(id)}"`).join('\n')}
+const phases = [
+  'startup',
+  'sensors',
+  'publisher',
+  'reporter',
+  'collaboration',
+  'survey',
+  'filter',
+  'front',
+  'adaptive',
+  'expedition',
+  'navigation',
+  'behavior',
+  'fleet',
+]
+export const order = [
+  ...phases,
+  ...tasks
+    .slice(1)
+    .map((t) => t.id)
+    .filter((k) => !phases.includes(k)),
+]
+export const entry = `#include "vehicle.hpp"
+${order.map((id) => `#include "${fileOf(id)}"`).join('\n')}
 extern "C" void tick() {
   Vehicle v;
-${order.map((id,i)=>`  if (active(${i})) ${id}(v);`).join('\n')}
+${order.map((id, i) => `  if (active(${i})) ${id}(v);`).join('\n')}
 }
 `
-export const args=['clang++','main.cpp','-std=c++17','-ffreestanding','-fno-exceptions','-fno-rtti','-nostdlib','-O1','-Wall','-Werror=return-type','-fno-color-diagnostics','-Wl,--no-entry,--export=tick,--initial-memory=262144,--max-memory=524288,--allow-undefined','-o','student.wasm']
-export async function compile(run:import('@yowasp/clang').Command,files:Files){
- const vfs:Files={'vehicle.hpp':header,'main.cpp':entry}
- for(const key of order)vfs[fileOf(key)]=files[fileOf(key)]||''
- if(JSON.stringify(vfs).length>128000)throw Error('Reduce source to under 128 kB.')
- let log=''
- const decoder=new TextDecoder()
- try{
- const out=await run(args,vfs,{stderr:b=>{if(b && log.length<12000)log+=decoder.decode(b)},fetchProgress:()=>{}})
- const bytes=out?.['student.wasm']
- if(!(bytes instanceof Uint8Array))throw Error('No program produced.')
- const mod=await WebAssembly.compile(new Uint8Array(bytes))
- for(const i of WebAssembly.Module.imports(mod)){
- if(i.module!=='env'||i.kind!=='function'||!['readChannel','writeChannel','printText','printNumber','active','sin','cos','atan2','sqrt','pow','fmod','exp','tan','fabs','floor','round'].includes(i.name))throw Error('Unsupported external function '+i.name+'. Check its definition in vehicle.hpp.')}
- return {mod,log}
- } catch(e){throw Error(log||String(e))}
+export const args = [
+  'clang++',
+  'main.cpp',
+  '-std=c++17',
+  '-ffreestanding',
+  '-fno-exceptions',
+  '-fno-rtti',
+  '-nostdlib',
+  '-O1',
+  '-Wall',
+  '-Werror=return-type',
+  '-fno-color-diagnostics',
+  '-Wl,--no-entry,--export=tick,--initial-memory=262144,--max-memory=524288,--allow-undefined',
+  '-o',
+  'student.wasm',
+]
+export async function compile(run: import('@yowasp/clang').Command, files: Files) {
+  const vfs: Files = { 'vehicle.hpp': header, 'main.cpp': entry }
+  for (const key of order) vfs[fileOf(key)] = files[fileOf(key)] || ''
+  if (JSON.stringify(vfs).length > 128000) throw Error('Reduce source to under 128 kB.')
+  let log = ''
+  const decoder = new TextDecoder()
+  try {
+    const out = await run(args, vfs, {
+      stderr: (b) => {
+        if (b && log.length < 12000) log += decoder.decode(b)
+      },
+      fetchProgress: () => {},
+    })
+    const bytes = out?.['student.wasm']
+    if (!(bytes instanceof Uint8Array)) throw Error('No program produced.')
+    const mod = await WebAssembly.compile(new Uint8Array(bytes))
+    for (const i of WebAssembly.Module.imports(mod)) {
+      if (
+        i.module !== 'env' ||
+        i.kind !== 'function' ||
+        ![
+          'readChannel',
+          'writeChannel',
+          'printText',
+          'printNumber',
+          'active',
+          'sin',
+          'cos',
+          'atan2',
+          'sqrt',
+          'pow',
+          'fmod',
+          'exp',
+          'tan',
+          'fabs',
+          'floor',
+          'round',
+        ].includes(i.name)
+      )
+        throw Error('Unsupported external function ' + i.name + '. Check its definition in vehicle.hpp.')
+    }
+    return { mod, log }
+  } catch (e) {
+    throw Error(log || String(e))
+  }
 }
-export type Port={read:(k:string)=>number,write:(k:string,n:number)=>void,print:(s:string|number)=>void,active:(id:string)=>boolean}
-export function connect(mod:WebAssembly.Module,port:Port){
- let instance:WebAssembly.Instance
- const decode=new TextDecoder()
+export type Port = {
+  read: (k: string) => number
+  write: (k: string, n: number) => void
+  print: (s: string | number) => void
+  active: (id: string) => boolean
+}
+export function connect(mod: WebAssembly.Module, port: Port) {
+  let instance: WebAssembly.Instance
+  const decode = new TextDecoder()
 
- function name(p:number){
+  function name(p: number) {
+    const mem = (instance.exports.memory as WebAssembly.Memory).buffer
+    const b = new Uint8Array(mem, p, Math.min(100, mem.byteLength - p)),
+      n = b.indexOf(0)
+    const str = decode.decode(n < 0 ? b : b.subarray(0, n))
 
- const mem=(instance.exports.memory as WebAssembly.Memory).buffer
- const b=new Uint8Array(mem,p,Math.min(100,mem.byteLength-p)), n=b.indexOf(0)
- const str=decode.decode(n<0?b:b.subarray(0,n))
-
- return str
- }
- instance=new WebAssembly.Instance(mod,{env:{
- ...Object.fromEntries(['sin','cos','atan2','sqrt','pow','exp','tan','floor','round'].map(k=>[k,Math[k as 'sin']])),fabs:Math.abs,fmod:(a:number,b:number)=>a%b,
- active:(i:number)=>Number(port.active(order[i])),readChannel:(p:number)=>port.read(name(p)),
- writeChannel:(p:number,n:number)=>{if(!Number.isFinite(n)||Math.abs(n)>1e10)throw Error('Invalid value for '+name(p)+'. Check division and initialisation.');port.write(name(p),n)},
- printText:(p:number)=>{port.print(name(p))}, printNumber:(n:number)=>port.print(n)
- }})
- return instance.exports.tick as ()=>void
+    return str
+  }
+  instance = new WebAssembly.Instance(mod, {
+    env: {
+      ...Object.fromEntries(
+        ['sin', 'cos', 'atan2', 'sqrt', 'pow', 'exp', 'tan', 'floor', 'round'].map((k) => [
+          k,
+          Math[k as 'sin'],
+        ]),
+      ),
+      fabs: Math.abs,
+      fmod: (a: number, b: number) => a % b,
+      active: (i: number) => Number(port.active(order[i])),
+      readChannel: (p: number) => port.read(name(p)),
+      writeChannel: (p: number, n: number) => {
+        if (!Number.isFinite(n) || Math.abs(n) > 1e10)
+          throw Error('Invalid value for ' + name(p) + '. Check division and initialisation.')
+        port.write(name(p), n)
+      },
+      printText: (p: number) => {
+        port.print(name(p))
+      },
+      printNumber: (n: number) => port.print(n),
+    },
+  })
+  return instance.exports.tick as () => void
 }

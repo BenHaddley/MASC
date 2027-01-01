@@ -1,6 +1,6 @@
 import { referenceSections } from '../content/handbook'
 import { steps } from '../course'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ChevronDown,
   ChevronRight,
@@ -269,6 +269,19 @@ function LinkList({ list }: { list: Lesson[] }) {
   )
 }
 export function Progress() {
+  const [vessel, update] = useState('')
+  useEffect(() => {
+    import('../laboratory/storage')
+      .then((m) => m.load())
+      .then(({ desk }) => {
+        const p = desk.projects[desk.index]
+        update(
+          p.name + ' · ' + p.passed.length + ' / 26 milestones · ' + p.versions.length + ' checkpoints',
+        )
+      })
+      .catch(() => update('Local project unavailable'))
+  }, [])
+
   const s = useStudent(),
     r = results(),
     l = unit(s.current),
@@ -295,6 +308,9 @@ export function Progress() {
         ))}
       </div>
       <section className="panel">
+        <a className="labLink" href="#/lab">
+          <Box /> {vessel || 'Virtual Robotics Lab'} <ArrowRight />
+        </a>
         <small>Current module · {modules[l.mod].title}</small>
         <h2>{l.title}</h2>
         <p>
@@ -374,7 +390,8 @@ export function Progress() {
         <h2>Transfer progress</h2>
         <p>
           Saved in this browser. Export before clearing site data. Import replaces the current record,
-          including notes, settings and the standalone heading exercise. Nautilus projects have a separate export under Versions in the Virtual Robotics Lab.
+          including notes, settings and the standalone heading exercise. Nautilus projects have a
+          separate export under Versions in the Virtual Robotics Lab.
         </p>
         <div className="row">
           <button onClick={() => download('masc-progress.json', s)}>
