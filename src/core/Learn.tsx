@@ -15,6 +15,7 @@ import { Terminal } from './Terminal'
 import { Defence } from './Defence'
 import { Listen } from './Listen'
 import { Explainer } from './Explainer'
+import { DepthReplay } from './DepthReplay'
 import Editor from './Editor'
 import { Equation } from '../ui/common'
 import { download } from '../store'
@@ -204,6 +205,7 @@ function Lesson({ l }: { l: CoreLesson }) {
         </p>}
         {message && <p role="status" className="no">{message}</p>}
         <Listen root={text} />
+        {l.id === 'masc-086' && <DepthReplay />}
         {c && usable(c) && !skipped ? (
           <section>
             <ClipPlayer clip={c} />
@@ -213,7 +215,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             <p className="muted"><Prose text={l.after} /></p>
             <button className="link" onClick={() => skip(true)}>Skip the clip</button>
           </section>
-        ) : (
+        ) : l.id === 'masc-086' ? null : (
           <p className="muted">
             <Prose text={l.after} /> {skipped && <button className="link" onClick={() => skip(false)}>Show the clip</button>}
           </p>
