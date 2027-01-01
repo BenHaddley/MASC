@@ -588,8 +588,8 @@ export const tank: CoreLesson[] = [
     minutes: '10–15',
     needs: ['masc-004'],
     success: 'You have found a survey that is too long, one that is safe, and worked out the limit for another mission.',
-    watch: 'How does the video get from watt-hours and watts to hours?',
-    after: 'The video runs one steady load. A mission has three parts, and the trip home comes last.',
+    watch: 'All three battery packs are rated at 100 amp-hours. Which other number on the label changes how much energy they store?',
+    after: 'Amp-hours measure charge. Multiply by nominal voltage to estimate energy. At 12 V, 100 Ah gives 1,200 Wh. At 24 V it gives 2,400 Wh. Nautilus starts with a smaller energy budget. Set aside the return trip and a reserve before spending any of it on surveying.',
     explain: [
       'Power is how fast energy is used, in watts. Energy is the amount used, in watt-hours, Wh. A 120 W load for 2 hours uses 240 Wh.',
       'The battery has to cover three things. The trip out and back, the survey, and a reserve you never plan to touch. The reserve is for currents, a missed pick-up or a battery that is colder and weaker than you expected.',
