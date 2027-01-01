@@ -1,0 +1,80 @@
+import type { Report } from './report'
+/** The chart uses the range the learner's own code returned, next to the true position of the waypoint. */
+export function RangeChart({ report }: { report?: Report }) {
+  const range = report?.values.range
+  const radius = report?.values.radius
+  const k = 2.1
+  const X = 210
+  const Y = 205
+  const known = range !== undefined && Number.isFinite(range)
+  const arrived = known && radius !== undefined && range <= radius
+  const ok = known && Math.abs(range - 50) < 0.01
+  const words = !known
+    ? 'Run your code to draw its range.'
+    : `Your range is ${+range.toFixed(2)} m. The arrival radius is ${radius} m. ${arrived ? 'Arrived, so Nautilus moves to the next waypoint.' : 'Not there yet, so Nautilus keeps steering.'}${ok ? '' : ' The dashed circle misses the waypoint, so the range is wrong.'}`
+  return (
+    <figure>
+      <svg viewBox="0 0 420 300" role="img" aria-label={words}>
+        <rect width="420" height="300" className="sea" />
+        {[-80, -60, -40, -20, 0, 20, 40, 60, 80].map((m) => (
+          <g key={m} className="grid">
+            <line x1={X + m * k} x2={X + m * k} y1="0" y2="300" />
+            <line y1={Y - m * k} y2={Y - m * k} x1="0" x2="420" />
+          </g>
+        ))}
+        {radius !== undefined && radius > 0 && <circle cx={X + 30 * k} cy={Y - 40 * k} r={Math.min(400, radius * k)} className="radius" />}
+        {known && range > 0 && <circle cx={X} cy={Y} r={Math.min(600, range * k)} className="reach" />}
+        <path d={`M${X} ${Y}h${30 * k}v${-40 * k}`} className="legs" />
+        <line x1={X} y1={Y} x2={X + 30 * k} y2={Y - 40 * k} className="direct" />
+        <text x={X + 22} y={Y + 17}>30 m</text>
+        <text x={X + 30 * k + 6} y={Y - 36}>40 m</text>
+        <circle cx={X + 30 * k} cy={Y - 40 * k} r="5" className={arrived ? 'mark hit' : 'mark'} />
+        <text x={X + 30 * k + 9} y={Y - 40 * k - 7}>Waypoint</text>
+        <path d={`M${X} ${Y - 11}l6 17h-12z`} className="boat" />
+        <text x={X - 62} y={Y + 17}>Nautilus</text>
+        <text x="10" y="20">North ↑</text>
+      </svg>
+      <figcaption>{words}</figcaption>
+    </figure>
+  )
+}
+export function HeadingPlot({ report }: { report?: Report }) {
+  const rows = report?.series ?? []
+  const top = 130
+  const low = 50
+  const x = (t: number) => 42 + t * 9.1
+  const y = (h: number) => 20 + ((top - Math.max(low, Math.min(top, h))) / (top - low)) * 220
+  const line = (i: number) => rows.map((r, n) => (n ? 'L' : 'M') + x(r[0]).toFixed(1) + ' ' + y(r[i]).toFixed(1)).join('')
+  const last = rows.at(-1)
+  const off = last ? Math.abs(last[2] - last[1]) : 0
+  const words = !last
+    ? 'Run your code to plot the heading.'
+    : off < 2
+      ? `The heading settles ${off.toFixed(1)}° from the command.`
+      : `After 40 seconds the heading is ${off.toFixed(0)}° from the command.${last[2] > top ? ' It has gone off the top of the chart.' : ''}`
+  return (
+    <figure>
+      <svg viewBox="0 0 420 270" role="img" aria-label={words}>
+        <rect width="420" height="270" className="sea" />
+        {[50, 70, 90, 110, 130].map((h) => (
+          <g key={h} className="grid">
+            <line x1="42" x2="408" y1={y(h)} y2={y(h)} />
+            <text x="8" y={y(h) + 4}>{h}°</text>
+          </g>
+        ))}
+        {[0, 10, 20, 30, 40].map((t) => (
+          <text key={t} x={x(t) - 7} y="260">{t} s</text>
+        ))}
+        {last && (
+          <>
+            <path d={line(1)} className="reach" fill="none" />
+            <path d={line(2)} className="trace" fill="none" />
+          </>
+        )}
+      </svg>
+      <figcaption>
+        <i className="key trace" /> Measured heading <i className="key reach" /> Command. {words}
+      </figcaption>
+    </figure>
+  )
+}

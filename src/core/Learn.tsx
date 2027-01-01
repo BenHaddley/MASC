@@ -1,0 +1,320 @@
+import { useEffect, useRef, useState } from 'react'
+import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-react'
+import { clip, row, rows, strands } from './catalogue'
+import { authored, lesson, type CoreLesson } from './lessons'
+import { usable } from './segment'
+import { award, decode, finished, KEY, open, type Core } from './progress'
+import { fingerprint, good, type Check, type Report } from './report'
+import { dispose, run } from './runner'
+import { ClipPlayer } from './ClipPlayer'
+import { HeadingPlot, RangeChart } from './Plots'
+import { LinkLab } from './LinkLab'
+import { Listen } from './Listen'
+import Editor from './Editor'
+import { Equation } from '../ui/common'
+import { download } from '../store'
+import './core.css'
+let core: Core | undefined
+let note = ''
+function shelf() {
+  if (!core) {
+    try {
+      ;({ core, note } = open(localStorage, rows.map((r) => r.id)))
+    } catch {
+      core = { version: 2, passed: {}, credited: [], drafts: {}, checkpoints: {}, guesses: {}, xp: 0, migrated: null }
+      note = 'This browser is not saving. Export your work before you leave.'
+    }
+  }
+  return core
+}
+function useCore() {
+  const [value, set] = useState(shelf)
+  const [message, say] = useState(note)
+  const save = (change: (c: Core) => Core) => {
+    core = change(shelf())
+    set(core)
+    try {
+      localStorage.setItem(KEY, JSON.stringify(core))
+    } catch {
+      say('This browser is not saving. Export your work before you leave.')
+    }
+  }
+  return { core: value, save, message }
+}
+export default function Learn({ id }: { id: string }) {
+  const l = lesson(id)
+  return l ? <Lesson key={l.id} l={l} /> : <Index />
+}
+function Index() {
+  const { core, save, message } = useCore()
+  const done = finished(core)
+  const next = authored.find((l) => !core.passed[l.id]) ?? authored[0]
+  const [error, fail] = useState('')
+  return (
+    <div className="sheet core">
+      <h1>The Nautilus path</h1>
+      <p>
+        Each lesson opens with a short clip, asks for one prediction and gives you one thing to build. {authored.length} of {rows.length}{' '}
+        lessons are ready. The original course has everything else.
+      </p>
+      {message && <p role="status" className="no">{message}</p>}
+      <a className="button primary" href={'#/learn/' + next.id}>
+        {Object.keys(core.passed).length ? 'Continue' : 'Start'}: {row(next.id)!.title} <ArrowRight />
+      </a>
+      <p>
+        {done.size} of {rows.length} complete{core.credited.length > 0 && `, including ${core.credited.length} from the original course`}. {core.xp} XP.
+      </p>
+      {strands.map((m) => {
+        const ready = authored.filter((l) => row(l.id)!.mod === m.i)
+        return ready.length ? (
+          <section key={m.i}>
+            <h2>{m.title}</h2>
+            {ready.map((l) => (
+              <a key={l.id} href={'#/learn/' + l.id} className="lessonLink">
+                <span>
+                  <strong>{row(l.id)!.title}</strong>
+                  {l.will}
+                </span>
+                {core.passed[l.id] && <span className="yes"><Tick size={17} /> Passed</span>}
+              </a>
+            ))}
+          </section>
+        ) : null
+      })}
+      <h2>Your work</h2>
+      <div className="row">
+        <button onClick={() => download('masc-nautilus-path.json', core)}>
+          <Download /> Export
+        </button>
+        <label className="button">
+          Import
+          <input
+            type="file"
+            accept=".json"
+            className="sr"
+            onChange={async (e) => {
+              const file = e.target.files?.[0]
+              if (!file) return
+              try {
+                const value = decode(await file.text())
+                save(() => value)
+                fail('Imported.')
+              } catch {
+                fail('That file is not a Nautilus path export. Nothing was changed.')
+              }
+            }}
+          />
+        </label>
+      </div>
+      {error && <p role="status">{error}</p>}
+    </div>
+  )
+}
+function Lesson({ l }: { l: CoreLesson }) {
+  const { core, save, message } = useCore()
+  const r = row(l.id)!
+  const c = clip(l.id)
+  const t = l.task
+  const files = t.kind === 'code' ? (core.drafts[l.id] ?? { [t.file]: t.starter }) : {}
+  const [tab, view] = useState<'read' | 'work'>('read')
+  const [stage, say] = useState('')
+  const [log, tell] = useState('')
+  const [report, show] = useState<Report>()
+  const [checks, grade] = useState<Check[]>()
+  const [tried, attempt] = useState(0)
+  const [hint, reveal] = useState(0)
+  const [pick, choose] = useState<number>()
+  const [skipped, skip] = useState(false)
+  const text = useRef<HTMLElement>(null)
+  const out = useRef<HTMLDivElement>(null)
+  const pass = core.passed[l.id]
+  const position = authored.indexOf(l)
+  const after = authored[position + 1]
+  useEffect(() => dispose, [])
+  const edit = (v: string) => {
+    if (t.kind !== 'code' || v === files[t.file]) return
+    save((s) => ({ ...s, drafts: { ...s.drafts, [l.id]: { [t.file]: v } } }))
+  }
+  function settle(list: Check[], revision: string, source: Record<string, string>) {
+    grade(list)
+    attempt((n) => n + 1)
+    if (good({ checks: list, series: [], values: {}, text: '' }))
+      save((s) =>
+        award(s, l.id, { at: new Date().toISOString(), revision, evidence: list.map((x) => x.name + ': ' + x.detail) }, source),
+      )
+  }
+  async function go(mode: 'run' | 'submit') {
+    if (t.kind !== 'code' || stage) return
+    const source = { ...files }
+    grade(undefined)
+    tell('')
+    view('work')
+    const result = await run({ ...source, 'main.cpp': t.harness }, mode + '\n', say)
+    say('')
+    if (result.kind !== 'ran') {
+      // A failed build leaves the last checkpoint alone and never scores an older program.
+      show(undefined)
+      tell(result.log)
+    } else {
+      show(result.report)
+      if (mode === 'submit') settle(result.report.checks, await fingerprint(source), source)
+    }
+    out.current?.focus()
+  }
+  function kit() {
+    if (t.kind !== 'code') return
+    download(t.file, files[t.file])
+    setTimeout(() => download('main.cpp', t.harness), 300)
+  }
+  const failed = checks?.find((x) => !x.ok)
+  return (
+    <div className={'core split show-' + tab}>
+      <div className="tabs2" role="group" aria-label="View">
+        <button aria-pressed={tab === 'read'} onClick={() => view('read')}>Lesson</button>
+        <button aria-pressed={tab === 'work'} onClick={() => view('work')}>Workspace</button>
+      </div>
+      <article ref={text} className="read">
+        <a href="#/learn" className="crumb">{strands[r.mod].title}</a>
+        <h1 data-read="title">{r.title}</h1>
+        <p className="lead" data-read="goal">
+          {l.will} {l.matters}
+        </p>
+        <p className="muted">
+          About {l.minutes} minutes. {l.success}
+        </p>
+        {message && <p role="status" className="no">{message}</p>}
+        <Listen root={text} />
+        {c && usable(c) && !skipped ? (
+          <section>
+            <ClipPlayer clip={c} />
+            <p>
+              <strong>Watch for.</strong> {l.watch}
+            </p>
+            <p className="muted">{l.after}</p>
+            <button className="link" onClick={() => skip(true)}>Skip the clip</button>
+          </section>
+        ) : (
+          <p className="muted">
+            {l.after} {skipped && <button className="link" onClick={() => skip(false)}>Show the clip</button>}
+          </p>
+        )}
+        <h2 data-read="heading">How it works</h2>
+        {l.explain.map((p) => (
+          <p key={p} data-read="prose">{p}</p>
+        ))}
+        {l.equation && <Equation text={l.equation.join(' | ')} />}
+        <h2 data-stop="">Predict</h2>
+        <p>{l.predict.ask}</p>
+        <div className="stack">
+          {l.predict.choices.map((o, i) => (
+            <button
+              key={o.text}
+              aria-pressed={pick === i}
+              className={'choice ' + (pick === i ? (o.right ? 'right' : 'wrong') : '')}
+              onClick={() => {
+                choose(i)
+                save((s) => (s.guesses[l.id] ? s : { ...s, guesses: { ...s.guesses, [l.id]: { first: i, right: !!o.right } } }))
+              }}
+            >
+              {o.text}
+            </button>
+          ))}
+        </div>
+        {pick !== undefined && (
+          <p role="status" className={l.predict.choices[pick].right ? 'yes' : 'no'}>{l.predict.choices[pick].why}</p>
+        )}
+        <h2 data-stop="">{t.kind === 'code' ? 'Build it' : 'Try it'}</h2>
+        <ol className="steps">
+          {l.steps.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ol>
+        {l.hints.slice(0, hint).map((h, i) => (
+          <p key={h} className="hint">
+            <strong>Hint {i + 1}.</strong> {h}
+          </p>
+        ))}
+        {hint < l.hints.length ? (
+          <button onClick={() => reveal(hint + 1)}>{hint ? 'Next hint' : 'Show a hint'}</button>
+        ) : (
+          t.kind === 'code' && <Diff from={files[t.file]} to={t.solution} />
+        )}
+        <p className="muted">
+          <a href={'#/lesson/' + l.id}>Open the original lesson</a> for its exercises, references and notes.
+        </p>
+      </article>
+      <section className="work" aria-label="Workspace">
+        {t.kind === 'code' ? (
+          <>
+            <div className="row bar2">
+              <strong>{t.file}</strong>
+              <span className="grow" />
+              <button onClick={() => edit(t.starter)} disabled={!!stage || files[t.file] === t.starter}>
+                <RotateCcw /> Starter
+              </button>
+              {core.checkpoints[l.id] && core.checkpoints[l.id].files[t.file] !== files[t.file] && (
+                <button onClick={() => edit(core.checkpoints[l.id].files[t.file])}>Last passing version</button>
+              )}
+              <button onClick={() => go('run')} disabled={!!stage}>
+                <Play /> Run
+              </button>
+              <button className="primary" onClick={() => go('submit')} disabled={!!stage}>Submit</button>
+            </div>
+            <Editor file={t.file} value={files[t.file]} change={edit} run={() => go('run')} log={log} />
+            {t.plot === 'chart' ? <RangeChart report={report} /> : <HeadingPlot report={report} />}
+          </>
+        ) : (
+          <LinkLab attempt={tried} onResult={(list) => settle(list, 'answers-' + (tried + 1), {})} />
+        )}
+        <div className="results" ref={out} tabIndex={-1} role="status" aria-label="Results">
+          {stage && <p>{stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}</p>}
+          {log && <pre className="no">{log}</pre>}
+          {report?.text && <pre>{report.text}</pre>}
+          {checks?.map((x) => (
+            <p key={x.name} className={x.ok ? 'yes' : 'no'}>
+              {x.ok ? <Tick size={16} /> : <X size={16} />} <strong>{x.name}.</strong> {x.detail}. {!x.ok && x.advice}
+            </p>
+          ))}
+          {failed && (
+            <p>
+              {l.cause.text} {row(l.cause.lesson)!.title}.
+            </p>
+          )}
+          {checks && !failed && (
+            <div className="won">
+              <p>
+                <strong>Passed.</strong> {l.gained}
+              </p>
+              <a className="button primary" href={after ? '#/learn/' + after.id : '#/learn'}>
+                {after ? 'Next: ' + row(after.id)!.title : 'Back to the path'} <ArrowRight />
+              </a>
+            </div>
+          )}
+          {!checks && pass && !stage && <p className="yes">You passed this on {new Date(pass.at).toLocaleDateString('en-AU')}. Anything you change here keeps that version safe.</p>}
+        </div>
+        {t.kind === 'code' && (
+          <button className="link" onClick={kit}>
+            <Download size={16} /> Download {t.file} and main.cpp to build on your computer
+          </button>
+        )}
+      </section>
+    </div>
+  )
+}
+function Diff({ from, to }: { from: string; to: string }) {
+  const [open, set] = useState(false)
+  const a = from.split('\n')
+  const b = to.split('\n')
+  return (
+    <div>
+      <button aria-expanded={open} onClick={() => set(!open)}>{open ? 'Hide the worked solution' : 'Compare with a worked solution'}</button>
+      {open && (
+        <pre className="diff">
+          {a.filter((x) => x.trim() && !b.includes(x)).map((x, i) => <del key={'a' + i}>- {x}{'\n'}</del>)}
+          {b.filter((x) => x.trim() && !a.includes(x)).map((x, i) => <ins key={'b' + i}>+ {x}{'\n'}</ins>)}
+          {from.trim() === to.trim() && 'Your code already matches.'}
+        </pre>
+      )}
+    </div>
+  )
+}

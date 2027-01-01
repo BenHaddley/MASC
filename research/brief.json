@@ -1,0 +1,3754 @@
+{
+ "modules": [
+  {
+   "i": 0,
+   "title": "Marine robotics fundamentals",
+   "count": 10,
+   "first": 1,
+   "last": 10,
+   "source": "AUVC 2026 and MIT 2.680"
+  },
+  {
+   "i": 1,
+   "title": "Linux, Git and development tools",
+   "count": 8,
+   "first": 11,
+   "last": 18,
+   "source": "MIT Missing Semester and MIT 2.680"
+  },
+  {
+   "i": 2,
+   "title": "C++ for Nautilus",
+   "count": 20,
+   "first": 19,
+   "last": 38,
+   "source": "Bro Code first and MIT 2.680"
+  },
+  {
+   "i": 3,
+   "title": "Python for marine data",
+   "count": 10,
+   "first": 39,
+   "last": 48,
+   "source": "AUVC 2026"
+  },
+  {
+   "i": 4,
+   "title": "Physics and mathematics",
+   "count": 12,
+   "first": 49,
+   "last": 60,
+   "source": "NTNU TTK4190 and MIT 6.832"
+  },
+  {
+   "i": 5,
+   "title": "Submarine hydrodynamics",
+   "count": 12,
+   "first": 61,
+   "last": 72,
+   "source": "Fossen handbook resources and Python Vehicle Simulator"
+  },
+  {
+   "i": 6,
+   "title": "MOOS-IvP middleware",
+   "count": 14,
+   "first": 73,
+   "last": 86,
+   "source": "MIT 2.680 and original MIT 2.S998"
+  },
+  {
+   "i": 7,
+   "title": "ROS 2 robotics",
+   "count": 10,
+   "first": 87,
+   "last": 96,
+   "source": "AUVC 2026 and official ROS 2 documentation"
+  },
+  {
+   "i": 8,
+   "title": "Feedback and PID control",
+   "count": 12,
+   "first": 97,
+   "last": 108,
+   "source": "MIT 6.832, MIT Signals and Systems and MATLAB"
+  },
+  {
+   "i": 9,
+   "title": "Navigation and sensor fusion",
+   "count": 14,
+   "first": 109,
+   "last": 122,
+   "source": "MIT 2.680, NTNU and Northwestern Modern Robotics"
+  },
+  {
+   "i": 10,
+   "title": "Autonomous behaviours",
+   "count": 12,
+   "first": 123,
+   "last": 134,
+   "source": "MIT 2.680 and original 2.S998"
+  },
+  {
+   "i": 11,
+   "title": "Underwater acoustics",
+   "count": 12,
+   "first": 135,
+   "last": 146,
+   "source": "DOSITS, Hokkaido University and NPTEL"
+  },
+  {
+   "i": 12,
+   "title": "Underwater communications",
+   "count": 10,
+   "first": 147,
+   "last": 156,
+   "source": "MIT 2.680, DOSITS and Goby documentation"
+  },
+  {
+   "i": 13,
+   "title": "Multi-vehicle autonomy",
+   "count": 10,
+   "first": 157,
+   "last": 166,
+   "source": "MIT 2.680 and multi-robot university seminars"
+  },
+  {
+   "i": 14,
+   "title": "Oceanographic sensing and decisions",
+   "count": 10,
+   "first": 167,
+   "last": 176,
+   "source": "MIT 2.S998, Hokkaido, National Oceanography Centre and EPFL"
+  },
+  {
+   "i": 15,
+   "title": "Adaptive scientific missions",
+   "count": 8,
+   "first": 177,
+   "last": 184,
+   "source": "Original MIT front labs, EPFL and contemporary MIT field practice"
+  },
+  {
+   "i": 16,
+   "title": "Final Nautilus research expedition",
+   "count": 6,
+   "first": 185,
+   "last": 190,
+   "source": "Integrated project drawing on every strand"
+  }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "id": "f1",
+   "mod": 0,
+   "title": "Choose an AUV, ROV or USV",
+   "evidence": "Choose a platform for a temperature section at depth and justify how it returns data."
+  },
+  {
+   "n": 2,
+   "id": "masc-002",
+   "mod": 0,
+   "title": "Inspect Nautilus",
+   "evidence": "Locate the pressure housing, propeller, rudder, stern planes and CTD in the 3D inspector."
+  },
+  {
+   "n": 3,
+   "id": "masc-003",
+   "mod": 0,
+   "title": "Buoyancy in the tank",
+   "evidence": "Change ballast and predict the sign of vertical acceleration."
+  },
+  {
+   "n": 4,
+   "id": "masc-004",
+   "mod": 0,
+   "title": "Propulsion and drag",
+   "evidence": "Run two thrust settings and identify which reaches a higher steady speed."
+  },
+  {
+   "n": 5,
+   "id": "masc-005",
+   "mod": 0,
+   "title": "Steering surfaces",
+   "evidence": "Compare a rudder command at rest and while moving."
+  },
+  {
+   "n": 6,
+   "id": "f2",
+   "mod": 0,
+   "title": "Sense, decide, act",
+   "evidence": "Trace one compass reading through the controller to the next measured heading."
+  },
+  {
+   "n": 7,
+   "id": "masc-007",
+   "mod": 0,
+   "title": "Surface and submerged links",
+   "evidence": "Dive the vehicle and explain which measurements become unavailable."
+  },
+  {
+   "n": 8,
+   "id": "masc-008",
+   "mod": 0,
+   "title": "Energy and endurance",
+   "evidence": "Choose a survey time that leaves a stated recovery reserve."
+  },
+  {
+   "n": 9,
+   "id": "masc-009",
+   "mod": 0,
+   "title": "Mission phases",
+   "evidence": "Arrange launch, transit, sample, return and recovery with valid transitions."
+  },
+  {
+   "n": 10,
+   "id": "masc-010",
+   "mod": 0,
+   "title": "First tank mission",
+   "evidence": "Pilot through two gates, surface and save a replay with the original vehicle ID."
+  },
+  {
+   "n": 11,
+   "id": "l1",
+   "mod": 1,
+   "title": "Choose a development environment",
+   "evidence": "Check a native or browser toolchain and record which commands it supports."
+  },
+  {
+   "n": 12,
+   "id": "f5",
+   "mod": 1,
+   "title": "Navigate a shell and start a repository",
+   "evidence": "Find the mission file, inspect its path and record the first Git snapshot."
+  },
+  {
+   "n": 13,
+   "id": "masc-013",
+   "mod": 1,
+   "title": "Read a mission log",
+   "evidence": "Pipe sample data through a filter and count depth warnings."
+  },
+  {
+   "n": 14,
+   "id": "masc-014",
+   "mod": 1,
+   "title": "Reproduce a configuration",
+   "evidence": "Repair a broken relative path and check the resolved configuration."
+  },
+  {
+   "n": 15,
+   "id": "masc-015",
+   "mod": 1,
+   "title": "Track a change in Git",
+   "evidence": "Commit a gain change and inspect its diff without touching the real course repository."
+  },
+  {
+   "n": 16,
+   "id": "bench",
+   "mod": 1,
+   "title": "Compile and link",
+   "evidence": "Diagnose a missing header and a missing definition separately."
+  },
+  {
+   "n": 17,
+   "id": "masc-017",
+   "mod": 1,
+   "title": "Automate a build",
+   "evidence": "Configure a small CMake project and locate the executable."
+  },
+  {
+   "n": 18,
+   "id": "masc-018",
+   "mod": 1,
+   "title": "Recover a working version",
+   "evidence": "Restore a known-good controller in a disposable workspace and rerun the same test."
+  },
+  {
+   "n": 19,
+   "id": "masc-019",
+   "mod": 2,
+   "title": "First console program",
+   "evidence": "Print vehicle ID and mission status using a real build."
+  },
+  {
+   "n": 20,
+   "id": "masc-020",
+   "mod": 2,
+   "title": "Variables and units",
+   "evidence": "Store a fractional depth and label the output in metres."
+  },
+  {
+   "n": 21,
+   "id": "masc-021",
+   "mod": 2,
+   "title": "Constants and types",
+   "evidence": "Represent a fixed sample period and mutable reading with suitable types."
+  },
+  {
+   "n": 22,
+   "id": "masc-022",
+   "mod": 2,
+   "title": "Arithmetic and conversion",
+   "evidence": "Fix a truncated average speed calculation."
+  },
+  {
+   "n": 23,
+   "id": "masc-023",
+   "mod": 2,
+   "title": "Input and validation",
+   "evidence": "Reject a negative elapsed time without dividing by zero."
+  },
+  {
+   "n": 24,
+   "id": "l2",
+   "mod": 2,
+   "title": "Range to a waypoint",
+   "evidence": "Calculate distance from signed east and north offsets."
+  },
+  {
+   "n": 25,
+   "id": "masc-025",
+   "mod": 2,
+   "title": "Branching",
+   "evidence": "Set a low-energy warning and test equality at the threshold."
+  },
+  {
+   "n": 26,
+   "id": "masc-026",
+   "mod": 2,
+   "title": "Boolean logic",
+   "evidence": "Accept only fresh readings inside the configured range."
+  },
+  {
+   "n": 27,
+   "id": "masc-027",
+   "mod": 2,
+   "title": "Mission states",
+   "evidence": "Use an enum and switch to select a transition and handle invalid input."
+  },
+  {
+   "n": 28,
+   "id": "masc-028",
+   "mod": 2,
+   "title": "Bounded iteration",
+   "evidence": "Process exactly one batch of samples with a termination condition."
+  },
+  {
+   "n": 29,
+   "id": "masc-029",
+   "mod": 2,
+   "title": "Arrays and vectors",
+   "evidence": "Store a route and safely handle an empty route."
+  },
+  {
+   "n": 30,
+   "id": "masc-030",
+   "mod": 2,
+   "title": "Loop over a transect",
+   "evidence": "Find the first reading over a limit without reading beyond the vector."
+  },
+  {
+   "n": 31,
+   "id": "masc-031",
+   "mod": 2,
+   "title": "Functions and return values",
+   "evidence": "Extract a distance function and test it on three triangles."
+  },
+  {
+   "n": 32,
+   "id": "masc-032",
+   "mod": 2,
+   "title": "Scope and lifetime",
+   "evidence": "Keep one controller’s state independent of another vehicle."
+  },
+  {
+   "n": 33,
+   "id": "masc-033",
+   "mod": 2,
+   "title": "References and copying",
+   "evidence": "Fix a command that updates a temporary copy of Nautilus."
+  },
+  {
+   "n": 34,
+   "id": "masc-034",
+   "mod": 2,
+   "title": "Structs and timestamps",
+   "evidence": "Group sensor time, position, unit and value into a sample."
+  },
+  {
+   "n": 35,
+   "id": "masc-035",
+   "mod": 2,
+   "title": "Classes and constructors",
+   "evidence": "Construct two sensors with separate calibration offsets."
+  },
+  {
+   "n": 36,
+   "id": "masc-036",
+   "mod": 2,
+   "title": "Headers and source files",
+   "evidence": "Split the controller across files and repair a linkage error."
+  },
+  {
+   "n": 37,
+   "id": "objects",
+   "mod": 2,
+   "title": "Debug a controller class",
+   "evidence": "Trace a failing function through an object and correct its state update."
+  },
+  {
+   "n": 38,
+   "id": "masc-038",
+   "mod": 2,
+   "title": "C++ integration challenge",
+   "evidence": "Build a reusable sample monitor, export its source and run hidden boundary cases."
+  },
+  {
+   "n": 39,
+   "id": "masc-039",
+   "mod": 3,
+   "title": "Python console and values",
+   "evidence": "Print the last reading and its unit."
+  },
+  {
+   "n": 40,
+   "id": "masc-040",
+   "mod": 3,
+   "title": "Lists and slicing",
+   "evidence": "Select the last five valid samples or fewer when the log is short."
+  },
+  {
+   "n": 41,
+   "id": "masc-041",
+   "mod": 3,
+   "title": "Dictionaries and missing keys",
+   "evidence": "Read two sensor types without treating missing data as zero."
+  },
+  {
+   "n": 42,
+   "id": "masc-042",
+   "mod": 3,
+   "title": "Functions and tests",
+   "evidence": "Test a conversion on normal and invalid inputs."
+  },
+  {
+   "n": 43,
+   "id": "masc-043",
+   "mod": 3,
+   "title": "CSV and time series",
+   "evidence": "Parse a saved Nautilus log and preserve timestamps."
+  },
+  {
+   "n": 44,
+   "id": "masc-044",
+   "mod": 3,
+   "title": "Cleaning measurements",
+   "evidence": "Mark duplicate and missing records without destroying the raw log."
+  },
+  {
+   "n": 45,
+   "id": "masc-045",
+   "mod": 3,
+   "title": "Plot a transect",
+   "evidence": "Graph temperature against distance with labelled axes."
+  },
+  {
+   "n": 46,
+   "id": "masc-046",
+   "mod": 3,
+   "title": "Windowed statistics",
+   "evidence": "Compare raw readings with a moving mean and measure lag."
+  },
+  {
+   "n": 47,
+   "id": "masc-047",
+   "mod": 3,
+   "title": "Compare two mission runs",
+   "evidence": "Compute the change in energy per surveyed metre."
+  },
+  {
+   "n": 48,
+   "id": "masc-048",
+   "mod": 3,
+   "title": "Reproducible science report",
+   "evidence": "Rerun an analysis script on a new log and export findings."
+  },
+  {
+   "n": 49,
+   "id": "masc-049",
+   "mod": 4,
+   "title": "SI units and scale",
+   "evidence": "Convert knots to metres per second and verify a known case."
+  },
+  {
+   "n": 50,
+   "id": "f3",
+   "mod": 4,
+   "title": "Local charts and bearings",
+   "evidence": "Convert east and north offsets to a compass bearing and velocity."
+  },
+  {
+   "n": 51,
+   "id": "masc-051",
+   "mod": 4,
+   "title": "Degrees and radians",
+   "evidence": "Fix a trigonometry error in a heading indicator."
+  },
+  {
+   "n": 52,
+   "id": "masc-052",
+   "mod": 4,
+   "title": "Angle wrapping",
+   "evidence": "Test the shortest turn across north in both directions."
+  },
+  {
+   "n": 53,
+   "id": "masc-053",
+   "mod": 4,
+   "title": "Vectors and currents",
+   "evidence": "Add vehicle velocity to current and predict ground track."
+  },
+  {
+   "n": 54,
+   "id": "masc-054",
+   "mod": 4,
+   "title": "Body and world coordinates",
+   "evidence": "Rotate a forward velocity into north and east components."
+  },
+  {
+   "n": 55,
+   "id": "masc-055",
+   "mod": 4,
+   "title": "Depth and pressure",
+   "evidence": "Convert gauge pressure into approximate depth with stated density."
+  },
+  {
+   "n": 56,
+   "id": "masc-056",
+   "mod": 4,
+   "title": "Force and acceleration",
+   "evidence": "Predict acceleration from net force and mass."
+  },
+  {
+   "n": 57,
+   "id": "masc-057",
+   "mod": 4,
+   "title": "Time integration",
+   "evidence": "Compare a constant-acceleration run at two step sizes."
+  },
+  {
+   "n": 58,
+   "id": "masc-058",
+   "mod": 4,
+   "title": "Work and power",
+   "evidence": "Reconcile battery energy with a variable power trace."
+  },
+  {
+   "n": 59,
+   "id": "masc-059",
+   "mod": 4,
+   "title": "Moments and lever arms",
+   "evidence": "Move the point of application of a force and predict yaw."
+  },
+  {
+   "n": 60,
+   "id": "masc-060",
+   "mod": 4,
+   "title": "Model validation",
+   "evidence": "Compare analytical and simulated trajectories and explain residual error."
+  },
+  {
+   "n": 61,
+   "id": "masc-061",
+   "mod": 5,
+   "title": "Six degrees of freedom",
+   "evidence": "Isolate surge, sway, heave, roll, pitch and yaw in the inspector."
+  },
+  {
+   "n": 62,
+   "id": "masc-062",
+   "mod": 5,
+   "title": "Displacement and trim",
+   "evidence": "Balance mass against displaced water in a documented training model."
+  },
+  {
+   "n": 63,
+   "id": "masc-063",
+   "mod": 5,
+   "title": "Restoring moments",
+   "evidence": "Change the centre of buoyancy and measure recovery after a pitch disturbance."
+  },
+  {
+   "n": 64,
+   "id": "masc-064",
+   "mod": 5,
+   "title": "Added mass",
+   "evidence": "Compare initial acceleration with and without an added mass term."
+  },
+  {
+   "n": 65,
+   "id": "masc-065",
+   "mod": 5,
+   "title": "Quadratic drag",
+   "evidence": "Predict the drag ratio after doubling speed."
+  },
+  {
+   "n": 66,
+   "id": "masc-066",
+   "mod": 5,
+   "title": "Propeller response",
+   "evidence": "Measure time to reach a commanded shaft speed."
+  },
+  {
+   "n": 67,
+   "id": "masc-067",
+   "mod": 5,
+   "title": "Rudder authority",
+   "evidence": "Plot turn rate against forward speed at fixed rudder angle."
+  },
+  {
+   "n": 68,
+   "id": "masc-068",
+   "mod": 5,
+   "title": "Stern planes and pitch",
+   "evidence": "Compare depth response at two forward speeds."
+  },
+  {
+   "n": 69,
+   "id": "masc-069",
+   "mod": 5,
+   "title": "Cross-current drift",
+   "evidence": "Distinguish water-relative velocity from ground velocity."
+  },
+  {
+   "n": 70,
+   "id": "masc-070",
+   "mod": 5,
+   "title": "Turning circle",
+   "evidence": "Estimate turning diameter from a recorded test."
+  },
+  {
+   "n": 71,
+   "id": "masc-071",
+   "mod": 5,
+   "title": "Coast-down test",
+   "evidence": "Estimate a drag coefficient using logged deceleration."
+  },
+  {
+   "n": 72,
+   "id": "masc-072",
+   "mod": 5,
+   "title": "Reference-model comparison",
+   "evidence": "Match parameters to a reference run and report numeric error and limitations."
+  },
+  {
+   "n": 73,
+   "id": "l3",
+   "mod": 6,
+   "title": "A vehicle made of processes",
+   "evidence": "Draw and inspect the message path between a sensor and a helm."
+  },
+  {
+   "n": 74,
+   "id": "b1",
+   "mod": 6,
+   "title": "Launch MOOSDB",
+   "evidence": "Check host, port and community by connecting a client."
+  },
+  {
+   "n": 75,
+   "id": "b2",
+   "mod": 6,
+   "title": "Scope variables",
+   "evidence": "Use uXMS or uMS to identify a changing value and its source."
+  },
+  {
+   "n": 76,
+   "id": "b3",
+   "mod": 6,
+   "title": "Inject a test value",
+   "evidence": "Publish a simulated value with uPokeDB and verify delivery."
+  },
+  {
+   "n": 77,
+   "id": "b4",
+   "mod": 6,
+   "title": "Launch with pAntler",
+   "evidence": "Start a small community and confirm each process connects."
+  },
+  {
+   "n": 78,
+   "id": "b5",
+   "mod": 6,
+   "title": "Timed messages and history",
+   "evidence": "Schedule updates and reconstruct their order from logs."
+  },
+  {
+   "n": 79,
+   "id": "b6",
+   "mod": 6,
+   "title": "Diagnose pXRelay",
+   "evidence": "Break a simulated relay stalemate and explain the initiating message."
+  },
+  {
+   "n": 80,
+   "id": "masc-080",
+   "mod": 6,
+   "title": "Register a subscription",
+   "evidence": "Handle reconnects without losing a variable."
+  },
+  {
+   "n": 81,
+   "id": "l4",
+   "mod": 6,
+   "title": "Write a MOOS application",
+   "evidence": "Process received mail and publish a derived quantity."
+  },
+  {
+   "n": 82,
+   "id": "masc-082",
+   "mod": 6,
+   "title": "Separate mail and iteration",
+   "evidence": "Trace what happens when message and application rates differ."
+  },
+  {
+   "n": 83,
+   "id": "tester",
+   "mod": 6,
+   "title": "Test timing and output",
+   "evidence": "Detect stale input and measure a tick budget."
+  },
+  {
+   "n": 84,
+   "id": "masc-084",
+   "mod": 6,
+   "title": "Mission configuration",
+   "evidence": "Move a configurable threshold out of source and test malformed input."
+  },
+  {
+   "n": 85,
+   "id": "masc-085",
+   "mod": 6,
+   "title": "Monitor community health",
+   "evidence": "Identify a stopped publisher from timestamps."
+  },
+  {
+   "n": 86,
+   "id": "masc-086",
+   "mod": 6,
+   "title": "Community integration",
+   "evidence": "Launch the student application with the simulator and replay a sensor fault."
+  },
+  {
+   "n": 87,
+   "id": "masc-087",
+   "mod": 7,
+   "title": "Nodes and graphs",
+   "evidence": "Identify the publishers and consumers of depth in a node graph."
+  },
+  {
+   "n": 88,
+   "id": "masc-088",
+   "mod": 7,
+   "title": "Build a package",
+   "evidence": "Build a minimal training package and identify its executable."
+  },
+  {
+   "n": 89,
+   "id": "masc-089",
+   "mod": 7,
+   "title": "Topics and message types",
+   "evidence": "Match a measurement to a timestamped message schema."
+  },
+  {
+   "n": 90,
+   "id": "masc-090",
+   "mod": 7,
+   "title": "Write a publisher",
+   "evidence": "Publish simulated depth at a fixed interval."
+  },
+  {
+   "n": 91,
+   "id": "masc-091",
+   "mod": 7,
+   "title": "Write a subscriber",
+   "evidence": "Plot the latest reading and report stale data."
+  },
+  {
+   "n": 92,
+   "id": "masc-092",
+   "mod": 7,
+   "title": "Services and actions",
+   "evidence": "Select a service for a snapshot and an action for a cancellable survey."
+  },
+  {
+   "n": 93,
+   "id": "masc-093",
+   "mod": 7,
+   "title": "Quality of service",
+   "evidence": "Reproduce and repair incompatible publisher and subscriber settings."
+  },
+  {
+   "n": 94,
+   "id": "masc-094",
+   "mod": 7,
+   "title": "Launch files and parameters",
+   "evidence": "Start a reproducible graph and change a sample period without editing code."
+  },
+  {
+   "n": 95,
+   "id": "masc-095",
+   "mod": 7,
+   "title": "Record and replay a bag",
+   "evidence": "Replay a sensor dropout and compare the reconstructed time series with the original."
+  },
+  {
+   "n": 96,
+   "id": "masc-096",
+   "mod": 7,
+   "title": "Bridge the same sensor",
+   "evidence": "Compare equivalent ROS 2 and MOOS observations from Nautilus without running two controllers."
+  },
+  {
+   "n": 97,
+   "id": "f4",
+   "mod": 8,
+   "title": "Close the feedback loop",
+   "evidence": "Compare an open-loop steering pulse with repeated compass feedback."
+  },
+  {
+   "n": 98,
+   "id": "masc-098",
+   "mod": 8,
+   "title": "Setpoints and signed error",
+   "evidence": "Check the sign of the correction for headings on both sides of north."
+  },
+  {
+   "n": 99,
+   "id": "masc-099",
+   "mod": 8,
+   "title": "Proportional control",
+   "evidence": "Implement rudder demand from heading error and observe convergence."
+  },
+  {
+   "n": 100,
+   "id": "masc-100",
+   "mod": 8,
+   "title": "Gain and overshoot",
+   "evidence": "Compare two gains on identical initial states."
+  },
+  {
+   "n": 101,
+   "id": "masc-101",
+   "mod": 8,
+   "title": "Steady disturbances",
+   "evidence": "Measure residual error under a constant simulated bias."
+  },
+  {
+   "n": 102,
+   "id": "masc-102",
+   "mod": 8,
+   "title": "Integral action",
+   "evidence": "Reduce persistent offset and explain the new transient."
+  },
+  {
+   "n": 103,
+   "id": "masc-103",
+   "mod": 8,
+   "title": "Actuator limits and windup",
+   "evidence": "Clamp output and demonstrate recovery after saturation."
+  },
+  {
+   "n": 104,
+   "id": "masc-104",
+   "mod": 8,
+   "title": "Derivative damping",
+   "evidence": "Compare overshoot with and without a derivative term."
+  },
+  {
+   "n": 105,
+   "id": "masc-105",
+   "mod": 8,
+   "title": "Noisy measurements",
+   "evidence": "Filter a noisy derivative and measure the delay introduced."
+  },
+  {
+   "n": 106,
+   "id": "masc-106",
+   "mod": 8,
+   "title": "Depth controller",
+   "evidence": "Track a requested depth using the vehicle’s available actuators."
+  },
+  {
+   "n": 107,
+   "id": "masc-107",
+   "mod": 8,
+   "title": "Speed controller",
+   "evidence": "Maintain speed through a drag change within power limits."
+  },
+  {
+   "n": 108,
+   "id": "masc-108",
+   "mod": 8,
+   "title": "Integrated controller trial",
+   "evidence": "Hold heading, depth and speed together and report settling time and energy."
+  },
+  {
+   "n": 109,
+   "id": "masc-109",
+   "mod": 9,
+   "title": "Surface fixes",
+   "evidence": "Compare geographic fixes with the local chart origin."
+  },
+  {
+   "n": 110,
+   "id": "masc-110",
+   "mod": 9,
+   "title": "Compass calibration",
+   "evidence": "Estimate a heading offset from known orientations."
+  },
+  {
+   "n": 111,
+   "id": "masc-111",
+   "mod": 9,
+   "title": "Angular rate and drift",
+   "evidence": "Integrate a gyro reading and measure drift from bias."
+  },
+  {
+   "n": 112,
+   "id": "masc-112",
+   "mod": 9,
+   "title": "Acceleration and velocity",
+   "evidence": "Demonstrate the effect of a bias on integrated displacement."
+  },
+  {
+   "n": 113,
+   "id": "masc-113",
+   "mod": 9,
+   "title": "Pressure sensor calibration",
+   "evidence": "Remove surface offset before estimating depth."
+  },
+  {
+   "n": 114,
+   "id": "masc-114",
+   "mod": 9,
+   "title": "Doppler velocity logs",
+   "evidence": "Recognise a bottom-lock dropout in a simulated log."
+  },
+  {
+   "n": 115,
+   "id": "masc-115",
+   "mod": 9,
+   "title": "Acoustic ranging",
+   "evidence": "Distinguish one-way from round-trip distance with known delay."
+  },
+  {
+   "n": 116,
+   "id": "l21",
+   "mod": 9,
+   "title": "Dead reckoning between fixes",
+   "evidence": "Predict position through a submerged leg and compare the next fix."
+  },
+  {
+   "n": 117,
+   "id": "masc-117",
+   "mod": 9,
+   "title": "Sensor time alignment",
+   "evidence": "Align a delayed measurement before using it in a track."
+  },
+  {
+   "n": 118,
+   "id": "masc-118",
+   "mod": 9,
+   "title": "Uncertainty",
+   "evidence": "Show the spread of repeated tracks under noise."
+  },
+  {
+   "n": 119,
+   "id": "masc-119",
+   "mod": 9,
+   "title": "Weighted sensor fusion",
+   "evidence": "Weight two independent measurements using their variances."
+  },
+  {
+   "n": 120,
+   "id": "masc-120",
+   "mod": 9,
+   "title": "Scalar Kalman update",
+   "evidence": "Run a prediction and correction and inspect the gain."
+  },
+  {
+   "n": 121,
+   "id": "masc-121",
+   "mod": 9,
+   "title": "Outlier handling",
+   "evidence": "Reject an implausible position jump and retain a valid later fix."
+  },
+  {
+   "n": 122,
+   "id": "masc-122",
+   "mod": 9,
+   "title": "Navigation trial",
+   "evidence": "Compare fused and dead-reckoned position against withheld ground truth."
+  },
+  {
+   "n": 123,
+   "id": "l6",
+   "mod": 10,
+   "title": "How the IvP Helm decides",
+   "evidence": "Trace behaviour activation through a selected command."
+  },
+  {
+   "n": 124,
+   "id": "l16",
+   "mod": 10,
+   "title": "Heading preferences",
+   "evidence": "Plot a circular preference and test it across north."
+  },
+  {
+   "n": 125,
+   "id": "l15",
+   "mod": 10,
+   "title": "Conflicting objectives",
+   "evidence": "Change weights and predict a change in selected heading."
+  },
+  {
+   "n": 126,
+   "id": "alpha",
+   "mod": 10,
+   "title": "Modify Alpha",
+   "evidence": "Edit a waypoint circuit and verify the new visitation order."
+  },
+  {
+   "n": 127,
+   "id": "bravo",
+   "mod": 10,
+   "title": "Loiter and surface",
+   "evidence": "Implement timed loiter, dive and resurface transitions."
+  },
+  {
+   "n": 128,
+   "id": "l18",
+   "mod": 10,
+   "title": "Waypoint events",
+   "evidence": "Trigger a single event on entry into the arrival radius."
+  },
+  {
+   "n": 129,
+   "id": "zig",
+   "mod": 10,
+   "title": "ZigLeg behaviour",
+   "evidence": "Start a timed course offset from an event and return to the base route."
+  },
+  {
+   "n": 130,
+   "id": "l11",
+   "mod": 10,
+   "title": "Contact life cycles",
+   "evidence": "Create and retire a simulated contact behaviour without stale state."
+  },
+  {
+   "n": 131,
+   "id": "masc-131",
+   "mod": 10,
+   "title": "Route following in current",
+   "evidence": "Measure cross-track error and test a correction."
+  },
+  {
+   "n": 132,
+   "id": "recovery",
+   "mod": 10,
+   "title": "Recovery behaviour",
+   "evidence": "Trigger a simulated return state and verify it overrides the survey."
+  },
+  {
+   "n": 133,
+   "id": "masc-133",
+   "mod": 10,
+   "title": "Custom behaviour",
+   "evidence": "Implement, load and test a new scientific sampling behaviour."
+  },
+  {
+   "n": 134,
+   "id": "masc-134",
+   "mod": 10,
+   "title": "Autonomy integration",
+   "evidence": "Run transit, loiter, sampling and recovery with the student controllers."
+  },
+  {
+   "n": 135,
+   "id": "masc-135",
+   "mod": 11,
+   "title": "Sound in seawater",
+   "evidence": "Compare travel time through water and air at stated speeds."
+  },
+  {
+   "n": 136,
+   "id": "masc-136",
+   "mod": 11,
+   "title": "Frequency and wavelength",
+   "evidence": "Compute wavelength for two source frequencies."
+  },
+  {
+   "n": 137,
+   "id": "masc-137",
+   "mod": 11,
+   "title": "Pressure and decibels",
+   "evidence": "Identify the reference quantity and compare pressure ratios correctly."
+  },
+  {
+   "n": 138,
+   "id": "masc-138",
+   "mod": 11,
+   "title": "Hydrophones",
+   "evidence": "Inspect a waveform and associate its axes with measured pressure and time."
+  },
+  {
+   "n": 139,
+   "id": "masc-139",
+   "mod": 11,
+   "title": "Ambient noise",
+   "evidence": "Compare the same signal in two noise conditions."
+  },
+  {
+   "n": 140,
+   "id": "masc-140",
+   "mod": 11,
+   "title": "Geometric spreading",
+   "evidence": "Plot an idealised spreading loss against range."
+  },
+  {
+   "n": 141,
+   "id": "masc-141",
+   "mod": 11,
+   "title": "Absorption",
+   "evidence": "Compare attenuation under two frequency assumptions."
+  },
+  {
+   "n": 142,
+   "id": "masc-142",
+   "mod": 11,
+   "title": "Sound-speed profiles",
+   "evidence": "Explain how depth, temperature and salinity change a modelled profile."
+  },
+  {
+   "n": 143,
+   "id": "l5",
+   "mod": 11,
+   "title": "Rays in a layered ocean",
+   "evidence": "Predict how a sound path bends between modelled layers."
+  },
+  {
+   "n": 144,
+   "id": "ray",
+   "mod": 11,
+   "title": "Direct arrival",
+   "evidence": "Calculate an arrival angle for a known source and receiver geometry."
+  },
+  {
+   "n": 145,
+   "id": "masc-145",
+   "mod": 11,
+   "title": "Multipath arrivals",
+   "evidence": "Distinguish an echo from a second transmission on a timeline."
+  },
+  {
+   "n": 146,
+   "id": "masc-146",
+   "mod": 11,
+   "title": "Acoustic measurement practical",
+   "evidence": "Compare measured and predicted travel times and explain discrepancies."
+  },
+  {
+   "n": 147,
+   "id": "l12",
+   "mod": 12,
+   "title": "Budget an acoustic link",
+   "evidence": "Separate propagation delay, airtime and round-trip time."
+  },
+  {
+   "n": 148,
+   "id": "masc-148",
+   "mod": 12,
+   "title": "Payload and overhead",
+   "evidence": "Compare useful data rate for two packet formats."
+  },
+  {
+   "n": 149,
+   "id": "modem",
+   "mod": 12,
+   "title": "Follow a Goby packet",
+   "evidence": "Trace a sample from message to simulated transmission and receipt."
+  },
+  {
+   "n": 150,
+   "id": "l13",
+   "mod": 12,
+   "title": "Encode a CTD sample",
+   "evidence": "Round-trip a bounded record and measure precision lost."
+  },
+  {
+   "n": 151,
+   "id": "codec",
+   "mod": 12,
+   "title": "Efficient coding",
+   "evidence": "Compare encoded lengths for common and uncommon values."
+  },
+  {
+   "n": 152,
+   "id": "goby",
+   "mod": 12,
+   "title": "Schedule delayed traffic",
+   "evidence": "Build a timing diagram and identify overlapping arrivals."
+  },
+  {
+   "n": 153,
+   "id": "masc-153",
+   "mod": 12,
+   "title": "Loss and retries",
+   "evidence": "Avoid premature retries on a delayed scientific link."
+  },
+  {
+   "n": 154,
+   "id": "masc-154",
+   "mod": 12,
+   "title": "Queues and freshness",
+   "evidence": "Prioritise recent observations over stale telemetry under load."
+  },
+  {
+   "n": 155,
+   "id": "policy",
+   "mod": 12,
+   "title": "Choose a sensor pair and link policy",
+   "evidence": "Compare measurement value and delivery delay at fixed capacity."
+  },
+  {
+   "n": 156,
+   "id": "masc-156",
+   "mod": 12,
+   "title": "Link integration trial",
+   "evidence": "Deliver a set of scientific observations under repeatable loss and delay."
+  },
+  {
+   "n": 157,
+   "id": "l7",
+   "mod": 13,
+   "title": "Connect two communities",
+   "evidence": "Preserve vehicle identities in shore reports."
+  },
+  {
+   "n": 158,
+   "id": "l8",
+   "mod": 13,
+   "title": "Distribute a simulation",
+   "evidence": "Trace host and port configuration across two simulated machines."
+  },
+  {
+   "n": 159,
+   "id": "l9",
+   "mod": 13,
+   "title": "Deliver a message",
+   "evidence": "Trace a report across the uField community boundary."
+  },
+  {
+   "n": 160,
+   "id": "bridge",
+   "mod": 13,
+   "title": "Diagnose a silent bridge",
+   "evidence": "Find a missing route or mismatched variable using message history."
+  },
+  {
+   "n": 161,
+   "id": "paths",
+   "mod": 13,
+   "title": "Assign survey points",
+   "evidence": "Separate assigning points from ordering a vehicle’s visits."
+  },
+  {
+   "n": 162,
+   "id": "replan",
+   "mod": 13,
+   "title": "Reassign missed visits",
+   "evidence": "Use actual visit logs to redistribute remaining work."
+  },
+  {
+   "n": 163,
+   "id": "l10",
+   "mod": 13,
+   "title": "Plan a coverage pattern",
+   "evidence": "Design track spacing from sensor footprint and desired overlap."
+  },
+  {
+   "n": 164,
+   "id": "share",
+   "mod": 13,
+   "title": "Share observations",
+   "evidence": "Combine two logs without double-counting repeated reports."
+  },
+  {
+   "n": 165,
+   "id": "masc-165",
+   "mod": 13,
+   "title": "Coordinate recovery",
+   "evidence": "Reallocate incomplete tracks when one vehicle returns early."
+  },
+  {
+   "n": 166,
+   "id": "competition",
+   "mod": 13,
+   "title": "Paired survey trial",
+   "evidence": "Score two strategies under matching seeds, energy and survey boundaries."
+  },
+  {
+   "n": 167,
+   "id": "masc-167",
+   "mod": 14,
+   "title": "CTD measurements",
+   "evidence": "Distinguish measured conductivity, temperature and pressure from derived quantities."
+  },
+  {
+   "n": 168,
+   "id": "l19",
+   "mod": 14,
+   "title": "Locate an ocean front",
+   "evidence": "Find the largest spatial temperature gradient using uneven sample spacing."
+  },
+  {
+   "n": 169,
+   "id": "field",
+   "mod": 14,
+   "title": "Model a moving front",
+   "evidence": "Compare two transects collected at different times."
+  },
+  {
+   "n": 170,
+   "id": "l20",
+   "mod": 14,
+   "title": "Filter and fit",
+   "evidence": "Quantify how smoothing changes an estimated boundary and its fit."
+  },
+  {
+   "n": 171,
+   "id": "l14",
+   "mod": 14,
+   "title": "Detection and classification",
+   "evidence": "Separate flagging a candidate environmental feature from identifying it."
+  },
+  {
+   "n": 172,
+   "id": "queue",
+   "mod": 14,
+   "title": "Manage a classifier backlog",
+   "evidence": "Measure waiting time under changing observation rates."
+  },
+  {
+   "n": 173,
+   "id": "roc",
+   "mod": 14,
+   "title": "Detection trade-offs",
+   "evidence": "Plot detection against false alarms across a threshold sweep."
+  },
+  {
+   "n": 174,
+   "id": "threshold",
+   "mod": 14,
+   "title": "Decision costs",
+   "evidence": "Choose a threshold from stated rewards and penalties and test equality."
+  },
+  {
+   "n": 175,
+   "id": "l17",
+   "mod": 14,
+   "title": "Object resemblance",
+   "evidence": "Compare labelled synthetic survey objects using normalised features."
+  },
+  {
+   "n": 176,
+   "id": "fuse",
+   "mod": 14,
+   "title": "Combine reports",
+   "evidence": "Merge uncertain duplicate observations and score the merged result."
+  },
+  {
+   "n": 177,
+   "id": "anneal",
+   "mod": 15,
+   "title": "Fit a front by annealing",
+   "evidence": "Compare cooling schedules against a fixed baseline."
+  },
+  {
+   "n": 178,
+   "id": "adapt",
+   "mod": 15,
+   "title": "Adapt a transect",
+   "evidence": "Place the next sample using observations instead of hidden truth."
+  },
+  {
+   "n": 179,
+   "id": "l22",
+   "mod": 15,
+   "title": "Brief a simulated river mission",
+   "evidence": "Turn the Charles River brief into measurable scientific objectives."
+  },
+  {
+   "n": 180,
+   "id": "region",
+   "mod": 15,
+   "title": "Survey limits and abort plan",
+   "evidence": "Test a boundary and a recovery decision before the run."
+  },
+  {
+   "n": 181,
+   "id": "l23",
+   "mod": 15,
+   "title": "First river transect",
+   "evidence": "Record position, time, temperature and quality flags."
+  },
+  {
+   "n": 182,
+   "id": "l24",
+   "mod": 15,
+   "title": "Sensor outage",
+   "evidence": "Handle a missing measurement without substituting a false zero."
+  },
+  {
+   "n": 183,
+   "id": "l25",
+   "mod": 15,
+   "title": "Evaluate the estimate",
+   "evidence": "Compare front position error, energy and coverage under matched conditions."
+  },
+  {
+   "n": 184,
+   "id": "logs",
+   "mod": 15,
+   "title": "Reconstruct a failed run",
+   "evidence": "Find the earliest divergence in a saved replay and test a correction."
+  },
+  {
+   "n": 185,
+   "id": "l26",
+   "mod": 16,
+   "title": "Build the research mission",
+   "evidence": "Freeze a traceable student software revision, plan the survey and define a baseline."
+  },
+  {
+   "n": 186,
+   "id": "masc-186",
+   "mod": 16,
+   "title": "Preflight review",
+   "evidence": "Verify calibration, timing, power reserve and recovery from a seeded fault."
+  },
+  {
+   "n": 187,
+   "id": "masc-187",
+   "mod": 16,
+   "title": "Baseline expedition",
+   "evidence": "Run the fixed-route survey and export the raw observations."
+  },
+  {
+   "n": 188,
+   "id": "masc-188",
+   "mod": 16,
+   "title": "Adaptive expedition",
+   "evidence": "Repeat under matched conditions with adaptive sampling and a collaborating vehicle."
+  },
+  {
+   "n": 189,
+   "id": "masc-189",
+   "mod": 16,
+   "title": "Scientific analysis",
+   "evidence": "Compare error, uncertainty, energy and coverage and reproduce the charts from raw logs."
+  },
+  {
+   "n": 190,
+   "id": "defence",
+   "mod": 16,
+   "title": "Defend the mission",
+   "evidence": "Explain a decision, diagnose a surprise replay and submit the runnable project and report."
+  }
+ ],
+ "clips": [
+  {
+   "n": 1,
+   "id": "f1",
+   "lesson": "Choose an AUV, ROV or USV",
+   "source": "Autonomous Underwater Vehicle",
+   "start": 0,
+   "end": 36,
+   "seconds": 36,
+   "basis": "Full",
+   "watch": null,
+   "v": "i1T70Ev2AYs"
+  },
+  {
+   "n": 2,
+   "id": "masc-002",
+   "lesson": "Inspect Nautilus",
+   "source": "This DIY Submarine Took 6 Months to Perfect",
+   "start": 668,
+   "end": 734,
+   "seconds": 66,
+   "basis": "Pair",
+   "watch": null,
+   "v": "FTUiUOcFtWg"
+  },
+  {
+   "n": 3,
+   "id": "masc-003",
+   "lesson": "Buoyancy in the tank",
+   "source": "Forces in Fluids: Drag and Buoyancy (IB Physics SL/HL)",
+   "start": 135,
+   "end": 275,
+   "seconds": 140,
+   "basis": "Pair",
+   "watch": null,
+   "v": "PgKLecsFYFw"
+  },
+  {
+   "n": 4,
+   "id": "masc-004",
+   "lesson": "Propulsion and drag",
+   "source": "Forces in Fluids: Drag and Buoyancy (IB Physics SL/HL)",
+   "start": 308,
+   "end": 485,
+   "seconds": 177,
+   "basis": "Pair",
+   "watch": null,
+   "v": "PgKLecsFYFw"
+  },
+  {
+   "n": 5,
+   "id": "masc-005",
+   "lesson": "Steering surfaces",
+   "source": "This DIY Submarine Took 6 Months to Perfect",
+   "start": 198,
+   "end": 252,
+   "seconds": 54,
+   "basis": "Pair",
+   "watch": null,
+   "v": "FTUiUOcFtWg"
+  },
+  {
+   "n": 6,
+   "id": "f2",
+   "lesson": "Sense, decide, act",
+   "source": "Robotics Programming: PID Algorithm - Wall Following and Balancing",
+   "start": 95,
+   "end": 272,
+   "seconds": 177,
+   "basis": "Pair",
+   "watch": null,
+   "v": "dynSWBXu9aA"
+  },
+  {
+   "n": 7,
+   "id": "masc-007",
+   "lesson": "Surface and submerged links",
+   "source": "This DIY Submarine Took 6 Months to Perfect",
+   "start": 273,
+   "end": 363,
+   "seconds": 90,
+   "basis": "Pair",
+   "watch": null,
+   "v": "FTUiUOcFtWg"
+  },
+  {
+   "n": 8,
+   "id": "masc-008",
+   "lesson": "Energy and endurance",
+   "source": "What Is a Watt-Hour (Wh)? 🔋 Battery Energy Explained Simply",
+   "start": 64,
+   "end": 150,
+   "seconds": 86,
+   "basis": "Pair",
+   "watch": null,
+   "v": "b_AlFtX4TdI"
+  },
+  {
+   "n": 9,
+   "id": "masc-009",
+   "lesson": "Mission phases",
+   "source": "GPS Waypoint Navigation for Mobile Robots |  Repeatability & Obstacle Avoidance Demo",
+   "start": 10,
+   "end": 82,
+   "seconds": 72,
+   "basis": "Pair",
+   "watch": null,
+   "v": "hP6NiGzOLmI"
+  },
+  {
+   "n": 10,
+   "id": "masc-010",
+   "lesson": "First tank mission",
+   "source": "First Pool Test for AUV",
+   "start": 0,
+   "end": 145,
+   "seconds": 145,
+   "basis": "Draft",
+   "watch": null,
+   "v": "ITvtZgz4UQk"
+  },
+  {
+   "n": 11,
+   "id": "l1",
+   "lesson": "Choose a development environment",
+   "source": "Cómo instalar C++ en tu computadora fácil y rápido",
+   "start": 223,
+   "end": 370,
+   "seconds": 147,
+   "basis": "Pair",
+   "watch": null,
+   "v": "jIYucTgdzLQ"
+  },
+  {
+   "n": 12,
+   "id": "f5",
+   "lesson": "Navigate a shell and start a repository",
+   "source": "Linux Command Line for Beginners",
+   "start": 187,
+   "end": 332,
+   "seconds": 145,
+   "basis": "In",
+   "watch": null,
+   "v": "16d2lHc0Pe8"
+  },
+  {
+   "n": 13,
+   "id": "masc-013",
+   "lesson": "Read a mission log",
+   "source": "Linux Crash Course - The grep Command",
+   "start": 118,
+   "end": 238,
+   "seconds": 120,
+   "basis": "Pair",
+   "watch": null,
+   "v": "Tc_jntovCM0"
+  },
+  {
+   "n": 14,
+   "id": "masc-014",
+   "lesson": "Reproduce a configuration",
+   "source": "Relative vs Absolute Paths in Linux",
+   "start": 102,
+   "end": 256,
+   "seconds": 154,
+   "basis": "Pair",
+   "watch": null,
+   "v": "6jb_mOt0fFs"
+  },
+  {
+   "n": 15,
+   "id": "masc-015",
+   "lesson": "Track a change in Git",
+   "source": "Git & GitHub Crash Course for Beginners (2026)",
+   "start": 3266,
+   "end": 3350,
+   "seconds": 84,
+   "basis": "Pair",
+   "watch": null,
+   "v": "mAFoROnOfHs"
+  },
+  {
+   "n": 16,
+   "id": "bench",
+   "lesson": "Compile and link",
+   "source": "In 54 Minutes, Understand the whole C and C++ compilation process",
+   "start": 1800,
+   "end": 1925,
+   "seconds": 125,
+   "basis": "Pair",
+   "watch": null,
+   "v": "ksJ9bdSX5Yo"
+  },
+  {
+   "n": 17,
+   "id": "masc-017",
+   "lesson": "Automate a build",
+   "source": "How to Use CMake for C++ with GCC and Visual Studio Code | Build Your First C++ Project with CMake",
+   "start": 315,
+   "end": 434,
+   "seconds": 119,
+   "basis": "Pair",
+   "watch": null,
+   "v": "IC4RY-MMPVs"
+  },
+  {
+   "n": 18,
+   "id": "masc-018",
+   "lesson": "Recover a working version",
+   "source": "Git & GitHub Crash Course for Beginners (2026)",
+   "start": 3624,
+   "end": 3796,
+   "seconds": 172,
+   "basis": "Pair",
+   "watch": null,
+   "v": "mAFoROnOfHs"
+  },
+  {
+   "n": 19,
+   "id": "masc-019",
+   "lesson": "First console program",
+   "source": "1.01 Hello world!",
+   "start": 627,
+   "end": 735,
+   "seconds": 108,
+   "basis": "Pair",
+   "watch": null,
+   "v": "eA9Rmn0miAs"
+  },
+  {
+   "n": 20,
+   "id": "masc-020",
+   "lesson": "Variables and units",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 810,
+   "end": 955,
+   "seconds": 145,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 21,
+   "id": "masc-021",
+   "lesson": "Constants and types",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 1454,
+   "end": 1580,
+   "seconds": 126,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 22,
+   "id": "masc-022",
+   "lesson": "Arithmetic and conversion",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 2598,
+   "end": 2740,
+   "seconds": 142,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 23,
+   "id": "masc-023",
+   "lesson": "Input and validation",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 2825,
+   "end": 2985,
+   "seconds": 160,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 24,
+   "id": "l2",
+   "lesson": "Range to a waypoint",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 3363,
+   "end": 3524,
+   "seconds": 161,
+   "basis": "Pair",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 25,
+   "id": "masc-025",
+   "lesson": "Branching",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 3524,
+   "end": 3674,
+   "seconds": 150,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 26,
+   "id": "masc-026",
+   "lesson": "Boolean logic",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 4733,
+   "end": 4880,
+   "seconds": 147,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 27,
+   "id": "masc-027",
+   "lesson": "Mission states",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 3820,
+   "end": 3970,
+   "seconds": 150,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 28,
+   "id": "masc-028",
+   "lesson": "Bounded iteration",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 6135,
+   "end": 6285,
+   "seconds": 150,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 29,
+   "id": "masc-029",
+   "lesson": "Arrays and vectors",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 10271,
+   "end": 10418,
+   "seconds": 147,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 30,
+   "id": "masc-030",
+   "lesson": "Loop over a transect",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 10894,
+   "end": 11046,
+   "seconds": 152,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 31,
+   "id": "masc-031",
+   "lesson": "Functions and return values",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 7833,
+   "end": 7972,
+   "seconds": 139,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 32,
+   "id": "masc-032",
+   "lesson": "Scope and lifetime",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 8389,
+   "end": 8525,
+   "seconds": 136,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 33,
+   "id": "masc-033",
+   "lesson": "References and copying",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 14431,
+   "end": 14596,
+   "seconds": 165,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 34,
+   "id": "masc-034",
+   "lesson": "Structs and timestamps",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 18229,
+   "end": 18388,
+   "seconds": 159,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 35,
+   "id": "masc-035",
+   "lesson": "Classes and constructors",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 19772,
+   "end": 19928,
+   "seconds": 156,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 36,
+   "id": "masc-036",
+   "lesson": "Headers and source files",
+   "source": "C++ Tutorial : C++ Full Course",
+   "start": 3037,
+   "end": 3202,
+   "seconds": 165,
+   "basis": "Pair",
+   "watch": null,
+   "v": "6y0bp-mnYU0"
+  },
+  {
+   "n": 37,
+   "id": "objects",
+   "lesson": "Debug a controller class",
+   "source": "How to DEBUG C++ with VISUAL STUDIO",
+   "start": 152,
+   "end": 220,
+   "seconds": 68,
+   "basis": "Pair",
+   "watch": null,
+   "v": "0ebzPwixrJA"
+  },
+  {
+   "n": 38,
+   "id": "masc-038",
+   "lesson": "C++ integration challenge",
+   "source": "C++ Full Course for free ⚡️",
+   "start": 20571,
+   "end": 20724,
+   "seconds": 153,
+   "basis": "In",
+   "watch": null,
+   "v": "-TkoO8Z07hI"
+  },
+  {
+   "n": 39,
+   "id": "masc-039",
+   "lesson": "Python console and values",
+   "source": "Python Full Course for free 🐍",
+   "start": 349,
+   "end": 500,
+   "seconds": 151,
+   "basis": "In",
+   "watch": null,
+   "v": "ix9cRaBkVe0"
+  },
+  {
+   "n": 40,
+   "id": "masc-040",
+   "lesson": "Lists and slicing",
+   "source": "Python Full Course for free 🐍",
+   "start": 8583,
+   "end": 8740,
+   "seconds": 157,
+   "basis": "In",
+   "watch": null,
+   "v": "ix9cRaBkVe0"
+  },
+  {
+   "n": 41,
+   "id": "masc-041",
+   "lesson": "Dictionaries and missing keys",
+   "source": "Python Full Course for free 🐍",
+   "start": 11007,
+   "end": 11155,
+   "seconds": 148,
+   "basis": "In",
+   "watch": null,
+   "v": "ix9cRaBkVe0"
+  },
+  {
+   "n": 42,
+   "id": "masc-042",
+   "lesson": "Functions and tests",
+   "source": "CS50P - Lecture 5 - Unit Tests",
+   "start": 620,
+   "end": 738,
+   "seconds": 118,
+   "basis": "Pair",
+   "watch": null,
+   "v": "tIrcxwLqzjQ"
+  },
+  {
+   "n": 43,
+   "id": "masc-043",
+   "lesson": "CSV and time series",
+   "source": "Data Analysis with Python Full Course Tutorial",
+   "start": 1217,
+   "end": 1350,
+   "seconds": 133,
+   "basis": "In",
+   "watch": null,
+   "v": "bLDbzcHwxM4"
+  },
+  {
+   "n": 44,
+   "id": "masc-044",
+   "lesson": "Cleaning measurements",
+   "source": "Daniel Chen: Cleaning and Tidying Data in Pandas | PyData DC 2018",
+   "start": 1495,
+   "end": 1538,
+   "seconds": 43,
+   "basis": "Pair",
+   "watch": null,
+   "v": "iYie42M1ZyU"
+  },
+  {
+   "n": 45,
+   "id": "masc-045",
+   "lesson": "Plot a transect",
+   "source": "Data Analysis with Python Course - Numpy, Pandas, Data Visualization",
+   "start": 22003,
+   "end": 22157,
+   "seconds": 154,
+   "basis": "In",
+   "watch": null,
+   "v": "GPVsHOlRBBI"
+  },
+  {
+   "n": 46,
+   "id": "masc-046",
+   "lesson": "Windowed statistics",
+   "source": "Moving Average (Rolling Average) in Pandas and Python - Set Window Size, Change Center of Data",
+   "start": 170,
+   "end": 310,
+   "seconds": 140,
+   "basis": "Pair",
+   "watch": null,
+   "v": "FYji-5S8D2s"
+  },
+  {
+   "n": 47,
+   "id": "masc-047",
+   "lesson": "Compare two mission runs",
+   "source": "Data Analysis with Python Course - Numpy, Pandas, Data Visualization",
+   "start": 18105,
+   "end": 18248,
+   "seconds": 143,
+   "basis": "In",
+   "watch": null,
+   "v": "GPVsHOlRBBI"
+  },
+  {
+   "n": 48,
+   "id": "masc-048",
+   "lesson": "Reproducible science report",
+   "source": "How to create a reproducible Jupyter notebook?",
+   "start": 74,
+   "end": 165,
+   "seconds": 91,
+   "basis": "Pair",
+   "watch": null,
+   "v": "-9qSUJTuec8"
+  },
+  {
+   "n": 49,
+   "id": "masc-049",
+   "lesson": "SI units and scale",
+   "source": "How to convert Meter per second into Knot or Nautical mile per hour?",
+   "start": 0,
+   "end": 157,
+   "seconds": 157,
+   "basis": "Draft",
+   "watch": null,
+   "v": "2rUJLzDEUDo"
+  },
+  {
+   "n": 50,
+   "id": "f3",
+   "lesson": "Local charts and bearings",
+   "source": "Lesson: Vectors and Applications of Navigation",
+   "start": 0,
+   "end": 166,
+   "seconds": 166,
+   "basis": "Pair",
+   "watch": null,
+   "v": "lh1ksqymgIg"
+  },
+  {
+   "n": 51,
+   "id": "masc-051",
+   "lesson": "Degrees and radians",
+   "source": "พื้นฐานคณิตสำหรับฟิสิกส์ ( Ep6) :  : วิธีเปลี่ยน องศา เป็น เรเดียน และ เปลี่ยน เรเดียน เป็นองศา",
+   "start": 6,
+   "end": 118,
+   "seconds": 112,
+   "basis": "Pair",
+   "watch": null,
+   "v": "BzZa1-Or_Xw"
+  },
+  {
+   "n": 52,
+   "id": "masc-052",
+   "lesson": "Angle wrapping",
+   "source": "TurtleBot3 Go-to-Goal Controller in Gazebo: ROS 2 Humble Tutorial (No Nav2)",
+   "start": 151,
+   "end": 226,
+   "seconds": 75,
+   "basis": "Pair",
+   "watch": "Which two headings sit either side of north? Test 359° to 1° and the reverse on Nautilus.",
+   "v": "5G5mwCGU63U"
+  },
+  {
+   "n": 53,
+   "id": "masc-053",
+   "lesson": "Vectors and currents",
+   "source": "Movimiento relativo en un río - Sears y Zemansky",
+   "start": 371,
+   "end": 548,
+   "seconds": 177,
+   "basis": "Pair",
+   "watch": null,
+   "v": "8u9F1eSTcX8"
+  },
+  {
+   "n": 54,
+   "id": "masc-054",
+   "lesson": "Body and world coordinates",
+   "source": "Using a Homogeneous Transformation Matrix to Combine Rotation and Translation",
+   "start": 84,
+   "end": 235,
+   "seconds": 151,
+   "basis": "In",
+   "watch": null,
+   "v": "LftL6dA6tzE"
+  },
+  {
+   "n": 55,
+   "id": "masc-055",
+   "lesson": "Depth and pressure",
+   "source": "PRESION FISICA EXPLICACION | Hidrostática: ¿qué es la presión?",
+   "start": 390,
+   "end": 536,
+   "seconds": 146,
+   "basis": "Pair",
+   "watch": null,
+   "v": null
+  },
+  {
+   "n": 56,
+   "id": "masc-056",
+   "lesson": "Force and acceleration",
+   "source": "Newton's second law | Middle school physics | Khan Academy",
+   "start": 261,
+   "end": 439,
+   "seconds": 178,
+   "basis": "Pair",
+   "watch": null,
+   "v": "l_rw0RfS5x4"
+  },
+  {
+   "n": 57,
+   "id": "masc-057",
+   "lesson": "Time integration",
+   "source": "Intro to Simulations in Physics: Solving ODEs",
+   "start": 399,
+   "end": 548,
+   "seconds": 149,
+   "basis": "In",
+   "watch": null,
+   "v": "mQqMUZqpkZw"
+  },
+  {
+   "n": 58,
+   "id": "masc-058",
+   "lesson": "Work and power",
+   "source": "What Is a Watt-Hour (Wh)? 🔋 Battery Energy Explained Simply",
+   "start": 0,
+   "end": 36,
+   "seconds": 36,
+   "basis": "Pair",
+   "watch": null,
+   "v": "b_AlFtX4TdI"
+  },
+  {
+   "n": 59,
+   "id": "masc-059",
+   "lesson": "Moments and lever arms",
+   "source": "Torque, Lever Arm, Moment Arm, Equilibrium Explained (Step-by-Step with Examples!)",
+   "start": 328,
+   "end": 445,
+   "seconds": 117,
+   "basis": "Pair",
+   "watch": null,
+   "v": "AwsVBhO01dY"
+  },
+  {
+   "n": 60,
+   "id": "masc-060",
+   "lesson": "Model validation",
+   "source": "Why Verification and Validation Matter in Model-Based Design",
+   "start": 0,
+   "end": 165,
+   "seconds": 165,
+   "basis": "Pair",
+   "watch": null,
+   "v": "rRyYSwut0XU"
+  },
+  {
+   "n": 61,
+   "id": "masc-061",
+   "lesson": "Six degrees of freedom",
+   "source": "Roll-Pitch-Yaw Angles in Robotics | Fundamentals of Robotics | Lesson 11",
+   "start": 87,
+   "end": 229,
+   "seconds": 142,
+   "basis": "Pair",
+   "watch": null,
+   "v": "Hg3EGzB3oqQ"
+  },
+  {
+   "n": 62,
+   "id": "masc-062",
+   "lesson": "Displacement and trim",
+   "source": "This DIY Submarine Took 6 Months to Perfect",
+   "start": 68,
+   "end": 154,
+   "seconds": 86,
+   "basis": "Pair",
+   "watch": null,
+   "v": "FTUiUOcFtWg"
+  },
+  {
+   "n": 63,
+   "id": "masc-063",
+   "lesson": "Restoring moments",
+   "source": "Center of Buoyancy Example Problem – Stability and Metacentric Height",
+   "start": 172,
+   "end": 314,
+   "seconds": 142,
+   "basis": "Pair",
+   "watch": null,
+   "v": "wem3Hr96IVA"
+  },
+  {
+   "n": 64,
+   "id": "masc-064",
+   "lesson": "Added mass",
+   "source": "Added Mass & Damping Lab",
+   "start": 0,
+   "end": 63,
+   "seconds": 63,
+   "basis": "Full",
+   "watch": null,
+   "v": "oScfs0F4GFE"
+  },
+  {
+   "n": 65,
+   "id": "masc-065",
+   "lesson": "Quadratic drag",
+   "source": "One Dimensional Motion with Quadratic Drag",
+   "start": 64,
+   "end": 164,
+   "seconds": 100,
+   "basis": "Pair",
+   "watch": null,
+   "v": "OmACJJ-XOC4"
+  },
+  {
+   "n": 66,
+   "id": "masc-066",
+   "lesson": "Propeller response",
+   "source": "How Ship Propellers Work: Thrust, Pitch & Movement Explained",
+   "start": 240,
+   "end": 342,
+   "seconds": 102,
+   "basis": "Pair",
+   "watch": null,
+   "v": "HoK4PWi0gt0"
+  },
+  {
+   "n": 67,
+   "id": "masc-067",
+   "lesson": "Rudder authority",
+   "source": "How Ship Rudders Work: Steering Gear & Hydrodynamic Forces Explained (Marine Engineering) | VEED",
+   "start": 45,
+   "end": 120,
+   "seconds": 75,
+   "basis": "Pair",
+   "watch": null,
+   "v": "EhqxmbCnGFo"
+  },
+  {
+   "n": 68,
+   "id": "masc-068",
+   "lesson": "Stern planes and pitch",
+   "source": "How Submarines Work: Explained in Simple Words",
+   "start": 77,
+   "end": 113,
+   "seconds": 36,
+   "basis": "Pair",
+   "watch": null,
+   "v": "-AiUnUbL5hA"
+  },
+  {
+   "n": 69,
+   "id": "masc-069",
+   "lesson": "Cross-current drift",
+   "source": "Estimated Position vs Dead Reckoning: What's the Difference?",
+   "start": 85,
+   "end": 182,
+   "seconds": 97,
+   "basis": "Pair",
+   "watch": null,
+   "v": "sIjtn8DfL1c"
+  },
+  {
+   "n": 70,
+   "id": "masc-070",
+   "lesson": "Turning circle",
+   "source": "Manobra do Navio - A Curva de Giro.",
+   "start": 30,
+   "end": 190,
+   "seconds": 160,
+   "basis": "Draft",
+   "watch": null,
+   "v": "HpU5q7smq30"
+  },
+  {
+   "n": 71,
+   "id": "masc-071",
+   "lesson": "Coast-down test",
+   "source": "Drag Measurement  - Coastdown Testing",
+   "start": 0,
+   "end": 145,
+   "seconds": 145,
+   "basis": "Draft",
+   "watch": null,
+   "v": "Gip3iG2A2zE"
+  },
+  {
+   "n": 72,
+   "id": "masc-072",
+   "lesson": "Reference-model comparison",
+   "source": "AUV Simulation ROS, Gazebo, UUV Simulator",
+   "start": 0,
+   "end": 104,
+   "seconds": 104,
+   "basis": "Full",
+   "watch": null,
+   "v": "aTMMX8NXJqw"
+  },
+  {
+   "n": 73,
+   "id": "l3",
+   "lesson": "A vehicle made of processes",
+   "source": "Publish-Subscribe Architecture (Explained by Example)",
+   "start": 672,
+   "end": 815,
+   "seconds": 143,
+   "basis": "In",
+   "watch": null,
+   "v": "O1PgqUqZKTA"
+  },
+  {
+   "n": 74,
+   "id": "b1",
+   "lesson": "Launch MOOSDB",
+   "source": "MOOS-IvP - How to install and run in WSL - Autonomous Ship Framework",
+   "start": 480,
+   "end": 635,
+   "seconds": 155,
+   "basis": "Draft",
+   "watch": null,
+   "v": "3KtvntX2FD0"
+  },
+  {
+   "n": 75,
+   "id": "b2",
+   "lesson": "Scope variables",
+   "source": "ROS2 - 'ros2 topic' Command Line Walk through",
+   "start": 41,
+   "end": 187,
+   "seconds": 146,
+   "basis": "Pair",
+   "watch": "Which topic carries a changing value? Repeat the inspection with uXMS in MOOS.",
+   "v": "AHz7iMZ8oI0"
+  },
+  {
+   "n": 76,
+   "id": "b3",
+   "lesson": "Inject a test value",
+   "source": "Ros 2: Understanding Topics - Full Guide",
+   "start": 638,
+   "end": 795,
+   "seconds": 157,
+   "basis": "In",
+   "watch": "What changes after one publication? Use uPokeDB to inject a single test reading.",
+   "v": "1f2XyEPXh0o"
+  },
+  {
+   "n": 77,
+   "id": "b4",
+   "lesson": "Launch with pAntler",
+   "source": "Introduction to ROS Part 9: Launch Files | DigiKey",
+   "start": 57,
+   "end": 205,
+   "seconds": 148,
+   "basis": "In",
+   "watch": "Which processes start together? Translate the idea into a pAntler launch block.",
+   "v": "pAdtyJJdk2A"
+  },
+  {
+   "n": 78,
+   "id": "b5",
+   "lesson": "Timed messages and history",
+   "source": "Record and Play Back Data Using ROS 2 Bag - ROS 2 Jazzy",
+   "start": 265,
+   "end": 372,
+   "seconds": 107,
+   "basis": "Pair",
+   "watch": "What information does a recording preserve? Compare a live MOOS value with its logged history.",
+   "v": "UdU0IUzH2Y4"
+  },
+  {
+   "n": 79,
+   "id": "b6",
+   "lesson": "Diagnose pXRelay",
+   "source": "Concurrency Explained — Threads, Locks, Semaphores, Deadlocks & Event Loops  | OS Ch.5",
+   "start": 1396,
+   "end": 1474,
+   "seconds": 78,
+   "basis": "Pair",
+   "watch": "What is each participant waiting for? Trace the first missing publication in pXRelay. A stalled relay need not be a thread deadlock.",
+   "v": "8bsa_KTVo6M"
+  },
+  {
+   "n": 80,
+   "id": "masc-080",
+   "lesson": "Register a subscription",
+   "source": "C++ Tutorial:  The Observer Software Design Pattern",
+   "start": 0,
+   "end": 150,
+   "seconds": 150,
+   "basis": "Draft",
+   "watch": null,
+   "v": "CIlR6OMyhds"
+  },
+  {
+   "n": 81,
+   "id": "l4",
+   "lesson": "Write a MOOS application",
+   "source": "ROS2 Publisher and Subscriber Package C++",
+   "start": 92,
+   "end": 246,
+   "seconds": 154,
+   "basis": "Pair",
+   "watch": "Where does a message leave the program? Show the corresponding Notify call in the MOOS application.",
+   "v": "rGsyQHwWObA"
+  },
+  {
+   "n": 82,
+   "id": "masc-082",
+   "lesson": "Separate mail and iteration",
+   "source": "Create a ROS2 Node with Python and OOP - ROS2 Tutorial 5",
+   "start": 1143,
+   "end": 1295,
+   "seconds": 152,
+   "basis": "In",
+   "watch": "Which callback runs on a timer? Compare OnNewMail with Iterate using a timeline.",
+   "v": "wfCuPQ_6VbI"
+  },
+  {
+   "n": 83,
+   "id": "tester",
+   "lesson": "Test timing and output",
+   "source": "Triggering and Timing In Motion Control",
+   "start": 20,
+   "end": 170,
+   "seconds": 150,
+   "basis": "Draft",
+   "watch": null,
+   "v": "sGFXFJa14v4"
+  },
+  {
+   "n": 84,
+   "id": "masc-084",
+   "lesson": "Mission configuration",
+   "source": "ROS2 - YAML Parameters",
+   "start": 425,
+   "end": 592,
+   "seconds": 167,
+   "basis": "Pair",
+   "watch": "Which value is supplied at launch? Change its counterpart in the MOOS mission file.",
+   "v": "wY8MrBGVxYA"
+  },
+  {
+   "n": 85,
+   "id": "masc-085",
+   "lesson": "Monitor community health",
+   "source": "ROS 2 Topics Explained: Publisher and Subscriber in Python | ROS 2 Jazzy Tutorial",
+   "start": 860,
+   "end": 945,
+   "seconds": 85,
+   "basis": "Pair",
+   "watch": "Can a topic exist while publishing too slowly? Measure the age of the last MOOS update.",
+   "v": "gMnB15pdLvw"
+  },
+  {
+   "n": 86,
+   "id": "masc-086",
+   "lesson": "Community integration",
+   "source": "Open-Source and Marine Autonomy with Michael Benjamin",
+   "start": 90,
+   "end": 244,
+   "seconds": 154,
+   "basis": "Draft",
+   "watch": null,
+   "v": "LN4paeHpL3E"
+  },
+  {
+   "n": 87,
+   "id": "masc-087",
+   "lesson": "Nodes and graphs",
+   "source": "Learn ROS 2: Beginner to Advanced Course (Concepts and Code)",
+   "start": 586,
+   "end": 685,
+   "seconds": 99,
+   "basis": "Pair",
+   "watch": null,
+   "v": "HJAE5Pk8Nyw"
+  },
+  {
+   "n": 88,
+   "id": "masc-088",
+   "lesson": "Build a package",
+   "source": "ROS 2 Publisher and Subscriber in C++: Step-by-Step Beginner Tutorial (rclcpp)",
+   "start": 26,
+   "end": 152,
+   "seconds": 126,
+   "basis": "Pair",
+   "watch": null,
+   "v": "ce2L4Y4a4zQ"
+  },
+  {
+   "n": 89,
+   "id": "masc-089",
+   "lesson": "Topics and message types",
+   "source": "(ROS2) 3-7. ROS2 Topic 1｜R2R 입문｜민형기 강사님 무료 강의",
+   "start": 187,
+   "end": 319,
+   "seconds": 132,
+   "basis": "Pair",
+   "watch": null,
+   "v": "oogoUzsyPGE"
+  },
+  {
+   "n": 90,
+   "id": "masc-090",
+   "lesson": "Write a publisher",
+   "source": "ROS2 Tutorial - ROS2 Humble 2H50 (Crash Course)",
+   "start": 4445,
+   "end": 4600,
+   "seconds": 155,
+   "basis": "In",
+   "watch": null,
+   "v": "Gg25GfA456o"
+  },
+  {
+   "n": 91,
+   "id": "masc-091",
+   "lesson": "Write a subscriber",
+   "source": "ROS2 Tutorial - ROS2 Humble 2H50 (Crash Course)",
+   "start": 5596,
+   "end": 5750,
+   "seconds": 154,
+   "basis": "In",
+   "watch": null,
+   "v": "Gg25GfA456o"
+  },
+  {
+   "n": 92,
+   "id": "masc-092",
+   "lesson": "Services and actions",
+   "source": "Learn ROS 2: Beginner to Advanced Course (Concepts and Code)",
+   "start": 1464,
+   "end": 1610,
+   "seconds": 146,
+   "basis": "In",
+   "watch": null,
+   "v": "HJAE5Pk8Nyw"
+  },
+  {
+   "n": 93,
+   "id": "masc-093",
+   "lesson": "Quality of service",
+   "source": "ROS 2 QoS and executors explained: why your topic doesn't arrive (Jazzy) | ROS 2 from zero #11",
+   "start": 13,
+   "end": 173,
+   "seconds": 160,
+   "basis": "Pair",
+   "watch": null,
+   "v": "WSoOMjNe9kw"
+  },
+  {
+   "n": 94,
+   "id": "masc-094",
+   "lesson": "Launch files and parameters",
+   "source": "ROS2 - Create a Launch File with Python",
+   "start": 207,
+   "end": 356,
+   "seconds": 149,
+   "basis": "Pair",
+   "watch": null,
+   "v": "xJ3WAs8GndA"
+  },
+  {
+   "n": 95,
+   "id": "masc-095",
+   "lesson": "Record and replay a bag",
+   "source": "ROS2 - Create and Replay a ROS2 Bag",
+   "start": 0,
+   "end": 119,
+   "seconds": 119,
+   "basis": "Pair",
+   "watch": null,
+   "v": "a-O1qM9_S7k"
+  },
+  {
+   "n": 96,
+   "id": "masc-096",
+   "lesson": "Bridge the same sensor",
+   "source": "03 ROS2 Jazzy Tutorial: Add a Camera Sensor to Your Robot (Gazebo + RViz)",
+   "start": 90,
+   "end": 126,
+   "seconds": 36,
+   "basis": "In",
+   "watch": "Where does the sensor topic cross systems? Trace one sample through both middleware paths.",
+   "v": "0UW3pi6sN5s"
+  },
+  {
+   "n": 97,
+   "id": "f4",
+   "lesson": "Close the feedback loop",
+   "source": "What is a PID Controller? | DigiKey",
+   "start": 173,
+   "end": 306,
+   "seconds": 133,
+   "basis": "Pair",
+   "watch": null,
+   "v": "tFVAaUcOm4I"
+  },
+  {
+   "n": 98,
+   "id": "masc-098",
+   "lesson": "Setpoints and signed error",
+   "source": "Robotics Programming: PID Algorithm - Wall Following and Balancing",
+   "start": 272,
+   "end": 415,
+   "seconds": 143,
+   "basis": "In",
+   "watch": null,
+   "v": "dynSWBXu9aA"
+  },
+  {
+   "n": 99,
+   "id": "masc-099",
+   "lesson": "Proportional control",
+   "source": "What is a PID Controller? | DigiKey",
+   "start": 306,
+   "end": 457,
+   "seconds": 151,
+   "basis": "Pair",
+   "watch": null,
+   "v": "tFVAaUcOm4I"
+  },
+  {
+   "n": 100,
+   "id": "masc-100",
+   "lesson": "Gain and overshoot",
+   "source": "How to Tune a PID Controller",
+   "start": 284,
+   "end": 359,
+   "seconds": 75,
+   "basis": "Pair",
+   "watch": null,
+   "v": "IB1Ir4oCP5k"
+  },
+  {
+   "n": 101,
+   "id": "masc-101",
+   "lesson": "Steady disturbances",
+   "source": "Steady State Error with Unit Step Input: Type 0, 1, and 2 Systems Explained",
+   "start": 77,
+   "end": 208,
+   "seconds": 131,
+   "basis": "Pair",
+   "watch": null,
+   "v": "vbW3SROtZ9s"
+  },
+  {
+   "n": 102,
+   "id": "masc-102",
+   "lesson": "Integral action",
+   "source": "How to Tune a PID Controller",
+   "start": 124,
+   "end": 186,
+   "seconds": 62,
+   "basis": "Pair",
+   "watch": null,
+   "v": "IB1Ir4oCP5k"
+  },
+  {
+   "n": 103,
+   "id": "masc-103",
+   "lesson": "Actuator limits and windup",
+   "source": "#29 - Introduction to PID control (F21)",
+   "start": 1695,
+   "end": 1850,
+   "seconds": 155,
+   "basis": "In",
+   "watch": null,
+   "v": "0nS2YBCtBYM"
+  },
+  {
+   "n": 104,
+   "id": "masc-104",
+   "lesson": "Derivative damping",
+   "source": "How to Tune a PID Controller",
+   "start": 186,
+   "end": 234,
+   "seconds": 48,
+   "basis": "Pair",
+   "watch": null,
+   "v": "IB1Ir4oCP5k"
+  },
+  {
+   "n": 105,
+   "id": "masc-105",
+   "lesson": "Noisy measurements",
+   "source": "Practical Implementation Issues with a PID Controller",
+   "start": 560,
+   "end": 715,
+   "seconds": 155,
+   "basis": "In",
+   "watch": null,
+   "v": "yr6om0e0oAQ"
+  },
+  {
+   "n": 106,
+   "id": "masc-106",
+   "lesson": "Depth controller",
+   "source": "Building a Lego-powered Submarine 4.0 - automatic depth control",
+   "start": 156,
+   "end": 228,
+   "seconds": 72,
+   "basis": "Pair",
+   "watch": null,
+   "v": "KLEH8RJsYgI"
+  },
+  {
+   "n": 107,
+   "id": "masc-107",
+   "lesson": "Speed controller",
+   "source": "Speed & Position Control – DC Gear Motor with Encoder | MOT 6",
+   "start": 125,
+   "end": 240,
+   "seconds": 115,
+   "basis": "Pair",
+   "watch": null,
+   "v": "QpqczRkkfB0"
+  },
+  {
+   "n": 108,
+   "id": "masc-108",
+   "lesson": "Integrated controller trial",
+   "source": "AUV Simulation Progress #01 | Demonstrating basic AUV simulation",
+   "start": 0,
+   "end": 76,
+   "seconds": 76,
+   "basis": "Full",
+   "watch": null,
+   "v": "J9xrZcnUjJc"
+  },
+  {
+   "n": 109,
+   "id": "masc-109",
+   "lesson": "Surface fixes",
+   "source": "Introduction to GNSS, GPS & Trilateration Concept | Civil Engineering",
+   "start": 234,
+   "end": 376,
+   "seconds": 142,
+   "basis": "Pair",
+   "watch": null,
+   "v": "UfnwQD_5Bdw"
+  },
+  {
+   "n": 110,
+   "id": "masc-110",
+   "lesson": "Compass calibration",
+   "source": "How to Calibrate Magnetometer/Compass in Betaflight | India | Hindi",
+   "start": 621,
+   "end": 680,
+   "seconds": 59,
+   "basis": "Pair",
+   "watch": null,
+   "v": "4gUQi2esgWs"
+  },
+  {
+   "n": 111,
+   "id": "masc-111",
+   "lesson": "Angular rate and drift",
+   "source": "(Sponsored) Accelerometers and Gyroscopes - Sensor Fusion #1 - Phil's Lab #33",
+   "start": 588,
+   "end": 714,
+   "seconds": 126,
+   "basis": "Pair",
+   "watch": null,
+   "v": "RZd6XDx5VXo"
+  },
+  {
+   "n": 112,
+   "id": "masc-112",
+   "lesson": "Acceleration and velocity",
+   "source": "(Sponsored) Accelerometers and Gyroscopes - Sensor Fusion #1 - Phil's Lab #33",
+   "start": 267,
+   "end": 438,
+   "seconds": 171,
+   "basis": "Pair",
+   "watch": null,
+   "v": "RZd6XDx5VXo"
+  },
+  {
+   "n": 113,
+   "id": "masc-113",
+   "lesson": "Pressure sensor calibration",
+   "source": "Measuring Depth with Blue Robotics Bar30 Pressure Sensor | Mechatronics Tutorial",
+   "start": 154,
+   "end": 225,
+   "seconds": 71,
+   "basis": "Pair",
+   "watch": null,
+   "v": "PZRJ3VDg1S0"
+  },
+  {
+   "n": 114,
+   "id": "masc-114",
+   "lesson": "Doppler velocity logs",
+   "source": "Waterlinked DVL - Deep Trekker ROV Station Keeping",
+   "start": 13,
+   "end": 96,
+   "seconds": 83,
+   "basis": "Pair",
+   "watch": null,
+   "v": "O_LQSVBdOi8"
+  },
+  {
+   "n": 115,
+   "id": "masc-115",
+   "lesson": "Acoustic ranging",
+   "source": "Positioning principles - What is USBL?",
+   "start": 24,
+   "end": 123,
+   "seconds": 99,
+   "basis": "Pair",
+   "watch": null,
+   "v": "LjtgGiVFQVI"
+  },
+  {
+   "n": 116,
+   "id": "l21",
+   "lesson": "Dead reckoning between fixes",
+   "source": "Estimated Position vs Dead Reckoning: What's the Difference?",
+   "start": 0,
+   "end": 85,
+   "seconds": 85,
+   "basis": "Pair",
+   "watch": null,
+   "v": "sIjtn8DfL1c"
+  },
+  {
+   "n": 117,
+   "id": "masc-117",
+   "lesson": "Sensor time alignment",
+   "source": "Time Synchronization in GNSS/INS Systems | Positioning Engine Deep Dive (Part 1)",
+   "start": 1095,
+   "end": 1200,
+   "seconds": 105,
+   "basis": "Pair",
+   "watch": null,
+   "v": "J_nh88bWI6o"
+  },
+  {
+   "n": 118,
+   "id": "masc-118",
+   "lesson": "Uncertainty",
+   "source": "Why Kalman Filters Work So Well",
+   "start": 101,
+   "end": 215,
+   "seconds": 114,
+   "basis": "Pair",
+   "watch": null,
+   "v": "zFmO_b05jU4"
+  },
+  {
+   "n": 119,
+   "id": "masc-119",
+   "lesson": "Weighted sensor fusion",
+   "source": "Why Kalman Filters Work So Well",
+   "start": 330,
+   "end": 468,
+   "seconds": 138,
+   "basis": "Pair",
+   "watch": null,
+   "v": "zFmO_b05jU4"
+  },
+  {
+   "n": 120,
+   "id": "masc-120",
+   "lesson": "Scalar Kalman update",
+   "source": "Why Kalman Filters Work So Well",
+   "start": 215,
+   "end": 330,
+   "seconds": 115,
+   "basis": "Pair",
+   "watch": null,
+   "v": "zFmO_b05jU4"
+  },
+  {
+   "n": 121,
+   "id": "masc-121",
+   "lesson": "Outlier handling",
+   "source": "Sensor Fusion: Linear Kalman Filter (Part 1)",
+   "start": 296,
+   "end": 450,
+   "seconds": 154,
+   "basis": "In",
+   "watch": null,
+   "v": "GVsBt0h1bl8"
+  },
+  {
+   "n": 122,
+   "id": "masc-122",
+   "lesson": "Navigation trial",
+   "source": "Time Synchronization in GNSS/INS Systems | Positioning Engine Deep Dive (Part 1)",
+   "start": 935,
+   "end": 1034,
+   "seconds": 99,
+   "basis": "Pair",
+   "watch": null,
+   "v": "J_nh88bWI6o"
+  },
+  {
+   "n": 123,
+   "id": "l6",
+   "lesson": "How the IvP Helm decides",
+   "source": "ATON Marine Autonomous system Framework - MOOS-IvP",
+   "start": 0,
+   "end": 135,
+   "seconds": 135,
+   "basis": "Full",
+   "watch": null,
+   "v": "DgPKE2d4OVg"
+  },
+  {
+   "n": 124,
+   "id": "l16",
+   "lesson": "Heading preferences",
+   "source": "Introduction To Optimization: Objective Functions and Decision Variables",
+   "start": 0,
+   "end": 155,
+   "seconds": 155,
+   "basis": "Draft",
+   "watch": "Which variable is being chosen? Score candidate headings across the 0° boundary.",
+   "v": "AoJQS10Ewn4"
+  },
+  {
+   "n": 125,
+   "id": "l15",
+   "lesson": "Conflicting objectives",
+   "source": "Multi-Objective Optimization & Pareto Efficiency Explained",
+   "start": 380,
+   "end": 470,
+   "seconds": 90,
+   "basis": "Pair",
+   "watch": "Which objective gains influence as its weight increases? Test the change in the IvP Helm.",
+   "v": "1NMpPZ86OTc"
+  },
+  {
+   "n": 126,
+   "id": "alpha",
+   "lesson": "Modify Alpha",
+   "source": "Testing an RC Electric Robot Boat! 🌊 BlueBoat USV",
+   "start": 323,
+   "end": 383,
+   "seconds": 60,
+   "basis": "Pair",
+   "watch": "Which waypoint changes the route? Edit Alpha and overlay the old track.",
+   "v": "Fzbc88OIn8c"
+  },
+  {
+   "n": 127,
+   "id": "bravo",
+   "lesson": "Loiter and surface",
+   "source": "How Underwater Gliders Work Pt. 1",
+   "start": 0,
+   "end": 165,
+   "seconds": 165,
+   "basis": "Draft",
+   "watch": "What changes the glider’s vertical motion? Mark the timed transitions in Bravo separately.",
+   "v": "dlaiIqyl8MU"
+  },
+  {
+   "n": 128,
+   "id": "l18",
+   "lesson": "Waypoint events",
+   "source": "Autonomous Navigation for a Mobile Robot Using ROS 2 Jazzy",
+   "start": 946,
+   "end": 1116,
+   "seconds": 170,
+   "basis": "Pair",
+   "watch": null,
+   "v": "YzTMROP4qos"
+  },
+  {
+   "n": 129,
+   "id": "zig",
+   "lesson": "ZigLeg behaviour",
+   "source": "How to Code a State Machine | Embedded System Project Series #26",
+   "start": 0,
+   "end": 116,
+   "seconds": 116,
+   "basis": "Pair",
+   "watch": "Which event should start a timed turn? Sketch the ZigLeg state changes.",
+   "v": "NTEHRjiAY2I"
+  },
+  {
+   "n": 130,
+   "id": "l11",
+   "lesson": "Contact life cycles",
+   "source": "GPS Waypoint Navigation for Mobile Robots |  Repeatability & Obstacle Avoidance Demo",
+   "start": 172,
+   "end": 307,
+   "seconds": 135,
+   "basis": "Pair",
+   "watch": null,
+   "v": "hP6NiGzOLmI"
+  },
+  {
+   "n": 131,
+   "id": "masc-131",
+   "lesson": "Route following in current",
+   "source": "Development of Autonomous Surface Vessel (ASV) using ArduPilot",
+   "start": 60,
+   "end": 225,
+   "seconds": 165,
+   "basis": "Draft",
+   "watch": null,
+   "v": "o4T3Ie2HnJU"
+  },
+  {
+   "n": 132,
+   "id": "recovery",
+   "lesson": "Recovery behaviour",
+   "source": "How to recover an AUV (autonomous underwater vehicle) ￼",
+   "start": 0,
+   "end": 25,
+   "seconds": 25,
+   "basis": "Full",
+   "watch": null,
+   "v": null
+  },
+  {
+   "n": 133,
+   "id": "masc-133",
+   "lesson": "Custom behaviour",
+   "source": "Inside a Robot’s Mind: How Behavior Trees Make Perfect Decisions | ROS2 Explained",
+   "start": 240,
+   "end": 350,
+   "seconds": 110,
+   "basis": "Pair",
+   "watch": "When can a behaviour issue an action? Contrast a tree tick with an IvP objective function.",
+   "v": "8nCH-6cDtMk"
+  },
+  {
+   "n": 134,
+   "id": "masc-134",
+   "lesson": "Autonomy integration",
+   "source": "MOOS-IvP ASV Survey Path Planning",
+   "start": 0,
+   "end": 157,
+   "seconds": 157,
+   "basis": "Draft",
+   "watch": null,
+   "v": "RtRvOviVQPw"
+  },
+  {
+   "n": 135,
+   "id": "masc-135",
+   "lesson": "Sound in seawater",
+   "source": "How Sonar Works: Seeing Underwater With Sound",
+   "start": 53,
+   "end": 107,
+   "seconds": 54,
+   "basis": "Pair",
+   "watch": null,
+   "v": "v4BMwZOeVmY"
+  },
+  {
+   "n": 136,
+   "id": "masc-136",
+   "lesson": "Frequency and wavelength",
+   "source": "The Physics of Sound and Light Waves: Wavelength, Frequency, Amplitude | Learn with AVIXA",
+   "start": 18,
+   "end": 169,
+   "seconds": 151,
+   "basis": "Pair",
+   "watch": null,
+   "v": "Gx_4dyWL7-Y"
+  },
+  {
+   "n": 137,
+   "id": "masc-137",
+   "lesson": "Pressure and decibels",
+   "source": "The decibel explained! dB SPL (sound pressure level) and dBFS - Ep. 02",
+   "start": 113,
+   "end": 215,
+   "seconds": 102,
+   "basis": "Pair",
+   "watch": null,
+   "v": "ERMrgyIMxdg"
+  },
+  {
+   "n": 138,
+   "id": "masc-138",
+   "lesson": "Hydrophones",
+   "source": "How Sonar Works: Seeing Underwater With Sound",
+   "start": 216,
+   "end": 248,
+   "seconds": 32,
+   "basis": "Pair",
+   "watch": null,
+   "v": "v4BMwZOeVmY"
+  },
+  {
+   "n": 139,
+   "id": "masc-139",
+   "lesson": "Ambient noise",
+   "source": "The dangers of a noisy ocean -- and how we can quiet it down | Nicola Jones",
+   "start": 15,
+   "end": 176,
+   "seconds": 161,
+   "basis": "Draft",
+   "watch": null,
+   "v": "sNQfoYm3WI0"
+  },
+  {
+   "n": 140,
+   "id": "masc-140",
+   "lesson": "Geometric spreading",
+   "source": "INVERSE SQUARE LAW of Sound",
+   "start": 13,
+   "end": 83,
+   "seconds": 70,
+   "basis": "Pair",
+   "watch": null,
+   "v": "umTSWJ3POOk"
+  },
+  {
+   "n": 141,
+   "id": "masc-141",
+   "lesson": "Absorption",
+   "source": "Underwater acoustics | Wikipedia audio article",
+   "start": 532,
+   "end": 592,
+   "seconds": 60,
+   "basis": "Pair",
+   "watch": null,
+   "v": "EqM7qoWTJy0"
+  },
+  {
+   "n": 142,
+   "id": "masc-142",
+   "lesson": "Sound-speed profiles",
+   "source": "The Invisible Sound Highways in the Ocean",
+   "start": 0,
+   "end": 133,
+   "seconds": 133,
+   "basis": "Full",
+   "watch": null,
+   "v": null
+  },
+  {
+   "n": 143,
+   "id": "l5",
+   "lesson": "Rays in a layered ocean",
+   "source": "SOFAR channel Oceanography",
+   "start": 7,
+   "end": 178,
+   "seconds": 171,
+   "basis": "Draft",
+   "watch": null,
+   "v": "RHGr_j4QadA"
+  },
+  {
+   "n": 144,
+   "id": "ray",
+   "lesson": "Direct arrival",
+   "source": "Ottica geometrica: rifrazione, riflessione totale e lenti",
+   "start": 36,
+   "end": 206,
+   "seconds": 170,
+   "basis": "Pair",
+   "watch": null,
+   "v": "ZnEgz_7mgq4"
+  },
+  {
+   "n": 145,
+   "id": "masc-145",
+   "lesson": "Multipath arrivals",
+   "source": "Design of a MATLAB-Based Underwater Acoustic Communication Simulator",
+   "start": 30,
+   "end": 186,
+   "seconds": 156,
+   "basis": "Draft",
+   "watch": null,
+   "v": "5HN3zJ3jNG0"
+  },
+  {
+   "n": 146,
+   "id": "masc-146",
+   "lesson": "Acoustic measurement practical",
+   "source": "海洋資源科学実験Ⅰ海洋音響実験分野―音波の伝搬損失の測定―",
+   "start": 0,
+   "end": 112,
+   "seconds": 112,
+   "basis": "Full",
+   "watch": null,
+   "v": "3mpaU_uTGdQ"
+  },
+  {
+   "n": 147,
+   "id": "l12",
+   "lesson": "Budget an acoustic link",
+   "source": "Atraso e perda de pacotes na Internet | Aula 1.5 | Curso Completo de Redes de Computadores",
+   "start": 226,
+   "end": 376,
+   "seconds": 150,
+   "basis": "Pair",
+   "watch": null,
+   "v": "kkUfUeE14pI"
+  },
+  {
+   "n": 148,
+   "id": "masc-148",
+   "lesson": "Payload and overhead",
+   "source": "Packets in Networking (Part 3) - Packet Size",
+   "start": 0,
+   "end": 155,
+   "seconds": 155,
+   "basis": "Draft",
+   "watch": null,
+   "v": "ueqoG3yovHU"
+  },
+  {
+   "n": 149,
+   "id": "modem",
+   "lesson": "Follow a Goby packet",
+   "source": "Design Acoustic Communication Channel Propagation and Modulation Schemes | AUV Deep Dive, Part 5",
+   "start": 0,
+   "end": 138,
+   "seconds": 138,
+   "basis": "Draft",
+   "watch": "How might range affect delivery? Trace a Goby sample through the simulator and mark where loss occurs.",
+   "v": "Ufe0GRQMMvc"
+  },
+  {
+   "n": 150,
+   "id": "l13",
+   "lesson": "Encode a CTD sample",
+   "source": "Measuring our oceans on RV Investigator",
+   "start": 0,
+   "end": 119,
+   "seconds": 119,
+   "basis": "Full",
+   "watch": null,
+   "v": "JOuJt4_TRP0"
+  },
+  {
+   "n": 151,
+   "id": "codec",
+   "lesson": "Efficient coding",
+   "source": "Huffman Coding Explained in Under 3 Minutes (Visual Walkthrough) #coding",
+   "start": 6,
+   "end": 155,
+   "seconds": 149,
+   "basis": "Pair",
+   "watch": null,
+   "v": null
+  },
+  {
+   "n": 152,
+   "id": "goby",
+   "lesson": "Schedule delayed traffic",
+   "source": "Time Division Multiple Access | TDMA In Wireless Communication",
+   "start": 429,
+   "end": 568,
+   "seconds": 139,
+   "basis": "Pair",
+   "watch": null,
+   "v": "_TL1MOF8Crs"
+  },
+  {
+   "n": 153,
+   "id": "masc-153",
+   "lesson": "Loss and retries",
+   "source": "Retransmission in TCP | Computer Networks",
+   "start": 30,
+   "end": 203,
+   "seconds": 173,
+   "basis": "Pair",
+   "watch": null,
+   "v": "clsLOgarPwM"
+  },
+  {
+   "n": 154,
+   "id": "masc-154",
+   "lesson": "Queues and freshness",
+   "source": "Atraso e perda de pacotes na Internet | Aula 1.5 | Curso Completo de Redes de Computadores",
+   "start": 116,
+   "end": 226,
+   "seconds": 110,
+   "basis": "Pair",
+   "watch": null,
+   "v": "kkUfUeE14pI"
+  },
+  {
+   "n": 155,
+   "id": "policy",
+   "lesson": "Choose a sensor pair and link policy",
+   "source": "Taking our ocean's pulse: Underwater Backscattering Networking",
+   "start": 0,
+   "end": 174,
+   "seconds": 174,
+   "basis": "Full",
+   "watch": null,
+   "v": "zC3HaY6YJLY"
+  },
+  {
+   "n": 156,
+   "id": "masc-156",
+   "lesson": "Link integration trial",
+   "source": "Underwater Acoustic Navigation and Communication",
+   "start": 0,
+   "end": 56,
+   "seconds": 56,
+   "basis": "Full",
+   "watch": null,
+   "v": "m2hFoyinUOA"
+  },
+  {
+   "n": 157,
+   "id": "l7",
+   "lesson": "Connect two communities",
+   "source": "Özer Özkahraman, Multi-AUV Mission Planning and Execution",
+   "start": 90,
+   "end": 250,
+   "seconds": 160,
+   "basis": "Draft",
+   "watch": null,
+   "v": "TGcgLs9Lnls"
+  },
+  {
+   "n": 158,
+   "id": "l8",
+   "lesson": "Distribute a simulation",
+   "source": "Computer Networking Full Course - OSI Model Deep Dive with Real Life Examples",
+   "start": 2063,
+   "end": 2220,
+   "seconds": 157,
+   "basis": "In",
+   "watch": null,
+   "v": "IPvYjXCsTg8"
+  },
+  {
+   "n": 159,
+   "id": "l9",
+   "lesson": "Deliver a message",
+   "source": "ROS 2: Multi-Robot Control with RQT Robot Steering | TurtleBot 3 | Gazebo",
+   "start": 115,
+   "end": 180,
+   "seconds": 65,
+   "basis": "Pair",
+   "watch": "How do you select a particular robot? Send one addressed observation between MOOS communities.",
+   "v": "ZXp7FWfeIGA"
+  },
+  {
+   "n": 160,
+   "id": "bridge",
+   "lesson": "Diagnose a silent bridge",
+   "source": "ROS2 - Remap Nodes, Topics, Services (with Command Line and Launch File)",
+   "start": 162,
+   "end": 283,
+   "seconds": 121,
+   "basis": "Pair",
+   "watch": "What breaks when names no longer match? Repair the variable mapping on the bridge.",
+   "v": "bjH5qmKKpRk"
+  },
+  {
+   "n": 161,
+   "id": "paths",
+   "lesson": "Assign survey points",
+   "source": "Recent algorithms for the assignment problem in multi-robot task allocation",
+   "start": 120,
+   "end": 280,
+   "seconds": 160,
+   "basis": "Draft",
+   "watch": null,
+   "v": "mWz3lGOmt6E"
+  },
+  {
+   "n": 162,
+   "id": "replan",
+   "lesson": "Reassign missed visits",
+   "source": "Illustrative Examples | Heterogeneous MRTA for Long-Endurance Missions in Dynamic Scenarios",
+   "start": 156,
+   "end": 204,
+   "seconds": 48,
+   "basis": "Pair",
+   "watch": "Which task still needs a vehicle after replanning? Reassign a missed station exactly once.",
+   "v": "a6zXwTZKFR4"
+  },
+  {
+   "n": 163,
+   "id": "l10",
+   "lesson": "Plan a coverage pattern",
+   "source": "Getting the Big Picture - Drone Mapping 101 - Part 1",
+   "start": 733,
+   "end": 793,
+   "seconds": 60,
+   "basis": "Pair",
+   "watch": null,
+   "v": "wrn3xc2tAMM"
+  },
+  {
+   "n": 164,
+   "id": "share",
+   "lesson": "Share observations",
+   "source": "Stefan Williams (USYD) - Multi-Robot Sensing, Perception and Deployment in Marine Environments",
+   "start": 100,
+   "end": 255,
+   "seconds": 155,
+   "basis": "Draft",
+   "watch": null,
+   "v": "KLDLpS6APSE"
+  },
+  {
+   "n": 165,
+   "id": "masc-165",
+   "lesson": "Coordinate recovery",
+   "source": "Stephanie Gil: Resilient Multi-Robot Systems: Coordination and Learning in the Real-World",
+   "start": 105,
+   "end": 255,
+   "seconds": 150,
+   "basis": "Draft",
+   "watch": null,
+   "v": "9QzTo3xELiI"
+  },
+  {
+   "n": 166,
+   "id": "competition",
+   "lesson": "Paired survey trial",
+   "source": "Mike Benjamin - Evolving Unmanned Marine Vehicles to Collaborative Cooperative Swarms",
+   "start": 90,
+   "end": 254,
+   "seconds": 164,
+   "basis": "Draft",
+   "watch": null,
+   "v": "zQKk3jPQvvQ"
+  },
+  {
+   "n": 167,
+   "id": "masc-167",
+   "lesson": "CTD measurements",
+   "source": "360˚ Video: Deploying a CTD Rosette",
+   "start": 0,
+   "end": 97,
+   "seconds": 97,
+   "basis": "Full",
+   "watch": null,
+   "v": "UzUjtliAYYM"
+  },
+  {
+   "n": 168,
+   "id": "l19",
+   "lesson": "Locate an ocean front",
+   "source": "Exploring Ocean Fronts - Project Video",
+   "start": 0,
+   "end": 158,
+   "seconds": 158,
+   "basis": "Draft",
+   "watch": null,
+   "v": "zUwnp5WfbhE"
+  },
+  {
+   "n": 169,
+   "id": "field",
+   "lesson": "Model a moving front",
+   "source": "Как устроен океан: течения и лёд",
+   "start": 578,
+   "end": 749,
+   "seconds": 171,
+   "basis": "Pair",
+   "watch": null,
+   "v": "P_tFzXagzlA"
+  },
+  {
+   "n": 170,
+   "id": "l20",
+   "lesson": "Filter and fit",
+   "source": "Como Fazer Regressão Linear em Python (Statsmodels e Scikit-learn)",
+   "start": 134,
+   "end": 285,
+   "seconds": 151,
+   "basis": "In",
+   "watch": null,
+   "v": "MPkNWpwxz7M"
+  },
+  {
+   "n": 171,
+   "id": "l14",
+   "lesson": "Detection and classification",
+   "source": "Machine Learning Fundamentals: The Confusion Matrix",
+   "start": 98,
+   "end": 221,
+   "seconds": 123,
+   "basis": "Pair",
+   "watch": null,
+   "v": "Kdsp6soqA7o"
+  },
+  {
+   "n": 172,
+   "id": "queue",
+   "lesson": "Manage a classifier backlog",
+   "source": "Teoría de colas (LÍNEAS DE ESPERA)",
+   "start": 308,
+   "end": 428,
+   "seconds": 120,
+   "basis": "Pair",
+   "watch": null,
+   "v": "fCr6SKWlpAk"
+  },
+  {
+   "n": 173,
+   "id": "roc",
+   "lesson": "Detection trade-offs",
+   "source": "ROC and AUC, Clearly Explained!",
+   "start": 432,
+   "end": 580,
+   "seconds": 148,
+   "basis": "In",
+   "watch": null,
+   "v": "4jRBRDbJemM"
+  },
+  {
+   "n": 174,
+   "id": "threshold",
+   "lesson": "Decision costs",
+   "source": "Choosing a Classification Threshold by Cost | Machine Learning Basics",
+   "start": 51,
+   "end": 224,
+   "seconds": 173,
+   "basis": "Pair",
+   "watch": null,
+   "v": "kEzvL6ZiIlM"
+  },
+  {
+   "n": 175,
+   "id": "l17",
+   "lesson": "Object resemblance",
+   "source": "KNN Explained for Beginners | Classifiers | Regression | Learn Machine Learning",
+   "start": 141,
+   "end": 295,
+   "seconds": 154,
+   "basis": "In",
+   "watch": null,
+   "v": "zlcLipMrmow"
+  },
+  {
+   "n": 176,
+   "id": "fuse",
+   "lesson": "Combine reports",
+   "source": "Understanding Sensor Fusion and Tracking, Part 1: What Is Sensor Fusion?",
+   "start": 35,
+   "end": 185,
+   "seconds": 150,
+   "basis": "Draft",
+   "watch": null,
+   "v": "6qV3YjFppuc"
+  },
+  {
+   "n": 177,
+   "id": "anneal",
+   "lesson": "Fit a front by annealing",
+   "source": "Simulated Annealing Explained Step by Step | Search Algorithms 17",
+   "start": 504,
+   "end": 538,
+   "seconds": 34,
+   "basis": "Pair",
+   "watch": null,
+   "v": "8eTt0dCQy68"
+  },
+  {
+   "n": 178,
+   "id": "adapt",
+   "lesson": "Adapt a transect",
+   "source": "Autonomous Feature Tracing and Adaptive Sampling in Real-World Underwater Environments",
+   "start": 0,
+   "end": 68,
+   "seconds": 68,
+   "basis": "Full",
+   "watch": null,
+   "v": "LQe5giRitgY"
+  },
+  {
+   "n": 179,
+   "id": "l22",
+   "lesson": "Brief a simulated river mission",
+   "source": "Using AI to Explore Oceans",
+   "start": 0,
+   "end": 163,
+   "seconds": 163,
+   "basis": "Full",
+   "watch": null,
+   "v": null
+  },
+  {
+   "n": 180,
+   "id": "region",
+   "lesson": "Survey limits and abort plan",
+   "source": "Autosub mission preparation",
+   "start": 0,
+   "end": 92,
+   "seconds": 92,
+   "basis": "Full",
+   "watch": null,
+   "v": "D7TCpiDJhQ8"
+  },
+  {
+   "n": 181,
+   "id": "l23",
+   "lesson": "First river transect",
+   "source": "Autonomous Underwater Vehicle with Gulper Samplers",
+   "start": 0,
+   "end": 109,
+   "seconds": 109,
+   "basis": "Full",
+   "watch": null,
+   "v": "0d3KHbGqSMA"
+  },
+  {
+   "n": 182,
+   "id": "l24",
+   "lesson": "Sensor outage",
+   "source": "4.3.3 Kalman filter tuning and consistency - Motion and measurement models",
+   "start": 0,
+   "end": 150,
+   "seconds": 150,
+   "basis": "Draft",
+   "watch": null,
+   "v": "WroIS3pPfjM"
+  },
+  {
+   "n": 183,
+   "id": "l25",
+   "lesson": "Evaluate the estimate",
+   "source": "МЕТРИКИ РЕГРЕССИИ В МАШИННОМ ОБУЧЕНИИ | MAE, MSE, RMSE, R2, коэффициент детерминации.",
+   "start": 183,
+   "end": 324,
+   "seconds": 141,
+   "basis": "Pair",
+   "watch": null,
+   "v": "vh2smjQyhp8"
+  },
+  {
+   "n": 184,
+   "id": "logs",
+   "lesson": "Reconstruct a failed run",
+   "source": "PlotJuggler: The Best Time Series Visualization Tool for ROS",
+   "start": 183,
+   "end": 322,
+   "seconds": 139,
+   "basis": "Pair",
+   "watch": null,
+   "v": "9kFRecDU1bg"
+  },
+  {
+   "n": 185,
+   "id": "l26",
+   "lesson": "Build the research mission",
+   "source": "Mission Planning | Blueye Tutorial",
+   "start": 0,
+   "end": 160,
+   "seconds": 160,
+   "basis": "Draft",
+   "watch": "Which settings would you need to repeat the mission? Save those values with the code revision.",
+   "v": "YDtFhAJ7n4w"
+  },
+  {
+   "n": 186,
+   "id": "masc-186",
+   "lesson": "Preflight review",
+   "source": "Teledyne Gavia AUV - Deployment and use",
+   "start": 0,
+   "end": 160,
+   "seconds": 160,
+   "basis": "Draft",
+   "watch": null,
+   "v": "ZIyOotAOp1Y"
+  },
+  {
+   "n": 187,
+   "id": "masc-187",
+   "lesson": "Baseline expedition",
+   "source": "Deep Sea Survey and Mapping with the Teledyne Gavia SeaRaptor AUV",
+   "start": 0,
+   "end": 150,
+   "seconds": 150,
+   "basis": "Draft",
+   "watch": null,
+   "v": "eR8TQ2rXTbE"
+  },
+  {
+   "n": 188,
+   "id": "masc-188",
+   "lesson": "Adaptive expedition",
+   "source": "Autonomous Feature Tracing and Adaptive Sampling in Real-World Underwater Environments",
+   "start": 0,
+   "end": 179,
+   "seconds": 179,
+   "basis": "Full",
+   "watch": null,
+   "v": "Tzgq2-_Yfqo"
+  },
+  {
+   "n": 189,
+   "id": "masc-189",
+   "lesson": "Scientific analysis",
+   "source": "Intro to Data Analysis / Visualization with Python, Matplotlib and Pandas | Matplotlib Tutorial",
+   "start": 37,
+   "end": 143,
+   "seconds": 106,
+   "basis": "Pair",
+   "watch": null,
+   "v": "a9UrKTVEeZA"
+  },
+  {
+   "n": 190,
+   "id": "defence",
+   "lesson": "Defend the mission",
+   "source": "Data Analysis with Python Course - Numpy, Pandas, Data Visualization",
+   "start": 33777,
+   "end": 33900,
+   "seconds": 123,
+   "basis": "Pair",
+   "watch": null,
+   "v": "GPVsHOlRBBI"
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+import { test, expect, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { authored, challenge, legs } from '../src/core/lessons.ts'
+const code = (id: string) => authored.find((l) => l.id === id)!.task as { solution: string; starter: string }
+// A stand-in for YouTube with a fast clock, so the cut rules are tested without the network.
+const fake = `window.YT={Player:class{constructor(el,o){this.f=document.createElement('iframe');el.replaceWith(this.f);this.p=0;this.s=-1;this.o=o;window.fake=this;
+ setTimeout(()=>o.events.onReady({target:this}),20)}
+ get t(){const n=performance.now();if(this.s===1)this.p+=(n-this.n)/100*(window.fakeRate||.1);this.n=n;return this.p} set t(v){this.p=v;this.n=performance.now()}
+ getIframe(){return this.f} loadVideoById(v){this.t=v.startSeconds;this.playVideo()}
+ playVideo(){this.t=this.t;this.s=1;this.o.events.onStateChange({data:1})} pauseVideo(){this.t=this.t;this.s=2;this.o.events.onStateChange({data:2})}
+ seekTo(t){this.t=t} getCurrentTime(){return this.t} getPlayerState(){return this.s} getPlaybackRate(){return 10*(window.fakeRate||.1)} destroy(){this.f.remove()}}};window.onYouTubeIframeAPIReady()`
+async function stub(page: Page, body = fake) {
+  await page.route('https://www.youtube.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body }))
+}
+async function write(page: Page, text: string) {
+  await page.locator('.cm-content').fill(text)
+}
+test.describe('190-lesson path', () => {
+  // The offline worker would answer before the stand-in does in WebKit.
+  test.use({ serviceWorkers: 'block' })
+  test('range lesson compiles real C++, rejects wrong and broken code, and keeps the pass', async ({ page }) => {
+    test.setTimeout(150000)
+    await stub(page)
+    await page.goto('#/learn/l2')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Range to a waypoint')
+    await page.getByRole('button', { name: '70 m' }).click()
+    await expect(page.getByText('The direct line is shorter')).toBeVisible()
+    const results = page.getByLabel('Results')
+    await page.getByRole('button', { name: 'Run', exact: true }).click()
+    await expect(results).toContainText('Range 70 m', { timeout: 120000 })
+    await expect(page.locator('figcaption')).toContainText('misses the waypoint')
+    await write(page, code('l2').solution)
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(results).toContainText('Passed.', { timeout: 60000 })
+    await expect(page.locator('figcaption')).toContainText('moves to the next waypoint')
+    // A later build error must not inherit that pass.
+    await write(page, code('l2').solution.replace('return', 'retrun'))
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(results).toContainText('error:', { timeout: 60000 })
+    await expect(results).not.toContainText('Passed.')
+    await page.reload()
+    await expect(page.locator('.cm-content')).toContainText('retrun')
+    await page.getByRole('button', { name: 'Last passing version' }).click()
+    await expect(page.locator('.cm-content')).toContainText('std::hypot')
+    await page.goto('#/learn')
+    await expect(page.getByText('1 of 190 complete. 10 XP.')).toBeVisible()
+  })
+  test('heading lesson stops an endless loop and passes a fresh-reading controller', async ({ page }) => {
+    test.setTimeout(150000)
+    await stub(page)
+    await page.goto('#/learn/f4')
+    const results = page.getByLabel('Results')
+    await write(page, 'double rudder(double, double) { volatile int i = 0; while (true) i = i + 1; return 0; }')
+    await page.getByRole('button', { name: 'Run', exact: true }).click()
+    await expect(results).toContainText('Stopped after 5 seconds', { timeout: 120000 })
+    await write(page, code('f4').starter)
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(results).toContainText('Use measured in the error', { timeout: 60000 })
+    await expect(page.locator('figcaption')).toContainText('off the top')
+    await write(page, code('f4').solution)
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(results).toContainText('Passed.', { timeout: 60000 })
+    await expect(page.locator('figcaption')).toContainText('settles')
+  })
+  test('acoustic lesson checks both crossings and changes its questions', async ({ page }) => {
+    await stub(page)
+    await page.goto('#/learn/l12')
+    await expect(page.locator('figcaption')).toContainText('retries while the reply is still travelling')
+    await page.getByRole('slider', { name: 'Timeout' }).fill('4.5')
+    await expect(page.locator('figcaption')).toContainText('no needless retry')
+    const boxes = page.locator('.linkTest input')
+    const [a, b] = challenge(0)
+    await boxes.nth(0).fill(String(legs(a).travel))
+    await boxes.nth(1).fill('')
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(page.getByLabel('Results')).toContainText('covers one crossing')
+    const [c, d] = challenge(1)
+    await boxes.nth(0).fill(String(legs(c).reply))
+    await boxes.nth(1).fill(String(legs(d).reply))
+    await page.getByRole('button', { name: 'Submit' }).click()
+    await expect(page.getByLabel('Results')).toContainText('Passed.')
+    expect(legs(b).reply).not.toBe(legs(d).reply)
+  })
+  test('clip stops at its end even after a jump, then replays from the start', async ({ page }) => {
+    await stub(page)
+    await page.goto('#/review/masc-138')
+    await page.getByRole('button', { name: 'Play clip' }).click()
+    await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'playing')
+    await page.waitForTimeout(600)
+    await page.evaluate(() => ((window as any).fake.t = 5000))
+    await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'ended')
+    await expect(page.locator('tbody tr').last()).toContainText('not all watched')
+    await page.evaluate(() => ((window as any).fakeRate = 0.5))
+    await page.getByRole('button', { name: 'Replay' }).click()
+    await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'ended', { timeout: 15000 })
+    await expect(page.locator('tbody tr').last()).toContainText('Complete')
+    await expect(page.locator('[data-count=Verified]')).toHaveText('0')
+    await page.getByRole('button', { name: 'It fits', exact: true }).click()
+    await page.getByRole('button', { name: 'Replay' }).click()
+    await expect(page.locator('[data-count=Verified]')).toHaveText('1', { timeout: 15000 })
+  })
+  test('clip moves to its start when YouTube ignores the start time', async ({ page }) => {
+    await stub(page, fake.replace('this.t=v.startSeconds', 'this.t=window.warm?v.startSeconds:0;window.warm=1'))
+    await page.goto('#/review/masc-138')
+    await page.getByRole('button', { name: 'Play clip' }).click()
+    await expect(page.locator('.clip progress')).toBeVisible()
+    await expect.poll(() => page.evaluate(() => (window as any).fake?.t ?? 0)).toBeGreaterThan(216)
+    await expect.poll(() => page.locator('.clip progress').evaluate((e) => (e as HTMLProgressElement).value)).toBeGreaterThan(0)
+    await page.evaluate(() => ((window as any).fakeRate = 0.5))
+    await expect(page.locator('.clip')).toHaveAttribute('data-phase', 'ended', { timeout: 15000 })
+    await expect(page.locator('tbody tr').last()).toContainText('Complete')
+  })
+  for (const [name, body, words] of [
+    ['creator block', fake.replace("setTimeout(()=>o.events.onReady({target:this}),20)", 'setTimeout(()=>o.events.onError({data:150}),20)'), 'does not allow'],
+    ['error 153', fake.replace("setTimeout(()=>o.events.onReady({target:this}),20)", 'setTimeout(()=>o.events.onError({data:153}),20)'), 'could not identify'],
+  ] as const)
+    test('lesson carries on after ' + name, async ({ page }) => {
+      await stub(page, body)
+      await page.goto('#/learn/l12')
+      await page.getByRole('button', { name: 'Play clip' }).click()
+      await expect(page.getByText(words)).toBeVisible()
+      await expect(page.locator('.clip iframe')).toHaveCount(0)
+      await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'How it works' })).toBeVisible()
+    })
+  test('lesson carries on when YouTube cannot be reached', async ({ page }) => {
+    await page.route('https://www.youtube.com/**', (r) => r.abort())
+    await page.goto('#/learn/l12')
+    await page.getByRole('button', { name: 'Play clip' }).click()
+    await expect(page.getByText('could not be reached')).toBeVisible()
+  })
+  test('finished original lessons are credited and the old save is untouched', async ({ page }) => {
+    await stub(page)
+    await page.goto('#/')
+    const before = await page.evaluate(() => {
+      const s = JSON.parse(localStorage.getItem('masc-progress-1') || 'null') ?? { version: 1, current: 'f1' }
+      const text = JSON.stringify({ ...s, version: 1, current: 'f1', done: ['f1', 'l2'], notes: { f1: 'my note' } })
+      localStorage.setItem('masc-progress-1', text)
+      return text
+    })
+    await page.reload()
+    await page.goto('#/learn')
+    await expect(page.getByText('including 2 from the original course')).toBeVisible()
+    expect(await page.evaluate(() => localStorage.getItem('masc-progress-1-before-190'))).toContain('my note')
+    expect(JSON.parse(before).notes.f1).toBe('my note')
+    await page.goto('#/lesson/f1')
+    await expect(page.getByRole('button', { name: 'Completed · undo' })).toBeVisible()
+  })
+  test('lesson, path and review pages pass accessibility checks at three sizes', async ({ page }) => {
+    await stub(page)
+    for (const [w, h] of [[1672, 941], [820, 1100], [390, 844]]) {
+      await page.setViewportSize({ width: w, height: h })
+      for (const at of ['#/learn', '#/learn/f4', '#/learn/l12', '#/review/l2', '#/review/masc-002']) {
+        await page.goto(at)
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), at + ' ' + w).toBeLessThanOrEqual(0)
+        const r = await new AxeBuilder({ page }).include('main').analyze()
+        expect(r.violations.map((v) => v.id + ' ' + v.nodes[0].target), at + ' ' + w).toEqual([])
+      }
+    }
+  })
+})
