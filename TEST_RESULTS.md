@@ -16,7 +16,7 @@ These are observed runs. “Verified” applies to the named configuration and a
 | `npm run build` | Verified | TypeScript, archive, static assets, hashed service worker. Also ran the stricter unused-locals check |
 | `npm run test:browser` | Verified, 30 passed locally | Chromium, Firefox, WebKit. Seven earlier interaction cases and added diagram, study and offline checks. All 64 lesson routes checked at 360 px wide, each with both questions, plus all ten exams |
 | Fresh-profile public walkthrough | Verified | Start learning, advance diagrams, open progressive assistance, select a wrong option, verify feedback, correct it, submit the short answer and complete each lesson. Dashboard showed 64/64, 26/26, 128/128 and 10/10. Browser automation used the content key and left no data in a personal profile |
-| Keyboard and accessibility | Verified for tested paths | Keyboard search, Escape and focus mode, text controls, labels and Axe WCAG A/AA and 2.1 A/AA rules on overview, first lesson, dashboard and lab. Corrected search control naming. This is a sample, not a conformance certification |
+| Keyboard and accessibility | Verified for tested paths | Keyboard search, Escape and focus mode, text controls, labels and Axe WCAG A/AA and 2.1 A/AA rules on overview, first lesson, dashboard and lab. Corrected search control naming. The sample covers a subset of accessibility requirements |
 | Persistence and offline | Verified | Save note and bookmark, revision after a miss, JSON round trip, changed preferences, reload reading section and voice position, flashcard intervals, offline navigation and ZIP. Fixed Vary-dependent cache misses for precached same-origin files |
 | Simulators | Verified | Chart editing, start, pause, reset, return, time warp, MOOS subscriber failure, acoustic sensitivity, peer failure/recovery, temperature/salinity history, adaptive turns and a 15-second outage. Both vehicles recovered |
 | Final report | Verified | Browser file accepted for the first five evidence checks. A sample online trial gave 181 and 229 valid samples, with a gap after second 4 for Alpha. Python analysis yielded about 0.33 m crossing RMS for both. The written defence still needs human judgement |
@@ -51,3 +51,11 @@ The public link scan visited 64 units, 15 distinct replacement videos and 72 uni
 ## Reproduction
 
 Use `npm ci`, `npm test`, `npm run build` and `npm run test:browser` in a working copy. For an already served site set MASC_URL to its URL with a trailing slash. Run `node scripts/student.mjs` to walk the lesson key, `node scripts/view.mjs https://benhaddley.github.io/MASC/` to capture layouts, `node scripts/links.mjs` for the public targets and `node scripts/check-players.mjs` for playback probes. Use a stable preview for the speech run. Editing the source on a hot-reloading server can restart an unrelated playback trial.
+
+## Published diagram and archive regression
+
+[Release d8d5dfb](https://github.com/BenHaddley/MASC/actions/runs/53116281077) passed the hosted build and deployment. The JavaScript and CSS asset names on the live page matched the local build. Downloaded the published ZIP, tested its directory and compared the contents of all 31 files byte for byte with public/kit. No differences.
+
+The illustrated time axes initially used equal intervals for physical events of unequal duration. In the updated student walkthrough the second steps show Bravo in the east at 175 s, a 3.25 s guard for Goby, a pending pulse at 6.5 s and a clockwise ZigLeg at 30 s. All 64 transitions, wrong answers, corrections, short answers, hints and completion counts passed again against the public release. A live Chrome voice trial observed all three narrated Bravo stages, 16 distinct animation states during speech, subsequent ordinary playback and the saved segment after a reload.
+
+The final public Playwright run completed in 45.8 seconds with 30 passed, zero failed and the six browser-specific exclusions described above. This included the offline chart and archive, the 360 px route sweep and the updated diagram and assessment checks.
