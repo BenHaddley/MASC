@@ -1,11 +1,22 @@
 // Authored lessons for the 190-lesson path. Only finished lessons belong here.
 import { rows } from './catalogue.ts'
+import { helper } from './modules/check.ts'
+import { pyHelper } from './modules/check.py.ts'
+import { data } from './modules/data.ts'
 import { cpp } from './modules/cpp.ts'
 import { physics } from './modules/physics.ts'
 import { hydro } from './modules/hydro.ts'
 import { control } from './modules/control.ts'
 import { acoustics } from './modules/acoustics.ts'
 import { comms } from './modules/comms.ts'
+import { moos } from './modules/moos.ts'
+import { ros } from './modules/ros.ts'
+import { navigation } from './modules/navigation.ts'
+import { behaviours } from './modules/behaviours.ts'
+import { fleet } from './modules/fleet.ts'
+import { ocean } from './modules/ocean.ts'
+import { adaptive } from './modules/adaptive.ts'
+import { expedition } from './modules/expedition.ts'
 export type Choice = { text: string; right?: true; why: string }
 export type Graph = { x: string; y: string; lines: string[] }
 export type CodeTask = {
@@ -19,6 +30,10 @@ export type CodeTask = {
   others?: { file: string; starter: string; solution: string }[]
   /** Source files built separately and linked with main.cpp. */
   link?: string[]
+  /** Read-only files the harness or the student includes. */
+  extra?: Files
+  /** Earlier lessons whose passed files are built into this one. */
+  uses?: string[]
 }
 export type LinkTask = { kind: 'link' }
 export type CoreLesson = {
@@ -290,10 +305,18 @@ const link: CoreLesson = {
   task: { kind: 'link' },
 }
 const place = (id: string) => rows.findIndex((r) => r.id === id)
-export const authored: CoreLesson[] = [range, feedback, link, ...cpp, ...physics, ...hydro, ...control, ...acoustics, ...comms].sort((a, b) => place(a.id) - place(b.id))
+export const authored: CoreLesson[] = [range, feedback, link, ...cpp, ...data, ...physics, ...hydro, ...control, ...acoustics, ...comms, ...moos, ...ros, ...navigation, ...behaviours, ...fleet, ...ocean, ...adaptive, ...expedition].sort((a, b) => place(a.id) - place(b.id))
 export type Files = Record<string, string>
 export const starters = (t: CodeTask): Files => Object.fromEntries([[t.file, t.starter], ...(t.others ?? []).map((o) => [o.file, o.starter])])
 export const solutions = (t: CodeTask): Files => Object.fromEntries([[t.file, t.solution], ...(t.others ?? []).map((o) => [o.file, o.solution])])
+export const python = (t: CodeTask) => t.file.endsWith('.py')
+/** Everything needed to run a lesson, here or on the student's own computer. */
+export const program = (t: CodeTask, files: Files, kept: Record<string, Files | undefined> = {}): Files => ({
+  ...Object.assign({}, ...(t.uses ?? []).map((id) => kept[id] ?? solutions(lesson(id)!.task as CodeTask))),
+  ...t.extra,
+  ...files,
+  ...(python(t) ? { 'main.py': t.harness, 'check.py': pyHelper } : { 'main.cpp': t.harness, 'check.hpp': helper }),
+})
 export const original = (id: string) => !id.startsWith('masc-')
 export const lesson = (id: string) => authored.find((l) => l.id === id)
 export type Link = { metres: number; speed: number; bytes: number; bps: number; processing: number }

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-react'
 import { clip, row, rows, strands } from './catalogue'
-import { authored, lesson, original, solutions, starters, type CoreLesson, type Files } from './lessons'
-import { helper } from './modules/check'
+import { authored, lesson, original, program, solutions, starters, type CoreLesson, type Files } from './lessons'
 import { usable } from './segment'
 import { award, decode, finished, KEY, open, type Core } from './progress'
 import { fingerprint, good, type Check, type Report } from './report'
@@ -118,6 +117,8 @@ function Lesson({ l }: { l: CoreLesson }) {
   const t = l.task
   const first: Files = t.kind === 'code' ? starters(t) : {}
   const files: Files = { ...first, ...core.drafts[l.id] }
+  // Code from earlier lessons. The last version that passed is used, never a draft.
+  const kept = Object.fromEntries((t.kind === 'code' ? (t.uses ?? []) : []).map((id) => [id, core.checkpoints[id]?.files]))
   const [file, pickFile] = useState(t.kind === 'code' ? t.file : '')
   const [tab, view] = useState<'read' | 'work'>('read')
   const [stage, say] = useState('')
@@ -153,7 +154,7 @@ function Lesson({ l }: { l: CoreLesson }) {
     grade(undefined)
     tell('')
     view('work')
-    const result = await run({ ...source, 'main.cpp': t.harness, 'check.hpp': helper }, mode + '\n', say, t.link)
+    const result = await run(program(t, source, kept), mode + '\n', say, t.link)
     say('')
     if (result.kind !== 'ran') {
       // A failed build leaves the last checkpoint alone and never scores an older program.
@@ -168,7 +169,7 @@ function Lesson({ l }: { l: CoreLesson }) {
   }
   function kit() {
     if (t.kind !== 'code') return
-    Object.entries({ ...files, 'main.cpp': t.harness, 'check.hpp': helper }).forEach(([name, text], i) => setTimeout(() => download(name, text), 300 * i))
+    Object.entries(program(t, files, kept)).forEach(([name, text], i) => setTimeout(() => download(name, text), 300 * i))
   }
   const failed = checks?.find((x) => !x.ok)
   return (
@@ -282,6 +283,11 @@ function Lesson({ l }: { l: CoreLesson }) {
               </button>
               <button className="primary" onClick={() => go('submit')} disabled={!!stage}>Submit</button>
             </div>
+            {t.uses?.map((id) => (
+              <p key={id} className="muted">
+                {kept[id] ? 'This runs your own code from' : 'You have not passed an earlier lesson yet, so this runs the worked solution from'} <Earlier id={id} />.
+              </p>
+            ))}
             <Editor file={file} value={files[file]} change={edit} run={() => go('run')} log={log} />
             {t.plot === 'chart' ? <RangeChart report={report} /> : t.plot === 'heading' ? <HeadingPlot report={report} /> : t.plot && <LineChart graph={t.plot} report={report} />}
           </>
@@ -289,7 +295,7 @@ function Lesson({ l }: { l: CoreLesson }) {
           <LinkLab attempt={tried} onResult={(list) => settle(list, 'answers-' + (tried + 1), {})} />
         )}
         <div className="results" ref={out} tabIndex={-1} role="status" aria-label="Results">
-          {stage && <p>{stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}</p>}
+          {stage && <p>{stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}{stage === 'Starting Python' && 'The first time downloads Python, about 7 MB.'}</p>}
           {log && report && <p>The compiler built this with a warning. It is often worth fixing.</p>}
           {log && <pre className={report ? '' : 'no'}>{log}</pre>}
           {report?.text && <pre>{report.text}</pre>}
@@ -317,7 +323,7 @@ function Lesson({ l }: { l: CoreLesson }) {
         </div>
         {t.kind === 'code' && (
           <button className="link" onClick={kit}>
-            <Download size={16} /> Download {Object.keys(first).join(', ')}, main.cpp and check.hpp to build on your computer
+            <Download size={16} /> Download {Object.keys(program(t, files, kept)).join(', ')} to run on your computer
           </button>
         )}
       </section>

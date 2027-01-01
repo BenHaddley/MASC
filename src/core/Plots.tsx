@@ -89,7 +89,8 @@ function ticks(low: number, high: number) {
   return list
 }
 /** Plots the rows a run printed. The caption comes from the program, so it always matches the data. */
-export function LineChart({ graph: g, report }: { graph: Graph; report?: Report }) {
+export function LineChart({ graph, report }: { graph: Graph; report?: Report }) {
+  const g = { ...graph, ...(report?.axes && { x: report.axes[0], y: report.axes[1] }) }
   const rows = report?.series.filter((r) => r.every(Number.isFinite)) ?? []
   const words = rows.length ? (report?.say ?? '') : 'Run your code to draw the chart.'
   const xs = rows.map((r) => r[0])

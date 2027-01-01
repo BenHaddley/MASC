@@ -7,8 +7,7 @@ import { promisify } from 'node:util'
 import { execFile, spawn } from 'node:child_process'
 import { rows, strands, clips } from '../src/core/catalogue.ts'
 import { faults, guard, overlaps, parseStamp, passed, stamp, usable } from '../src/core/segment.ts'
-import { authored, challenge, fits, legs, solutions, starters } from '../src/core/lessons.ts'
-import { helper } from '../src/core/modules/check.ts'
+import { authored, challenge, fits, legs, program, python, solutions, starters } from '../src/core/lessons.ts'
 // MASC_ONLY=<module file name> checks one module while it is being written.
 const only = process.env.MASC_ONLY
 const lists = fs.readdirSync(new URL('./wrong/', import.meta.url)).filter((f) => !only || f === only + '.mjs')
@@ -120,7 +119,8 @@ test('authored lessons are complete and teach in order', () => {
     assert.equal(l.predict.choices.filter((c) => c.right).length, 1)
     for (const c of l.predict.choices) assert(c.why.length > 20)
     assert.equal(l.hints.length, 3)
-    for (const id of [...l.needs, l.cause.lesson]) {
+    for (const id of l.task.uses ?? []) assert(authored.find((x) => x.id === id)?.task.kind === 'code', `${l.id} uses ${id}`)
+    for (const id of [...l.needs, l.cause.lesson, ...(l.task.uses ?? [])]) {
       const need = rows.find((r) => r.id === id)
       assert(need && need.n < n, `${l.id} needs ${id}`)
     }
@@ -131,11 +131,12 @@ let made = 0
 async function attempt(task, code, mode = 'submit') {
   const at = path.join(dir, String(made++))
   fs.mkdirSync(at)
-  const files = { ...solutions(task), ...(typeof code === 'string' ? { [task.file]: code } : code), 'main.cpp': task.harness, 'check.hpp': helper }
+  const files = program(task, { ...solutions(task), ...(typeof code === 'string' ? { [task.file]: code } : code) })
   for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(at, name), text)
-  await sh('c++', ['-std=c++17', '-Wall', ...['main.cpp', ...(task.link ?? [])].map((f) => path.join(at, f)), '-o', path.join(at, 'out')])
+  const py = python(task)
+  if (!py) await sh('c++', ['-std=c++17', '-Wall', ...['main.cpp', ...(task.link ?? [])].map((f) => path.join(at, f)), '-o', path.join(at, 'out')])
   const out = await new Promise((ok, fail) => {
-    const p = spawn(path.join(at, 'out'))
+    const p = py ? spawn('python3', ['main.py'], { cwd: at }) : spawn(path.join(at, 'out'))
     let text = ''
     p.stdout.on('data', (b) => (text += b))
     p.on('error', fail).on('close', () => ok(text))
