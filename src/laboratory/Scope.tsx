@@ -385,8 +385,8 @@ export function Sensors({
       </details>
       <div className="dgrid">
         {Object.keys(instruments).map((k) => (
-          <button onClick={() => select(k)} key={k}>
-            {k} · {reading(f, k)}
+          <button onClick={() => select(k)} key={k} aria-pressed={k === name}>
+            <span>{k}</span> <strong>{reading(f, k)}</strong>
           </button>
         ))}
       </div>

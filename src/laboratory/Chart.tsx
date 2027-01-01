@@ -69,7 +69,7 @@ export default function Chart({
           <path key={i} d={d.join('')} fill={'hsl(197 64% ' + (29 - i * 2.1) + '%)'} />
         ))}
         <text x="584" y="324" fill="white" fontSize="11" textAnchor="end">
-          Bottom {min}–{min + range} m · darker is deeper
+          Bottom {min.toFixed(2)}–{(min + range).toFixed(2)} m · darker is deeper
         </text>
       </g>
     )

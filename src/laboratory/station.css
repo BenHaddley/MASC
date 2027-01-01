@@ -654,6 +654,23 @@
 .dock .dscroll {
   font-size: clamp(14px, calc(16 * var(--px)), 22px);
 }
+.dock .instruments .dgrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.dock .instruments .dgrid button {
+  justify-content: space-between;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+}
+.instruments .dgrid button strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.dock .instruments .dgrid button[aria-pressed='true'] {
+  border-color: var(--teal);
+  color: var(--teal);
+}
 @media (max-width: 950px) {
   .dock.station {
     --px: max(0.66px, min(var(--v), var(--u)));

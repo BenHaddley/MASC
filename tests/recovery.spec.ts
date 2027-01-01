@@ -1,4 +1,5 @@
-import { tools, panel, close, preset as quality, screen, lesson as chooseLab } from './workspace'
+import { tools, panel, close, enter, preset as quality, screen, lesson as chooseLab } from './workspace'
+import { example } from '../src/laboratory/cruise'
 import { test, expect, chromium } from '@playwright/test'
 test('browser restart, earlier schema, backup recovery and rejected project', async ({
   browserName,
@@ -20,10 +21,17 @@ test('browser restart, earlier schema, backup recovery and rejected project', as
     await panel(p, 'Vessel')
     await p.getByLabel('Name', { exact: true }).fill('Southern Cross')
     await expect(p.getByRole('button', { name: 'Saved', exact: true })).toBeVisible()
+    await chooseLab(p, 'heading')
+    await enter(p, example.replace('kp = 0.6', 'kp = 0.423'))
+    await expect(p.getByRole('button', { name: 'Saved', exact: true })).toBeVisible()
     await browser.close()
     browser = await open()
     p = await browser.newPage()
-    await p.goto('./#/lab/inspection')
+    await p.goto('./#/lab')
+    await expect(p.locator('.filetab.active')).toContainText('heading_controller.cpp')
+    await expect(p.locator('.cm-content').first()).toContainText('kp = 0.423')
+    await expect(p.locator('.live')).toHaveText('Ready')
+    await chooseLab(p, 'inspection')
     await expect(p.locator('footer')).toContainText('Southern Cross')
     await p.evaluate(async () => {
       await new Promise<void>((ok, reject) => {

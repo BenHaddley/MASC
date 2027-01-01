@@ -129,9 +129,17 @@ test('workstation geometry, live steering, controls, optics, pause, restart, mar
   await expect(p.locator('.cm-content')).toContainText('target = 90.0')
   await button(p, 'Sensors').click()
   await expect(p.locator('.instruments')).toContainText('NAV_HEADING')
+  expect(
+    await p
+      .locator('.instruments .dgrid button')
+      .evaluateAll((buttons) =>
+        buttons.filter((b) => b.scrollWidth > b.clientWidth).map((b) => b.textContent),
+      ),
+  ).toEqual([])
   await p.getByLabel('Selected instrument').selectOption('GPS')
   await expect(p.locator('.instruments')).toContainText('Surface within')
   await button(p, 'Chart').click()
+  await expect(p.locator('.navChart')).toContainText('6.93–7.03 m')
   await p.getByLabel('Chart tool').selectOption('Waypoints')
   await p.locator('.navChart').click({ position: { x: 470, y: 170 } })
   await expect(p.locator('.navChart g text').filter({ hasText: /^2$/ })).toHaveCount(1)
@@ -140,6 +148,14 @@ test('workstation geometry, live steering, controls, optics, pause, restart, mar
   await p.getByLabel('Vehicle', { exact: true }).selectOption('Graphics & overlays')
   await p.getByLabel('Planned route').check()
   await expect(p.locator('#plan')).toHaveAttribute('d', /M.+L/)
+  const camera = p.getByLabel('Camera', { exact: true })
+  await camera.selectOption('Engineering inspection')
+  await button(p, 'Explode').click()
+  await close(p)
+  await expect(p.locator('.seaTrack')).toBeHidden()
+  await expect(sea).toHaveAttribute('data-ready', '15')
+  await camera.selectOption('Follow camera')
+  await expect(p.locator('.seaTrack')).toBeVisible()
   expect(errors).toEqual([])
 })
 

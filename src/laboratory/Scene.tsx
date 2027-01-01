@@ -53,6 +53,7 @@ export default function Scene(props: SceneProps & Options) {
     box.dataset.gpu = gpu
     if (quality === 'Auto' && level > 0 && /SwiftShader|llvmpipe/.test(gpu)) {
       renderer.dispose()
+      renderer.forceContextLoss()
       tune(0)
       return
     }
@@ -395,6 +396,12 @@ export default function Scene(props: SceneProps & Options) {
       }
       const h = f.h * rad
       if (inspect) {
+        // Keep the separated lens and propeller inside the initial framing.
+        const zoom = explode && !isolate ? 0.82 : 1
+        if (cam.zoom !== zoom) {
+          cam.zoom = zoom
+          cam.updateProjectionMatrix()
+        }
         for (const { node, name, pos } of pieces) {
           node.visible = !isolate || part === name
           node.position.copy(pos)
@@ -466,10 +473,12 @@ export default function Scene(props: SceneProps & Options) {
       ctrl.dispose()
       box.removeEventListener('pointerup', pick)
       box.removeEventListener('pointerdown', begin)
+      el.onkeydown = el.onkeyup = el.onblur = null
       disposeFilm()
       lamps.dispose()
       dispose(scene)
       renderer.dispose()
+      renderer.forceContextLoss()
       renderer.domElement.remove()
       delete box.dataset.ready
     }
@@ -484,6 +493,7 @@ export default function Scene(props: SceneProps & Options) {
       <div className="sea" ref={host} />
       <svg
         ref={overlay}
+        style={{ visibility: inspect ? 'hidden' : 'visible' }}
         aria-hidden="true"
         className="seaTrack"
         strokeWidth="3"
