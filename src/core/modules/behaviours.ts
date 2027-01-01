@@ -1244,8 +1244,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-053', 'masc-054', 'f4', 'masc-099', 'alpha'],
     success: 'The error has the right sign on any line, and Nautilus stays within 10 m in a cross-current.',
-    watch: 'What is track error, and how does the pilot prevent it?',
-    after: 'The pilot knows the wind and works out a heading before the flight. Nautilus does not know the current. You’ll follow one straight leg with a current from the side, measure how far off the line it is, and steer from that with the heading controller you wrote earlier.',
+    watch: 'With no wind, which way would the aircraft point to follow a northbound track? What could make its heading and track differ?',
+    after: 'A current plays the part of wind for Nautilus. Heading describes the direction of the nose. The track over the seabed depends on both the water motion and the motion through the water.',
     explain: [
       'Cross-track error is how far Nautilus is from the planned line, measured straight across it. We count it as positive when Nautilus is to starboard of the line, looking along the way it travels.',
       'If Nautilus holds the heading of the line, a current still carries it sideways. At 0.4 m/s across the track, it is 80 m off after 200 s. The compass shows nothing wrong, because the bow points the right way.',

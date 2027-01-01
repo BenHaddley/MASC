@@ -1286,8 +1286,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-041', 'masc-044', 'l9'],
     success: 'Each observation appears once, two vehicles measuring at the same moment still count as two, and both logs are unchanged.',
-    watch: 'Which four questions do you have to answer before you remove duplicates?',
-    after: 'The clip joins two mailing lists and matches people by email address. You’ll join two vehicle logs, where each reading is known by its vehicle and its number.',
+    watch: 'Can a program finish without an error and still lose records? Which entries would you look for in the merged list?',
+    after: 'Compare each input with the output. For observations from two vehicles, an identical timestamp alone does not make two records the same. Choose a key that also identifies the source and sample.',
     explain: [
       'Nautilus and its companion each keep a log. They also send each other copies of what they measure. So Nautilus’s log holds its own readings and some of the companion’s, and the other way round.',
       'If you put the two logs end to end, the shared readings appear twice. Say one vehicle measured 14 °C and 14 °C, and a 17 °C reading was sent twice. The mean should be 15 °C. Counting the copy makes it 15.5 °C.',

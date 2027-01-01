@@ -4,9 +4,11 @@ Tested on 2 January 2027, New Zealand time. The recorded timestamps in the playb
 
 [GitHub Actions run 53180198416](https://github.com/BenHaddley/MASC/actions/runs/53180198416) published [af2fb22](https://github.com/BenHaddley/MASC/commit/af2fb22). All 1,024 tests passed. The TypeScript check, production build and native example checks succeeded. GitHub also reported a runtime deprecation warning for actions that still target Node 20. The course build itself uses Node 24.
 
-I repeated the student walkthrough and both offline route checks on this release. The [video report](VIDEO_VERIFICATION.md) combines tests across releases. The 29 unchanged excerpts had already passed at normal speed on Pages. The other 31 received fresh tests after publication because their boundaries had changed. A pass applies only to the specified lesson, source and time range.
+I repeated the student walkthrough and both offline route checks on af2fb22. The [video report](VIDEO_VERIFICATION.md) combines tests across releases. The 29 unchanged excerpts had already passed at normal speed on Pages. The other 31 received fresh tests after publication because their boundaries had changed. A pass applies only to the specified lesson, source and time range.
 
 All 60 excerpts in af2fb22 passed at 1× at least once. Across the exact assigned intervals, 98 of 110 public lesson attempts passed at either tested speed. Eleven excerpts had both a failure and a pass. For example, the bearing lesson completed the first viewing but stalled on replay. Another browser stalled before starting. A third attempt completed the full check. This is why the local teaching path remains available alongside the video.
+
+[The following deployment](https://github.com/BenHaddley/MASC/actions/runs/53182631551) published [390ed8d](https://github.com/BenHaddley/MASC/commit/390ed8d) with 29 additional excerpts. The TypeScript check, 1,024 tests, production build, example programs and public asset check passed. These 29 had already passed a local 1× test. They were then checked individually on the public lesson pages. Earlier clips retain their measured results for the same IDs and time ranges.
 
 ## Following the course for the first time
 
@@ -29,6 +31,10 @@ All 60 excerpts in af2fb22 passed at 1× at least once. Across the exact assigne
 The [module and heading log](checks/student.json) records the ID visited for each module and the final heading. The lab check used the browser's software WebGL renderer. It exercised a course controller in a copy of the persistent project. It did not put commands on a physical vehicle. Video, Focus and Guided kept the student’s work. A note written about turning across north survived leaving the lesson for the laboratory.
 
 Additional live frames show [Osaka Metropolitan University’s vehicle comparison](student/13-university.png) and [the transmission delay example](student/14-delay.png). These two frames and the triangle video frame came from earlier public builds using the same video IDs and time ranges. The [feedback lesson](student/15-feedback.png) shows the revised clip playing beside the C++ starter and the live compass on af2fb22.
+
+[The MIT river mission](student/16-river.png) shows the 22–55 s introduction playing alongside the Python brief on 390ed8d. The classroom segment passed the complete public test. The later field comparison is a direct link for further study. Both attempted embedded runs of the longer interval stopped near 1:00.
+
+The [optional chapter checks](checks/chapters.json) opened each link in Chromium, WebKit and Firefox. All 21 new tabs opened on the expected YouTube video and timestamp with the lesson still open in the original tab. This test checks the link destination. It gives no playback credit. The [regression test](../tests/study.spec.ts) also checks the seven links without contacting YouTube.
 
 ## What the playback evidence means
 

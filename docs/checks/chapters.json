@@ -1,0 +1,41 @@
+{
+ "activity": "Opened the chapter links from a local lesson. Verified the address seen in a real YouTube tab, the video ID and timestamp parameters and retention of the MASC lesson. No playback credit.",
+ "links": [
+  "https://www.youtube.com/watch?v=nCorGsj0lDw&t=100s",
+  "https://www.youtube.com/watch?v=PXxveGoNRUw&t=64s",
+  "https://www.youtube.com/watch?v=v4BMwZOeVmY&t=53s",
+  "https://www.youtube.com/watch?v=CqnmYmTZDxA&t=60s",
+  "https://www.youtube.com/watch?v=gNLNhT8c9O4&t=52s",
+  "https://www.youtube.com/watch?v=Jn0j4ZriZIk&t=52s",
+  "https://www.youtube.com/watch?v=bAXveeBTZ3A&t=71s"
+ ],
+ "browsers": {
+  "chromium": [
+   "masc-017",
+   "masc-101",
+   "masc-135",
+   "masc-137",
+   "masc-153",
+   "fuse",
+   "l22"
+  ],
+  "firefox": [
+   "masc-017",
+   "masc-101",
+   "masc-135",
+   "masc-137",
+   "masc-153",
+   "fuse",
+   "l22"
+  ],
+  "webkit": [
+   "masc-017",
+   "masc-101",
+   "masc-135",
+   "masc-137",
+   "masc-153",
+   "fuse",
+   "l22"
+  ]
+ }
+}

@@ -85,6 +85,10 @@ I compared the candidates with the practical tasks and with other excerpts from 
 
 In [MIT’s river exercise](https://www.youtube.com/watch?v=bAXveeBTZ3A&t=49s), the desired 49–109 s interval stopped at 59.90 s and 59.91 s in different browsers. The assigned introduction uses 22–55 s. Further learning links to the later experiment with a specific question about real and simulated measurements. The seven [optional chapters](VIDEO_LIBRARY.md#optional-chapters) are independent links. None is credited as an additional clip or as an embedded playback pass.
 
+The [opening review](checks/opening-review.json) revisited the 20 remaining candidates whose instructional content had been identified but whose intervals lacked successful playback. Nine had a plausible alternative within the first minute. Twelve browser attempts covered those nine alternatives. The sound channel example repeated part of the introduction in masc-142 and was excluded. Eight lessons gained a tested excerpt and a prompt tied to the exercise.
+
+For example, [the first tank mission](https://benhaddley.github.io/MASC/#/learn/masc-010) asks how a pilot moves an ROV vertically. The instructor demonstrates joystick controls. MASC asks the student to combine pitch and thrust through the gates. In [route following](https://benhaddley.github.io/MASC/#/learn/masc-131), an aircraft supplies the initial diagram. The student then replaces wind with water current and tests the distinction between heading and ground track.
+
 | Lesson | Evidence that affected the decision |
 | --- | --- |
 | Close the feedback loop | [Brian Douglas](https://www.youtube.com/watch?v=UR0hOmjaHp0) begins with open-loop motion. [Educational Simulation](https://www.youtube.com/watch?v=j3HPZVOf_6M) illustrates shower temperature, and [VIZZYBEES](https://www.youtube.com/watch?v=P1XJ7GQC9Hc) identifies sensor and actuator roles. Scio Zone gives the signed subtraction and returns to the measurement within the first 50 seconds. That prepares the student to implement the loop. |

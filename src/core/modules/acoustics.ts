@@ -947,8 +947,8 @@ int main() {
     minutes: '10–15',
     needs: ['f3', 'masc-051', 'l5'],
     success: 'Your bearing is right in every quarter of the compass, and your elevation is right for a source above, level or below.',
-    watch: 'Why does he choose tangent and not sine or cosine?',
-    after: 'He has an angle and wants a height. You’ll go the other way. A sound path makes the same triangle, with the flat distance along the bottom and the difference in depth up the side, and you’ll work out the angle.',
+    watch: 'Which distance runs along the ground? Where is the angle measured from?',
+    after: 'The vertical separation is the side opposite the elevation angle. The horizontal range is adjacent. Their ratio is the tangent. For a direct sound arrival use the same length unit on both sides and keep the sign of the vertical separation.',
     explain: [
       'The direct arrival is the sound that came straight from the source, without touching the surface or the seabed. It is usually the first one you hear.',
       'Two angles say where it came from. Bearing is the compass direction to the source, clockwise from north. Elevation is the angle above horizontal, positive up. Depth grows downwards, so a source with a smaller depth than Nautilus is above it.',
@@ -1064,8 +1064,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-030', 'l2', 'ray'],
     success: 'You predict when the surface echo should arrive, and count three transmissions in a list of six arrivals.',
-    watch: 'Why do copies of one signal arrive at different times?',
-    after: 'The clip is about phones, where the echoes come within a few microseconds. Under water they are milliseconds apart, so you can sort them one by one. You’ll work with the echo off the surface.',
+    watch: 'Which copy of the signal arrives first? What makes the reflected copies late?',
+    after: 'A reflection from the surface can lengthen an underwater path. Divide the extra metres by the sound speed to predict the extra seconds. Two arrivals can belong to one transmission.',
     explain: [
       'A ping leaves in every direction. Some goes straight to the receiver. Some goes up, bounces off the surface and arrives later. Hearing one ping more than once like this is called multipath.',
       'To find the length of the bounced path, treat the surface as a mirror. The echo seems to come from a copy of the source, the same distance above the water. So where the direct path uses the difference of the two depths, the bounced path uses their sum.',

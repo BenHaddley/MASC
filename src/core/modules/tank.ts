@@ -710,7 +710,7 @@ export const tank: CoreLesson[] = [
     needs: ['masc-005', 'masc-009'],
     success: 'You pass both gates in order, surface, and save a replay that carries the ID MASC-01.',
     watch: 'How does the pilot make the ROV move up or down?',
-    after: 'This ROV tips its nose and uses thrust to change depth, and so does Nautilus. Its pilot moves joysticks all the time. You’ll give one command at a time, and each one holds for 2 seconds.',
+    after: 'The left control turns the nose or moves the vehicle forward. The right control changes pitch. In the tank, combine thrust and pitch to pass through each gate. Level out before the next one.',
     explain: [
       'You give one command at a time, and it holds for 2 seconds. Nautilus moves at a steady 1 m/s. You can turn to port or starboard, and tip the nose down or up.',
       'Nothing happens at once. The rudder takes a moment to move, then the vehicle takes about a second to start turning, and it carries on a little after you stop. So turn early, and straighten up before you are lined up.',

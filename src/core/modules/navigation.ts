@@ -159,8 +159,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-028', 'masc-052'],
     success: 'You get the right offset from readings on both sides of north, and corrected headings stay from 0 up to 360.',
-    watch: 'What does a permanent magnet near the sensor do to the readings, and how is that removed?',
-    after: 'The video removes a bias from the three magnetic field values. You’ll remove a fixed angle from the finished heading, such as the error from a compass mounted slightly crooked.',
+    watch: 'Why might the two headings disagree? Which correction depends on the direction of magnetic north at the test site?',
+    after: 'Calibration addresses the instrument. Magnetic declination describes the angle between magnetic and true north at a place and time. Compare headings in one reference frame before estimating the sensor offset.',
     explain: [
       'Point Nautilus along known directions, such as the sides of a surveyed dock. At each one, take compass minus known. The average is the offset. To correct a later reading, subtract the offset.',
       'The catch is north. If the dock points to 0° and the compass says 353°, plain subtraction gives +353. The compass is really 7° low. One such reading ruins the average.',
@@ -526,8 +526,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-028', 'masc-055'],
     success: 'Depth is 0 at the surface on any day, and right at depth in fresh water and in the sea.',
-    watch: 'What should the output be at zero pressure, and what does this sensor give instead?',
-    after: 'This factory sensor should give 4 milliamps at zero pressure and is slightly off. That error is its offset. Yours is on a vehicle with the air above it, so you’ll measure the offset at the surface and take it away in code.',
+    watch: 'The output is a current measured in milliamps. What current represents zero pressure? Does the scale have to start at zero current?',
+    after: 'This instrument uses 4 mA at zero gauge pressure and 20 mA at the upper endpoint. The water pressure exercise uses different units. In both cases, measure the baseline before interpreting changes.',
     explain: [
       'A pressure sensor on the hull feels the water and the air above it. At the surface it already reads about 101,325 pascals, and that is before any water is counted. Depth comes only from the extra pressure.',
       'The air pressure is not fixed. On a stormy day it can be 98,300 Pa. If the code always subtracts 101,325, Nautilus reads −0.3 m at the surface and stays 0.3 m wrong for the whole dive.',

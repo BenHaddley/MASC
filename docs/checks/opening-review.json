@@ -1,0 +1,390 @@
+{
+ "masc-002": {
+  "decision": "The first 40 s concern ballast and displaced water. The five-part vehicle inspection needs more than the buoyancy example that follows in the next lesson.",
+  "assigned": false,
+  "attempts": []
+ },
+ "masc-009": {
+  "decision": "The first 52 s establish an ambitious goal but do not show the event that changes the mission phase.",
+  "assigned": false,
+  "attempts": []
+ },
+ "l1": {
+  "decision": "The opening includes a request for subscriptions and a list of applications. It stops short of choosing an editor and compiler.",
+  "assigned": false,
+  "attempts": []
+ },
+ "masc-096": {
+  "decision": "The bridge between ROS versions is named. Most of the opening is channel promotion. No message crosses the bridge yet.",
+  "assigned": false,
+  "attempts": []
+ },
+ "masc-114": {
+  "decision": "The brief Doppler comparison is surrounded by two music passages. The next worked system measures speed through the water only. A bottom lock limit still needs demonstration.",
+  "assigned": false,
+  "attempts": []
+ },
+ "l11": {
+  "decision": "The opening assumes a previous tracking algorithm and announces the multi-object problem. The actual association and deletion decisions are much later.",
+  "assigned": false,
+  "attempts": []
+ },
+ "recovery": {
+  "decision": "The aircraft emergency actions in the first 50 s could be mistaken for underwater recovery advice. Keep the simulated mission rules.",
+  "assigned": false,
+  "attempts": []
+ },
+ "codec": {
+  "decision": "The opening motivates saving bits. It does not compare frequent and rare symbols. An eight-bit character example also needs a stated encoding.",
+  "assigned": false,
+  "attempts": []
+ },
+ "field": {
+  "decision": "The first 52 s introduce the lecturer. The comparison of colour and position on temperature imagery comes later.",
+  "assigned": false,
+  "attempts": []
+ },
+ "l25": {
+  "decision": "The first 50 s introduce a sales table and name error metrics. They do not complete a calculation and the two true values are ambiguous in the captions.",
+  "assigned": false,
+  "attempts": []
+ },
+ "competition": {
+  "decision": "The first 44 s introduce general test statistics. No paired measurements appear until the later example.",
+  "assigned": false,
+  "attempts": []
+ },
+ "masc-010": {
+  "decision": "Compare the horizontal controls with the pitch control at 36–46 s. End once the pilot explains using pitch and thrust together.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "masc-010",
+    "video": "JmrcRl5Jna4",
+    "start": 15,
+    "end": 52,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-010",
+    "date": "2027-01-01T18:48:20.825Z",
+    "engine": "chromium",
+    "first": 15.04,
+    "advanced": 16.31,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 16.327118,
+    "paused": 16.35,
+    "held": 16.35,
+    "requestedRate": 1,
+    "rate": 1,
+    "error": "This browser could not play the video.",
+    "state": {
+     "phase": "failed",
+     "t": 49.92,
+     "ready": false
+    },
+    "detail": "This browser could not play the video."
+   },
+   {
+    "id": "masc-010",
+    "video": "JmrcRl5Jna4",
+    "start": 15,
+    "end": 52,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-010",
+    "date": "2027-01-01T18:49:32.918Z",
+    "engine": "firefox",
+    "first": 16.13,
+    "advanced": 17.76,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 17.858687,
+    "paused": 17.94,
+    "held": 17.94,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 51.979833030517575,
+    "watched": 36.17572993896484,
+    "seeks": 0,
+    "replay": 15.01,
+    "replayed": 15.63,
+    "ok": true
+   }
+  ]
+ },
+ "masc-110": {
+  "decision": "A phone provides a comparison heading. The uncalibrated sensor does not agree. Stop after distinguishing calibration from a change of north reference.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "masc-110",
+    "video": "cGI8mrIanpk",
+    "start": 1,
+    "end": 43,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-110",
+    "date": "2027-01-01T18:48:20.829Z",
+    "engine": "chromium",
+    "first": 1.04,
+    "advanced": 2.25,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 2.263134,
+    "paused": 2.28,
+    "held": 2.28,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 43.000747,
+    "watched": 41.903720143051146,
+    "seeks": 0,
+    "replay": 1.01,
+    "replayed": 1.72,
+    "ok": true
+   }
+  ]
+ },
+ "masc-113": {
+  "decision": "The pressure transmitter uses a current to report its reading. The 0–60 psi example starts at 30 s. Stop after matching the endpoint readings, before the accuracy specification.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "masc-113",
+    "video": "xtKCkxkwNzM",
+    "start": 3,
+    "end": 46,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-113",
+    "date": "2027-01-01T18:48:20.830Z",
+    "engine": "chromium",
+    "first": 3.02,
+    "advanced": 4.2,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 4.295262,
+    "paused": 4.31,
+    "held": 4.31,
+    "requestedRate": 1,
+    "rate": 1,
+    "error": "This browser could not play the video.",
+    "state": {
+     "phase": "failed",
+     "t": 43.19,
+     "ready": false
+    },
+    "detail": "This browser could not play the video."
+   },
+   {
+    "id": "masc-113",
+    "video": "xtKCkxkwNzM",
+    "start": 3,
+    "end": 46,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-113",
+    "date": "2027-01-01T18:49:34.611Z",
+    "engine": "firefox",
+    "first": 4.4,
+    "advanced": 5.69,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 5.772958,
+    "paused": 5.86,
+    "held": 5.86,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 46.00914487602234,
+    "watched": 42.85693544496154,
+    "seeks": 0,
+    "replay": 3.17,
+    "replayed": 3.81,
+    "ok": true
+   }
+  ]
+ },
+ "masc-131": {
+  "decision": "An aviation example puts a planned track between A and B. Stop after the ideal northbound case and predict the effect of drift.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "masc-131",
+    "video": "ZVduCCEWiLc",
+    "start": 6,
+    "end": 39,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-131",
+    "date": "2027-01-01T18:48:20.831Z",
+    "engine": "chromium",
+    "first": 6.03,
+    "advanced": 7.21,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 7.262701,
+    "paused": 7.28,
+    "held": 7.28,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 39.009016,
+    "watched": 32.87944709346008,
+    "seeks": 0,
+    "replay": 6.07,
+    "replayed": 6.9,
+    "ok": true
+   }
+  ]
+ },
+ "l5": {
+  "decision": "The new 2–43 s trial shares the initial sound channel explanation with masc-142. Excluded even if it plays.",
+  "assigned": false,
+  "attempts": [
+   {
+    "id": "l5",
+    "video": "uLM7HDxtYsA",
+    "start": 2,
+    "end": 43,
+    "url": "http://127.0.0.1:5190/MASC/#/review/l5",
+    "date": "2027-01-01T18:49:01.365Z",
+    "engine": "chromium",
+    "first": 2.06,
+    "advanced": 3.19,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 3.257458,
+    "paused": 3.3,
+    "held": 3.3,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 43.05102090081787,
+    "watched": 41.013020794006344,
+    "seeks": 0,
+    "replay": 2.07,
+    "replayed": 2.71,
+    "ok": true
+   }
+  ]
+ },
+ "l20": {
+  "decision": "Identify the response variable and explanatory factors in the table. End after the first scatter plot is inspected for a linear relationship.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "l20",
+    "video": "4hUHwfSHJ7E",
+    "start": 9,
+    "end": 47,
+    "url": "http://127.0.0.1:5190/MASC/#/review/l20",
+    "date": "2027-01-01T18:49:01.941Z",
+    "engine": "chromium",
+    "first": 9.07,
+    "advanced": 10.26,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 10.297808,
+    "paused": 10.37,
+    "held": 10.37,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 47.002107,
+    "watched": 37.90522601335144,
+    "seeks": 0,
+    "replay": 9.21,
+    "replayed": 9.79,
+    "ok": true
+   }
+  ]
+ },
+ "ray": {
+  "decision": "The example supplies 800 feet of horizontal range and 30 degrees above horizontal. End after the definition of elevation. Transfer the geometry to the direct acoustic path.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "ray",
+    "video": "uyKvSe6Ltgs",
+    "start": 10,
+    "end": 51,
+    "url": "http://127.0.0.1:5190/MASC/#/review/ray",
+    "date": "2027-01-01T18:49:06.103Z",
+    "engine": "chromium",
+    "first": 10.04,
+    "advanced": 11.31,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 11.358608,
+    "paused": 11.42,
+    "held": 11.42,
+    "requestedRate": 1,
+    "rate": 1,
+    "error": "This browser could not play the video.",
+    "state": {
+     "phase": "failed",
+     "t": 49.18,
+     "ready": false
+    },
+    "detail": "This browser could not play the video."
+   },
+   {
+    "id": "ray",
+    "video": "uyKvSe6Ltgs",
+    "start": 10,
+    "end": 51,
+    "url": "http://127.0.0.1:5190/MASC/#/review/ray",
+    "date": "2027-01-01T18:50:12.913Z",
+    "engine": "firefox",
+    "first": 10.26,
+    "advanced": 11.48,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 11.476145,
+    "paused": 11.48,
+    "held": 11.48,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 51.053083118255614,
+    "watched": 41.24287510299683,
+    "seeks": 0,
+    "replay": 10.06,
+    "replayed": 10.79,
+    "ok": true
+   }
+  ]
+ },
+ "masc-145": {
+  "decision": "Compare a direct radio path with reflected copies. Stop after the receiver adds the paths, before constructive interference. Apply only the geometry to sound.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "masc-145",
+    "video": "7EnncEkFLhA",
+    "start": 12,
+    "end": 47,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-145",
+    "date": "2027-01-01T18:49:09.965Z",
+    "engine": "chromium",
+    "first": 12.33,
+    "advanced": 13.65,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 13.700682,
+    "paused": 13.75,
+    "held": 13.75,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 46.997072024795536,
+    "watched": 34.773592877929694,
+    "seeks": 0,
+    "replay": 12.31,
+    "replayed": 12.91,
+    "ok": true
+   }
+  ]
+ },
+ "share": {
+  "decision": "Two lists should be merged without duplicating a record. Stop after the prompt to inspect the output. A clean exit is insufficient evidence of a correct merge.",
+  "assigned": true,
+  "attempts": [
+   {
+    "id": "share",
+    "video": "ZSf5Cea3P60",
+    "start": 1,
+    "end": 34,
+    "url": "http://127.0.0.1:5190/MASC/#/review/share",
+    "date": "2027-01-01T18:49:47.326Z",
+    "engine": "chromium",
+    "first": 1.14,
+    "advanced": 2.29,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 2.352196,
+    "paused": 2.38,
+    "held": 2.38,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 34.004459,
+    "watched": 32.914282933242795,
+    "seeks": 0,
+    "replay": 1,
+    "replayed": 1.59,
+    "ok": true
+   }
+  ]
+ }
+}

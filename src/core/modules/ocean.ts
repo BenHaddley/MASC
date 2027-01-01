@@ -482,8 +482,8 @@ if submitting():
     minutes: '20–25',
     needs: ['masc-046', 'field'],
     success: 'Your filter does not move the front, and your report gives the shift in metres and the error against the raw readings.',
-    watch: 'Which numbers does the presenter read from the summary to judge the fit and its estimates?',
-    after: 'The video fits a straight-line model with a library. You’ll fit a step, which suits a front better, and both use least squares.',
+    watch: 'Which variable is the response? What does a scatter plot let the analyst check before fitting a line?',
+    after: 'Here temperature is the response and position is the input. A fit can follow a smoothed curve well and still move the estimated front. Use the raw readings as a separate check.',
     explain: [
       'To fit a model is to choose the numbers that make it match the data best. Here the model is a step. It is one temperature on the left, another on the right, with a boundary between them.',
       'The gap between a reading and the model is a residual. Least squares picks the boundary with the smallest sum of squared residuals. `fit_step` does this for you by trying every boundary.',
