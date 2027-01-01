@@ -943,8 +943,8 @@ int main() {
     minutes: '20–25',
     needs: ['masc-030', 'masc-148', 'masc-154'],
     success: 'You refuse plans that do not fit in 80 bits per second, work out the delay of the rest, and pick the one worth most.',
-    watch: 'This clip has no English captions, so go by the pictures. Is anything put in the water, and can you see anything that looks like a sensor sending its data?',
-    after: 'The clip is titled Underwater Backscattering Networking. Your task needs only an ordinary modem with a fixed data rate.',
+    watch: 'MOLA can map the seabed and record video. Which observations would you summarise for a slow link, and which would you keep on board?',
+    after: 'MBARI adapts its sensor suite to the mission. Nautilus also has a transmission limit. At 80 bits per second, ten seconds buys 800 bits or 100 bytes. Choose a useful pair of readings that fits.',
     explain: [
       'Nautilus has power for two sensors at once. It takes a reading every 10 s, and the link carries 80 bits per second. A plan names the pair, how much you value one reading, how many bytes it takes, and how many readings go in each packet. That last number is the batch.',
       'First ask whether the plan fits. Each packet also has 16 bytes of overhead. The average load is the bits in a packet divided by the time it takes to fill one. At more than 80 bits per second the queue grows for ever.',

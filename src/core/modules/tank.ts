@@ -528,8 +528,8 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: ['f1', 'f2'],
     success: 'You can say what still works at a given depth, and how Nautilus reports from there.',
-    watch: 'How far does the 2.4 GHz signal get through the water, and how does the builder get round it?',
-    after: 'The builder runs an antenna up a tube and can only go as deep as the tube is long. Nautilus has no tube, so it loses radio completely.',
+    watch: 'When a hull is submerged, which part of the vehicle must reach the air to receive a GPS fix?',
+    after: 'The antenna can reach the air even while the hull is submerged. GPS provides a position. Sending that position to shore needs a separate link. Decide which link Nautilus can use at each depth.',
     explain: [
       'Water soaks up radio waves. At the frequency Wi-Fi uses, a signal fades out within centimetres, and salt makes it worse. GPS signals from satellites are fainter still, so they stop at the surface.',
       'That means Nautilus gets a position fix only when it is up. Once it dives, it has to work out where it is from its speed, heading and time. The estimate slowly drifts away from the truth.',

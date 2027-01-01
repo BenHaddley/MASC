@@ -1,5 +1,9 @@
 # MASC · Marine Autonomy, Sensing and Communications
 
+[Charles River survey](https://benhaddley.github.io/MASC/#/survey) · [Field guide, readings and model limits](docs/RIVER_SURVEY.md)
+
+Balance Nautilus, check its steering against an exact solution and schedule two acoustic modems. Inject a sensor outage, compare two survey routes and test your Python analysis in the browser. The optional survey links 46 course lessons. Its measurements are simulated.
+
 **[Continue the Nautilus path](https://benhaddley.github.io/MASC/#/learn)** · [190 lesson records](docs/LESSON_COVERAGE.md) · [Reader and MIT crosswalk](docs/RECONCILIATION.md) · [Video evidence](docs/VIDEO_VERIFICATION.md) · [Back up the whole project](SAVE_FORMAT.md#whole-project-backups)
 
 See [the release and outstanding lessons by module](docs/APPENDIX_RELEASE.md#results-by-module), [a video lesson](docs/student/23-video.png), [a guided assignment](docs/student/24-exercise.png) and [the running laboratory](docs/student/25-laboratory.png).

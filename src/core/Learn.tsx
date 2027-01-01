@@ -23,6 +23,7 @@ import { Defence } from './Defence'
 import { Listen } from './Listen'
 import { FreshReading } from './FreshReading'
 import { FieldStudies } from './InvestigationPanel'
+import { linkedToRiver } from './riverMission'
 import { RecoveryMission } from './RecoveryChallenge'
 import { reading as sourcesFor } from './sources'
 import { Explainer } from './Explainer'
@@ -64,6 +65,7 @@ function Index() {
       <a className="button primary" href={'#/learn/' + next.id}>
         {done.size ? 'Continue' : 'Start'} <ArrowRight />
       </a>
+      <p><a href="#/survey">Charles River survey →</a> Optional field laboratory with Nautilus, from dock checks to a scientific decision.</p>
       {last && (
         <p>
           Your last working code is from <a href={'#/learn/' + last[0]}>{row(last[0])!.title}</a>,{' '}
@@ -382,6 +384,7 @@ function Lesson({ l }: { l: CoreLesson }) {
             {!['l1', 'l2', 'objects'].includes(l.id) && <Explainer id={l.id} />}
             <Further l={l} />
             <FieldStudies lesson={l.id} />
+            {linkedToRiver(l.id) && <p><a href={'#/survey/'+l.id}>Try the Charles River survey →</a> Compare two routes and check whether Nautilus can return with enough reserve.</p>}
             <details className="sources">
               <summary>Sources and deeper study</summary>
               {sourcesFor(r).map(([name, url, use]) => (

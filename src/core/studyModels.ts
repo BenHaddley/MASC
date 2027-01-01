@@ -203,13 +203,19 @@ export function replayNotebook(text: string): Settings {
     throw Error('The seed, version or columns cannot reproduce these rows.')
   return v
 }
+// Both the dockside exercise and the river trial use this same simulated trim fixture.
+export function trimCheck(v: Settings) {
+  const torque = -2 * 9.81 * (+v.arm / 100)
+  const pitch = Math.atan(torque / 12) / deg
+  const clear = validSettings('trim', v) && Math.abs(pitch) <= 2 && v.seal === 'Holds vacuum' && v.sensor === 'Healthy'
+  return { torque, pitch, clear }
+}
+
 export function experiment(key: StudyId, v: Settings, raw?: number[][]): Trial {
   if (!validSettings(key, v)) throw Error('Invalid experiment settings')
   switch (key) {
     case 'trim': {
-      const torque = -2 * 9.81 * (+v.arm / 100),
-        pitch = Math.atan(torque / 12) / deg
-      const clear = Math.abs(pitch) <= 2 && v.seal === 'Holds vacuum' && v.sensor === 'Healthy'
+      const { torque, pitch, clear } = trimCheck(v)
       const angle = sequence(17, (i) => pitch * (1 - Math.exp(-i / 3)))
       return {
         title: clear ? 'Virtual preflight passed' : 'Hold the virtual launch',

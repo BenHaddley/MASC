@@ -62,5 +62,37 @@
   "basis": "English teaching cues around 9, 16, 25, 33 and 41 seconds. Stop as the lecturer moves on to integral and derivative terms.",
   "screen": "An English lecture over the PID time-response title slide explains proportional gain. There is no submarine footage or plotted step response in this excerpt.",
   "transition": "Multiply signed heading error by gain. Compare runs that change only the gain and measure the first peak."
+ },
+ "masc-007": {
+  "video": "jQHTi-vm8ww",
+  "title": "How Submarines Navigate & Communicate Underwater",
+  "channel": "New Horizon TV",
+  "start": 0,
+  "end": 32,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "Navigation satellites serve receivers at the surface.",
+  "last": "An antenna raised above the water can receive a satellite fix while the hull stays underwater.",
+  "limit": "GPS is a receiver service. It cannot carry the vehicle’s report. Separate reception from the radio or acoustic uplink in the exercise.",
+  "observedSourceDuration": 292.761,
+  "basis": "Opening English cues at 2, 9, 18 and 26 s give the signal limit and the antenna solution. Finish before the next question and title sequence.",
+  "transition": "Decide what Nautilus can receive, transmit and store before and after a dive.",
+  "screen": "A submarine is visible from above on the water. The English captions explain attenuation around 24 s. Use the antenna position as the deciding detail."
+ },
+ "policy": {
+  "video": "D50Rhy4NTro",
+  "title": "MBARI’s newest underwater robot seeks to make ocean exploration more accessible",
+  "channel": "MBARI (Monterey Bay Aquarium Research Institute)",
+  "start": 0,
+  "end": 27,
+  "reviewer": "Codex · public English transcript",
+  "checked": "2027-01-02",
+  "first": "MBARI introduces the MOLA sensor suite.",
+  "last": "The robot can collect imagery and maps and adapt its sensors to the research task.",
+  "limit": "The 80 bit/s modem is a MASC exercise constraint. MBARI does not claim to send the full video over that link.",
+  "observedSourceDuration": 52.181,
+  "basis": "English cues at 0, 10 and 21 s show sensor roles before the change to environmental motivation at 27 s.",
+  "transition": "Choose a useful pair of summaries that actually fit the modem.",
+  "screen": "The opening identifies MOLA. Two operators lower the vehicle into a test tank around 20 s. MBARI describes seafloor mapping and imagery. The exercise supplies the link budget."
  }
 }

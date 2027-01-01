@@ -4,8 +4,8 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 
 | Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages passed at 1× | Pages unresolved among assigned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 110 | 110 | 110 | 80 | 49 | 110 | 110 | 0 |
-| 0 · Marine robotics fundamentals | 10 | 8 | 8 | 8 | 2 | 2 | 8 | 8 | 0 |
+| All | 190 | 112 | 112 | 112 | 78 | 48 | 110 | 110 | 2 |
+| 0 · Marine robotics fundamentals | 10 | 9 | 9 | 9 | 1 | 1 | 8 | 8 | 1 |
 | 1 · Linux, Git and development tools | 8 | 5 | 5 | 5 | 3 | 3 | 5 | 5 | 0 |
 | 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
@@ -17,7 +17,7 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 | 9 · Navigation and sensor fusion | 14 | 7 | 7 | 7 | 7 | 6 | 7 | 7 | 0 |
 | 10 · Autonomous behaviours | 12 | 3 | 3 | 3 | 9 | 4 | 3 | 3 | 0 |
 | 11 · Underwater acoustics | 12 | 9 | 9 | 9 | 3 | 3 | 9 | 9 | 0 |
-| 12 · Underwater communications | 10 | 5 | 5 | 5 | 5 | 1 | 5 | 5 | 0 |
+| 12 · Underwater communications | 10 | 6 | 6 | 6 | 4 | 1 | 5 | 5 | 1 |
 | 13 · Multi-vehicle autonomy | 10 | 3 | 3 | 3 | 7 | 3 | 3 | 3 | 0 |
 | 14 · Oceanographic sensing and decisions | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
 | 15 · Adaptive scientific missions | 8 | 6 | 6 | 6 | 2 | 2 | 6 | 6 | 0 |
@@ -31,7 +31,7 @@ The 64 original reading IDs include all 26 MIT sessions. [Original session and s
 
 ## 0 · Marine robotics fundamentals
 
-Open video gaps · masc-007, masc-009. Failed tests · masc-007, masc-009.
+Open video gaps · masc-009. Failed tests · masc-009.
 
 | Lesson | Learning objective | Primary introduction | Text (words) | Animated alternative | Listen | Check / task | Test evidence target | Capability | State |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ Open video gaps · masc-007, masc-009. Failed tests · masc-007, masc-009.
 | [masc-004](https://benhaddley.github.io/MASC/#/learn/masc-004) Propulsion and drag | You’ll compare two thrust settings and see why Nautilus stops speeding up. | [AMALearning](https://www.youtube.com/watch?v=2IDCuhZ9mAU&t=11s) · 2IDCuhZ9mAU 00:00:11–00:00:33 · 22s | 160 | Simulation | Recorded + device | 3 choices · rig | You can say which setting ends up faster, and predict the speed for four times the thrust. | You can now pick a speed for Nautilus and know what it costs in thrust. | Offline checked · Pages verified |
 | [masc-005](https://benhaddley.github.io/MASC/#/learn/masc-005) Steering surfaces | You’ll give Nautilus the same rudder command at rest and while moving. | [Ocean Journey Vlog](https://www.youtube.com/watch?v=EhqxmbCnGFo&t=20s) · EhqxmbCnGFo 00:00:20–00:00:51 · 31s | 145 | Simulation | Recorded + device | 3 choices · rig | You have seen the rudder do nothing at rest, and can say how much stronger it gets with speed. | You know the slowest Nautilus can go and still steer. | Offline checked · Pages verified |
 | [f2](https://benhaddley.github.io/MASC/#/learn/f2) Sense, decide, act | You’ll follow one compass reading through Nautilus and back to the next reading. | [World Science Festival](https://www.youtube.com/watch?v=tUs2nyDcls8&t=22s) · tUs2nyDcls8 00:00:22–00:00:53 · 31s | 161 | Simulation | Recorded + device | 3 choices · rig | You work out the error, the rudder command and which way the heading moves, for a case you have not seen. | You can now explain every rudder movement Nautilus makes. | Offline checked · Pages verified |
-| [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007) Surface and submerged links | You’ll dive Nautilus and see which measurements and links it loses. | MASC | 157 | Simulation | Recorded + device | 3 choices · rig | You can say what still works at a given depth, and how Nautilus reports from there. | You know what Nautilus can and cannot tell you while it is under water. | Offline checked · Visual review pending |
+| [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007) Surface and submerged links | You’ll dive Nautilus and see which measurements and links it loses. | [New Horizon TV](https://www.youtube.com/watch?v=jQHTi-vm8ww) · jQHTi-vm8ww 00:00:00–00:00:32 · 32s | 157 | Simulation | Recorded + device | 3 choices · rig | You can say what still works at a given depth, and how Nautilus reports from there. | You know what Nautilus can and cannot tell you while it is under water. | Offline checked · HTTP verified |
 | [masc-008](https://benhaddley.github.io/MASC/#/learn/masc-008) Energy and endurance | You’ll choose how long Nautilus can survey and still get home with energy to spare. | [Cleversolarpower by Nick](https://www.youtube.com/watch?v=6T86ytUX0Ak) · 6T86ytUX0Ak 00:00:00–00:00:45 · 45s | 146 | Simulation | Recorded + device | 3 choices · rig | You have found a survey that is too long, one that is safe, and worked out the limit for another mission. | You can now plan a mission that Nautilus will come back from. | Offline checked · Pages verified |
 | [masc-009](https://benhaddley.github.io/MASC/#/learn/masc-009) Mission phases | You’ll put the phases of a mission in order and decide what moves Nautilus from one to the next. | MASC | 151 | Simulation | Recorded + device | 3 choices · rig | The mission runs through all five phases, and you know which event ends each one. | Nautilus now has a mission plan that always ends with it back at the boat. | Offline checked · Playback unverified |
 | [masc-010](https://benhaddley.github.io/MASC/#/learn/masc-010) First tank mission | You’ll pilot Nautilus through two underwater gates and back to the surface. | [Deep Trekker Inc.](https://www.youtube.com/watch?v=JmrcRl5Jna4&t=15s) · JmrcRl5Jna4 00:00:15–00:00:52 · 37s | 160 | Simulation | Recorded + device | 3 choices · pilot | You pass both gates in order, surface, and save a replay that carries the ID MASC-01. | Nautilus has finished its first mission, and you have the replay to prove it. | Offline checked · Pages verified |
@@ -261,7 +261,7 @@ Open video gaps · masc-138, masc-141, l5. Failed tests · masc-138, masc-141, l
 
 ## 12 · Underwater communications
 
-Open video gaps · modem, l13, codec, goby, policy. Failed tests · codec.
+Open video gaps · modem, l13, codec, goby. Failed tests · codec.
 
 | Lesson | Learning objective | Primary introduction | Text (words) | Animated alternative | Listen | Check / task | Test evidence target | Capability | State |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -273,7 +273,7 @@ Open video gaps · modem, l13, codec, goby, policy. Failed tests · codec.
 | [goby](https://benhaddley.github.io/MASC/#/learn/goby) Schedule delayed traffic | You’ll draw when packets reach Nautilus and find the ones that land on top of each other. | MASC | 198 | Code & output | Recorded + device | 3 choices · code | The diagram shows each packet at its arrival time, finds the one real collision, and gives a slot length that prevents it. | Nautilus can now share the water with other vehicles without talking over them. | Offline checked · No verified command demonstration |
 | [masc-153](https://benhaddley.github.io/MASC/#/learn/masc-153) Loss and retries | You’ll write the rule that decides when Nautilus sends a packet again. | [Zufolo Zufoli](https://www.youtube.com/watch?v=gNLNhT8c9O4&t=17s) · gNLNhT8c9O4 00:00:17–00:00:52 · 35s | 201 | Code & output | Recorded + device | 3 choices · code | Twenty packets cross a lossy 3 km link with no needless copies, and Nautilus gives up after four tries. | Nautilus can now tell patience from failure. | Offline checked · Pages verified |
 | [masc-154](https://benhaddley.github.io/MASC/#/learn/masc-154) Queues and freshness | You’ll make a busy link carry new observations first instead of old news. | [Udacity](https://www.youtube.com/watch?v=7rLROSYcQU8) · 7rLROSYcQU8 00:00:00–00:00:33 · 33s | 194 | Run trace | Recorded + device | 3 choices · code | Each report sent is the newest observation waiting, nothing over 60 s old goes out, and an empty queue is safe. | Nautilus can now keep you up to date on a link that is too slow for everything. | Offline checked · Pages verified |
-| [policy](https://benhaddley.github.io/MASC/#/learn/policy) Choose a sensor pair and link policy | You’ll choose which pair of sensors to run, and how to send their readings, on a link of fixed size. | MASC | 231 | Code & output | Recorded + device | 3 choices · code | You refuse plans that do not fit in 80 bits per second, work out the delay of the rest, and pick the one worth most. | Nautilus can now weigh a better sensor against a faster answer. | Offline checked · Visual review pending |
+| [policy](https://benhaddley.github.io/MASC/#/learn/policy) Choose a sensor pair and link policy | You’ll choose which pair of sensors to run, and how to send their readings, on a link of fixed size. | [MBARI (Monterey Bay Aquarium Research Institute)](https://www.youtube.com/watch?v=D50Rhy4NTro) · D50Rhy4NTro 00:00:00–00:00:27 · 27s | 231 | Code & output | Recorded + device | 3 choices · code | You refuse plans that do not fit in 80 bits per second, work out the delay of the rest, and pick the one worth most. | Nautilus can now weigh a better sensor against a faster answer. | Offline checked · HTTP verified |
 | [masc-156](https://benhaddley.github.io/MASC/#/learn/masc-156) Link integration trial | You’ll write the sender that gets a whole set of observations across a lossy acoustic link. | [TNO](https://www.youtube.com/watch?v=wBjkL-E7fmc&t=21s) · wBjkL-E7fmc 00:00:21–00:00:53 · 32s | 193 | Run trace | Recorded + device | 3 choices · code | Every observation arrives on three different loss patterns, with no copy sent while a good reply is on its way. | Nautilus can now bring its observations home over a link that loses nearly a third of what it is given. | Offline checked · Pages verified |
 
 ## 13 · Multi-vehicle autonomy

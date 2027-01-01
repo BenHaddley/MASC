@@ -8,7 +8,7 @@ The course review column counts a recorded content review of the course candidat
 
 | Module | Rows | Boundaries | Whole | Start only | Source only | Gap | Course content reviewed | Pages 1× | Both origins, new checks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 · Marine robotics fundamentals | 10 | 8 | 1 | 0 | 1 | 0 | 9 | 8 | 2 |
+| 0 · Marine robotics fundamentals | 10 | 8 | 1 | 0 | 1 | 0 | 10 | 8 | 3 |
 | 1 · Linux, Git and development tools | 8 | 7 | 0 | 1 | 0 | 0 | 6 | 5 | 1 |
 | 2 · C++ for Nautilus | 20 | 4 | 0 | 16 | 0 | 0 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 4 | 0 | 6 | 0 | 0 | 7 | 7 | 0 |
@@ -20,12 +20,12 @@ The course review column counts a recorded content review of the course candidat
 | 9 · Navigation and sensor fusion | 14 | 13 | 0 | 1 | 0 | 0 | 7 | 7 | 0 |
 | 10 · Autonomous behaviours | 12 | 2 | 0 | 0 | 4 | 6 | 4 | 3 | 0 |
 | 11 · Underwater acoustics | 12 | 7 | 0 | 0 | 5 | 0 | 10 | 9 | 0 |
-| 12 · Underwater communications | 10 | 5 | 1 | 0 | 3 | 1 | 6 | 5 | 0 |
+| 12 · Underwater communications | 10 | 5 | 1 | 0 | 3 | 1 | 7 | 5 | 1 |
 | 13 · Multi-vehicle autonomy | 10 | 1 | 0 | 1 | 5 | 3 | 5 | 3 | 0 |
 | 14 · Oceanographic sensing and decisions | 10 | 4 | 1 | 3 | 2 | 0 | 8 | 7 | 0 |
 | 15 · Adaptive scientific missions | 8 | 3 | 1 | 0 | 4 | 0 | 7 | 6 | 0 |
 | 16 · Final Nautilus research expedition | 6 | 2 | 0 | 0 | 3 | 1 | 3 | 3 | 0 |
-| Total | 190 | 90 | 4 | 37 | 37 | 22 | 122 | 110 | 5 |
+| Total | 190 | 90 | 4 | 37 | 37 | 22 | 124 | 110 | 7 |
 
 ## Transcript selections
 
@@ -34,6 +34,7 @@ A review uses public English transcript cues, including surrounding text. Each t
 | Lesson | Interval | First point | Final point | Limitation | HTTP | Pages |
 | --- | --- | --- | --- | --- | --- | --- |
 | [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) | [00:04:32–00:04:56](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=272s) | Radio penetration limits the depth of this build. | The fixed aerial tube limits how far this ROV can dive. | The tube is a design constraint for this particular radio. It does not give a universal depth limit. | Unverified · 2 attempts | Unverified · 1 attempts |
+| [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) · alternative | [00:00:00–00:00:32](https://www.youtube.com/watch?v=jQHTi-vm8ww) | Navigation satellites serve receivers at the surface. | An antenna raised above the water can receive a satellite fix while the hull stays underwater. | GPS is a receiver service. It cannot carry the vehicle’s report. Separate reception from the radio or acoustic uplink in the exercise. | 1 of 1 passed | 1 of 1 passed |
 | [masc-008](https://benhaddley.github.io/MASC/#/review/masc-008) · alternative | [00:00:00–00:00:45](https://www.youtube.com/watch?v=6T86ytUX0Ak) | An amp-hour represents charge delivered over time. | Three 100 Ah batteries have different energies at 12, 24 and 48 volts. | Convert charge to nominal energy before budgeting. The steady-voltage approximation omits voltage sag. | 1 of 3 passed | 1 of 1 passed |
 | [masc-013](https://benhaddley.github.io/MASC/#/review/masc-013) | [00:03:00–00:03:30](https://www.youtube.com/watch?v=Tc_jntovCM0&t=180s) | Reading every line of a file makes finding one setting difficult. | Piping output through grep selects the matching setting. | Treat the example as a text search. A configuration excerpt alone cannot establish the live setting. | Unverified · 2 attempts | Unverified · 1 attempts |
 | [masc-013](https://benhaddley.github.io/MASC/#/review/masc-013) · alternative | [00:00:00–00:00:44](https://www.youtube.com/watch?v=-eo8Td8NC-M) | Use grep to isolate matching lines in a text file. | The direct command and piping the file into grep yield the same four lines. | Use a pipe to process filtered output, then count the matching warnings. The captions misrecognise the command name. | 1 of 1 passed | 1 of 2 passed |
@@ -45,6 +46,7 @@ A review uses public English transcript cues, including surrounding text. Each t
 | [masc-100](https://benhaddley.github.io/MASC/#/review/masc-100) | [00:04:58–00:05:21](https://www.youtube.com/watch?v=IB1Ir4oCP5k&t=298s) | Trial and error is a common way to tune a feedback loop. | Read the trend for unwanted oscillations. | This is a process-control analogy. Gain changes are made only in the simulation. | Unverified · 2 attempts | Unverified · 1 attempts |
 | [masc-100](https://benhaddley.github.io/MASC/#/review/masc-100) · alternative | [00:00:13–00:00:44](https://www.youtube.com/watch?v=Y1sMxQKHR6c&t=13s) | The P in PID means proportional control. | The controller multiplies a rack position error by a constant called gain. | This is a sliding joint. A heading controller needs a wrapped angular error and a different gain unit. | 1 of 1 passed | 1 of 2 passed |
 | [masc-138](https://benhaddley.github.io/MASC/#/review/masc-138) | [00:03:36–00:04:07](https://www.youtube.com/watch?v=v4BMwZOeVmY&t=216s) | With the ping disabled, passive sensors hear vessel and animal noise. | Active ranging waits for an echo. Passive listening sends no pulse of its own. | The recording contrasts modes. The exercise adds a quantitative detection threshold. | Unverified · 1 attempts | Unverified · 1 attempts |
+| [policy](https://benhaddley.github.io/MASC/#/review/policy) · alternative | [00:00:00–00:00:27](https://www.youtube.com/watch?v=D50Rhy4NTro) | MBARI introduces the MOLA sensor suite. | The robot can collect imagery and maps and adapt its sensors to the research task. | The 80 bit/s modem is a MASC exercise constraint. MBARI does not claim to send the full video over that link. | 1 of 1 passed | 1 of 1 passed |
 
 ## Editorial and playback records
 
@@ -64,7 +66,7 @@ The review player uses the [YouTube IFrame API](https://developers.google.com/yo
 | 4 · [masc-004](https://benhaddley.github.io/MASC/#/review/masc-004) | Run two thrust settings and identify which reaches a higher steady speed. | Boundaries | 308 | 485 | — | [PgKLecsFYFw](https://www.youtube.com/watch?v=PgKLecsFYFw&t=308s) | 2IDCuhZ9mAU 11–33 | masc-004 |
 | 5 · [masc-005](https://benhaddley.github.io/MASC/#/review/masc-005) | Compare a rudder command at rest and while moving. | Boundaries | 198 | 252 | — | [FTUiUOcFtWg](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=198s) | EhqxmbCnGFo 20–51 | masc-005 |
 | 6 · [f2](https://benhaddley.github.io/MASC/#/review/f2) | Trace one compass reading through the controller to the next measured heading. | Boundaries | 95 | 272 | — | [dynSWBXu9aA](https://www.youtube.com/watch?v=dynSWBXu9aA&t=95s) | tUs2nyDcls8 22–53 | f2 |
-| 7 · [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) | Dive the vehicle and explain which measurements become unavailable. | Boundaries | 273 | 363 | — | [FTUiUOcFtWg](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=273s) | Visual review pending | masc-007 |
+| 7 · [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) | Dive the vehicle and explain which measurements become unavailable. | Boundaries | 273 | 363 | — | [FTUiUOcFtWg](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=273s) | Public check outstanding | masc-007 |
 | 8 · [masc-008](https://benhaddley.github.io/MASC/#/review/masc-008) | Choose a survey time that leaves a stated recovery reserve. | Boundaries | 64 | 150 | — | [b_AlFtX4TdI](https://www.youtube.com/watch?v=b_AlFtX4TdI&t=64s) | 6T86ytUX0Ak 0–45 | masc-008 |
 | 9 · [masc-009](https://benhaddley.github.io/MASC/#/review/masc-009) | Arrange launch, transit, sample, return and recovery with valid transitions. | Boundaries | 10 | 82 | — | [hP6NiGzOLmI](https://www.youtube.com/watch?v=hP6NiGzOLmI&t=10s) | Playback unverified | masc-009 |
 | 10 · [masc-010](https://benhaddley.github.io/MASC/#/review/masc-010) | Pilot through two gates, surface and save a replay with the original vehicle ID. | Source only | — | — | — | [ITvtZgz4UQk](https://www.youtube.com/watch?v=ITvtZgz4UQk) | JmrcRl5Jna4 15–52 | masc-010 |
@@ -212,7 +214,7 @@ The review player uses the [YouTube IFrame API](https://developers.google.com/yo
 | 152 · [goby](https://benhaddley.github.io/MASC/#/review/goby) | Build a timing diagram and identify overlapping arrivals. | Boundaries | 429 | 568 | — | [_TL1MOF8Crs](https://www.youtube.com/watch?v=_TL1MOF8Crs&t=429s) | No verified command demonstration | goby |
 | 153 · [masc-153](https://benhaddley.github.io/MASC/#/review/masc-153) | Avoid premature retries on a delayed scientific link. | Boundaries | 30 | 203 | — | [clsLOgarPwM](https://www.youtube.com/watch?v=clsLOgarPwM&t=30s) | gNLNhT8c9O4 17–52 | masc-153 |
 | 154 · [masc-154](https://benhaddley.github.io/MASC/#/review/masc-154) | Prioritise recent observations over stale telemetry under load. | Boundaries | 116 | 226 | — | [kkUfUeE14pI](https://www.youtube.com/watch?v=kkUfUeE14pI&t=116s) | 7rLROSYcQU8 0–33 | masc-154 |
-| 155 · [policy](https://benhaddley.github.io/MASC/#/review/policy) | Compare measurement value and delivery delay at fixed capacity. | Whole | 0 | 174 | — | [zC3HaY6YJLY](https://www.youtube.com/watch?v=zC3HaY6YJLY) | Visual review pending | policy |
+| 155 · [policy](https://benhaddley.github.io/MASC/#/review/policy) | Compare measurement value and delivery delay at fixed capacity. | Whole | 0 | 174 | — | [zC3HaY6YJLY](https://www.youtube.com/watch?v=zC3HaY6YJLY) | Public check outstanding | policy |
 | 156 · [masc-156](https://benhaddley.github.io/MASC/#/review/masc-156) | Deliver a set of scientific observations under repeatable loss and delay. | Source only | — | — | — | [m2hFoyinUOA](https://www.youtube.com/watch?v=m2hFoyinUOA) | wBjkL-E7fmc 21–53 | masc-156 |
 | 157 · [l7](https://benhaddley.github.io/MASC/#/review/l7) | Preserve vehicle identities in shore reports. | Source only | — | — | — | [TGcgLs9Lnls](https://www.youtube.com/watch?v=TGcgLs9Lnls) | No verified command demonstration | l7 |
 | 158 · [l8](https://benhaddley.github.io/MASC/#/review/l8) | Trace host and port configuration across two simulated machines. | Start only | 2063 | — | 2243 | [IPvYjXCsTg8](https://www.youtube.com/watch?v=IPvYjXCsTg8&t=2063s) | Visual review pending | l8 |

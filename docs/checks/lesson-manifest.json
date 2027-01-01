@@ -1031,8 +1031,8 @@
    "f1",
    "f2"
   ],
-  "watchFor": "How far does the 2.4 GHz signal get through the water, and how does the builder get round it?",
-  "transition": "The builder runs an antenna up a tube and can only go as deep as the tube is long. Nautilus has no tube, so it loses radio completely.",
+  "watchFor": "When a hull is submerged, which part of the vehicle must reach the air to receive a GPS fix?",
+  "transition": "The antenna can reach the air even while the hull is submerged. GPS provides a position. Sending that position to shore needs a separate link. Decide which link Nautilus can use at each depth.",
   "discovery": {
    "order": 7,
    "category": "Boundaries",
@@ -1056,40 +1056,55 @@
    "observedSourceDuration": 1085.841,
    "basis": "Public English transcript cues and adjacent context. Timings rounded to whole seconds for iframe review."
   },
-  "alternateSelection": null,
+  "alternateSelection": {
+   "video": "jQHTi-vm8ww",
+   "title": "How Submarines Navigate & Communicate Underwater",
+   "channel": "New Horizon TV",
+   "start": 0,
+   "end": 32,
+   "reviewer": "Codex · public English transcript",
+   "checked": "2027-01-02",
+   "first": "Navigation satellites serve receivers at the surface.",
+   "last": "An antenna raised above the water can receive a satellite fix while the hull stays underwater.",
+   "limit": "GPS is a receiver service. It cannot carry the vehicle’s report. Separate reception from the radio or acoustic uplink in the exercise.",
+   "observedSourceDuration": 292.761,
+   "basis": "Opening English cues at 2, 9, 18 and 26 s give the signal limit and the antenna solution. Finish before the next question and title sequence.",
+   "transition": "Decide what Nautilus can receive, transmit and store before and after a dive.",
+   "screen": "A submarine is visible from above on the water. The English captions explain attenuation around 24 s. Use the antenna position as the deciding detail."
+  },
   "editorial": {
    "reviewer": "Codex · public English transcript",
-   "firstTeachingPoint": "Radio penetration limits the depth of this build.",
-   "lastTeachingPoint": "The fixed aerial tube limits how far this ROV can dive.",
-   "source": "FTUiUOcFtWg",
-   "start": 272,
-   "end": 296,
+   "firstTeachingPoint": "Navigation satellites serve receivers at the surface.",
+   "lastTeachingPoint": "An antenna raised above the water can receive a satellite fix while the hull stays underwater.",
+   "source": "jQHTi-vm8ww",
+   "start": 0,
+   "end": 32,
    "fallbackId": "masc-007"
   },
-  "primary": null,
-  "candidate": {
-   "videoId": "FTUiUOcFtWg",
-   "segmentId": "FTUiUOcFtWg@272-363",
-   "creator": "Andy Huot Creations",
-   "title": "This DIY Submarine Took 6 Months to Perfect",
-   "watchUrl": "https://www.youtube.com/watch?v=FTUiUOcFtWg&t=272s",
-   "url": "https://www.youtube.com/watch?v=FTUiUOcFtWg",
-   "sourceSeconds": 1086,
-   "startSeconds": 272,
-   "endSeconds": 363,
-   "durationSeconds": 91,
-   "start": "00:04:32",
-   "end": "00:06:03",
-   "duration": "00:01:31",
+  "primary": {
+   "videoId": "jQHTi-vm8ww",
+   "segmentId": "jQHTi-vm8ww@0-32",
+   "creator": "New Horizon TV",
+   "title": "How Submarines Navigate & Communicate Underwater",
+   "watchUrl": "https://www.youtube.com/watch?v=jQHTi-vm8ww",
+   "url": "https://www.youtube.com/watch?v=jQHTi-vm8ww",
+   "sourceSeconds": 292,
+   "startSeconds": 0,
+   "endSeconds": 32,
+   "durationSeconds": 32,
+   "start": "00:00:00",
+   "end": "00:00:32",
+   "duration": "00:00:32",
    "embedAllowed": true,
    "captions": true,
-   "language": "en-US",
+   "language": "en",
    "review": "captions",
-   "reviewed": false,
-   "notes": "Opens “The antenna wires were a problem from the start.…”",
-   "checked": "2027-01-01"
+   "reviewed": true,
+   "notes": "Navigation satellites serve receivers at the surface. An antenna raised above the water can receive a satellite fix while the hull stays underwater. A submarine is visible from above on the water. The English captions explain attenuation around 24 s. Use the antenna position as the deciding detail. GPS is a receiver service. It cannot carry the vehicle’s report. Separate reception from the radio or acoustic uplink in the exercise.",
+   "checked": "2027-01-02"
   },
-  "openReason": "Visual review pending",
+  "candidate": null,
+  "openReason": null,
   "fallbackId": "masc-007",
   "alternateSources": [],
   "otherResearch": {
@@ -1100,26 +1115,88 @@
    "channel": "Hydromea"
   },
   "http": {
-   "origin": "http://127.0.0.1:4199",
-   "outcome": "failed",
-   "error": "This browser could not play the video.",
-   "date": "2027-01-01T15:08:47.083Z",
+   "origin": "http://127.0.0.1:5190",
+   "outcome": "pass",
+   "error": null,
+   "date": "2027-01-01T21:23:02.538Z",
    "evidence": {
-    "video": "FTUiUOcFtWg",
-    "start": 272,
-    "end": 363,
-    "url": "http://127.0.0.1:4199/MASC/#/review/masc-007",
-    "date": "2027-01-01T15:08:47.083Z",
-    "error": "This browser could not play the video.",
-    "state": {
-     "phase": "failed",
-     "t": 272,
-     "ready": false
+    "id": "masc-007",
+    "video": "jQHTi-vm8ww",
+    "start": 0,
+    "end": 32,
+    "url": "http://127.0.0.1:5190/MASC/#/review/masc-007",
+    "date": "2027-01-01T21:23:02.538Z",
+    "engine": "chromium",
+    "manualPreview": true,
+    "first": 0.11,
+    "advanced": 3.47,
+    "observedId": "jQHTi-vm8ww",
+    "duration": 292.761,
+    "playing": true,
+    "nearStart": 5.629878723434449,
+    "autoplayBlocked": false,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 3.515945,
+    "paused": 3.66,
+    "held": 3.66,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 32.001105,
+    "watched": 31.54730068338013,
+    "seeks": 0,
+    "replay": 0.02,
+    "replayed": 0.53,
+    "replayRate": 1.5,
+    "replaySeek": 27.38,
+    "ok": true,
+    "pagesReview": {
+     "id": "masc-007",
+     "video": "jQHTi-vm8ww",
+     "start": 0,
+     "end": 32,
+     "url": "https://benhaddley.github.io/MASC/#/review/masc-007",
+     "date": "2027-01-01T21:21:04.096Z",
+     "engine": "chromium",
+     "manualPreview": true,
+     "first": 0.14,
+     "advanced": 3.5,
+     "observedId": "jQHTi-vm8ww",
+     "duration": 292.761,
+     "playing": true,
+     "nearStart": 5.502276015258788,
+     "autoplayBlocked": false,
+     "referrer": "https://benhaddley.github.io/",
+     "media": 3.552964,
+     "paused": 3.7,
+     "held": 3.7,
+     "requestedRate": 1,
+     "rate": 1,
+     "last": 32.003189,
+     "watched": 31.543318244140625,
+     "seeks": 0,
+     "replay": 0.02,
+     "replayed": 0.61,
+     "replayRate": 1.5,
+     "replaySeek": 27.27,
+     "ok": true
+    },
+    "previousAttempt": {
+     "video": "FTUiUOcFtWg",
+     "start": 272,
+     "end": 363,
+     "url": "http://127.0.0.1:4199/MASC/#/review/masc-007",
+     "date": "2027-01-01T15:08:47.083Z",
+     "error": "This browser could not play the video.",
+     "state": {
+      "phase": "failed",
+      "t": 272,
+      "ready": false
+     }
     }
    }
   },
   "pages": null,
-  "lastVerified": null,
+  "lastVerified": "2027-01-01T21:23:02.538Z",
   "sources": [
    {
     "document": "AUVC · 2026 introduction",
@@ -1210,6 +1287,44 @@
     "result": "unverified",
     "reason": "This browser could not play the video.",
     "errorCode": 5
+   },
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-007",
+    "date": "2027-01-01T21:21:04.096Z",
+    "video": "jQHTi-vm8ww",
+    "start": 0,
+    "end": 32,
+    "fallbackId": "masc-007",
+    "observedId": "jQHTi-vm8ww",
+    "duration": 292.761,
+    "advancingNearStart": 5.502276015258788,
+    "watched": 31.543318244140625,
+    "endedAt": 32.003189,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/masc-007",
+    "date": "2027-01-01T21:23:02.538Z",
+    "video": "jQHTi-vm8ww",
+    "start": 0,
+    "end": 32,
+    "fallbackId": "masc-007",
+    "observedId": "jQHTi-vm8ww",
+    "duration": 292.761,
+    "advancingNearStart": 5.629878723434449,
+    "watched": 31.54730068338013,
+    "endedAt": 32.001105,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
    }
   ]
  },
@@ -1663,7 +1778,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-009",
+    "date": "2027-01-01T21:09:09.644Z",
+    "video": "nMnOE_XJ5O4",
+    "start": 18,
+    "end": 56,
+    "fallbackId": "masc-009",
+    "observedId": "nMnOE_XJ5O4",
+    "duration": 1273.141,
+    "advancingNearStart": 3.303316883651732,
+    "watched": 35.49089773297119,
+    "endedAt": null,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
+  ]
  },
  {
   "lessonId": "masc-010",
@@ -1942,7 +2077,27 @@
    }
   ],
   "investigations": [],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/l1",
+    "date": "2027-01-01T21:10:51.318Z",
+    "video": "-TkoO8Z07hI",
+    "start": 84,
+    "end": 138,
+    "fallbackId": "l1",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
+  ]
  },
  {
   "lessonId": "f5",
@@ -15586,7 +15741,27 @@
     ]
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/masc-096",
+    "date": "2027-01-01T21:11:20.182Z",
+    "video": "LX-MHeqwiPI",
+    "start": 455,
+    "end": 495,
+    "fallbackId": "masc-096",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "Playback stalled. Check the connection or the browser’s media permissions.",
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "f4",
@@ -20904,7 +21079,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/l11",
+    "date": "2027-01-01T21:12:37.143Z",
+    "video": "IIt1LHIHYc4",
+    "start": 573,
+    "end": 614,
+    "fallbackId": "l11",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
+  ]
  },
  {
   "lessonId": "masc-131",
@@ -23081,7 +23276,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/l5",
+    "date": "2027-01-01T21:12:58.790Z",
+    "video": "uLM7HDxtYsA",
+    "start": 67,
+    "end": 133,
+    "fallbackId": "l5",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "Playback stalled. Check the connection or the browser’s media permissions.",
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "ray",
@@ -24394,7 +24609,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/codec",
+    "date": "2027-01-01T21:14:15.777Z",
+    "video": "JsTptu56GM8",
+    "start": 205,
+    "end": 326,
+    "fallbackId": "codec",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "Playback stalled. Check the connection or the browser’s media permissions.",
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "goby",
@@ -24895,8 +25130,8 @@
    "masc-148",
    "masc-154"
   ],
-  "watchFor": "This clip has no English captions, so go by the pictures. Is anything put in the water, and can you see anything that looks like a sensor sending its data?",
-  "transition": "The clip is titled Underwater Backscattering Networking. Your task needs only an ordinary modem with a fixed data rate.",
+  "watchFor": "MOLA can map the seabed and record video. Which observations would you summarise for a slow link, and which would you keep on board?",
+  "transition": "MBARI adapts its sensor suite to the mission. Nautilus also has a transmission limit. At 80 bits per second, ten seconds buys 800 bits or 100 bytes. Choose a useful pair of readings that fits.",
   "discovery": {
    "order": 155,
    "category": "Whole",
@@ -24909,40 +25144,55 @@
    "confirmedEnd": null
   },
   "transcriptSelection": null,
-  "alternateSelection": null,
+  "alternateSelection": {
+   "video": "D50Rhy4NTro",
+   "title": "MBARI’s newest underwater robot seeks to make ocean exploration more accessible",
+   "channel": "MBARI (Monterey Bay Aquarium Research Institute)",
+   "start": 0,
+   "end": 27,
+   "reviewer": "Codex · public English transcript",
+   "checked": "2027-01-02",
+   "first": "MBARI introduces the MOLA sensor suite.",
+   "last": "The robot can collect imagery and maps and adapt its sensors to the research task.",
+   "limit": "The 80 bit/s modem is a MASC exercise constraint. MBARI does not claim to send the full video over that link.",
+   "observedSourceDuration": 52.181,
+   "basis": "English cues at 0, 10 and 21 s show sensor roles before the change to environmental motivation at 27 s.",
+   "transition": "Choose a useful pair of summaries that actually fit the modem.",
+   "screen": "The opening identifies MOLA. Two operators lower the vehicle into a test tank around 20 s. MBARI describes seafloor mapping and imagery. The exercise supplies the link budget."
+  },
   "editorial": {
-   "reviewer": null,
-   "firstTeachingPoint": null,
-   "lastTeachingPoint": null,
-   "source": null,
-   "start": null,
-   "end": null,
+   "reviewer": "Codex · public English transcript",
+   "firstTeachingPoint": "MBARI introduces the MOLA sensor suite.",
+   "lastTeachingPoint": "The robot can collect imagery and maps and adapt its sensors to the research task.",
+   "source": "D50Rhy4NTro",
+   "start": 0,
+   "end": 27,
    "fallbackId": "policy"
   },
-  "primary": null,
-  "candidate": {
-   "videoId": "zC3HaY6YJLY",
-   "segmentId": "zC3HaY6YJLY@0-174",
-   "creator": "MIT Media Lab",
-   "title": "Taking our ocean's pulse: Underwater Backscattering Networking",
-   "watchUrl": "https://www.youtube.com/watch?v=zC3HaY6YJLY",
-   "url": "https://www.youtube.com/watch?v=zC3HaY6YJLY",
-   "sourceSeconds": 174,
+  "primary": {
+   "videoId": "D50Rhy4NTro",
+   "segmentId": "D50Rhy4NTro@0-27",
+   "creator": "MBARI (Monterey Bay Aquarium Research Institute)",
+   "title": "MBARI’s newest underwater robot seeks to make ocean exploration more accessible",
+   "watchUrl": "https://www.youtube.com/watch?v=D50Rhy4NTro",
+   "url": "https://www.youtube.com/watch?v=D50Rhy4NTro",
+   "sourceSeconds": 52,
    "startSeconds": 0,
-   "endSeconds": 174,
-   "durationSeconds": 174,
+   "endSeconds": 27,
+   "durationSeconds": 27,
    "start": "00:00:00",
-   "end": "00:02:54",
-   "duration": "00:02:54",
+   "end": "00:00:27",
+   "duration": "00:00:27",
    "embedAllowed": true,
-   "captions": null,
-   "language": "unkno",
-   "review": "unheard",
-   "reviewed": false,
-   "notes": "No usable English captions. Needs a person to watch it.",
-   "checked": "2027-01-01"
+   "captions": true,
+   "language": "en",
+   "review": "captions",
+   "reviewed": true,
+   "notes": "MBARI introduces the MOLA sensor suite. The robot can collect imagery and maps and adapt its sensors to the research task. The opening identifies MOLA. Two operators lower the vehicle into a test tank around 20 s. MBARI describes seafloor mapping and imagery. The exercise supplies the link budget. The 80 bit/s modem is a MASC exercise constraint. MBARI does not claim to send the full video over that link.",
+   "checked": "2027-01-02"
   },
-  "openReason": "Visual review pending",
+  "candidate": null,
+  "openReason": null,
   "fallbackId": "policy",
   "alternateSources": [],
   "otherResearch": {
@@ -24952,9 +25202,76 @@
    "title": "Underwater LUMA™ Cell-Network | Full control of wireless ROVs and AUVs",
    "channel": "Hydromea"
   },
-  "http": null,
+  "http": {
+   "origin": "http://127.0.0.1:5190",
+   "outcome": "pass",
+   "error": null,
+   "date": "2027-01-01T21:23:40.554Z",
+   "evidence": {
+    "id": "policy",
+    "video": "D50Rhy4NTro",
+    "start": 0,
+    "end": 27,
+    "url": "http://127.0.0.1:5190/MASC/#/review/policy",
+    "date": "2027-01-01T21:23:40.554Z",
+    "engine": "chromium",
+    "manualPreview": true,
+    "first": 0.03,
+    "advanced": 3.25,
+    "observedId": "D50Rhy4NTro",
+    "duration": 52.181,
+    "playing": true,
+    "nearStart": 5.5924378779296875,
+    "autoplayBlocked": false,
+    "referrer": "http://127.0.0.1:5190/",
+    "media": 3.271679,
+    "paused": 3.4,
+    "held": 3.4,
+    "requestedRate": 1,
+    "rate": 1,
+    "last": 27.003949,
+    "watched": 26.591568744415284,
+    "seeks": 0,
+    "replay": 0.02,
+    "replayed": 0.54,
+    "replayRate": 1.5,
+    "replaySeek": 22.28,
+    "ok": true,
+    "pagesReview": {
+     "id": "policy",
+     "video": "D50Rhy4NTro",
+     "start": 0,
+     "end": 27,
+     "url": "https://benhaddley.github.io/MASC/#/review/policy",
+     "date": "2027-01-01T21:22:28.163Z",
+     "engine": "chromium",
+     "manualPreview": true,
+     "first": 0.12,
+     "advanced": 3.48,
+     "observedId": "D50Rhy4NTro",
+     "duration": 52.181,
+     "playing": true,
+     "nearStart": 5.632439767303467,
+     "autoplayBlocked": false,
+     "referrer": "https://benhaddley.github.io/",
+     "media": 3.502901,
+     "paused": 3.64,
+     "held": 3.64,
+     "requestedRate": 1,
+     "rate": 1,
+     "last": 26.969459019073486,
+     "watched": 26.634370727249145,
+     "seeks": 0,
+     "replay": 0.07,
+     "replayed": 0.79,
+     "replayRate": 1.5,
+     "replaySeek": 22.35,
+     "ok": true
+    }
+   }
+  },
   "pages": null,
-  "lastVerified": null,
+  "lastVerified": "2027-01-01T21:23:40.554Z",
   "sources": [
    {
     "document": "DOSITS · Science of Sound",
@@ -25019,7 +25336,46 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/policy",
+    "date": "2027-01-01T21:22:28.163Z",
+    "video": "D50Rhy4NTro",
+    "start": 0,
+    "end": 27,
+    "fallbackId": "policy",
+    "observedId": "D50Rhy4NTro",
+    "duration": 52.181,
+    "advancingNearStart": 5.632439767303467,
+    "watched": 26.634370727249145,
+    "endedAt": 26.969459019073486,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   },
+   {
+    "origin": "http://127.0.0.1:5190",
+    "route": "http://127.0.0.1:5190/MASC/#/review/policy",
+    "date": "2027-01-01T21:23:40.554Z",
+    "video": "D50Rhy4NTro",
+    "start": 0,
+    "end": 27,
+    "fallbackId": "policy",
+    "observedId": "D50Rhy4NTro",
+    "duration": 52.181,
+    "advancingNearStart": 5.5924378779296875,
+    "watched": 26.591568744415284,
+    "endedAt": 27.003949,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "pass",
+    "reason": null,
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "masc-156",
@@ -26658,7 +27014,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/competition",
+    "date": "2027-01-01T21:15:34.191Z",
+    "video": "AGh66ZPpOSQ",
+    "start": 398,
+    "end": 431,
+    "fallbackId": "competition",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "Playback stalled. Check the connection or the browser’s media permissions.",
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "masc-167",
@@ -27111,7 +27487,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/field",
+    "date": "2027-01-01T21:16:52.022Z",
+    "video": "wJF_EKTDqiI",
+    "start": 170,
+    "end": 211,
+    "fallbackId": "field",
+    "observedId": null,
+    "duration": null,
+    "advancingNearStart": 0,
+    "watched": 0,
+    "endedAt": null,
+    "playing": null,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "Playback stalled. Check the connection or the browser’s media permissions.",
+    "errorCode": null
+   }
+  ]
  },
  {
   "lessonId": "l20",
@@ -29292,7 +29688,27 @@
     "extra": null
    }
   ],
-  "reviewAttempts": []
+  "reviewAttempts": [
+   {
+    "origin": "https://benhaddley.github.io",
+    "route": "https://benhaddley.github.io/MASC/#/review/l25",
+    "date": "2027-01-01T21:18:09.485Z",
+    "video": "SH4soR1O7fY",
+    "start": 49,
+    "end": 200,
+    "fallbackId": "l25",
+    "observedId": "SH4soR1O7fY",
+    "duration": 363.521,
+    "advancingNearStart": 3.264839837875371,
+    "watched": 10.52568389700317,
+    "endedAt": null,
+    "playing": true,
+    "autoplayBlocked": false,
+    "result": "unverified",
+    "reason": "This browser could not play the video.",
+    "errorCode": 5
+   }
+  ]
  },
  {
   "lessonId": "logs",

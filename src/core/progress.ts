@@ -5,6 +5,7 @@ export type Revision = Pass & { files: Record<string, string>; name: string }
 type RecordedTrial = { at: string; lesson: string; settings: Record<string, string>; result: string; log: string[] }
 export type Core = {
   version: 2
+  riverCode?: string
   studies?: Record<string, RecordedTrial & { previous?: RecordedTrial }>
   project?: { id: string; edition: 3 }
   history?: Record<string, Revision[]>
@@ -63,6 +64,7 @@ export function decode(text: string): Core {
   const o = JSON.parse(text)
   const ok =
     o?.version === 2 &&
+    (o.riverCode === undefined || typeof o.riverCode === 'string') &&
     Array.isArray(o.credited) &&
     o.credited.every((x: unknown) => typeof x === 'string') &&
     dict(o.passed, entry) &&

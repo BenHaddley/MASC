@@ -1,5 +1,11 @@
 # Student project storage
 
+## Optional river survey
+
+The path data in `masc-core-2` accepts an optional `riverCode` string for your Python draft. It uses the same project backup as the other path data. `studies.river` holds the last two saved comparisons with their inputs, prediction summary, decision and key results. Restore a comparison in the survey, predict again and run both routes to regenerate the traces. Download the full JSON run for a permanent copy before older comparisons roll off. These records do not change lessons, checkpoints or XP. Projects without river records open with the default virtual trial.
+
+## Laboratory storage
+
 IndexedDB database MASC-Nautilus version 1 contains object store desk. The current and backup keys are written in one read-write transaction. A valid previous current becomes backup. A failed transaction leaves the previous state intact. Edits coalesce for 220 ms, and Save or Ctrl/Command S writes immediately. A page-hide flush is best effort. Wait for Saved before closing a tab. Avoid editing one profile from two tabs simultaneously.
 
 The top-level schema is 2 with projects, active index, mode and layout. Each branch stores name, id, source dictionary, configuration, inspection checks, assessment passes, Markdown entries, optional peer build, named versions and recent trial records. A saved version captures software and settings. A restored version opens a new branch, retaining later work. Automatic pass checkpoints also preserve exact submitted files. Switching exercises sets appropriate launch conditions. Use Sandbox to retain custom conditions when changing tasks.

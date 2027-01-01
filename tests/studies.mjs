@@ -103,6 +103,7 @@ test('The same reviewed interval needs independent, uninterrupted local and Page
     { referrer: '' },
     { first: null },
     { nearStart: 2.9 },
+    { signInReported: true },
     { playing: false },
     { seeks: 1 },
     { replayRate: 1 },

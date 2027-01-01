@@ -38,6 +38,9 @@ export function Introduction({ l, advance }: { l: CoreLesson; advance: () => voi
         {(local && !['masc-086', 'f4'].includes(l.id) ? specialist[l.id] || l.predict.ask : l.watch).replaceAll('`', '')}
       </p>
       {available && !showDemo && <ClipPlayer clip={cut} onPhase={update} />}
+      {available && !showDemo && (phase === 'loading' || phase === 'paused') && (
+        <p className="muted">If YouTube asks you to sign in, choose <strong>Use MASC demo</strong> to keep learning here. Your code and progress stay in place.</p>
+      )}
       {local && (
         <>
           {!online ? (

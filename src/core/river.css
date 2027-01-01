@@ -1,0 +1,474 @@
+.river {
+  --port: #0b2339;
+  min-height: 100dvh;
+  line-height: 1.55;
+  background: var(--bg);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.rvTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 12px max(4vw, 20px);
+  background: var(--port);
+  color: #f2f8ff;
+}
+.rvTop a,
+.rvTop button {
+  color: white;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+.rvTop button {
+  background: transparent;
+  border-color: #4c738c;
+}
+.rvTop b {
+  color: #45e7cc;
+  margin: 0 8px;
+}
+.rvTop span {
+  font-weight: 650;
+}
+.rvWrap {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 30px clamp(18px, 4vw, 52px) 70px;
+}
+.rvBanner,
+.rvSaved,
+.rvPanelHead,
+.rvFiles,
+.rvScrub,
+.rvReadings,
+.rvLegend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.rvEyebrow,
+.rvPanelHead > span,
+.rvFooter {
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--teal);
+}
+.river h1,
+.river h2,
+.river h3 {
+  color: var(--ink);
+  font-family: Manrope, Inter, sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.river h1 {
+  font-size: clamp(26px, 3.5vw, 42px);
+  margin-top: 4px;
+}
+.river h2 {
+  font-size: clamp(21px, 2.2vw, 28px);
+}
+.river h3 {
+  margin: 24px 0 14px;
+  font-size: 19px;
+}
+.rvSteps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--line);
+  margin: 20px 0 26px;
+}
+.rvSteps button {
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  gap: 8px;
+  font-size: 15px;
+  padding: 13px 2px;
+  box-shadow: none;
+}
+.rvSteps button[aria-current],
+.rvSteps button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+}
+.rvSteps button b {
+  display: inline-grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  font-size: 13px;
+}
+.rvSteps button[aria-current] b {
+  background: var(--teal);
+  border-color: transparent;
+  color: var(--paper);
+}
+.rvColumns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 3vw, 44px);
+  align-items: start;
+}
+.rvBrief {
+  padding: 8px 0;
+}
+.rvBrief p,
+.rvPanel p,
+.rvLearn p {
+  margin: 14px 0;
+}
+.rvAsk,
+.rvWarn,
+.rvEmpty {
+  background: var(--highlight);
+  color: var(--ink);
+  border-left: 3px solid var(--teal);
+  padding: 13px 16px;
+  border-radius: 0 10px 10px 0;
+}
+.rvWarn {
+  background: var(--soft);
+  border-color: #e79f1a;
+  margin-top: 16px;
+}
+.rvWarn p {
+  margin: 6px 0;
+}
+.rvFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(182px, 100%), 1fr));
+  gap: 15px;
+  margin-top: 18px;
+}
+.rvFields label,
+.rvArm {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 600;
+  min-width: 0;
+}
+.rvFields select {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 44px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+.river input[type='range'] {
+  display: block;
+  accent-color: var(--teal);
+  width: 100%;
+  cursor: pointer;
+  min-height: 28px;
+  margin: 6px 0;
+}
+.rvArm {
+  padding: 8px 0;
+}
+.rvArm b {
+  float: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+}
+.rvSub,
+.river details {
+  font-size: 14px;
+}
+.rvPanel,
+.rvLearn {
+  background: var(--paper);
+  padding: clamp(14px, 2vw, 24px);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  box-shadow: 0 6px 26px #10283f06;
+}
+.rvPanelHead {
+  margin-bottom: 16px;
+}
+.rvPanelHead b {
+  font-size: 14px;
+  color: var(--ink);
+}
+.rvOcean {
+  color: white;
+  background: linear-gradient(130deg, #112f49 0%, #061c2f 90%);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.rvOcean svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.rvOcean svg text {
+  fill: #f1faff;
+  font:
+    500 15px Inter,
+    sans-serif;
+  letter-spacing: 0;
+}
+.rvLegend {
+  justify-content: center;
+  gap: 4px 14px;
+  color: #f1faff;
+  font-size: 13px;
+  padding: 10px 10px 14px;
+}
+.rvLegend span:first-child {
+  color: #4cf3cc;
+}
+.rvLegend span:nth-child(2) {
+  color: #ffd16b;
+}
+.rvMetric {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 600;
+}
+.rvScrub {
+  margin: 14px 0;
+  flex-wrap: nowrap;
+  font-size: 14px;
+  gap: 8px;
+}
+.rvScrub output {
+  min-width: 48px;
+  text-align: right;
+}
+.rvScrub input {
+  min-width: 50px;
+  flex: 1;
+}
+.rvReadings {
+  font-size: 13px;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.rvReadings b {
+  display: block;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+}
+.rvEmpty {
+  padding: 25px;
+  background: var(--soft);
+}
+.rvLearn {
+  margin-top: 28px;
+  padding: clamp(18px, 3vw, 38px);
+}
+.rvLearn p {
+  max-width: 82ch;
+}
+.river summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 650;
+  margin: 8px 0;
+}
+.river button {
+  min-height: 42px;
+}
+.river .rvNext,
+.river .rvPrimary {
+  background: #006b63;
+  color: white;
+  border-color: transparent;
+  gap: 10px;
+}
+.river .rvNext {
+  margin-top: 10px;
+  width: 100%;
+}
+.river .rvNext:hover,
+.river .rvPrimary:hover {
+  background: #005c55;
+}
+.river table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  table-layout: fixed;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.river table caption {
+  text-align: left;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.river td,
+.river th {
+  text-align: right;
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.river th:first-child {
+  text-align: left;
+}
+.river fieldset {
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  padding: 8px 12px;
+}
+.river legend {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.river fieldset label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  font-size: 15px;
+}
+.river input[type='radio'] {
+  accent-color: var(--teal);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.rvFiles {
+  justify-content: flex-start;
+}
+.rvLearn pre {
+  overflow: auto;
+  padding: 16px;
+  background: #0b2339;
+  color: #e4fcff;
+  border-radius: 10px;
+  white-space: pre-wrap;
+}
+.rvRef,
+.rvSaved {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.rvSaved > div {
+  flex: 1 1 260px;
+}
+.rvRef p,
+.rvSaved p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.rvLearn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rvFooter {
+  margin-top: 26px;
+  color: var(--muted);
+}
+@media (max-width: 890px) {
+  .rvColumns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rvWrap {
+    max-width: 740px;
+    padding-top: 20px;
+  }
+  .rvSteps button {
+    flex-direction: column;
+    gap: 4px;
+    white-space: normal;
+    padding: 9px 0;
+    font-size: clamp(11px, 2.7vw, 14px);
+  }
+  .rvSteps {
+    margin: 14px 0;
+  }
+  .rvTop span {
+    display: none;
+  }
+  .rvFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .rvFields label {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .rvFields select {
+    font-size: 14px;
+    padding: 6px 3px;
+  }
+  .rvPanel table {
+    font-size: 13px;
+  }
+  .rvBanner > button {
+    font-size: 13px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 390px) {
+  .rvSteps button {
+    font-size: 10px;
+  }
+  .rvWrap {
+    padding-inline: 12px;
+  }
+  .rvFields label {
+    font-size: 13px;
+  }
+  .rvFields select {
+    font-size: 13px;
+  }
+  .rvBanner {
+    gap: 6px;
+  }
+  .rvSteps button {
+    min-width: 0;
+  }
+  .rvOcean svg text {
+    font-size: 17px;
+  }
+}
+.rvPython .codeBox {
+  margin: 14px 0;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.rvPython .cm-editor {
+  max-height: 350px;
+  min-height: 100px;
+}
+.rvPython [role='status'] {
+  padding: 12px 0;
+  font-weight: 600;
+  color: var(--ink);
+}

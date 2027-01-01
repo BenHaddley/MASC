@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && node scripts/kit.mjs && vite build && node scripts/cache.mjs",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --test tests/models.mjs tests/core.mjs tests/hands.mjs tests/expedition.mjs tests/nautilus.mjs tests/studies.mjs && npm run audit:videos -- --require-audio",
+    "test": "node --experimental-strip-types --test tests/models.mjs tests/core.mjs tests/hands.mjs tests/expedition.mjs tests/nautilus.mjs tests/studies.mjs tests/river.mjs && npm run audit:videos -- --require-audio",
     "audit:videos": "node --experimental-strip-types scripts/audit-videos.mjs",
     "test:browser": "playwright test",
     "prebuild": "node scripts/compiler.mjs && node scripts/python.mjs",

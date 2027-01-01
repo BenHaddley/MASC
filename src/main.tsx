@@ -31,6 +31,7 @@ const Lab = lazy(() => import('./ui/Lab'))
 const Station = lazy(() => import('./laboratory/Station'))
 const Learn = lazy(() => import('./core/Learn'))
 const Review = lazy(() => import('./core/Review'))
+const River = lazy(() => import('./core/River'))
 const nav = [
   ['', 'Course overview', LayoutDashboard],
   ['learn', 'Nautilus path', Route],
@@ -86,7 +87,7 @@ function App() {
     }
   }, [page])
   useLayoutEffect(() => {
-    document.title = (inside ? l.title : nav.find((n) => n[0] === page)?.[1] || (page === 'review' ? 'Clip review' : 'Course')) + ' · MASC'
+    document.title = (inside ? l.title : nav.find((n) => n[0] === page)?.[1] || (page === 'review' ? 'Clip review' : page === 'survey' ? 'Charles River survey' : 'Course')) + ' · MASC'
     if (inside) {
       save({ current: l.id })
       expand([l.mod])
@@ -100,6 +101,8 @@ function App() {
   useEffect(() => {
     if (mobile) document.querySelector<HTMLElement>('.sidebar .closeNav')?.focus()
   }, [mobile])
+  if (page === 'survey')
+    return <main tabIndex={-1} id="content"><Suspense fallback={<div className="sheet">Opening the river survey…</div>}><River key={id} from={id}/></Suspense></main>
   if (page === 'learn' && id)
     return <main className="courseRoom" tabIndex={-1} id="content"><Suspense fallback={<div className="sheet">Opening your lesson…</div>}><Learn id={id}/></Suspense></main>
   if (page === 'lab' || page === 'heading')

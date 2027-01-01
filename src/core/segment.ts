@@ -68,6 +68,7 @@ export type Play = {
   playing: boolean
   nearStart: number
   autoplayBlocked: boolean
+  signInReported?: boolean
   errorCode?: number
   route: string
   at: string
@@ -76,13 +77,14 @@ export type Play = {
   last: number | null
   watched: number
   seeks: number
-  stop: 'end' | 'left' | 'error' | 'stalled'
+  stop: 'end' | 'left' | 'error' | 'stalled' | 'sign-in'
   error?: string
 }
 /** A pass needs real movement from the assigned start to the assigned end without jumping ahead. */
 export function passed(c: Pick<Clip, 'v' | 'start' | 'end'>, p: Play) {
   return (
     !!c.v &&
+    !p.signInReported &&
     p.observedId === c.v &&
     p.playing &&
     p.duration !== null &&

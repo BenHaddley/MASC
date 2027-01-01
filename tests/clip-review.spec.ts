@@ -83,3 +83,38 @@ test('A blocked start and an embed refusal are distinct diagnostics', async ({ p
     playing: false,
   })
 })
+test('A reported sign-in prompt stays local to the exact cut. The learner can switch to the demo.', async ({
+  page,
+}) => {
+  // UI fixture only. These records never enter the real-player verification register.
+  await page.addInitScript({
+    content: `window.YT={Player:class{
+    constructor(el,options){this.el=el;setTimeout(()=>options.events.onReady(),12)}
+    getIframe(){return this.el} getPlayerState(){return -1} getCurrentTime(){return 0}
+    loadVideoById(){} destroy(){this.el.remove()}
+  }}`,
+  })
+  await page.goto('#/review/masc-007')
+  const play = page.getByRole('button', { name: 'Play clip' })
+  await play.click()
+  await page.getByRole('button', { name: 'Record sign-in request' }).click()
+  await expect(page.locator('[data-count="Sign-in reported"]')).toHaveText('1')
+  await expect(page.locator('[data-count="Autoplay blocked"]')).toHaveText('0')
+  await expect(page.locator('[data-count="Complete plays here"]')).toHaveText('0')
+  await expect(page.locator('.review table')).toContainText('Playback is unverified')
+  const a = await page.evaluate(
+    (k) => Object.values<any>(JSON.parse(localStorage.getItem(k)!))[0].plays[0],
+    reviewStore,
+  )
+  expect(a).toMatchObject({ stop: 'sign-in', signInReported: true, autoplayBlocked: false, playing: false })
+  expect(a.errorCode).toBeUndefined()
+  await page.goto('#/learn/masc-007')
+  await play.click()
+  await expect(page.getByText(/If YouTube asks you to sign in/)).toBeVisible()
+  await page.getByRole('button', { name: 'Use MASC demo' }).click()
+  await expect(page.locator('.clip')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Show YouTube' })).toBeVisible()
+  await expect(page.locator('.intro')).toContainText('Look for')
+  await page.getByRole('button', { name: 'Skip video' }).click()
+  await expect(page.getByRole('heading', { name: 'How it works' })).toBeFocused()
+})

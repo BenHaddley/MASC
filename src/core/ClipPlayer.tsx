@@ -101,7 +101,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
   function close(stop: Play['stop'], text?: string) {
     const s = live.current
     if (!s.log) return
-    if (stop === 'error' || stop === 'stalled') seen({ ...s.log, stop, error: text })
+    if (stop === 'error' || stop === 'stalled' || stop === 'sign-in') seen({ ...s.log, stop, error: text })
     report.current?.({ ...s.log, stop, error: text })
     s.log = null
   }
@@ -120,6 +120,17 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
   }
   function broken(text: string, stalled = false) {
     close(stalled ? 'stalled' : 'error', text)
+    teardown()
+    mark(false)
+    fail(text)
+    set('failed')
+  }
+  function markSignIn() {
+    // The IFrame API has no specific sign-in code. Only an explicit report counts.
+    if (!report.current || !live.current.log) return
+    const text = 'Reviewer saw a YouTube sign-in request. Playback is unverified.'
+    live.current.log.signInReported = true
+    close('sign-in', text)
     teardown()
     mark(false)
     fail(text)
@@ -369,6 +380,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
           </button>
         )}
         {phase === 'loading' && <span role="status">Waiting for the selected excerpt…</span>}
+        {onPlay && open && <button onClick={markSignIn}>Record sign-in request</button>}
         {(phase === 'playing' || phase === 'paused') && (
           <>
             <button
