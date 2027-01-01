@@ -1562,5 +1562,833 @@
         "#m"
       ]
     ]
+  },
+  "masc-061": {
+    "answer": "Pitch is rotation about the transverse axis.",
+    "model": [
+      "Pulse roll.",
+      "Watch the horizon tilt.",
+      "Heading can remain unchanged."
+    ],
+    "symptom": "Yaw input moves the centre sideways with fixed heading.",
+    "repair": "Apply a yaw moment",
+    "wrong": "Apply a lateral force alone",
+    "variants": [
+      [
+        "Vehicle slides sideways at fixed heading. Identify motion.",
+        "Sway",
+        "Yaw"
+      ],
+      [
+        "Vehicle rotates at fixed position. Identify motion.",
+        "Yaw",
+        "Sway"
+      ]
+    ]
+  },
+  "masc-062": {
+    "answer": "Yes. In fresh water 0.05 m³ displaces 50 kg.",
+    "model": [
+      "Displace 0.04 m³.",
+      "Multiply by 1000 kg/m³.",
+      "A 39 kg hull needs 1 kg added."
+    ],
+    "symptom": "Fresh water, volume 0.05 m³. Display shows 51.25 kg displaced.",
+    "repair": "Use the tank density",
+    "wrong": "Force the ocean preset",
+    "variants": [
+      [
+        "48 kg hull, volume 0.05 m³. Density 1025 kg/m³. Neutral ballast?",
+        "3.25",
+        "#kg"
+      ],
+      [
+        "48 kg hull, volume 0.05 m³. Density 1020 kg/m³. Neutral ballast?",
+        "3",
+        "#kg"
+      ]
+    ]
+  },
+  "masc-063": {
+    "answer": "Buoyancy above the centre of gravity restores level trim.",
+    "model": [
+      "Tilt nose up 4°.",
+      "Separate the centres vertically.",
+      "The restoring moment opposes pitch."
+    ],
+    "symptom": "Buoyancy above gravity, pitch starts at +2° and accelerates further positive.",
+    "repair": "Oppose the tilt",
+    "wrong": "Reinforce the tilt",
+    "variants": [
+      [
+        "Stable trim. Initial pitch −3°, zero rate. Initial restoring moment?",
+        "Positive",
+        "Negative"
+      ],
+      [
+        "Stable trim. Initial pitch −6°, zero rate. Initial restoring moment?",
+        "Positive",
+        "Negative"
+      ]
+    ]
+  },
+  "masc-064": {
+    "answer": "No. Added inertia changes acceleration while steady drag balance stays fixed.",
+    "model": [
+      "Net 12 N.",
+      "Divide by 6 kg effective mass.",
+      "Initial acceleration is 2 m/s²."
+    ],
+    "symptom": "Changing added mass alters weight while stationary.",
+    "repair": "Include added mass only in inertia",
+    "wrong": "Include virtual mass in gravity",
+    "variants": [
+      [
+        "Remove added mass. Drag 8 N on 20 kg while coasting. Acceleration?",
+        "-0.4",
+        "#m/s²"
+      ],
+      [
+        "Remove added mass. Drag 12 N on 20 kg while coasting. Acceleration?",
+        "-0.6",
+        "#m/s²"
+      ]
+    ]
+  },
+  "masc-065": {
+    "answer": "Quadratic drag grows fourfold.",
+    "model": [
+      "Set coefficient 3.",
+      "At 2 m/s compute −3 × 2 × 2.",
+      "Drag is −12 N."
+    ],
+    "symptom": "At −2 m/s the drag force points backwards.",
+    "repair": "Use minus coefficient times speed times signed velocity",
+    "wrong": "Always subtract velocity squared",
+    "variants": [
+      [
+        "Coefficient 2 kg/m. Velocity 0 m/s. Signed drag?",
+        "0",
+        "#N"
+      ],
+      [
+        "Coefficient 2 kg/m. Velocity −1 m/s. Signed drag?",
+        "2",
+        "#N"
+      ]
+    ]
+  },
+  "masc-066": {
+    "answer": "No. The shaft approaches the command over time.",
+    "model": [
+      "Step 100 to 300 rpm.",
+      "Take 63.2 percent of the 200 rpm change.",
+      "Add 100 for a threshold of 226.4 rpm."
+    ],
+    "symptom": "Step 200 to 300 rpm flagged complete before the shaft responds.",
+    "repair": "Offset the fractional rise by starting RPM",
+    "wrong": "Take 63.2 percent of final RPM",
+    "variants": [
+      [
+        "Step 200 to 300 rpm. Reading after 63.2 percent of change?",
+        "263.2",
+        "#rpm"
+      ],
+      [
+        "Step 300 to 400 rpm. Reading after 63.2 percent of change?",
+        "363.2",
+        "#rpm"
+      ]
+    ]
+  },
+  "masc-067": {
+    "answer": "With no flow or prop wash there is negligible fin authority.",
+    "model": [
+      "Hold deflection 3°.",
+      "Raise flow from 1 to 2 m/s.",
+      "Dynamic pressure rises fourfold."
+    ],
+    "symptom": "Angle log reads 2° at low speed and 5° at high speed.",
+    "repair": "Hold angle fixed between speed trials",
+    "wrong": "Change both speed and angle",
+    "variants": [
+      [
+        "Reverse a 2° deflection at constant forward speed. Small-angle moment?",
+        "Reverses sign",
+        "Keeps its sign"
+      ],
+      [
+        "Reverse a 4° deflection at constant forward speed. Small-angle moment?",
+        "Reverses sign",
+        "Keeps its sign"
+      ]
+    ]
+  },
+  "masc-068": {
+    "answer": "Pitch responds before the depth trace develops.",
+    "model": [
+      "Apply a short plane pulse.",
+      "Observe nose-down pitch.",
+      "Positive-down depth then increases."
+    ],
+    "symptom": "Slow run read at 4 s, fast run at 2 s. Plot claims equal response times.",
+    "repair": "Align elapsed sample times",
+    "wrong": "Compare by sample number only",
+    "variants": [
+      [
+        "Reverse a small dive pulse. First attitude change?",
+        "Nose up",
+        "Nose down"
+      ],
+      [
+        "Reverse a small climb pulse. First attitude change?",
+        "Nose down",
+        "Nose up"
+      ]
+    ]
+  },
+  "masc-069": {
+    "answer": "No. Heading alone misses lateral drift.",
+    "model": [
+      "Head north for 10 s.",
+      "Current carries 0.5 m/s east.",
+      "Track shifts 5 m east."
+    ],
+    "symptom": "Ground velocity already includes 0.3 m/s east. Estimate drifts 60 m in 100 s.",
+    "repair": "Count the current once",
+    "wrong": "Add current to ground velocity again",
+    "variants": [
+      [
+        "Equal 20 s legs at opposite 0.3 m/s currents. Net east offset?",
+        "0",
+        "#m"
+      ],
+      [
+        "Equal 30 s legs at opposite 0.3 m/s currents. Net east offset?",
+        "0",
+        "#m"
+      ]
+    ]
+  },
+  "masc-070": {
+    "answer": "Yes. Measure only the established turn.",
+    "model": [
+      "Measure 31.416 m of arc.",
+      "Divide by π radians.",
+      "Double the 10 m radius for diameter."
+    ],
+    "symptom": "Circle fit expands when straight approach samples are added.",
+    "repair": "Trim entry before fitting",
+    "wrong": "Keep the straight lead-in",
+    "variants": [
+      [
+        "Clockwise fitted radii 9,10,11 m. Diameter from median radius?",
+        "20",
+        "#m"
+      ],
+      [
+        "Clockwise fitted radii 11,12,13 m. Diameter from median radius?",
+        "24",
+        "#m"
+      ]
+    ]
+  },
+  "masc-071": {
+    "answer": "Dividing by speed squared amplifies noise near rest.",
+    "model": [
+      "10 kg coasts at 2 m/s.",
+      "Slowing by 0.8 m/s² gives 8 N.",
+      "Divide by 4 for 2 kg/m."
+    ],
+    "symptom": "Speed zero yields an infinite coefficient.",
+    "repair": "Exclude speeds below a stated cutoff",
+    "wrong": "Divide by every squared speed",
+    "variants": [
+      [
+        "Model 2v² N. At 2 m/s measured drag 9 N. Measured minus model?",
+        "1",
+        "#N"
+      ],
+      [
+        "Model 2v² N. At 3 m/s measured drag 16 N. Measured minus model?",
+        "-2",
+        "#N"
+      ]
+    ]
+  },
+  "masc-072": {
+    "answer": "No. Reserve a separate run and report its error.",
+    "model": [
+      "Fit at 1 m/s.",
+      "Predict 8 N at 2 m/s.",
+      "Observing 9 N leaves a 1 N miss."
+    ],
+    "symptom": "Validation file ID equals fitting file ID.",
+    "repair": "Hold out a separate run",
+    "wrong": "Retune on the validation data",
+    "variants": [
+      [
+        "Added mass rises by 5 kg. Same force and drag law. Initial acceleration?",
+        "Smaller",
+        "Larger"
+      ],
+      [
+        "Added mass rises by 10 kg. Same force and drag law. Initial acceleration?",
+        "Smaller",
+        "Larger"
+      ]
+    ]
+  },
+  "l3": {
+    "answer": "The sensor client publishes. MOOSDB distributes.",
+    "model": [
+      "Follow NAV_X.",
+      "Trace simulator → database.",
+      "Read the helm subscription."
+    ],
+    "symptom": "Every key lists MOOSDB as its measurement source.",
+    "repair": "Inspect the posting client",
+    "wrong": "Treat the relay as sensor",
+    "variants": [
+      [
+        "Add a logger subscribing to NAV_X. What changes?",
+        "One more consumer",
+        "One more actuator owner"
+      ],
+      [
+        "Add a logger subscribing to NAV_Y. What changes?",
+        "One more consumer",
+        "One more actuator owner"
+      ]
+    ]
+  },
+  "b1": {
+    "answer": "No. Host and port must identify the same service.",
+    "model": [
+      "Listen on 9001.",
+      "Configure client 9001.",
+      "Confirm community name after connection."
+    ],
+    "symptom": "Scope connects but shows the neighbouring vehicle.",
+    "repair": "Align endpoint and verify community",
+    "wrong": "Accept any connected database",
+    "variants": [
+      [
+        "Move server to port 9011. Required client port?",
+        "9011",
+        "#port"
+      ],
+      [
+        "Move server to port 9022. Required client port?",
+        "9022",
+        "#port"
+      ]
+    ]
+  },
+  "b2": {
+    "answer": "Read the source attached to the depth mail.",
+    "model": [
+      "Observe 2 m then 4 m.",
+      "Check source pSim.",
+      "The scope only displays that post."
+    ],
+    "symptom": "Scope claims ownership of NAV_DEPTH while pSim is sending it.",
+    "repair": "Use the mail source field",
+    "wrong": "Record the viewing client",
+    "variants": [
+      [
+        "Freeze speed. Depth 2→3 m keeps updating. Which stream ages?",
+        "Speed",
+        "Depth"
+      ],
+      [
+        "Freeze speed. Depth 5→6 m keeps updating. Which stream ages?",
+        "Speed",
+        "Depth"
+      ]
+    ]
+  },
+  "b3": {
+    "answer": "No. Verify matching mail at the receiving client.",
+    "model": [
+      "Post TEMP = 9.",
+      "Subscribe to TEMP.",
+      "Check received value and sender."
+    ],
+    "symptom": "Sent NAV_DEPTH, watching NAV_DEPT. No samples.",
+    "repair": "Match the key exactly",
+    "wrong": "Raise send rate without renaming",
+    "variants": [
+      [
+        "Publish 3 m then 0 m to the subscribed key. Latest value?",
+        "0",
+        "#m"
+      ],
+      [
+        "Publish 7 m then 0 m to the subscribed key. Latest value?",
+        "0",
+        "#m"
+      ]
+    ]
+  },
+  "b4": {
+    "answer": "No. A running client still needs a successful connection.",
+    "model": [
+      "Start the database.",
+      "Launch a monitor.",
+      "Confirm it appears among connected clients."
+    ],
+    "symptom": "Monitor process alive, database client list empty.",
+    "repair": "Check connection settings and callback",
+    "wrong": "Treat process ID as connection",
+    "variants": [
+      [
+        "Monitor starts 2 s late. Before connection what proves readiness?",
+        "Nothing yet",
+        "The launch timestamp"
+      ],
+      [
+        "Monitor starts 5 s late. Before connection what proves readiness?",
+        "Nothing yet",
+        "The launch timestamp"
+      ]
+    ]
+  },
+  "b5": {
+    "answer": "No. Delivery can reorder samples.",
+    "model": [
+      "Receive t = 8 then 5.",
+      "Sort by source time.",
+      "Replay 5 before 8."
+    ],
+    "symptom": "Trace jumps 3 s → 8 s → 5 s in delivery order.",
+    "repair": "Order by acquisition stamp",
+    "wrong": "Use network arrival time",
+    "variants": [
+      [
+        "Equal source stamps. Break ties by lower sequence. IDs 8 and 4. First?",
+        "4",
+        "#ID"
+      ],
+      [
+        "Equal source stamps. Break ties by lower sequence. IDs 9 and 6. First?",
+        "6",
+        "#ID"
+      ]
+    ]
+  },
+  "b6": {
+    "answer": "A seed post on the first relay’s input starts the exchange.",
+    "model": [
+      "A listens on PING.",
+      "Inject PING.",
+      "A emits PONG and B replies."
+    ],
+    "symptom": "Both relays connected, both inboxes empty, no exchanges.",
+    "repair": "Seed one subscribed input",
+    "wrong": "Wait for an unprompted response",
+    "variants": [
+      [
+        "B listens on BLUE. Start with B. Which key?",
+        "BLUE",
+        "GO_A"
+      ],
+      [
+        "B listens on GO_B. Start with B. Which key?",
+        "GO_B",
+        "GO_A"
+      ]
+    ]
+  },
+  "masc-080": {
+    "answer": "The server can lose the client’s subscription.",
+    "model": [
+      "Restart once.",
+      "Register on connection.",
+      "Send a new depth and count one delivery."
+    ],
+    "symptom": "Depth arrives before restart, no mail after reconnection.",
+    "repair": "Register whenever connection returns",
+    "wrong": "Register only at initial launch",
+    "variants": [
+      [
+        "Two restarts then one new posts. Expected deliveries without duplicates?",
+        "1",
+        "#messages"
+      ],
+      [
+        "Two restarts then three new posts. Expected deliveries without duplicates?",
+        "3",
+        "#messages"
+      ]
+    ]
+  },
+  "l4": {
+    "answer": "Positive target minus measured means too shallow.",
+    "model": [
+      "Target 7 m.",
+      "Accept only depth mail at 4 m.",
+      "Publish +3 m error."
+    ],
+    "symptom": "Temperature update alone publishes a depth correction.",
+    "repair": "Check the mail key before using the value",
+    "wrong": "Treat all numeric mail as depth",
+    "variants": [
+      [
+        "Change desired depth to 10 m. Measured 6 m. Error?",
+        "4",
+        "#m"
+      ],
+      [
+        "Change desired depth to 4 m. Measured 6 m. Error?",
+        "-2",
+        "#m"
+      ]
+    ]
+  },
+  "masc-082": {
+    "answer": "One output uses the latest sample at the tick.",
+    "model": [
+      "Receive 2, 4, 7.",
+      "Replace the cache on each arrival.",
+      "Iterate emits 7 once."
+    ],
+    "symptom": "Five messages before one tick yield five outputs.",
+    "repair": "Cache in mail and publish at Iterate",
+    "wrong": "Publish in each mail callback",
+    "variants": [
+      [
+        "Sample time 4 s. No new mail by tick 6 s. Age?",
+        "2",
+        "#s"
+      ],
+      [
+        "Sample time 4 s. No new mail by tick 8 s. Age?",
+        "4",
+        "#s"
+      ]
+    ]
+  },
+  "tester": {
+    "answer": "Yes. At 20 Hz the period is 50 ms.",
+    "model": [
+      "Measure 40 ms of work.",
+      "Compare with 50 ms.",
+      "Independently test sample age against 2 s."
+    ],
+    "symptom": "Callback 60 ms, age 0.1 s. Display flags stale only.",
+    "repair": "Compare duration and age separately",
+    "wrong": "Use processing time as measurement age",
+    "variants": [
+      [
+        "10 ms callback at 20 Hz reads 3 s old data. Limit 2 s. Fault?",
+        "Stale data only",
+        "Overrun only"
+      ],
+      [
+        "10 ms callback at 20 Hz reads 6 s old data. Limit 2 s. Fault?",
+        "Stale data only",
+        "Overrun only"
+      ]
+    ]
+  },
+  "masc-084": {
+    "answer": "No. Reject invalid configuration before launch.",
+    "model": [
+      "Read 3.5.",
+      "Confirm the whole numeric field parsed.",
+      "Check the allowed interval."
+    ],
+    "symptom": "Field 5metres accepted as numeric 5.",
+    "repair": "Require complete parsing",
+    "wrong": "Accept a numeric prefix",
+    "variants": [
+      [
+        "Required gain key absent. Action?",
+        "Block start and name key",
+        "Supply zero silently"
+      ],
+      [
+        "Required depth key absent. Action?",
+        "Block start and name key",
+        "Supply zero silently"
+      ]
+    ]
+  },
+  "masc-085": {
+    "answer": "No. A constant value can have fresh timestamps.",
+    "model": [
+      "Hold depth at 4 m.",
+      "Receive it again one second later.",
+      "Reset age on the new stamp."
+    ],
+    "symptom": "Fresh depth 3 m repeats every second. Alarm says stopped.",
+    "repair": "Monitor time since measurement",
+    "wrong": "Measure time since value changed",
+    "variants": [
+      [
+        "Only temperature stops for 4 s, limit 2 s. Which expires?",
+        "Temperature",
+        "Both sensors"
+      ],
+      [
+        "Only temperature stops for 8 s, limit 2 s. Which expires?",
+        "Temperature",
+        "Both sensors"
+      ]
+    ]
+  },
+  "masc-086": {
+    "answer": "Stop reporting new valid depth while its source is stale.",
+    "model": [
+      "Last depth at 2 s.",
+      "After 5 s the 2 s limit is exceeded.",
+      "Wait for a newly stamped fix."
+    ],
+    "symptom": "After reconnect the old cached depth immediately clears stale.",
+    "repair": "Require a fresh sample",
+    "wrong": "Clear the flag on connection alone",
+    "variants": [
+      [
+        "Reconnect 1 s into dropout with no mail. Can depth be renewed?",
+        "No",
+        "Yes"
+      ],
+      [
+        "Reconnect 2 s into dropout with no mail. Can depth be renewed?",
+        "No",
+        "Yes"
+      ]
+    ]
+  },
+  "masc-087": {
+    "answer": "The sensor publisher owns the measurement.",
+    "model": [
+      "Draw source to topic.",
+      "Add two subscriber arrows.",
+      "Both clients receive a copy."
+    ],
+    "symptom": "Diagram arrows point from logger towards sensor.",
+    "repair": "Point arrows from publisher via topic to readers",
+    "wrong": "Reverse the data flow",
+    "variants": [
+      [
+        "Remove plotter from depth topic. Who still receives?",
+        "Logger",
+        "Nobody"
+      ],
+      [
+        "Remove plotter from temperature topic. Who still receives?",
+        "Logger",
+        "Nobody"
+      ]
+    ]
+  },
+  "masc-088": {
+    "answer": "The installed package exposes a named executable.",
+    "model": [
+      "Build the package.",
+      "Install the target and source its environment.",
+      "Inspect executable listing."
+    ],
+    "symptom": "Build clean. Installed package lists no executable.",
+    "repair": "Install the target and refresh the environment",
+    "wrong": "Repeat compilation alone",
+    "variants": [
+      [
+        "Rename executable to depth_watch. Name to launch?",
+        "depth_watch",
+        "depth_old"
+      ],
+      [
+        "Rename executable to depth_status. Name to launch?",
+        "depth_status",
+        "depth_old"
+      ]
+    ]
+  },
+  "masc-089": {
+    "answer": "No. Pressure requires pascals and the acquisition stamp.",
+    "model": [
+      "Read 80 kPa.",
+      "Multiply by 1000.",
+      "Publish 80000 Pa with original metadata."
+    ],
+    "symptom": "101.325 kPa displayed as 101.325 Pa.",
+    "repair": "Convert to Pa before publication",
+    "wrong": "Copy the kPa number unchanged",
+    "variants": [
+      [
+        "Frame changes to bow. Which frame should the subscriber see?",
+        "bow",
+        "world"
+      ],
+      [
+        "Frame changes to stern. Which frame should the subscriber see?",
+        "stern",
+        "world"
+      ]
+    ]
+  },
+  "masc-090": {
+    "answer": "Ten at a 0.2 s period, excluding time zero.",
+    "model": [
+      "Use a 0.5 s timer.",
+      "Count stamps in (0,1].",
+      "They are 0.5 and 1 s."
+    ],
+    "symptom": "Changing playback speed doubles sample count for identical simulated duration.",
+    "repair": "Schedule on simulation time",
+    "wrong": "Use wall time",
+    "variants": [
+      [
+        "Halve period to 0.1 s. Count events over (0,2] seconds.",
+        "20",
+        "#events"
+      ],
+      [
+        "Halve period to 0.1 s. Count events over (0,3] seconds.",
+        "30",
+        "#events"
+      ]
+    ]
+  },
+  "masc-091": {
+    "answer": "No. Reject older acquisition stamps.",
+    "model": [
+      "Display time 12.",
+      "A late sample says 9.",
+      "Keep 12 and let its age grow."
+    ],
+    "symptom": "Chart moves from t = 8 back to t = 6 on packet arrival.",
+    "repair": "Compare stamps before updating",
+    "wrong": "Trust the last arrival",
+    "variants": [
+      [
+        "Restart publishes t = 11 s after stored t = 10 s. Latest stamp?",
+        "11",
+        "#s"
+      ],
+      [
+        "Restart publishes t = 13 s after stored t = 10 s. Latest stamp?",
+        "13",
+        "#s"
+      ]
+    ]
+  },
+  "masc-092": {
+    "answer": "A survey needs progress and cancellation. A snapshot returns once.",
+    "model": [
+      "Start a three-leg action.",
+      "Cancel during leg two.",
+      "Stop before scheduling leg three."
+    ],
+    "symptom": "Cancellation acknowledged. New leg starts on the next tick.",
+    "repair": "Check cancellation before dispatch",
+    "wrong": "Check only after sending a new goal",
+    "variants": [
+      [
+        "Cancel before final waypoint of 4 legs. New legs allowed?",
+        "0",
+        "#legs"
+      ],
+      [
+        "Cancel before final waypoint of 6 legs. New legs allowed?",
+        "0",
+        "#legs"
+      ]
+    ]
+  },
+  "masc-093": {
+    "answer": "The offered quality of service may not meet the request.",
+    "model": [
+      "Offer reliable delivery.",
+      "Request best effort.",
+      "The offered reliability suffices."
+    ],
+    "symptom": "Best-effort writer and reliable reader discover the topic but no data flows.",
+    "repair": "Request best effort on this reader",
+    "wrong": "Require reliable from the same writer",
+    "variants": [
+      [
+        "Keep best-effort publisher at 2 Hz. Compatible request?",
+        "Best effort",
+        "Reliable"
+      ],
+      [
+        "Keep best-effort publisher at 5 Hz. Compatible request?",
+        "Best effort",
+        "Reliable"
+      ]
+    ]
+  },
+  "masc-094": {
+    "answer": "No. Apply the parameter when creating or resetting the timer.",
+    "model": [
+      "Set period 0.25 s.",
+      "Invert seconds per tick.",
+      "Expect 4 Hz."
+    ],
+    "symptom": "Period changes from 0.1 to 0.2 s. Rate remains 10 Hz.",
+    "repair": "Recreate the timer with the new period",
+    "wrong": "Only update the label",
+    "variants": [
+      [
+        "Requested period 0 s. Response?",
+        "Reject the value",
+        "Start the timer"
+      ],
+      [
+        "Requested period −0.1 s. Response?",
+        "Reject the value",
+        "Start the timer"
+      ]
+    ]
+  },
+  "masc-095": {
+    "answer": "No. Source timestamps preserve the gap.",
+    "model": [
+      "Samples at 3 and 8 s.",
+      "Replay at 2×.",
+      "Wall wait 2.5 s still represents a 5 s gap."
+    ],
+    "symptom": "Source gap halves on double-speed replay.",
+    "repair": "Retain acquisition times",
+    "wrong": "Rescale the stored timestamps",
+    "variants": [
+      [
+        "Start at 5 s in a gap ending at 10 s. Simulation time until next record?",
+        "5",
+        "#s"
+      ],
+      [
+        "Start at 7 s in a gap ending at 10 s. Simulation time until next record?",
+        "3",
+        "#s"
+      ]
+    ]
+  },
+  "masc-096": {
+    "answer": "One authorised controller. The measurement bridge is read only.",
+    "model": [
+      "Mirror a pressure sample.",
+      "Compare time and units.",
+      "Keep actuator writes disabled."
+    ],
+    "symptom": "Both bridged and native clients publish rudder commands.",
+    "repair": "Disable bridge actuator output",
+    "wrong": "Accept the newest of two writers",
+    "variants": [
+      [
+        "Depth 3 m appears as 300 cm. Compare after converting cm to metres.",
+        "Same physical value",
+        "Hundredfold physical disagreement"
+      ],
+      [
+        "Depth 6 m appears as 600 cm. Compare after converting cm to metres.",
+        "Same physical value",
+        "Hundredfold physical disagreement"
+      ]
+    ]
   }
 }
