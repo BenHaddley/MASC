@@ -1,5 +1,7 @@
 # Teaching a mission one decision at a time
 
+See the [current lesson and source matrix](RECONCILIATION.md) for the reconciliation and [updated playback evidence](VIDEO_VERIFICATION.md) for current media counts.
+
 ## How to use the path
 
 A student should be able to say what they are about to change on Nautilus and why it matters before the first frame. The [public Boot.dev course](https://www.boot.dev/courses/learn-python-beginners), its [learning environment](https://www.boot.dev/) and [November update](https://www.boot.dev/blog/news/bootdev-beat-2024-11) informed the short exercise, run/check distinction, hints, visible progress and retry loop. MASC uses its own text, teaching models, tests and marine visual design. No paid lesson content is reproduced.

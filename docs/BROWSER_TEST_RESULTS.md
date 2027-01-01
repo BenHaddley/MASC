@@ -1,5 +1,7 @@
 # MASC course checks
 
+The [Nautilus project release](NAUTILUS_RELEASE.md) records the newer checks. The results below describe earlier commits.
+
 Tested on 2 January 2027, New Zealand time. The recorded timestamps in the playback logs use UTC. The public origin is [GitHub Pages](https://benhaddley.github.io/MASC/). Tests used isolated browser profiles. They did not read or replace a student's saved project.
 
 ## Published course

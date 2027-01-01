@@ -39,3 +39,13 @@ Listen through course advances across previously passed work. On new work, it st
 ## Offline use
 
 Visit once online and allow the course to finish installing. Text, local demonstrations and quiz feedback work offline after installation. Recorded tracks cache on first request. Uncached tracks use a device voice or timed captions. The large compiler, Python, reference PDFs and 3D model are also fetched on demand. Open the tools you intend to use before disconnecting. A site update replaces its versioned cache. YouTube requires a connection.
+
+## Returning with Nautilus
+
+Choose **Course map → Your work** to export the whole project or restore a backup. Bookmark a lesson beside its estimated time. In a code lesson, expand **Passing work** to inspect the saved checks and revisions. Restore an older one into the editor, try it, then submit when ready. A stale draft, a failed compilation or an ordinary Run cannot replace the successful checkpoint. Each linked input can be inspected. A worked reference is labelled, and a later pass replaces that dependency on subsequent runs. The final defence requires a passed student steering function, mission, both logs and matching analysis. Rebuild from the first changed dependency if the grades show stale inputs.
+
+After the initial loop in f2, revisit **Same target, new reading** in f4. At a gain of 0.6 the first and second demands should be 12° and 3.6°. Try 96° and explain the reversal. The simulation chart above this comparison uses the teaching model. In the workspace the trace comes from your compiled controller.
+
+The additional scientific recovery exercise is shared by paths, masc-165 and competition. Select boats and assign instruments in visit order. The plan persists when changing lessons and awards no duplicate points.
+
+Enable or omit code sentences and spoken equations under Reading settings. In a previously completed lesson, Listen through course can continue to the next explanation. When the next practical has no credit, playback stops for the prediction.

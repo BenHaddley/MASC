@@ -1,5 +1,11 @@
 # Session handover
 
+## Nautilus project edition
+
+**Start here.** The dashboard and [learning path](https://benhaddley.github.io/MASC/#/learn) cover 190 practical lessons, including all 64 original IDs. Earlier release notes below describe the reader and historical test runs. See [reconciliation](docs/RECONCILIATION.md), [student evidence](docs/NAUTILUS_RELEASE.md), [save recovery](SAVE_FORMAT.md) and [next video work](docs/VIDEO_VERIFICATION.md#unresolved-video-coverage). The pre-change recovery branch is recovery/nautilus-aece666. Remote main at inspection was aece666 and lesson-explainers was 824368e.
+
+The first open video slot is **masc-004**, thrust and drag. Look for an experiment showing both transient and steady speed. Keep the current MASC demonstration until a relevant cut passes. The latest clips include a Teledyne assembly view in masc-002 and EPFL’s adaptive track comparison in adapt. Visual review is separate from transcript review. Rerun the official player whenever either time changes. Preserve all previous evidence when collecting additional attempts. Generate the register with `npm run audit:videos -- --require-audio --write`. Regenerate the equations track if the order or wording of spoken equations changes.
+
 ## Current release
 
 Worktree and public repository use main. The [site](https://benhaddley.github.io/MASC/) is hosted by [BenHaddley/MASC](https://github.com/BenHaddley/MASC) through a GitHub Pages environment. The canonical student path is the overview, [Foundations](https://benhaddley.github.io/MASC/#/lesson/f1), [Nautilus lab](https://benhaddley.github.io/MASC/#/lab) and [capstone](https://benhaddley.github.io/MASC/#/lesson/l26). The original MIT class has grouped handouts. The course splits them across 64 independent study units and 26 calendar sessions.

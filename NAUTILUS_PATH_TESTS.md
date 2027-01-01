@@ -1,5 +1,7 @@
 # Nautilus path test record
 
+> Historical planning snapshot. The [current manifest](docs/checks/lesson-manifest.json) and [verified playback table](docs/VIDEO_VERIFICATION.md) supersede the draft media totals below.
+
 2 January 2027. Each row is a run that happened. [TEST_RESULTS.md](TEST_RESULTS.md) covers the original course and [the lab checks](docs/VirtualLab/FUNCTIONAL_TESTS.md) cover the laboratory.
 
 ## What the words mean

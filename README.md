@@ -1,5 +1,9 @@
 # MASC · Marine Autonomy, Sensing and Communications
 
+**[Continue the Nautilus path](https://benhaddley.github.io/MASC/#/learn)** · [190 lesson records](docs/LESSON_COVERAGE.md) · [Reader and MIT crosswalk](docs/RECONCILIATION.md) · [Video evidence](docs/VIDEO_VERIFICATION.md) · [Back up the whole project](SAVE_FORMAT.md#whole-project-backups)
+
+The map links 17 modules. The original 64 reading units remain available alongside their practical activities. Choose **Your work** at the bottom of the map to transfer the course, reader and lab together.
+
 [Open the course](https://benhaddley.github.io/MASC/) · [First lesson](https://benhaddley.github.io/MASC/#/lesson/f1) · [Virtual Robotics Lab](https://benhaddley.github.io/MASC/#/lab) · [Download the exercises](https://benhaddley.github.io/MASC/masc-labs.zip)
 
 Start in Foundations. Use Listen for continuous reading, then pause to run the experiment. Change one input at a time and predict the outcome before testing. Record discrepancies in Lesson notes. Complete each lesson when you can explain its result. The exam is available from each module. For the final field mission, keep the baseline, adaptive and fault reports separate.

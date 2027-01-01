@@ -4,7 +4,9 @@
   "outcome": "The listing shows deployment of an ROV. It does not establish identification of the five AUV parts.",
   "id": "9nLTDx7Yc2g",
   "title": "MBARI: Ventana ROV being deployed",
-  "channel": "cybanical"
+  "channel": "cybanical",
+  "resolution": "Revisited the primary source in the official player. Official player visual review at 5, 10, 15, 20, 26, 31, 36 and 41 seconds. Watch the stern, propeller and planes before the hull sections join. The side view locates the recovery line. The underside shows science instruments. End on the complete underside layout and locate the equivalent regions on Nautilus.",
+  "priorCandidate": "https://www.youtube.com/watch?v=K9ls3aXGIf0&t=152s"
  },
  "masc-003": {
   "query": "buoyancy submarine ballast university",
@@ -243,7 +245,8 @@
   "outcome": "The first 51 s continue an earlier discussion about jet flow. The listener has to know the system before the question makes sense.",
   "id": "ZFWeoCDr5J0",
   "title": "Added Mass Recovery",
-  "channel": "Delyle Polet"
+  "channel": "Delyle Polet",
+  "resolution": "Revisited the primary source in the official player. Visual review in the official player at 0, 10, 21, 31 and 41 seconds. A partly immersed body moves against a visible waterline. Compare the surface before and during motion. The clip supplies an observation, not a measured mass coefficient."
  },
  "masc-065": {
   "query": "quadratic hydrodynamic drag university",
@@ -497,7 +500,8 @@
  },
  "masc-108": {
   "query": "AUV heading controller experiment NTNU",
-  "outcome": "No distinct result in the search shortlist for “AUV heading controller experiment NTNU”. Use the local activity."
+  "outcome": "No distinct result in the search shortlist for “AUV heading controller experiment NTNU”. Use the local activity.",
+  "resolution": "Revisited the primary source in the official player. Visual review at 10, 20, 31 and 41 seconds. The Gazebo view shows two thrusters. A terminal lists separate port and starboard inputs, then prints changing port commands. Decision point is the contrast between manual inputs and a measured closed loop."
  },
  "masc-109": {
   "query": "GPS surface AUV university",
@@ -540,7 +544,8 @@
   "outcome": "Bottom track and current profiling are named at 26–44 s, followed by contact information. The distinction is not explained in this opening.",
   "id": "jCqlpWZV2JA",
   "title": "Bottom Tracking and Water Profiling with your DVL",
-  "channel": "Margo Newcombe"
+  "channel": "Margo Newcombe",
+  "resolution": "Revisited the primary source in the official player. English caption review 6–60 s. The speaker contrasts the EM log measuring through-water speed with Doppler bottom tracking. The short complete comparison ends at the music break. Apply the different velocity frames to the ground track."
  },
  "masc-115": {
   "query": "acoustic time of flight positioning WHOI",
@@ -637,7 +642,8 @@
  },
  "recovery": {
   "query": "MOOS-IvP return recovery behavior",
-  "outcome": "No distinct result in the search shortlist for “MOOS-IvP return recovery behavior”. Use the local activity."
+  "outcome": "No distinct result in the search shortlist for “MOOS-IvP return recovery behavior”. Use the local activity.",
+  "resolution": "Revisited the primary source in the official player. English cues 16–60 s. Contrast a flyaway with link loss, ending on a pre-programmed response before the battery example. Only the decision structure transfers from aviation to this recovery simulation."
  },
  "masc-133": {
   "query": "MOOS IvP custom behavior example",
@@ -651,7 +657,8 @@
   "outcome": "A field demonstration needs a visible decision trace to check the integration.",
   "id": "JxzHSc3XkOo",
   "title": "MOOS-DAWG 2017 Demo Day (pt. 1 of 2)",
-  "channel": "MIT Pavlab"
+  "channel": "MIT Pavlab",
+  "resolution": "Revisited the primary source in the official player. Visual review at 0, 5, 15, 30 and 40 s. Follow the white track along the right side of the coloured survey map. Stop part way down that leg and identify the missing condition for switching behaviour. No claim about an unshown helm command."
  },
  "masc-135": {
   "query": "WHOI sound propagation underwater",
@@ -842,7 +849,8 @@
   "outcome": "A glider dives and transmits measurements at 22–48 s. The report does not establish that any new sample is chosen from earlier readings.",
   "id": "LhjbfrqAoHU",
   "title": "Glider Provides UMass Researchers with Ocean Data",
-  "channel": "WPRI"
+  "channel": "WPRI",
+  "resolution": "Revisited the primary source in the official player. Visual review at 11, 16, 21, 26, 31, 36 and 41 seconds. On-screen labels and tracks compare fixed and adaptive paths at Lake Cadagno. Stop on the turbidity-based update and ask where the next observation belongs."
  },
  "l22": {
   "query": "MIT 2.680 marine robotics Charles River",
@@ -880,7 +888,8 @@
   "outcome": "Vehicle footage is insufficient to check the raw log and missing-sample flags.",
   "id": "pULQV7Va4fs",
   "title": "The Future of Unmanned Underwater Vehicles (UUVs)",
-  "channel": "General Dynamics Mission Systems"
+  "channel": "General Dynamics Mission Systems",
+  "resolution": "The SeaRaptor assembly section is used at inspection. It cannot stand in for the baseline track and log."
  },
  "masc-189": {
   "query": "MIT reproducible data analysis uncertainty",
