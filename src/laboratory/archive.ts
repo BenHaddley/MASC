@@ -1,6 +1,6 @@
 import { strToU8, strFromU8, zipSync, unzipSync } from 'fflate'
 import { snapshot, migrate, type Store, type Project, type Version, type RecordRun } from './storage'
-import { entry, header, order } from './program'
+import { projectEntry, header, order, isSource } from './program'
 import { round } from './engine'
 import { sequence, coverage } from './missions'
 import { fileOf, tasks } from './curriculum'
@@ -119,6 +119,7 @@ export function native(p: Project) {
 #include "main.cpp"
 static std::map<std::string,double> db={
  {"DESIRED_HEADING",${p.c.target}},{"DESIRED_DEPTH",${p.c.demand}},{"DESIRED_SPEED",${p.c.speed}},
+ {"NAV_SPEED",${p.c.cruise ? 1.5 : 0}},{"MOTOR",${p.c.cruise ? 0.36 : 0}},
  {"NAV_HEADING",${p.c.heading}},{"NAV_DEPTH",${p.c.depth}},{"KP",${p.c.kp}},{"KD",${p.c.kd}},{"KI",${p.c.ki}},
  {"TEMP",${p.c.temp}},{"BATTERY",${p.c.charge}},{"DT",.05},{"CTD_OK",1},{"TEAM",1}};
 static std::map<std::string,double> written;
@@ -151,12 +152,16 @@ class Nautilus:public CMOOSApp{
 int main(int argc,char** argv){ if(argc<2)return 1; Nautilus app;app.Run("pNautilus",argv[1]); }
 #else
 int main(){
+ double servo=0,yaw=0,motor=db["MOTOR"];
  for(int i=0;i<400;i++){
   db["TIME"]=i*.05;
   written.clear(); tick();
   double &s=db["NAV_SPEED"], &h=db["NAV_HEADING"];
-  s+=.05*(150*clamp(db["MOTOR"],0,1)-24*s*s)/132;
-  h=fmod(h+.05*42*clamp(db["RUDDER"],-1,1)*clamp(s*s/1.6,0,1)+360,360);
+  motor+=.05*(clamp(db["MOTOR"],0,1)-motor)/.4;
+  servo+=.05*(clamp(db["RUDDER"],-1,1)-servo)/.18;
+  s+=.05*(150*motor-24*s*s)/132;
+  yaw+=.05*(${p.c.cruise ? 16 : 42}*servo*clamp(s*s/1.6,0,1)-yaw)/${p.c.cruise ? 2.55 : 0.78};
+  h=fmod(h+.05*yaw+360,360);
   if(i%20==0)std::cout<<db["TIME"]<<" s  "<<s<<" m/s  "<<h<<" deg\n";
  }
 }
@@ -167,8 +172,8 @@ export function zipProject(p: Project, desk: Store) {
   const files: Record<string, Uint8Array> = {}
   const put = (k: string, v: string) => (files[k] = strToU8(v))
   put('project.json', JSON.stringify({ ...desk, projects: [p], index: 0 }))
-  for (const k of order) put('src/' + fileOf(k), p.files[fileOf(k)])
-  put('src/main.cpp', entry)
+  for (const [name, src] of Object.entries(p.files)) if (isSource(name)) put('src/' + name, src)
+  put('src/main.cpp', projectEntry(p.c.pilot, p.c.cruise))
   put('include/vehicle.hpp', header)
   put('src/host.cpp', native(p))
   put('missions/training.moos', configuration(p))

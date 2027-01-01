@@ -8,10 +8,13 @@ The browser course, chart, simulated instruments, assignments and exams require 
 
 ## Build Nautilus
 
+Try [03 / Heading control](https://benhaddley.github.io/MASC/#/lab/heading). A new project starts with a 75° approach. Change the C++ target to 180°, press **Build & Run** and watch the compass, rudder and measured graph. Click the lesson title for the guided steps, the plot title for graph controls, and the third rail icon for project and mission tools. See the [workspace guide](docs/VirtualLab/INTERFACE_SPECIFICATION.md) and [vehicle interface](docs/VirtualLab/VEHICLE_API.md).
+
 Open [Meet your submarine](https://benhaddley.github.io/MASC/#/lab/inspection) and use Inspect to rotate and separate the components. Use Manual to drive the motor, then select First program. Edit inside the function braces. Compile checks your C++ and Build & Run starts a mission. The initial compiler download is approximately 26 MB. Assess runs a separate pair of measured trials. Follow the exercise list in order to build the capabilities that later missions use.
 
 A branch belongs to the current browser. **Versions → Download project ZIP** includes your source, configuration, records, native C++ workbench and optional MOOS companion. My progress exports the reading and course activity separately. Use Replay for saved runs and Notebook for the scientific report. The [standalone heading demonstration](https://benhaddley.github.io/MASC/#/heading) remains available.
 
+- [First experiment and vehicle gallery](docs/VirtualLab/README.md), [workstation review](docs/VirtualLab/VISUAL_COMPARISON.md) and [steering measurements](docs/VirtualLab/FUNCTIONAL_TESTS.md)
 - [Roadmap](VIRTUAL_LAB_MASTER_PLAN.md), [lesson mapping](LAB_CURRICULUM_MAPPING.md) and [feature tracker](EXERCISE_COVERAGE.md)
 - [Vehicle](VEHICLE_SPECIFICATION.md), [physics](PHYSICS_MODELS.md), [sensors](SENSOR_MODELS.md) and [programming API](PROGRAMMING_API.md)
 - [C++](CPP_COMPATIBILITY.md), [MOOS](MOOS_COMPATIBILITY.md) and [save format](SAVE_FORMAT.md)

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>MASC | Workstation comparisons</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#f2f8ff;background:#07111d}body{margin:1.2vw}h1{font-size:21px;letter-spacing:-.03em;margin:0}p,label{font-size:14px}p{color:#bccce1}#figures{display:grid;gap:1vw;grid-template-columns:1fr 1fr}figure{min-width:0;margin:0}figcaption{margin:10px 0;color:#46efd2;font-size:15px}canvas{max-width:100%;border:1px solid #415775;vertical-align:top}input,select{color:inherit;background:#152b40;padding:6px;margin-right:20px;border:1px solid #40596f}.overlay #figures{grid-template-columns:1fr}.overlay #left{display:none}.overlay canvas{width:100%;border:none}#stage{margin-top:1em}#legend{font-size:13px;color:#ffdf66}
+</style>
+<h1>MASC / Visual comparisons</h1>
+<p>The measured guide uses the supplied panel dimensions and the visible craft bounds. Drop the original image here to compare the actual pixels. Images stay on this device.</p>
+<label>Reference <select id="ref"><option>Measured guide</option><option>First iteration</option><option>Original file</option></select></label>
+<label>Mode <select id="mode"><option>Side by side</option><option>Overlay</option><option>Absolute difference</option></select></label>
+<label>Region <select id="region"><option>Full frame</option><option>Interface only</option><option>Vehicle and water</option></select></label>
+<label>Original <input id="file" type="file" accept="image/*"></label>
+<div id="stage"><div id="figures"><figure id="left"><figcaption id="title"></figcaption><canvas id="a"></canvas></figure><figure><figcaption id="right"></figcaption><canvas id="b"></canvas></figure></div><p id="legend"></p></div>
+<script>
+const $=k=>document.getElementById(k)
+const W=1672,H=941, panel=[602,106,1070,480]
+const areas=[[0,0,W,56,'Toolbar'],[0,56,58,834,'Rail'],[58,56,544,612,'C++ editor'],[58,668,544,222,'Console'],[602,56,1070,50,'Simulation tabs'],panel.concat('Underwater simulation'),[602,586,1070,49,'Telemetry'],[602,635,1070,255,'Graph'],[0,890,W,51,'Status']]
+const make=()=>{let c=document.createElement('canvas');c.width=W;c.height=H;return c}
+const guide=make(),marks=make()
+for(const [x,y,w,h,text] of areas){
+const g=guide.getContext('2d')
+g.fillStyle=h===480?'#075974':'#0d1b2a';g.fillRect(x,y,w,h)
+g.fillStyle='#dfefff';g.font='22px system-ui';g.textAlign='center'
+g.fillText(text,x+w/2,y+h/2+(h===480?170:7))
+if(w>60&&h>100)g.fillText(w+' × '+h,x+w/2,y+h/2+(h===480?200:38))
+const m=marks.getContext('2d');m.strokeStyle='#38f6d4';m.lineWidth=2;m.strokeRect(x,y,w,h)
+}
+let m=marks.getContext('2d')
+m.strokeStyle='#ffd342';m.setLineDash([8,5]);m.strokeRect(699,219,703,221)
+m.beginPath();m.moveTo(747,299);m.lineTo(1375,389);m.stroke()
+m.strokeRect(1575,305,21,22);m.strokeRect(1544,121,109,110)
+m.strokeRect(139,519,463,30);m.strokeRect(1345,8,177,39);m.strokeRect(691,688,953,141)
+guide.getContext('2d').drawImage(marks,0,0)
+let initial,final,uploaded
+function render(){
+const ref=$('ref').selectedIndex, mode=$('mode').selectedIndex, region=$('region').selectedIndex
+const lhs=(ref===2?uploaded:ref===1?initial:null)||guide
+const line=lhs===guide
+$('title').textContent=line?'01   Reference dimensions · reconstructed guide':ref===1?'01   First workstation pass · original vehicle':'01   Supplied file'
+$('right').textContent=mode===1?'Measured overlay':mode===2?'Absolute difference from '+(line?'guide':'image'):'02   Live C++ workstation · browser capture'
+$('legend').textContent=line?'Teal rules show target panel edges. Yellow dashes show estimated feature bounds. This guide contains no source screenshot pixels.':'The underwater view varies with mission time and camera orientation.'
+document.body.className=mode?'overlay':''
+for(const [id,img] of [['a',lhs],['b',final]]){
+ const canvas=$(id)
+ const [x,y,w,h]=region===2?panel:[0,0,W,H]
+ canvas.width=w;canvas.height=h;const g=canvas.getContext('2d');g.translate(-x,-y);g.drawImage(img,0,0,W,H)
+ if(mode&&id==='b'){
+  if(mode===2)g.globalCompositeOperation='difference'
+  else if(!line)g.globalAlpha=.5
+  g.drawImage(line?marks:lhs,0,0,W,H)
+ }
+ if(region===1){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#081423';g.fillRect(604,108,1066,476)}
+}
+}
+async function image(src){const img=new Image();img.src=src;await img.decode();return img}
+async function load(file){if(!file)return;const url=URL.createObjectURL(file);uploaded=await image(url);URL.revokeObjectURL(url);$('ref').selectedIndex=2;render()}
+$('file').onchange=e=>load(e.target.files[0])
+document.ondragover=e=>e.preventDefault()
+document.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
+for(const key of ['mode','region','ref'])$(key).onchange=render
+Promise.all([image('evidence/first.png'),image('evidence/workstation.png')]).then(([a,b])=>{initial=a;final=b;render();document.body.dataset.ready='true'})
+</script></html>

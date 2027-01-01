@@ -228,7 +228,10 @@ export function Planner(props: Context) {
   const { c, edit, samples, f, view } = props
   const [target, set] = useState<'polygon' | 'route'>('polygon')
   const pts = c[target],
-    put = (next: Point[]) => edit({ c: { ...c, [target]: next } })
+    put = (next: Point[]) => {
+      edit({ c: { ...c, [target]: next } })
+      props.tank.update(target === 'route' ? { route: next } : { control: { polygon: next } })
+    }
   const a = coverage(c, samples)
   return (
     <>
@@ -255,9 +258,9 @@ export function Planner(props: Context) {
         <button onClick={() => put(defaults[target])}>Default</button>
         <button onClick={() => view('Science')}>View samples</button>
         <div>
-          Click to add vertices in order, then rebuild. {pts.length} points · {round(a.percent)}% covered
-          · {a.cells - a.hits} unsurveyed · {a.repeat} repeated cells · {round(f.distance)} m ·{' '}
-          {round(f.energy)} Wh
+          Click to add vertices in order. The live route updates on the next tick. {pts.length} points ·{' '}
+          {round(a.percent)}% covered · {a.cells - a.hits} unsurveyed · {a.repeat} repeated cells ·{' '}
+          {round(f.distance)} m · {round(f.energy)} Wh
         </div>
       </div>
     </>

@@ -1,0 +1,171 @@
+{
+  "url": "https://benhaddley.github.io/MASC/",
+  "browser": "161.0.8219.4",
+  "voice": "Samantha · en-US",
+  "paused": true,
+  "starts": 15,
+  "ends": 15,
+  "errors": [],
+  "events": [
+    {
+      "event": "start",
+      "t": 3291,
+      "text": "Read the compass. Heading runs clockwise from"
+    },
+    {
+      "event": "pause",
+      "t": 4047,
+      "text": "Read the compass. Heading runs clockwise from"
+    },
+    {
+      "event": "resume",
+      "t": 4997,
+      "text": "Read the compass. Heading runs clockwise from"
+    },
+    {
+      "event": "end",
+      "t": 10219,
+      "text": "Read the compass. Heading runs clockwise from"
+    },
+    {
+      "event": "start",
+      "t": 10221,
+      "text": "Compare it with the true heading in Sensors. "
+    },
+    {
+      "event": "end",
+      "t": 15489,
+      "text": "Compare it with the true heading in Sensors. "
+    },
+    {
+      "event": "start",
+      "t": 15490,
+      "text": "Choose the short turn. Subtract measured head"
+    },
+    {
+      "event": "end",
+      "t": 21088,
+      "text": "Choose the short turn. Subtract measured head"
+    },
+    {
+      "event": "start",
+      "t": 21090,
+      "text": "From 359 degrees to 1 degrees the raw differe"
+    },
+    {
+      "event": "end",
+      "t": 28769,
+      "text": "From 359 degrees to 1 degrees the raw differe"
+    },
+    {
+      "event": "start",
+      "t": 28772,
+      "text": "leaving +2 degrees. At exactly half a turn ei"
+    },
+    {
+      "event": "end",
+      "t": 31937,
+      "text": "leaving +2 degrees. At exactly half a turn ei"
+    },
+    {
+      "event": "start",
+      "t": 31943,
+      "text": "Convert error into a command. Each degree of "
+    },
+    {
+      "event": "end",
+      "t": 38401,
+      "text": "Convert error into a command. Each degree of "
+    },
+    {
+      "event": "start",
+      "t": 38402,
+      "text": "Change kp to 0.25. Predict the rise time befo"
+    },
+    {
+      "event": "end",
+      "t": 44271,
+      "text": "Change kp to 0.25. Predict the rise time befo"
+    },
+    {
+      "event": "start",
+      "t": 44278,
+      "text": "Move the rudder. setRudder takes degrees in t"
+    },
+    {
+      "event": "end",
+      "t": 49739,
+      "text": "Move the rudder. setRudder takes degrees in t"
+    },
+    {
+      "event": "start",
+      "t": 49741,
+      "text": "Water flowing over the fin turns the hull. Re"
+    },
+    {
+      "event": "end",
+      "t": 55938,
+      "text": "Water flowing over the fin turns the hull. Re"
+    },
+    {
+      "event": "start",
+      "t": 56017,
+      "text": "Run a sea trial. Restore the rudder command. "
+    },
+    {
+      "event": "end",
+      "t": 64039,
+      "text": "Run a sea trial. Restore the rudder command. "
+    },
+    {
+      "event": "start",
+      "t": 64161,
+      "text": "then try a lower gain. Assess checks the wors"
+    },
+    {
+      "event": "end",
+      "t": 69074,
+      "text": "then try a lower gain. Assess checks the wors"
+    },
+    {
+      "event": "start",
+      "t": 69103,
+      "text": "Accept waypoint commands. To follow changing "
+    },
+    {
+      "event": "end",
+      "t": 74924,
+      "text": "Accept waypoint commands. To follow changing "
+    },
+    {
+      "event": "start",
+      "t": 74994,
+      "text": "In this exercise main.cpp supplies target. La"
+    },
+    {
+      "event": "end",
+      "t": 80687,
+      "text": "In this exercise main.cpp supplies target. La"
+    },
+    {
+      "event": "start",
+      "t": 80750,
+      "text": "Build depth and speed control before the Alph"
+    },
+    {
+      "event": "end",
+      "t": 82715,
+      "text": "Build depth and speed control before the Alph"
+    },
+    {
+      "event": "start",
+      "t": 82795,
+      "text": "target - heading, 360.0); · Inspect the match"
+    },
+    {
+      "event": "end",
+      "t": 87888,
+      "text": "target - heading, 360.0); · Inspect the match"
+    }
+  ]
+}

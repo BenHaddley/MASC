@@ -1,0 +1,248 @@
+.dock {
+  --ink: #edf6ff;
+  --text: #d2e0ef;
+  --paper: #102234;
+  --line: #314659;
+  --muted: #afc6da;
+  --bg: #091723;
+  --soft: #1a3044;
+  --teal: #44ecd7;
+  --highlight: #17463f;
+  background: #091522;
+  color: var(--ink);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font:
+    14px/1.5 Inter,
+    sans-serif;
+  color-scheme: dark;
+  overflow: hidden;
+}
+.dock button,
+.dock select,
+.dock input,
+.dock textarea {
+  background: #14283a;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  min-height: 32px;
+  border-radius: 5px;
+  padding: 5px 9px;
+  font: inherit;
+  max-width: 100%;
+  min-width: 0;
+}
+.dock button,
+.dock a,
+.dock label {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.dock button {
+  font-weight: 550;
+}
+.dock button:hover:not(:disabled),
+.dock .on {
+  background: #21455b;
+  color: #68ffed;
+}
+.dock a {
+  color: #6de9e2;
+  white-space: normal;
+}
+.dock .good,
+.dock .testBtn {
+  color: #63f2ce;
+}
+.dock .bad {
+  color: #ffae97;
+}
+.dock button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dock button svg {
+  width: 17px;
+  height: 17px;
+}
+.dock header,
+.dbar,
+.dock footer,
+.editActions,
+.meters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #102032;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.dock .dprimary {
+  background: #36e5c7;
+  color: #021a22;
+  font-weight: 720;
+  padding-inline: 14px;
+}
+.dock .dscroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #091929;
+  padding: 14px;
+}
+.dock input[type='number'] {
+  width: 100px;
+}
+.dock pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.dock details {
+  border: 1px solid var(--line);
+  padding: 8px;
+  border-radius: 5px;
+  margin: 8px 0;
+}
+.dock summary {
+  cursor: pointer;
+  color: var(--teal);
+}
+.dock table {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: collapse;
+  background: #102439;
+}
+.dock th,
+.dock td {
+  padding: 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.dock label {
+  gap: 6px;
+  margin: 4px 7px;
+  white-space: normal;
+  flex-wrap: wrap;
+}
+.dock input[type='checkbox'] {
+  min-height: 16px;
+  accent-color: var(--teal);
+}
+.dock textarea {
+  width: 100%;
+}
+.dock .dgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(147px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.dgrid > div {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+}
+.dgrid b,
+.dgrid small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.dgrid small {
+  color: #bed6e5;
+}
+.dgrid b {
+  color: #ffe58c;
+}
+.dock .dscroll > svg,
+.dock .plot svg {
+  width: 100%;
+  display: block;
+}
+.dock .plot input {
+  width: 100%;
+  accent-color: var(--teal);
+}
+.dock .plot p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dock .mapControls {
+  padding: 8px;
+  background: #102538;
+  font-size: 12px;
+}
+.dock .planning {
+  grid-template-rows: 1fr auto;
+}
+.mapBox,
+.replay {
+  position: relative;
+  min-height: 140px;
+  cursor: crosshair;
+}
+.replay {
+  height: 260px;
+}
+.dock del {
+  color: #ff9071;
+}
+.dock ins {
+  color: #57fbcf;
+}
+.dock .paper {
+  display: none;
+}
+.dock .reading {
+  background: #184e50;
+  padding: 5px 9px;
+  border-left: 3px solid #58fddd;
+}
+.dock .focusTool {
+  border-color: #5deed2;
+}
+.dock .code {
+  max-width: 100%;
+  overflow: auto;
+}
+.dock .code pre {
+  background: #102335;
+  font-size: 14px;
+}
+.dock .paper.preview {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.dock .paper h3,
+.dock .paper h4 {
+  margin: 16px 0 6px;
+}
+@media print {
+  .paper svg {
+    max-height: 240px;
+    break-inside: avoid;
+  }
+  .paper h2,
+  .paper h3,
+  .paper h4 {
+    break-after: avoid;
+  }
+  .paper,
+  .paper p {
+    color: black !important;
+    font-size: 10pt;
+  }
+  .paper h2 {
+    font-size: 20pt;
+  }
+  .paper p {
+    margin: 5px 0;
+  }
+}

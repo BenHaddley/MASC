@@ -1,0 +1,153 @@
+{
+  "url": "https://benhaddley.github.io/MASC/",
+  "browser": "161.0.8219.4",
+  "firstLiveMs": 4574,
+  "afterStop": 0,
+  "samples": [
+    {
+      "restart": 1,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 11.96,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 2,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 12.4,
+      "nodes": 1197,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 3,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 12.69,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 4,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 12.9,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 5,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 12.99,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 6,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.13,
+      "nodes": 1197,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 7,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.13,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 8,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.48,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 9,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.64,
+      "nodes": 1197,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 10,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.63,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 11,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.81,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 12,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.78,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 13,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.89,
+      "nodes": 1197,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 14,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.86,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 15,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.92,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    },
+    {
+      "restart": 16,
+      "workers": 1,
+      "canvases": 1,
+      "attached": 622,
+      "pageHeapMiB": 13.92,
+      "nodes": 1201,
+      "jsEventListeners": 301
+    }
+  ],
+  "errors": []
+}

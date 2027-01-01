@@ -73,6 +73,8 @@ export const spec = {
 }
 export const defaults = {
   ...spec,
+  pilot: false,
+  cruise: false,
   site: 0,
   hooks: [] as string[],
   spatial: false,
@@ -116,7 +118,9 @@ export function balance(c: Config) {
 export function environment(c: Config, x: number, y: number, z: number, t: number) {
   const wave = Math.sin((y + x * 0.5) / 8 + t / 24)
   const shelf = Math.sin((y + x * 0.5) / 8 + 0.6 * Math.cos(x / 4)) * Math.cos(x / 15 - y / 18)
-  const seabed = [8, 10, 9 + shelf, 16 + 4 * shelf, 7 + 2 * shelf, 180 + 15 * shelf][c.site]
+  const seabed = c.cruise
+    ? 6.98 + 0.045 * shelf
+    : [8, 10, 9 + shelf, 16 + 4 * shelf, 7 + 2 * shelf, 180 + 15 * shelf][c.site]
   const front = c.front + c.movement * t + 1.5 * Math.sin(y / 10 + t / 40)
   const temp =
     c.temp +
@@ -185,7 +189,10 @@ export function move(a: Hull, c: Config, u: Signals, t: number, power: number) {
   a.ax = (a.force - a.drag) / (1.1 * mass)
   a.speed += dt * a.ax
   const authority = Math.min(1, (a.speed * a.speed) / 1.6)
-  a.yaw += (dt * (42 * a.rudder * authority + 5 * e.u * Math.cos(a.h * rad) - a.yaw)) / 0.78
+  const maxRate = c.cruise ? 16 : 42
+  a.yaw +=
+    (dt * (maxRate * a.rudder * authority + 5 * e.u * Math.cos(a.h * rad) - a.yaw)) /
+    (c.cruise ? 2.55 : 0.78)
   a.h = (a.h + dt * a.yaw + 360) % 360
   if (c.spatial) {
     a.sway += dt * (0.035 * a.rudder * a.speed - 0.9 * a.sway)

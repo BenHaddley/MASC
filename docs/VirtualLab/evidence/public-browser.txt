@@ -1,0 +1,125 @@
+Playwright on https://benhaddley.github.io/MASC/ at aab2322
+Report excerpt with machine paths and browser warnings omitted
+
+Running 63 tests using 2 workers
+startup Passed
+sensors Passed
+propulsion Passed
+steering Passed
+conditional Passed
+loop Passed
+  ✓   2 [chromium] › tests/heading.spec.ts:50:1 › workstation geometry, live steering, controls, optics, pause, restart, marine sensors and route edits (17.5s)
+functions Passed
+gates Passed
+publisher Passed
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+reporter Passed
+heading Passed
+depth Passed
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+speed Passed
+pid Passed
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+navigation Passed
+behavior Passed
+fleet Passed
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+survey Passed
+sampling Passed
+acoustic Passed
+  ✓   3 [chromium] › tests/heading.spec.ts:162:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (30.4s)
+collaboration Passed
+filter Passed
+front Passed
+adaptive Passed
+expedition Passed
+  ✓   4 [chromium] › tests/heading.spec.ts:216:1 › workspace remembers split positions and custom files, saves plots and exposes checkpoint recovery (14.3s)
+  ✓   5 [chromium] › tests/recovery.spec.ts:4:1 › browser restart, earlier schema, backup recovery and rejected project (4.7s)
+  ✓   6 [chromium] › tests/recovery.spec.ts:72:1 › mobile workstation, guided narration, file hints, fault reset and 2D planning (2.3s)
+  ✓   1 [chromium] › tests/expedition.spec.ts:11:1 › a fresh student builds the complete Nautilus project, reruns the expedition and exports (1.2m)
+  ✓   7 [chromium] › tests/recovery.spec.ts:120:1 › workstation records an offline build and distinguishes changes to input (6.2s)
+  ✓   9 [chromium] › tests/site.spec.ts:19:1 › first study, quiz feedback, bookmark, notes, theme and transfer (1.8s)
+Medium width, callbacks, largest gap ms, canvas [ 1440, 109, 19, 922, 459 ]
+  ✓  10 [chromium] › tests/site.spec.ts:59:1 › search via keyboard, glossary, settings and focus (1.0s)
+Low width, callbacks, largest gap ms, canvas [ 390, 109, 19, 319, 207 ]
+  ✓  11 [chromium] › tests/site.spec.ts:75:1 › mobile navigation, chart controls and layout (1.4s)
+  ✓   8 [chromium] › tests/rendering.spec.ts:3:1 › low and balanced display, sensor calibration, plots, sandbox and optional partner build (10.2s)
+  ✓  12 [chromium] › tests/site.spec.ts:92:1 › MOOS fault and acoustic sensitivity (638ms)
+  ✓  14 [chromium] › tests/site.spec.ts:105:1 › two-vehicle reporting, replanning and front failure (7.4s)
+  ✓  15 [chromium] › tests/site.spec.ts:140:1 › lab edits, error diagnostics and sensor view (5.1s)
+  ✓  16 [chromium] › tests/site.spec.ts:154:1 › continuous lesson advance and restoration with a deterministic speech engine (4.3s)
+  ✓  17 [chromium] › tests/site.spec.ts:202:1 › course routes, exams, downloads and mobile fit (2.6s)
+  ✓  13 [chromium] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (19.9s)
+  -  19 [webkit] › tests/expedition.spec.ts:11:1 › a fresh student builds the complete Nautilus project, reruns the expedition and exports
+  -  20 [webkit] › tests/heading.spec.ts:50:1 › workstation geometry, live steering, controls, optics, pause, restart, marine sensors and route edits
+  ✓  18 [chromium] › tests/site.spec.ts:228:1 › accessibility scan (4.3s)
+  ✓  22 [chromium] › tests/site.spec.ts:249:1 › lesson diagrams, silent reading, section restore and speed (8.6s)
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+  ✓  23 [chromium] › tests/site.spec.ts:284:1 › exam retry, flashcard interval, all reference sections (12.4s)
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+  ✓  24 [chromium] › tests/site.spec.ts:314:1 › offline lessons, download and simulated chart (12.2s)
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+  -  25 [webkit] › tests/recovery.spec.ts:4:1 › browser restart, earlier schema, backup recovery and rejected project
+  ✓  21 [webkit] › tests/heading.spec.ts:162:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (52.6s)
+  -  27 [webkit] › tests/heading.spec.ts:216:1 › workspace remembers split positions and custom files, saves plots and exposes checkpoint recovery
+  ✓  26 [webkit] › tests/recovery.spec.ts:72:1 › mobile workstation, guided narration, file hints, fault reset and 2D planning (8.8s)
+  -  28 [webkit] › tests/rendering.spec.ts:3:1 › low and balanced display, sensor calibration, plots, sandbox and optional partner build
+  -  29 [webkit] › tests/recovery.spec.ts:120:1 › workstation records an offline build and distinguishes changes to input
+  ✓  31 [webkit] › tests/site.spec.ts:19:1 › first study, quiz feedback, bookmark, notes, theme and transfer (2.8s)
+  ✓  32 [webkit] › tests/site.spec.ts:59:1 › search via keyboard, glossary, settings and focus (1.9s)
+  ✓  33 [webkit] › tests/site.spec.ts:75:1 › mobile navigation, chart controls and layout (1.9s)
+  ✓  34 [webkit] › tests/site.spec.ts:92:1 › MOOS fault and acoustic sensitivity (1.7s)
+  ✓  35 [webkit] › tests/site.spec.ts:105:1 › two-vehicle reporting, replanning and front failure (8.4s)
+  ✓  30 [webkit] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (19.1s)
+  ✓  36 [webkit] › tests/site.spec.ts:140:1 › lab edits, error diagnostics and sensor view (5.8s)
+  -  37 [firefox] › tests/expedition.spec.ts:11:1 › a fresh student builds the complete Nautilus project, reruns the expedition and exports
+  -  39 [firefox] › tests/heading.spec.ts:50:1 › workstation geometry, live steering, controls, optics, pause, restart, marine sensors and route edits
+  ✓  38 [webkit] › tests/site.spec.ts:154:1 › continuous lesson advance and restoration with a deterministic speech engine (4.8s)
+  -  41 [webkit] › tests/site.spec.ts:202:1 › course routes, exams, downloads and mobile fit
+  -  42 [webkit] › tests/site.spec.ts:228:1 › accessibility scan
+  ✓  43 [webkit] › tests/site.spec.ts:249:1 › lesson diagrams, silent reading, section restore and speed (3.1s)
+  ✓  44 [webkit] › tests/site.spec.ts:284:1 › exam retry, flashcard interval, all reference sections (3.6s)
+  -  45 [webkit] › tests/site.spec.ts:314:1 › offline lessons, download and simulated chart
+  -  46 [firefox] › tests/recovery.spec.ts:4:1 › browser restart, earlier schema, backup recovery and rejected project
+Measured trial {"target":90,"at5":85.63858981440609,"peak":92.4213179198236,"outside":14.4,"end":90.0416586207952}
+  ✓  47 [firefox] › tests/recovery.spec.ts:72:1 › mobile workstation, guided narration, file hints, fault reset and 2D planning (29.5s)
+  -  48 [firefox] › tests/recovery.spec.ts:120:1 › workstation records an offline build and distinguishes changes to input
+  -  49 [firefox] › tests/rendering.spec.ts:3:1 › low and balanced display, sensor calibration, plots, sandbox and optional partner build
+Measured trial {"target":180,"at5":117.42266726733482,"peak":191.8846505135631,"outside":27,"end":179.87867569859588}
+  ✓  50 [firefox] › tests/site.spec.ts:19:1 › first study, quiz feedback, bookmark, notes, theme and transfer (20.7s)
+  ✓  51 [firefox] › tests/site.spec.ts:59:1 › search via keyboard, glossary, settings and focus (10.8s)
+  ✓  52 [firefox] › tests/site.spec.ts:75:1 › mobile navigation, chart controls and layout (6.1s)
+Measured trial {"target":90,"at5":79.95307886146315,"peak":90.27600623222463,"outside":15.200000000000001,"end":90.07150856414574}
+  ✓  53 [firefox] › tests/site.spec.ts:92:1 › MOOS fault and acoustic sensitivity (4.7s)
+Measured trial {"target":90,"at5":75.04319473262876,"peak":75.18644027444532,"outside":30,"end":75.02080755536446}
+  ✓  54 [firefox] › tests/site.spec.ts:105:1 › two-vehicle reporting, replanning and front failure (10.4s)
+  ✓  55 [firefox] › tests/site.spec.ts:140:1 › lab edits, error diagnostics and sensor view (6.4s)
+  ✓  56 [firefox] › tests/site.spec.ts:154:1 › continuous lesson advance and restoration with a deterministic speech engine (36.0s)
+  -  57 [firefox] › tests/site.spec.ts:202:1 › course routes, exams, downloads and mobile fit
+  -  58 [firefox] › tests/site.spec.ts:228:1 › accessibility scan
+  ✓  59 [firefox] › tests/site.spec.ts:249:1 › lesson diagrams, silent reading, section restore and speed (6.7s)
+  ✘  40 [firefox] › tests/heading.spec.ts:162:1 › authentic heading changes, gain comparison, zero output, syntax recovery and waypoint reuse (2.2m)
+  -  61 [firefox] › tests/heading.spec.ts:216:1 › workspace remembers split positions and custom files, saves plots and exposes checkpoint recovery
+  ✓  60 [firefox] › tests/site.spec.ts:284:1 › exam retry, flashcard interval, all reference sections (3.0s)
+  -  63 [firefox] › tests/site.spec.ts:314:1 › offline lessons, download and simulated chart
+  ✘  62 [firefox] › tests/tank.spec.ts:15:1 › student edits, compiles, observes, reloads and corrects real C++ (49.2s)
+
+heading / Firefox
+Error: expect(locator).toHaveText(expected) failed
+
+Locator:  locator('.live')
+Expected: "Error"
+Received: "Compiling"
+Timeout:  5000ms
+
+tank / Firefox
+Error: expect(locator).toHaveText(expected) failed
+
+Locator:  getByRole('status')
+Expected: "Interrupted"
+Received: "LIVE"
+Timeout:  10000ms
+
+43 passed, 18 skipped, 2 timed out in Firefox.
+See the isolated Firefox results for the two timeouts.

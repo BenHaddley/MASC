@@ -16,6 +16,7 @@ let epoch = 0
 export function quiet() {
   epoch++
   window.speechSynthesis?.cancel()
+  if (window.speechSynthesis?.paused) window.speechSynthesis.resume()
 }
 export function speak(text: string, done = () => {}) {
   quiet()
@@ -51,6 +52,12 @@ export function explain(line: string) {
   const getMethod = line.match(/\.(\w+)\s*\(/)?.[1] || ''
   const reads = (inputs as Record<string, string>)[getMethod],
     writes = (outputs as Record<string, string>)[getMethod]
+  if (line.includes('std::remainder'))
+    return 'Choose the shortest signed difference in degrees. A full revolution is 360 degrees.'
+  if (line.includes('kp * error'))
+    return 'Multiply gain by signed heading error. A gain of 0.6 and a 15 degree error request 9 degrees of rudder.'
+  if (line.includes('auv.setRudder'))
+    return 'Command the rudder in degrees. The servo limits travel to 30 degrees on each side and moves progressively.'
   const why = reads
     ? 'Read channel ' + reads + ' from the vehicle.'
     : writes

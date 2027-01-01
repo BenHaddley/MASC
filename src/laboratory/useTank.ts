@@ -21,6 +21,7 @@ type Live = {
   source?: Snapshot
   code?: WebAssembly.Module
   peerMod?: WebAssembly.Module
+  warnings: string
   signature: string
   timer: number
   guard: number
@@ -46,6 +47,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     worker: null,
     compiler: null,
     signature: '',
+    warnings: '',
     guard: 0,
     timer: 0,
     busy: false,
@@ -55,6 +57,8 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     clock: 0,
     carry: 0,
   }).current
+  const until = useRef(0),
+    tick = useRef(0)
   const factor = useRef(1)
   factor.current = rate
   function kill() {
@@ -90,12 +94,14 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
   }
   function reset() {
     stop()
+    until.current = 0
     clear()
     state.source = undefined
     set('Ready')
     message('Reset · Source retained.')
   }
   function update(patch: Delta) {
+    if (patch.route) path(patch.route)
     Object.assign(state.delta, patch)
   }
   function send(payload: object, limit = 2200) {
@@ -114,10 +120,10 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     const now = performance.now()
     state.carry += (Math.min(250, now - state.clock) * factor.current) / 50
     state.clock = now
-    const n = Math.floor(state.carry)
+    const n = Math.min(100, Math.floor(state.carry))
     if (n > 0 && !state.busy) {
       state.carry -= n
-      send({ count: n })
+      send({ count: until.current > tick.current ? Math.min(n, until.current - tick.current) : n })
     }
     state.timer = window.setTimeout(next, 32)
   }
@@ -138,6 +144,7 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
     state.source = source
     state.delta = {}
     state.carry = 0
+    tick.current = 0
     clear()
     function fail(s: string) {
       kill()
@@ -152,10 +159,38 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       const worker = (state.worker = new Worker(new URL('./runtime.worker.ts', import.meta.url), {
         type: 'module',
       }))
-      worker.onerror = (e) => fail(e.message || 'Runtime unavailable')
-      worker.onmessage = ({ data: r }: { data: Response }) => {
+      const checking = action === 'Assess'
+      set(checking ? 'Testing' : 'Compiling')
+      state.guard = window.setTimeout(() => {
+        if (seq === state.seq) fail('Could not load the simulation worker. Check the connection and retry.')
+      }, 30000)
+      worker.onerror = (e) => {
+        if (seq === state.seq) fail(e.message || 'Runtime unavailable')
+      }
+      worker.onmessage = ({ data: r }: { data: Response | { ready: true } }) => {
         if (seq !== state.seq) return
         clearTimeout(state.guard)
+        // Loading the runtime over the network must not consume the student's execution budget.
+        if ('ready' in r) {
+          send(
+            {
+              mod,
+              peerMod: checking || manual ? undefined : state.peerMod,
+              trial,
+              manual,
+              assess: checking,
+              count: 1,
+            },
+            checking ? 12000 : 3000,
+          )
+          if (!checking) {
+            set('Running')
+            state.paused = false
+            state.clock = performance.now()
+            next()
+          }
+          return
+        }
         state.busy = false
         if (r.error) {
           fail(r.error)
@@ -167,6 +202,12 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
           onResult(source, r.reports)
           set(r.reports.every((r) => r.passed) ? 'Passed' : 'Retry')
           return
+        }
+        const previous = tick.current
+        tick.current = Math.round(r.frames[0].t * 20)
+        // A time already passed on this run still applies to the next build or restart.
+        if (previous < until.current && tick.current >= until.current) {
+          if (!state.paused) toggle()
         }
         show(r.frames)
         path(r.route)
@@ -182,24 +223,6 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
           set('Finished')
         }
       }
-      const checking = action === 'Assess'
-      set(checking ? 'Testing' : 'Running')
-      send(
-        {
-          mod,
-          peerMod: checking || manual ? undefined : state.peerMod,
-          trial,
-          manual,
-          assess: checking,
-          count: 1,
-        },
-        checking ? 12000 : 3000,
-      )
-      if (!checking) {
-        state.paused = false
-        state.clock = performance.now()
-        next()
-      }
     }
     if (action === 'Manual') {
       message('Manual hardware test · C++ disconnected')
@@ -207,9 +230,9 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       return
     }
     const partner = action === 'Run' && source.c.pair ? source.peer?.files : undefined
-    const signature = JSON.stringify([source.files, partner])
+    const signature = JSON.stringify([source.files, partner, source.c.pilot, source.c.cruise])
     if (state.code && state.signature === signature) {
-      message('Compiled · Reusing unchanged build.')
+      message('✓ Build successful.' + state.warnings)
       deploy(state.code)
       return
     }
@@ -237,16 +260,23 @@ export function useTank(onResult: (s: Snapshot, r: Report[]) => void) {
       state.signature = signature
       state.code = data.mod
       state.peerMod = data.peerMod
-      message('Build successful · C++17 → WebAssembly\n' + data.log)
+      state.warnings = data.log ? '\n' + data.log : ''
+      message('✓ Build successful.' + state.warnings)
       deploy(data.mod)
     }
     w.postMessage({
       files: source.files,
+      pilot: source.c.pilot,
+      cruise: source.c.cruise,
       partner,
       url: new URL(import.meta.env.BASE_URL + 'toolchain-22-13/bundle.js', location.origin).href,
     })
   }
   return {
+    breakpoint: until.current / 20,
+    pauseAt: (seconds: number) => {
+      until.current = Number.isFinite(seconds) ? Math.max(0, Math.round(seconds * 20)) : 0
+    },
     status,
     log,
     reports,

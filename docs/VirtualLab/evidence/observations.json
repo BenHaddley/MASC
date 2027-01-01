@@ -1,0 +1,2017 @@
+{
+  "url": "https://benhaddley.github.io/MASC/",
+  "browser": "161.0.8219.4",
+  "captures": [
+    {
+      "label": "workstation",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "0.0000040261221521744746",
+        "shaft": "4.586725274240679",
+        "t": "29.450000000000003",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line cm-activeLine": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "294",
+        "target": "90",
+        "value": "90.04981681545507"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "1672x941",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line cm-activeLine": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "1280x720",
+      "screen": [
+        1280,
+        720
+      ],
+      "page": [
+        1280,
+        720
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1280,
+          43
+        ],
+        "nav": [
+          0,
+          43,
+          44,
+          638
+        ],
+        "dleft": [
+          44,
+          43,
+          416,
+          638
+        ],
+        "filetabs": [
+          44,
+          43,
+          415,
+          43
+        ],
+        "cm-line cm-activeLine": [
+          106,
+          398,
+          354,
+          23
+        ],
+        "consoleBox": [
+          44,
+          511,
+          415,
+          170
+        ],
+        "viewtabs": [
+          461,
+          43,
+          819,
+          38
+        ],
+        "dview": [
+          461,
+          81,
+          819,
+          367
+        ],
+        "meters": [
+          461,
+          448,
+          819,
+          37
+        ],
+        "graphBox": [
+          461,
+          486,
+          819,
+          195
+        ],
+        "footer": [
+          0,
+          681,
+          1280,
+          39
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "1366x768",
+      "screen": [
+        1366,
+        768
+      ],
+      "page": [
+        1366,
+        768
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1366,
+          46
+        ],
+        "nav": [
+          0,
+          46,
+          47,
+          681
+        ],
+        "dleft": [
+          47,
+          46,
+          444,
+          681
+        ],
+        "filetabs": [
+          47,
+          46,
+          443,
+          46
+        ],
+        "cm-line cm-activeLine": [
+          113,
+          425,
+          378,
+          25
+        ],
+        "consoleBox": [
+          47,
+          545,
+          443,
+          181
+        ],
+        "viewtabs": [
+          492,
+          46,
+          874,
+          41
+        ],
+        "dview": [
+          492,
+          87,
+          874,
+          392
+        ],
+        "meters": [
+          492,
+          478,
+          874,
+          40
+        ],
+        "graphBox": [
+          492,
+          518,
+          874,
+          208
+        ],
+        "footer": [
+          0,
+          726,
+          1366,
+          42
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "1440x900",
+      "screen": [
+        1440,
+        900
+      ],
+      "page": [
+        1440,
+        900
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1440,
+          54
+        ],
+        "nav": [
+          0,
+          54,
+          50,
+          798
+        ],
+        "dleft": [
+          50,
+          54,
+          469,
+          798
+        ],
+        "filetabs": [
+          50,
+          54,
+          468,
+          54
+        ],
+        "cm-line cm-activeLine": [
+          119,
+          459,
+          399,
+          26
+        ],
+        "consoleBox": [
+          50,
+          639,
+          468,
+          212
+        ],
+        "viewtabs": [
+          518,
+          54,
+          922,
+          48
+        ],
+        "dview": [
+          518,
+          101,
+          922,
+          459
+        ],
+        "meters": [
+          518,
+          560,
+          922,
+          47
+        ],
+        "graphBox": [
+          518,
+          607,
+          922,
+          244
+        ],
+        "footer": [
+          0,
+          851,
+          1440,
+          49
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "1512x982",
+      "screen": [
+        1512,
+        982
+      ],
+      "page": [
+        1512,
+        982
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1512,
+          58
+        ],
+        "nav": [
+          0,
+          58,
+          52,
+          870
+        ],
+        "dleft": [
+          52,
+          58,
+          492,
+          870
+        ],
+        "filetabs": [
+          52,
+          58,
+          491,
+          58
+        ],
+        "cm-line cm-activeLine": [
+          125,
+          486,
+          419,
+          27
+        ],
+        "consoleBox": [
+          52,
+          697,
+          491,
+          232
+        ],
+        "viewtabs": [
+          544,
+          58,
+          968,
+          52
+        ],
+        "dview": [
+          544,
+          111,
+          968,
+          501
+        ],
+        "meters": [
+          544,
+          612,
+          968,
+          51
+        ],
+        "graphBox": [
+          544,
+          663,
+          968,
+          266
+        ],
+        "footer": [
+          0,
+          929,
+          1512,
+          53
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "1920x1080",
+      "screen": [
+        1920,
+        1080
+      ],
+      "page": [
+        1920,
+        1080
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1920,
+          64
+        ],
+        "nav": [
+          0,
+          64,
+          67,
+          957
+        ],
+        "dleft": [
+          67,
+          64,
+          625,
+          957
+        ],
+        "filetabs": [
+          67,
+          64,
+          624,
+          64
+        ],
+        "cm-line cm-activeLine": [
+          158,
+          597,
+          532,
+          35
+        ],
+        "consoleBox": [
+          67,
+          767,
+          624,
+          255
+        ],
+        "viewtabs": [
+          691,
+          64,
+          1229,
+          57
+        ],
+        "dview": [
+          691,
+          122,
+          1229,
+          551
+        ],
+        "meters": [
+          691,
+          673,
+          1229,
+          56
+        ],
+        "graphBox": [
+          691,
+          729,
+          1229,
+          293
+        ],
+        "footer": [
+          0,
+          1021,
+          1920,
+          59
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "2560x1440",
+      "screen": [
+        2560,
+        1440
+      ],
+      "page": [
+        2560,
+        1440
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          2560,
+          86
+        ],
+        "nav": [
+          0,
+          86,
+          89,
+          1276
+        ],
+        "dleft": [
+          89,
+          86,
+          833,
+          1276
+        ],
+        "filetabs": [
+          89,
+          86,
+          832,
+          86
+        ],
+        "cm-line cm-activeLine": [
+          211,
+          796,
+          709,
+          46
+        ],
+        "consoleBox": [
+          89,
+          1022,
+          832,
+          340
+        ],
+        "viewtabs": [
+          922,
+          86,
+          1638,
+          77
+        ],
+        "dview": [
+          922,
+          162,
+          1638,
+          735
+        ],
+        "meters": [
+          922,
+          897,
+          1638,
+          75
+        ],
+        "graphBox": [
+          922,
+          972,
+          1638,
+          390
+        ],
+        "footer": [
+          0,
+          1362,
+          2560,
+          78
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "3840x2160",
+      "screen": [
+        3840,
+        2160
+      ],
+      "page": [
+        3840,
+        2160
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "ready": "15",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          3840,
+          129
+        ],
+        "nav": [
+          0,
+          129,
+          133,
+          1914
+        ],
+        "dleft": [
+          133,
+          129,
+          1249,
+          1914
+        ],
+        "filetabs": [
+          133,
+          129,
+          1248,
+          129
+        ],
+        "cm-line cm-activeLine": [
+          317,
+          1194,
+          1065,
+          69
+        ],
+        "consoleBox": [
+          133,
+          1533,
+          1248,
+          510
+        ],
+        "viewtabs": [
+          1383,
+          129,
+          2457,
+          115
+        ],
+        "dview": [
+          1383,
+          243,
+          2457,
+          1102
+        ],
+        "meters": [
+          1383,
+          1345,
+          2457,
+          112
+        ],
+        "graphBox": [
+          1383,
+          1458,
+          2457,
+          585
+        ],
+        "footer": [
+          0,
+          2043,
+          3840,
+          117
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "side",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line cm-activeLine": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "above",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line cm-activeLine": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "orbit",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.6",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line cm-activeLine": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "inspection",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "-0.00028950163209753675",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "108904",
+        "fps": "60.6",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line cm-activeLine": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.0416586207952"
+      },
+      "values": [
+        "Heading",
+        "90.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "south",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "0.0019066728363237393",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "180",
+        "value": "179.87867569859588"
+      },
+      "values": [
+        "Heading",
+        "179.9°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "lower-gain",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "-0.0002740413439959031",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "90.07150856414574"
+      },
+      "values": [
+        "Heading",
+        "90.1°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "zero",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "0",
+        "shaft": "6.28318530717916",
+        "t": "30",
+        "triangles": "483400",
+        "fps": "60.0",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "300",
+        "target": "90",
+        "value": "75.02080755536446"
+      },
+      "values": [
+        "Heading",
+        "75.0°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "diagnostic",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+        "quality": "2",
+        "angle": "0",
+        "shaft": "0",
+        "t": "0",
+        "triangles": "483400",
+        "fps": "60.0",
+        "ready": "15"
+      },
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "0"
+      },
+      "values": [
+        "Heading",
+        "75.1°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "chart",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {},
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "6",
+        "target": "90",
+        "value": "75.1676652744805"
+      },
+      "values": [
+        "Heading",
+        "75.2°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    },
+    {
+      "label": "sensors",
+      "screen": [
+        1672,
+        941
+      ],
+      "page": [
+        1672,
+        941
+      ],
+      "model": {},
+      "panels": {
+        "header": [
+          0,
+          0,
+          1672,
+          56
+        ],
+        "nav": [
+          0,
+          56,
+          58,
+          834
+        ],
+        "dleft": [
+          58,
+          56,
+          544,
+          834
+        ],
+        "filetabs": [
+          58,
+          56,
+          543,
+          56
+        ],
+        "cm-line": [
+          138,
+          520,
+          463,
+          30
+        ],
+        "consoleBox": [
+          58,
+          668,
+          543,
+          222
+        ],
+        "viewtabs": [
+          602,
+          56,
+          1070,
+          50
+        ],
+        "dview": [
+          602,
+          106,
+          1070,
+          480
+        ],
+        "meters": [
+          602,
+          586,
+          1070,
+          49
+        ],
+        "graphBox": [
+          602,
+          635,
+          1070,
+          255
+        ],
+        "footer": [
+          0,
+          890,
+          1672,
+          51
+        ]
+      },
+      "graph": {
+        "samples": "12",
+        "target": "90",
+        "value": "75.87908166145303"
+      },
+      "values": [
+        "Heading",
+        "75.9°",
+        "Depth",
+        "6.4 m",
+        "Speed",
+        "1.5 m/s",
+        "Battery",
+        "94%"
+      ]
+    }
+  ],
+  "timings": [
+    {
+      "q": "Low",
+      "fps": [
+        30,
+        30,
+        30
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+      "canvas": [
+        909,
+        408
+      ]
+    },
+    {
+      "q": "Medium",
+      "fps": [
+        60,
+        60,
+        60
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+      "canvas": [
+        1070,
+        480
+      ]
+    },
+    {
+      "q": "High",
+      "fps": [
+        60,
+        60,
+        60
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+      "canvas": [
+        1070,
+        480
+      ]
+    },
+    {
+      "q": "Ultra",
+      "fps": [
+        60,
+        60,
+        60
+      ],
+      "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M2 Pro, Unspecified Version)",
+      "canvas": [
+        1070,
+        480
+      ]
+    }
+  ],
+  "errors": []
+}
