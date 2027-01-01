@@ -4,7 +4,7 @@ import { assessments } from '../content/assessment'
 import { unit } from '../course'
 import { Flow } from './Diagram'
 import { steps } from '../course'
-import { useEffect, useState, useRef } from 'react'
+import { lazy, Suspense, useEffect, useState, useRef } from 'react'
 import {
   ArrowRight,
   ArrowLeft,
@@ -65,23 +65,18 @@ function Rich({ text }: { text: string }) {
   )
 }
 
-export function Video({ id }: { id: string }) {
-  const [active, set] = useState(false)
+const ReaderClip = lazy(() => import('../core/ReaderClip'))
+export function Video({ id, lessonId }: { id: string; lessonId:string }) {
   const [key, title, author, goal, desc, watch, question, duration, stamp] = videos[id]
   const vimeo = /^\d+$/.test(key)
   const url = vimeo ? 'https://vimeo.com/' + key : 'https://www.youtube.com/watch?v=' + key
-  const embed = vimeo
-    ? 'https://player.vimeo.com/video/' + key + '?dnt=1&autoplay=1'
-    : 'https://www.youtube-nocookie.com/embed/' + key + '?autoplay=1'
-  useEffect(() => {
-    function close() {
-      set(false)
-    }
-    window.addEventListener('masc-unload-video', close)
-    return () => window.removeEventListener('masc-unload-video', close)
-  }, [])
   return (
     <section className="video panel">
+      <Suspense fallback={<a href={'#/learn/'+lessonId}>Open the practical lesson</a>}>
+        <ReaderClip id={lessonId} key={lessonId} />
+      </Suspense>
+      <hr />
+      <strong>Further viewing · full source</strong>{' '}
       <small>
         {author}
         {duration ? ' · ' + duration : ''}
@@ -90,50 +85,9 @@ export function Video({ id }: { id: string }) {
       <p data-read="video">
         {desc} {goal}
       </p>
-      {vimeo && (
-        <p className="muted">
-          Vimeo may restrict embedded playback. Open the original on Vimeo or use the narrated diagram
-          above and the mission controls below.
-        </p>
-      )}
-      {active && (
-        <iframe
-          title={title}
-          allowFullScreen
-          allow="autoplay; fullscreen; picture-in-picture"
-          src={embed}
-        />
-      )}
-      <div className="row">
-        <button
-          className="primary"
-          onPointerDown={() => signal('pause')}
-          onClick={() => {
-            signal('pause')
-            set(!active)
-          }}
-        >
-          {active ? (
-            'Close video'
-          ) : (
-            <>
-              <Play />
-              Watch here
-            </>
-          )}
-        </button>
-        <a
-          href={url}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => {
-            signal('pause')
-            set(false)
-          }}
-        >
-          Open {vimeo ? 'Vimeo' : 'YouTube'} <ExternalLink size={15} />
-        </a>
-      </div>
+      <a href={url} target="_blank" rel="noopener" onClick={() => { signal('pause'); signal('unload-video') }}>
+        Open {vimeo ? 'Vimeo' : 'YouTube'} <ExternalLink size={15} />
+      </a>
       {stamp && <p>{stamp}</p>}
       <p data-read="video">
         <strong>Watch for</strong> · {watch}
@@ -645,7 +599,7 @@ export function LessonPage({ l, focus, onFocus }: { l: Lesson; focus: boolean; o
         <h2 id="video" data-read="heading">
           Watch and compare
         </h2>
-        <Video id={l.video} />
+        <Video id={l.video} lessonId={l.id} />
         <h2 id="experiment" data-read="heading">
           Try it on the simulator
         </h2>

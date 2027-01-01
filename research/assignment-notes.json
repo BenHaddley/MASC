@@ -1,0 +1,1522 @@
+{
+ "masc-010": {
+  "video": "ITvtZgz4UQk",
+  "start": 0,
+  "end": 145,
+  "basis": "cue samples",
+  "question": "What can a crew learn by inspecting the vehicle straight after the pool test?",
+  "check": "The crew checks the vehicle for damage. The cut stops in a question about activation. Find a complete launch and recovery cycle."
+ },
+ "masc-049": {
+  "video": "2rUJLzDEUDo",
+  "start": 0,
+  "end": 157,
+  "basis": "cue samples",
+  "question": "Which factors turn one metre per second into knots?",
+  "check": "The ending starts a time conversion. Wait for both the distance and the time conversion before using this example."
+ },
+ "masc-070": {
+  "video": "HpU5q7smq30",
+  "start": 30,
+  "end": 190,
+  "basis": "task only",
+  "question": "Where would you measure advance along the original course?",
+  "check": "Check Portuguese narration, scale and forward displacement. Require English support and a complete turn."
+ },
+ "masc-071": {
+  "video": "Gip3iG2A2zE",
+  "start": 0,
+  "end": 145,
+  "basis": "cue samples",
+  "question": "How does the shape of the speed trace change as the vehicle slows?",
+  "check": "The road vehicle comparison stops while two effects are being combined. Separate rolling resistance from the drag model used underwater."
+ },
+ "b1": {
+  "video": "3KtvntX2FD0",
+  "start": 480,
+  "end": 635,
+  "basis": "cue samples",
+  "question": "Which processes appear when Alpha starts?",
+  "check": "The WSL setup reaches the Alpha process list. Require the database name and port before using the excerpt as a MOOSDB demonstration."
+ },
+ "masc-080": {
+  "video": "CIlR6OMyhds",
+  "start": 0,
+  "end": 150,
+  "basis": "cue samples",
+  "question": "What links each observer to the object sending notifications?",
+  "check": "The observer classes motivate subscription. The end cuts through an interface description and leaves the MOOS key untested."
+ },
+ "tester": {
+  "video": "sGFXFJa14v4",
+  "start": 20,
+  "end": 170,
+  "basis": "cue samples",
+  "question": "Which component receives the trigger and what clock determines the next event?",
+  "check": "The example concerns lighting triggers. Require a trace of message intervals for the robotics task."
+ },
+ "masc-086": {
+  "video": "LN4paeHpL3E",
+  "start": 90,
+  "end": 244,
+  "basis": "cue samples",
+  "question": "Which running process should receive the depth update and how would you recognise silence?",
+  "check": "The speaker describes a physical laboratory and a vehicle. The assignment needs a live database and the timestamp of the last depth message."
+ },
+ "l16": {
+  "video": "AoJQS10Ewn4",
+  "start": 0,
+  "end": 155,
+  "basis": "cue samples",
+  "question": "Which quantity can the optimiser vary and which quantity does it score?",
+  "check": "Stop after the names for the decision variables. The lesson must still explain the circular domain."
+ },
+ "bravo": {
+  "video": "dlaiIqyl8MU",
+  "start": 0,
+  "end": 165,
+  "basis": "cue samples",
+  "question": "How does moving the syringe change the glider’s motion?",
+  "check": "The glider demonstration cuts through an explanation of pitch. The timed behaviour is a separate Nautilus exercise."
+ },
+ "masc-131": {
+  "video": "o4T3Ie2HnJU",
+  "start": 60,
+  "end": 225,
+  "basis": "cue samples",
+  "question": "Which navigation modes could return the boat to its launch point?",
+  "check": "The excerpt mixes a career story and a mode list. A current-compensation demonstration needs a visible track error."
+ },
+ "masc-134": {
+  "video": "RtRvOviVQPw",
+  "start": 0,
+  "end": 157,
+  "basis": "task only",
+  "question": "Where does the vehicle begin its next survey leg?",
+  "check": "Check the map for an actual turn and evidence of a completed leg before linking path planning to execution."
+ },
+ "masc-139": {
+  "video": "sNQfoYm3WI0",
+  "start": 15,
+  "end": 176,
+  "basis": "cue samples",
+  "question": "Why would a single noise reading misrepresent the soundscape?",
+  "check": "The speaker links location and time to sound level. The end cuts into a qualification about the measurement."
+ },
+ "l5": {
+  "video": "RHGr_j4QadA",
+  "start": 7,
+  "end": 178,
+  "basis": "cue samples",
+  "question": "What makes a refracted ray turn back towards the channel axis?",
+  "check": "The path reversals provide a starting point. Confirm the gradient and a complete explanation of refraction."
+ },
+ "masc-145": {
+  "video": "5HN3zJ3jNG0",
+  "start": 30,
+  "end": 186,
+  "basis": "cue samples",
+  "question": "Which simulated channel effects could produce more than one arrival?",
+  "check": "The list includes absorption, Doppler and multipath. Check for a resolved delay plot before teaching peak separation."
+ },
+ "masc-148": {
+  "video": "ueqoG3yovHU",
+  "start": 0,
+  "end": 155,
+  "basis": "cue samples",
+  "question": "Which fields consume bytes even when the user sends little data?",
+  "check": "The excerpt ends before the payload limit. Keep the header and trailer distinct in the calculation."
+ },
+ "modem": {
+  "video": "Ufe0GRQMMvc",
+  "start": 0,
+  "end": 138,
+  "basis": "cue samples",
+  "question": "Which acoustic link parameters affect the coverage map?",
+  "check": "The modem coverage example ends during the buoy discussion. Follow a particular Goby message in the lab."
+ },
+ "l7": {
+  "video": "TGcgLs9Lnls",
+  "start": 90,
+  "end": 250,
+  "basis": "cue samples",
+  "question": "What information is missing when one vehicle cannot observe another?",
+  "check": "A multi-vehicle mission motivates the network. Check actual community names and connection direction separately."
+ },
+ "paths": {
+  "video": "mWz3lGOmt6E",
+  "start": 120,
+  "end": 280,
+  "basis": "cue samples",
+  "question": "What is the unit of work in the warehouse example?",
+  "check": "The speaker introduces robot allocation, then digresses. Require the assignment costs and a feasible matching."
+ },
+ "share": {
+  "video": "KLDLpS6APSE",
+  "start": 100,
+  "end": 255,
+  "basis": "cue samples",
+  "question": "What evidence would allow two robots to combine observations safely?",
+  "check": "Deployment background reaches a wreck survey. Require vehicle identity, time and position in a shared record."
+ },
+ "masc-165": {
+  "video": "9QzTo3xELiI",
+  "start": 105,
+  "end": 255,
+  "basis": "cue samples",
+  "question": "Which measurements could a robot distrust when choosing a new plan?",
+  "check": "Adversarial data leads into a new research question. The remaining-visit decision is absent from this selection."
+ },
+ "competition": {
+  "video": "zQKk3jPQvvQ",
+  "start": 90,
+  "end": 254,
+  "basis": "cue samples",
+  "question": "What needs to stay constant when comparing two generations of a survey vehicle?",
+  "check": "The lab tour introduces several platforms. It does not establish how to pair runs using the same seed."
+ },
+ "l19": {
+  "video": "zUwnp5WfbhE",
+  "start": 0,
+  "end": 158,
+  "basis": "cue samples",
+  "question": "Which observations distinguish a front from a single anomalous reading?",
+  "check": "The fleet narrative ends mid-explanation after a recovery. Require repeated measurements across a boundary."
+ },
+ "fuse": {
+  "video": "6qV3YjFppuc",
+  "start": 35,
+  "end": 185,
+  "basis": "cue samples",
+  "question": "Why is collecting several measurements insufficient to obtain a position estimate?",
+  "check": "The broad definition of fusion is useful. The cut stops as the next component is named."
+ },
+ "l24": {
+  "video": "WroIS3pPfjM",
+  "start": 0,
+  "end": 150,
+  "basis": "cue samples",
+  "question": "What happens to uncertainty when a measurement update is missing?",
+  "check": "The discussion assumes an existing covariance model. Require a prediction-only interval and a returning fix."
+ },
+ "l26": {
+  "video": "YDtFhAJ7n4w",
+  "start": 0,
+  "end": 160,
+  "basis": "cue samples",
+  "question": "Which timed instruction would need to be saved to repeat this mission?",
+  "check": "The planner example begins setting a wait duration and ends during the edit. Verify a complete saved mission."
+ },
+ "masc-186": {
+  "video": "ZIyOotAOp1Y",
+  "start": 0,
+  "end": 160,
+  "basis": "task only",
+  "question": "Which visible check gives the crew a reason to hold the launch?",
+  "check": "Confirm a preflight result and recovery condition. A deployment sequence alone cannot establish calibration."
+ },
+ "masc-187": {
+  "video": "eR8TQ2rXTbE",
+  "start": 0,
+  "end": 150,
+  "basis": "task only",
+  "question": "What evidence would let another crew reproduce the baseline survey?",
+  "check": "Check that the survey gives a starting configuration, route and outcome suitable for comparison."
+ },
+ "f5": {
+  "video": "16d2lHc0Pe8",
+  "start": 187,
+  "end": 332,
+  "basis": "cue samples",
+  "question": "How can you confirm the current directory before running a command?",
+  "check": "The shell and graphical views need an explicit common path. End after the comparison is complete."
+ },
+ "masc-020": {
+  "video": "-TkoO8Z07hI",
+  "start": 810,
+  "end": 955,
+  "basis": "cue samples",
+  "question": "Which value is stored and what expression is sent to the terminal?",
+  "check": "The sum is being printed when the cut finishes. Include the numerical output."
+ },
+ "masc-021": {
+  "video": "-TkoO8Z07hI",
+  "start": 1454,
+  "end": 1580,
+  "basis": "cue samples",
+  "question": "What error should the compiler give when a constant is reassigned?",
+  "check": "The compiler example reaches a read-only variable. Include the corrective edit."
+ },
+ "masc-022": {
+  "video": "-TkoO8Z07hI",
+  "start": 2598,
+  "end": 2740,
+  "basis": "cue samples",
+  "question": "Which expression changes the stored value and which merely computes a result?",
+  "check": "The operator examples change midway through the final statement. Check the output before cutting."
+ },
+ "masc-023": {
+  "video": "-TkoO8Z07hI",
+  "start": 2825,
+  "end": 2985,
+  "basis": "cue samples",
+  "question": "How does the program decide whether input was usable?",
+  "check": "Inspect the actual input operation and extraction result. Receiving a number alone does not validate its range."
+ },
+ "masc-025": {
+  "video": "-TkoO8Z07hI",
+  "start": 3524,
+  "end": 3674,
+  "basis": "cue samples",
+  "question": "What happens on the boundary where age equals the threshold?",
+  "check": "The code moves from a simple comparison to an additional branch. Finish one trace first."
+ },
+ "masc-026": {
+  "video": "-TkoO8Z07hI",
+  "start": 4733,
+  "end": 4880,
+  "basis": "cue samples",
+  "question": "When is a compound condition false even though one operand is true?",
+  "check": "The temperature example ends before the upper bound is fully stated."
+ },
+ "masc-027": {
+  "video": "-TkoO8Z07hI",
+  "start": 3820,
+  "end": 3970,
+  "basis": "cue samples",
+  "question": "When does the default branch execute?",
+  "check": "The switch construction needs a complete default case and a check for fall-through."
+ },
+ "masc-028": {
+  "video": "-TkoO8Z07hI",
+  "start": 6135,
+  "end": 6285,
+  "basis": "cue samples",
+  "question": "Which three parts of the for loop control the first value, stopping point and increment?",
+  "check": "The start matches the for-loop chapter. The end is inside the change to a step of two. Check the final printed sequence."
+ },
+ "masc-029": {
+  "video": "-TkoO8Z07hI",
+  "start": 10271,
+  "end": 10418,
+  "basis": "cue samples",
+  "question": "Which index retrieves the first element and which would exceed the array?",
+  "check": "The array of car names provides an index example. Verify the end of the access before introducing vectors."
+ },
+ "masc-030": {
+  "video": "-TkoO8Z07hI",
+  "start": 10894,
+  "end": 11046,
+  "basis": "cue samples",
+  "question": "Why is the upper bound strict when indexing the samples?",
+  "check": "The final condition is still being explained. Check the index used on the final iteration."
+ },
+ "masc-031": {
+  "video": "-TkoO8Z07hI",
+  "start": 7833,
+  "end": 7972,
+  "basis": "cue samples",
+  "question": "What does the function return when given a length?",
+  "check": "The area calculation illustrates return values. Distinguish printing inside the function from returning to the caller."
+ },
+ "masc-032": {
+  "video": "-TkoO8Z07hI",
+  "start": 8389,
+  "end": 8525,
+  "basis": "cue samples",
+  "question": "Can a function read a local variable declared inside another function?",
+  "check": "The example compares two scopes. Close after the successful or failed access is explained."
+ },
+ "masc-033": {
+  "video": "-TkoO8Z07hI",
+  "start": 14431,
+  "end": 14596,
+  "basis": "cue samples",
+  "question": "Does the caller’s variable change after the swap?",
+  "check": "Check both copies and references against the caller’s output. A function call alone is insufficient."
+ },
+ "masc-034": {
+  "video": "-TkoO8Z07hI",
+  "start": 18229,
+  "end": 18388,
+  "basis": "cue samples",
+  "question": "Which fields belong to a single student record?",
+  "check": "The record supplies a grouping analogy. Add a timestamp and units for the vehicle measurement."
+ },
+ "masc-035": {
+  "video": "-TkoO8Z07hI",
+  "start": 19772,
+  "end": 19928,
+  "basis": "cue samples",
+  "question": "Which arguments initialise the student object?",
+  "check": "The worked constructor should reach a fully initialised object before the clip ends."
+ },
+ "masc-038": {
+  "video": "-TkoO8Z07hI",
+  "start": 20571,
+  "end": 20724,
+  "basis": "cue samples",
+  "question": "What prevents an invalid temperature setting from reaching the object?",
+  "check": "The getter and setter example provides an interface check. Require an invalid input as well."
+ },
+ "masc-039": {
+  "video": "ix9cRaBkVe0",
+  "start": 349,
+  "end": 500,
+  "basis": "cue samples",
+  "question": "What value appears when a Python variable is included in a string?",
+  "check": "Keep one assignment, one print call and the output together."
+ },
+ "masc-040": {
+  "video": "ix9cRaBkVe0",
+  "start": 8583,
+  "end": 8740,
+  "basis": "cue samples",
+  "question": "What is the result of selecting an item by index?",
+  "check": "The list example needs a complete slice to support the second half of the task."
+ },
+ "masc-041": {
+  "video": "ix9cRaBkVe0",
+  "start": 11007,
+  "end": 11155,
+  "basis": "cue samples",
+  "question": "Which value does a missing dictionary key produce?",
+  "check": "Inspect the lookup method and its default. City names alone do not test missing data."
+ },
+ "masc-043": {
+  "video": "bLDbzcHwxM4",
+  "start": 1217,
+  "end": 1350,
+  "basis": "cue samples",
+  "question": "How does the data frame obtain its rows?",
+  "check": "The opening introduces pandas and a list. A CSV time series also needs a file read and ordered timestamps."
+ },
+ "masc-045": {
+  "video": "GPVsHOlRBBI",
+  "start": 22003,
+  "end": 22157,
+  "basis": "cue samples",
+  "question": "Which argument changes line width without changing the measurements?",
+  "check": "The styling example reaches other labels. Confirm both axes and physical units in the task."
+ },
+ "masc-047": {
+  "video": "GPVsHOlRBBI",
+  "start": 18105,
+  "end": 18248,
+  "basis": "cue samples",
+  "question": "What grouping decides which observations belong in a monthly comparison?",
+  "check": "Use the grouping idea for survey runs. Verify a common denominator before comparing costs."
+ },
+ "masc-054": {
+  "video": "LftL6dA6tzE",
+  "start": 84,
+  "end": 235,
+  "basis": "cue samples",
+  "question": "Whose point of view defines the forward direction?",
+  "check": "The door and car analogies introduce frames. Require an explicit conversion of a vector to the world frame."
+ },
+ "masc-057": {
+  "video": "mQqMUZqpkZw",
+  "start": 399,
+  "end": 548,
+  "basis": "cue samples",
+  "question": "Which initial condition is used for the next integration step?",
+  "check": "The discussion moves to a spring. Keep one numerical update and its units together."
+ },
+ "l3": {
+  "video": "O1PgqUqZKTA",
+  "start": 672,
+  "end": 815,
+  "basis": "cue samples",
+  "question": "Which channel carries a message when producer and consumer run at different rates?",
+  "check": "The explanation reaches asynchronous channels. Identify the corresponding MOOS variable separately."
+ },
+ "b3": {
+  "video": "1f2XyEPXh0o",
+  "start": 638,
+  "end": 795,
+  "basis": "cue samples",
+  "question": "Which field changes after a single ROS publication?",
+  "check": "The message example supplies a value for x. Show the equivalent uPokeDB edit and verify the receiving MOOS variable."
+ },
+ "b4": {
+  "video": "pAdtyJJdk2A",
+  "start": 57,
+  "end": 205,
+  "basis": "cue samples",
+  "question": "What does the launch configuration start together?",
+  "check": "The excerpt introduces documentation and a configuration. The MOOS activity needs a pAntler block and observed process list."
+ },
+ "masc-082": {
+  "video": "wfCuPQ_6VbI",
+  "start": 1143,
+  "end": 1295,
+  "basis": "cue samples",
+  "question": "What causes the callback to run?",
+  "check": "The ending introduces a callback. Show the timing of OnNewMail and Iterate separately with a MOOS trace."
+ },
+ "masc-090": {
+  "video": "Gg25GfA456o",
+  "start": 4445,
+  "end": 4600,
+  "basis": "cue samples",
+  "question": "Which class owns the publisher node?",
+  "check": "The excerpt is still describing inheritance. Check the timer, publish call and observed output."
+ },
+ "masc-091": {
+  "video": "Gg25GfA456o",
+  "start": 5596,
+  "end": 5750,
+  "basis": "cue samples",
+  "question": "Which subscription delivers data to the callback?",
+  "check": "The tutorial refers back to a publisher. Check a complete callback and the value printed by it."
+ },
+ "masc-092": {
+  "video": "HJAE5Pk8Nyw",
+  "start": 1464,
+  "end": 1610,
+  "basis": "cue samples",
+  "question": "Which component requests a response from the service?",
+  "check": "A teleoperation example illustrates a client. Compare its completion behaviour with a long-running action."
+ },
+ "masc-096": {
+  "video": "0UW3pi6sN5s",
+  "start": 90,
+  "end": 126,
+  "basis": "cue samples",
+  "question": "Where does the same sensor value appear on the other side of the bridge?",
+  "check": "The simulator movement needs a matching message in both systems to demonstrate a bridge."
+ },
+ "masc-098": {
+  "video": "dynSWBXu9aA",
+  "start": 272,
+  "end": 415,
+  "basis": "cue samples",
+  "question": "Which signed difference causes the controller to change direction?",
+  "check": "The analogy introduces a goal. Retain the sign convention and a traced response."
+ },
+ "masc-103": {
+  "video": "0nS2YBCtBYM",
+  "start": 1695,
+  "end": 1850,
+  "basis": "cue samples",
+  "question": "What continues to grow while the actuator is held against its stop?",
+  "check": "Check saturation and the recovery after release. End before the transition to music."
+ },
+ "masc-105": {
+  "video": "yr6om0e0oAQ",
+  "start": 560,
+  "end": 715,
+  "basis": "cue samples",
+  "question": "Why can the derivative become large when measurement noise is small?",
+  "check": "The final phrase cuts through the discussion of a one-step difference. Keep the time interval visible."
+ },
+ "masc-121": {
+  "video": "GVsBt0h1bl8",
+  "start": 296,
+  "end": 450,
+  "basis": "cue samples",
+  "question": "Which residual would make you question a measurement?",
+  "check": "Require the threshold and the resulting acceptance decision alongside the distribution."
+ },
+ "l8": {
+  "video": "IPvYjXCsTg8",
+  "start": 2063,
+  "end": 2220,
+  "basis": "cue samples",
+  "question": "What identifies the host and port of the service?",
+  "check": "The example motivates addressing. Verify the simulated vehicles have distinct ports in the practical exercise."
+ },
+ "l20": {
+  "video": "MPkNWpwxz7M",
+  "start": 134,
+  "end": 285,
+  "basis": "task only",
+  "question": "Does filtering reduce noise at the cost of delaying a change?",
+  "check": "Check the spoken language and an English explanation of residuals. Inspect the plotted axes."
+ },
+ "roc": {
+  "video": "4jRBRDbJemM",
+  "start": 432,
+  "end": 580,
+  "basis": "cue samples",
+  "question": "Which errors are counted as false positives when the threshold moves?",
+  "check": "The clinical example is an analogy. Map its positive class to a detected contact before comparing rates."
+ },
+ "l17": {
+  "video": "zlcLipMrmow",
+  "start": 141,
+  "end": 295,
+  "basis": "cue samples",
+  "question": "What measurement defines similarity between two observations?",
+  "check": "The manifold introduction needs a quantitative distance and a contrasting pair of objects."
+ },
+ "masc-002": {
+  "video": "FTUiUOcFtWg",
+  "start": 668,
+  "end": 734,
+  "basis": "cue samples",
+  "question": "Which visible indicators tell the operator about ballast and orientation?",
+  "check": "The electronics and the lights connect a sensor state to an observation. Check the transition into the camera section."
+ },
+ "masc-003": {
+  "video": "PgKLecsFYFw",
+  "start": 135,
+  "end": 275,
+  "basis": "cue samples",
+  "question": "What force balance determines how much of an object sits below the surface?",
+  "check": "The argument moves from sinking to fractional immersion. End before introducing the next exercise."
+ },
+ "masc-004": {
+  "video": "PgKLecsFYFw",
+  "start": 308,
+  "end": 485,
+  "basis": "cue samples",
+  "question": "How does increasing speed change the opposing force?",
+  "check": "The cut enters during the force description and leaves during the summary. Keep the assumptions about the flow regime."
+ },
+ "masc-005": {
+  "video": "FTUiUOcFtWg",
+  "start": 198,
+  "end": 252,
+  "basis": "cue samples",
+  "question": "What drives each moving part of the submarine?",
+  "check": "Separate speed controllers, waterproofing and the surfaces that redirect the flow. Check which are visible."
+ },
+ "f2": {
+  "video": "dynSWBXu9aA",
+  "start": 95,
+  "end": 272,
+  "basis": "cue samples",
+  "question": "What observation lets the robot decide which motor to change?",
+  "check": "A motor and thermostat comparison introduces feedback. Connect each part to the corresponding vehicle signal."
+ },
+ "masc-007": {
+  "video": "FTUiUOcFtWg",
+  "start": 273,
+  "end": 363,
+  "basis": "cue samples",
+  "question": "Where must the antenna be relative to the water and the sealed hull?",
+  "check": "The antenna problem includes a seal detail. Confirm whether the picture also demonstrates the change in reception."
+ },
+ "masc-008": {
+  "video": "b_AlFtX4TdI",
+  "start": 64,
+  "end": 150,
+  "basis": "cue samples",
+  "question": "What other battery rating do you need to turn milliamp-hours into watt-hours?",
+  "check": "A numerical capacity example is followed by a link to an article. End with the calculation."
+ },
+ "masc-009": {
+  "video": "hP6NiGzOLmI",
+  "start": 10,
+  "end": 82,
+  "basis": "music cues only",
+  "question": "What observation shows that the robot has reached a waypoint?",
+  "check": "The available cues indicate music. Inspect the waypoint displays and require a separate recovery event."
+ },
+ "l1": {
+  "video": "jIYucTgdzLQ",
+  "start": 223,
+  "end": 370,
+  "basis": "task only",
+  "question": "Which version output would establish that this compiler is available?",
+  "check": "The Spanish installation title needs verified English support. Check a version command and an actual build."
+ },
+ "masc-013": {
+  "video": "Tc_jntovCM0",
+  "start": 118,
+  "end": 238,
+  "basis": "cue samples",
+  "question": "What part of the output identifies a line that matched the pattern?",
+  "check": "The excerpt introduces grep. Check an actual pattern and the displayed matching lines."
+ },
+ "masc-014": {
+  "video": "6jb_mOt0fFs",
+  "start": 102,
+  "end": 256,
+  "basis": "cue samples",
+  "question": "When will the same relative name resolve to a different file?",
+  "check": "The shell demonstration retraces a path from the root. The closing explanation continues across the cut."
+ },
+ "masc-015": {
+  "video": "mAFoROnOfHs",
+  "start": 3266,
+  "end": 3350,
+  "basis": "cue samples",
+  "question": "How does reversing the two revisions affect the diff?",
+  "check": "Keep both revision names and the sign of a changed line in view until the comparison is complete."
+ },
+ "bench": {
+  "video": "ksJ9bdSX5Yo",
+  "start": 1800,
+  "end": 1925,
+  "basis": "cue samples",
+  "question": "What does the compiler produce before linking can start?",
+  "check": "The excerpt discusses intermediate representations. Check the named object file and linker output."
+ },
+ "masc-017": {
+  "video": "IC4RY-MMPVs",
+  "start": 315,
+  "end": 434,
+  "basis": "cue samples",
+  "question": "Which file tells CMake what to build and what message confirms success?",
+  "check": "The terminal reaches a greeting. Confirm the configure, build and execute steps are distinguishable."
+ },
+ "masc-018": {
+  "video": "mAFoROnOfHs",
+  "start": 3624,
+  "end": 3796,
+  "basis": "cue samples",
+  "question": "What work survives a change of branch?",
+  "check": "The cut transitions to stash. The learner needs a safe recovery of one file while preserving independent work."
+ },
+ "masc-019": {
+  "video": "eA9Rmn0miAs",
+  "start": 627,
+  "end": 735,
+  "basis": "cue samples",
+  "question": "Which statement produces terminal output and which lines are ignored?",
+  "check": "Comments and programme structure are covered. Confirm the output window is visible."
+ },
+ "l2": {
+  "video": "-TkoO8Z07hI",
+  "start": 3363,
+  "end": 3524,
+  "basis": "cue samples",
+  "question": "Which two lengths are squared before taking the square root?",
+  "check": "A hypotenuse exercise maps to east and north differences. Confirm both input prompts and the result."
+ },
+ "masc-036": {
+  "video": "6y0bp-mnYU0",
+  "start": 3037,
+  "end": 3202,
+  "basis": "cue samples",
+  "question": "Which declaration must be visible to the calling file?",
+  "check": "The excerpt moves into private members. Confirm declaration, definition and linkage span two files."
+ },
+ "objects": {
+  "video": "0ebzPwixrJA",
+  "start": 152,
+  "end": 220,
+  "basis": "cue samples",
+  "question": "Which value changes when you step over the suspect statement?",
+  "check": "The breakpoint introduction needs a readable before-and-after value. Confirm the title variant and source."
+ },
+ "masc-042": {
+  "video": "tIrcxwLqzjQ",
+  "start": 620,
+  "end": 738,
+  "basis": "cue samples",
+  "question": "What result should a failing assertion produce?",
+  "check": "The assertion example compares several checks. End after a failing case and its explanation."
+ },
+ "masc-044": {
+  "video": "iYie42M1ZyU",
+  "start": 1495,
+  "end": 1538,
+  "basis": "cue samples",
+  "question": "How can you identify a missing field before changing a data set?",
+  "check": "The opening spends time on naming and loading. Confirm at least one missing value is handled explicitly."
+ },
+ "masc-046": {
+  "video": "FYji-5S8D2s",
+  "start": 170,
+  "end": 310,
+  "basis": "cue samples",
+  "question": "How many measurements contribute to the first complete moving average?",
+  "check": "The rolling-window example is useful if the first incomplete rows and the first complete result are visible."
+ },
+ "masc-048": {
+  "video": "-9qSUJTuec8",
+  "start": 74,
+  "end": 165,
+  "basis": "cue samples",
+  "question": "Which file must another researcher obtain before rerunning the analysis?",
+  "check": "The first reproducibility step reaches the data view. The practical still needs a clean rerun from an unchanged input."
+ },
+ "f3": {
+  "video": "lh1ksqymgIg",
+  "start": 0,
+  "end": 166,
+  "basis": "cue samples",
+  "question": "Which reference direction is used to measure the vector angle?",
+  "check": "Finish one complete vector decomposition and convert from mathematical angle to compass bearing separately."
+ },
+ "masc-051": {
+  "video": "BzZa1-Or_Xw",
+  "start": 6,
+  "end": 118,
+  "basis": "task only",
+  "question": "What angle in radians corresponds to a quarter turn?",
+  "check": "Check the source language and a visible conversion in both directions. Confirm that the trigonometric input is in radians."
+ },
+ "masc-052": {
+  "video": "5G5mwCGU63U",
+  "start": 151,
+  "end": 226,
+  "basis": "cue samples",
+  "question": "Why do headings just either side of north need a special subtraction rule?",
+  "check": "The code enters a control loop. Verify that the example actually crosses zero in both directions."
+ },
+ "masc-053": {
+  "video": "8u9F1eSTcX8",
+  "start": 371,
+  "end": 548,
+  "basis": "cue samples",
+  "question": "How far downstream does the current carry the vehicle during a crossing?",
+  "check": "The translated cues end at the result for part A. Confirm the drawing, units and English track."
+ },
+ "masc-055": {
+  "video": "Z_lFsNwZWDI",
+  "start": 390,
+  "end": 536,
+  "basis": "task only",
+  "question": "How much pressure does one more metre of water add at fixed density?",
+  "check": "The Spanish lecture has a pressure chapter. Verify the English wording and distinguish absolute from gauge pressure."
+ },
+ "masc-056": {
+  "video": "l_rw0RfS5x4",
+  "start": 261,
+  "end": 439,
+  "basis": "cue samples",
+  "question": "Which variable stays fixed when comparing acceleration under different pushes?",
+  "check": "The force and time graphs need readable axes and the conclusion from a controlled comparison."
+ },
+ "masc-058": {
+  "video": "b_AlFtX4TdI",
+  "start": 0,
+  "end": 36,
+  "basis": "cue samples",
+  "question": "How long must a load draw power to use a specified amount of energy?",
+  "check": "The clip starts describing a 100 W device but stops before the duration. Keep the full worked example."
+ },
+ "masc-059": {
+  "video": "AwsVBhO01dY",
+  "start": 328,
+  "end": 445,
+  "basis": "cue samples",
+  "question": "Why does moving the same force further along a wrench increase the moment?",
+  "check": "The bolt and wrench give the lever arm. Confirm the perpendicular component of the force."
+ },
+ "masc-060": {
+  "video": "rRyYSwut0XU",
+  "start": 0,
+  "end": 165,
+  "basis": "cue samples",
+  "question": "Could the code solve the equation correctly and still model the wrong behaviour?",
+  "check": "The introduction ends at the first verification method. Add a measured residual and an independent validation target."
+ },
+ "masc-061": {
+  "video": "Hg3EGzB3oqQ",
+  "start": 87,
+  "end": 229,
+  "basis": "cue samples",
+  "question": "Which axes move with the body when it rotates?",
+  "check": "The rotation sequence reaches a switch to fixed-frame terminology. Check the order before applying it to the six-degree model."
+ },
+ "masc-062": {
+  "video": "FTUiUOcFtWg",
+  "start": 68,
+  "end": 154,
+  "basis": "cue samples",
+  "question": "Which modification changes the distribution of mass and which changes displacement?",
+  "check": "A controller hardware discussion alone cannot explain equilibrium trim. Require a floating or submerged balance check."
+ },
+ "masc-063": {
+  "video": "wem3Hr96IVA",
+  "start": 172,
+  "end": 314,
+  "basis": "cue samples",
+  "question": "What creates the righting moment after a small tilt?",
+  "check": "Check whether the example is floating or fully submerged. A waterplane changes the buoyancy argument."
+ },
+ "masc-065": {
+  "video": "OmACJJ-XOC4",
+  "start": 64,
+  "end": 164,
+  "basis": "cue samples",
+  "question": "Which term opposes the motion if the velocity changes sign?",
+  "check": "The equation enters an integration step. Preserve the sign and the velocity dependence when transferring to code."
+ },
+ "masc-066": {
+  "video": "HoK4PWi0gt0",
+  "start": 240,
+  "end": 342,
+  "basis": "cue samples",
+  "question": "What force acts sideways even when the rudder is centred?",
+  "check": "Transverse thrust is a useful effect to identify. Propeller response time still needs its own step test."
+ },
+ "masc-067": {
+  "video": "EhqxmbCnGFo",
+  "start": 45,
+  "end": 120,
+  "basis": "cue samples",
+  "question": "Why does one rudder angle produce different turning forces at different speeds?",
+  "check": "The clip starts during water deflection and stops during a navigation example. Keep the requested 45–120 s interval for review and find clean spoken boundaries."
+ },
+ "masc-068": {
+  "video": "-AiUnUbL5hA",
+  "start": 77,
+  "end": 113,
+  "basis": "cue samples",
+  "question": "Which planes change pitch and which surface changes heading?",
+  "check": "The fin analogy separates pitch from horizontal steering. End after the vertical motion is explained."
+ },
+ "masc-069": {
+  "video": "sIjtn8DfL1c",
+  "start": 85,
+  "end": 182,
+  "basis": "cue samples",
+  "question": "What displacement must you add to the through-water motion to get the ground track?",
+  "check": "Chart positions and the tide triangle illustrate drift. Check which points were estimated and which were observed."
+ },
+ "b2": {
+  "video": "AHz7iMZ8oI0",
+  "start": 41,
+  "end": 187,
+  "basis": "cue samples",
+  "question": "Which topic inspection reveals the message type and changing value?",
+  "check": "The ROS example can motivate inspection. Require the learner to read the named variable from the correct MOOSDB."
+ },
+ "b5": {
+  "video": "UdU0IUzH2Y4",
+  "start": 265,
+  "end": 372,
+  "basis": "cue samples",
+  "question": "Which information can a bag reproduce after the original publisher stops?",
+  "check": "The recorded-file example needs visible timestamps. Relate them to the MOOS log clock separately."
+ },
+ "b6": {
+  "video": "8bsa_KTVo6M",
+  "start": 1396,
+  "end": 1474,
+  "basis": "cue samples",
+  "question": "Which two resources form the circular wait?",
+  "check": "Deadlock is a useful comparison. A silent pXRelay can also be waiting for an initial publication without a circular lock."
+ },
+ "l4": {
+  "video": "rGsyQHwWObA",
+  "start": 92,
+  "end": 246,
+  "basis": "cue samples",
+  "question": "Which timer causes a message to leave the node?",
+  "check": "The example sets up a publisher and shutdown. Map it to a separate Notify call in a MOOS application."
+ },
+ "masc-084": {
+  "video": "wY8MrBGVxYA",
+  "start": 425,
+  "end": 592,
+  "basis": "cue samples",
+  "question": "Where is the node parameter set before launch?",
+  "check": "The YAML example is specific to ROS. Find the analogous ProcessConfig block in a mission file."
+ },
+ "masc-085": {
+  "video": "gMnB15pdLvw",
+  "start": 860,
+  "end": 945,
+  "basis": "cue samples",
+  "question": "How many seconds should separate messages at two hertz?",
+  "check": "A slow publisher and a delayed consumer need different evidence. Compare timestamps at the database and the receiver."
+ },
+ "masc-087": {
+  "video": "HJAE5Pk8Nyw",
+  "start": 586,
+  "end": 685,
+  "basis": "cue samples",
+  "question": "Which node supplies the information seen by the turtle?",
+  "check": "The demonstration reaches node information. Verify the graph and topic names on the screen."
+ },
+ "masc-088": {
+  "video": "ce2L4Y4a4zQ",
+  "start": 26,
+  "end": 152,
+  "basis": "cue samples",
+  "question": "Which build step must finish before ROS can discover the executable?",
+  "check": "The package is created and built. Check whether the executable is registered and launched before the cut."
+ },
+ "masc-089": {
+  "video": "oogoUzsyPGE",
+  "start": 187,
+  "end": 319,
+  "basis": "task only",
+  "question": "What message type must the subscriber request to match its topic?",
+  "check": "Check English support and verify the complete type name on screen before assigning this interval."
+ },
+ "masc-093": {
+  "video": "WSoOMjNe9kw",
+  "start": 13,
+  "end": 173,
+  "basis": "cue samples",
+  "question": "What changes when only the queue depth is reduced?",
+  "check": "The verbose endpoint report distinguishes history depth from reliability. Retain a compatible and an incompatible example."
+ },
+ "masc-094": {
+  "video": "xJ3WAs8GndA",
+  "start": 207,
+  "end": 356,
+  "basis": "cue samples",
+  "question": "Where is a launch argument converted into a node parameter?",
+  "check": "The launch description is being edited. Check that the value is read back in a running node."
+ },
+ "masc-095": {
+  "video": "a-O1qM9_S7k",
+  "start": 0,
+  "end": 119,
+  "basis": "cue samples",
+  "question": "How do you identify the recorded topic before starting a replay?",
+  "check": "The chatter example introduces recording. Check the later replay and its timestamps."
+ },
+ "f4": {
+  "video": "tFVAaUcOm4I",
+  "start": 173,
+  "end": 306,
+  "basis": "cue samples",
+  "question": "How does a car compensate for going uphill without changing its target speed?",
+  "check": "The disturbance example relates the measured output to actuator effort. Keep the final drive signal in context."
+ },
+ "masc-099": {
+  "video": "tFVAaUcOm4I",
+  "start": 306,
+  "end": 457,
+  "basis": "cue samples",
+  "question": "What happens to the motor command when speed error doubles?",
+  "check": "The car example motivates proportional output. The endpoint cuts into a warning about excess response."
+ },
+ "masc-100": {
+  "video": "IB1Ir4oCP5k",
+  "start": 284,
+  "end": 359,
+  "basis": "cue samples",
+  "question": "Which change in the response trace would indicate that the gain is too high?",
+  "check": "The introduction discusses tuning. Check the peak and target on the same scale."
+ },
+ "masc-101": {
+  "video": "vbW3SROtZ9s",
+  "start": 77,
+  "end": 208,
+  "basis": "task only",
+  "question": "Which trace still has a nonzero error after the output has settled?",
+  "check": "Inspect the step-response plots and define system type before comparing constant disturbances."
+ },
+ "masc-102": {
+  "video": "IB1Ir4oCP5k",
+  "start": 124,
+  "end": 186,
+  "basis": "cue samples",
+  "question": "What area does the controller accumulate while error remains positive?",
+  "check": "The area analogy needs the time interval and a signed numerical sum."
+ },
+ "masc-104": {
+  "video": "IB1Ir4oCP5k",
+  "start": 186,
+  "end": 234,
+  "basis": "cue samples",
+  "question": "Why might a rapidly falling error reduce the command before the target is reached?",
+  "check": "The derivative discussion covers rate and response speed. Check the units and sign in the example."
+ },
+ "masc-106": {
+  "video": "KLEH8RJsYgI",
+  "start": 156,
+  "end": 228,
+  "basis": "task only",
+  "question": "What depth measurement changes the actuator command?",
+  "check": "Require a visible setpoint, measured depth and return after a disturbance in the model submarine."
+ },
+ "masc-107": {
+  "video": "QpqczRkkfB0",
+  "start": 125,
+  "end": 240,
+  "basis": "cue samples",
+  "question": "What observation from the encoder is used to estimate speed?",
+  "check": "The gear motor is a bench example. Relate shaft rate to vehicle speed only after defining propeller load."
+ },
+ "masc-109": {
+  "video": "UfnwQD_5Bdw",
+  "start": 234,
+  "end": 376,
+  "basis": "cue samples",
+  "question": "Which elapsed time must be measured to infer distance from a satellite?",
+  "check": "The distance equation motivates ranging. Distinguish a surface fix from submerged navigation."
+ },
+ "masc-110": {
+  "video": "4gUQi2esgWs",
+  "start": 621,
+  "end": 680,
+  "basis": "task only",
+  "question": "Which rotations expose compass bias on each axis?",
+  "check": "Verify English captions on the calibration procedure. A drone interface cannot establish the magnetic environment inside Nautilus."
+ },
+ "masc-111": {
+  "video": "RZd6XDx5VXo",
+  "start": 588,
+  "end": 714,
+  "basis": "task only",
+  "question": "What does a constant gyroscope bias do to an integrated heading?",
+  "check": "Inspect for a worked rate integration and remove any sponsor passage before assigning."
+ },
+ "masc-112": {
+  "video": "RZd6XDx5VXo",
+  "start": 267,
+  "end": 438,
+  "basis": "task only",
+  "question": "How does the accelerometer reading become a velocity increment?",
+  "check": "Check orientation, gravity removal and sample duration. Distinguish this selection from lesson 111."
+ },
+ "masc-113": {
+  "video": "PZRJ3VDg1S0",
+  "start": 154,
+  "end": 225,
+  "basis": "cue samples",
+  "question": "Which density is used to convert a water pressure to depth?",
+  "check": "Board configuration follows a density value. Keep the calibration equation and the pressure reference visible."
+ },
+ "masc-114": {
+  "video": "O_LQSVBdOi8",
+  "start": 13,
+  "end": 96,
+  "basis": "music cues only",
+  "question": "Which observation indicates that the Doppler sensor has lost bottom lock?",
+  "check": "The available cues primarily indicate music. Require a readable reference indicator or velocity trace."
+ },
+ "masc-115": {
+  "video": "LjtgGiVFQVI",
+  "start": 24,
+  "end": 123,
+  "basis": "cue samples",
+  "question": "What reference points make the baseline ultra-short?",
+  "check": "The acronym and transducer arrangement motivate the geometry. Verify both travel legs and the reply delay before using it for ranging."
+ },
+ "l21": {
+  "video": "sIjtn8DfL1c",
+  "start": 0,
+  "end": 85,
+  "basis": "cue samples",
+  "question": "Where does the boat finish after holding a compass course for an hour?",
+  "check": "Use the plotted displacement to separate compass direction, elapsed time and distance."
+ },
+ "masc-117": {
+  "video": "J_nh88bWI6o",
+  "start": 1095,
+  "end": 1200,
+  "basis": "cue samples",
+  "question": "Which two timestamps must agree before two sensor readings can be compared?",
+  "check": "Millisecond synchronisation is mentioned. Check for a measurable offset and a corrected pair."
+ },
+ "masc-118": {
+  "video": "zFmO_b05jU4",
+  "start": 101,
+  "end": 215,
+  "basis": "cue samples",
+  "question": "Why do two uncertain readings sometimes give a better estimate?",
+  "check": "The transition to combining estimates needs the assumptions about independence."
+ },
+ "masc-119": {
+  "video": "zFmO_b05jU4",
+  "start": 330,
+  "end": 468,
+  "basis": "cue samples",
+  "question": "Which estimate contributes more when its variance is smaller?",
+  "check": "The numerical fraction is useful. Confirm the numerator belongs to the correct variance."
+ },
+ "masc-120": {
+  "video": "zFmO_b05jU4",
+  "start": 215,
+  "end": 330,
+  "basis": "cue samples",
+  "question": "How does the innovation change the prior estimate?",
+  "check": "Preserve the derivation of the fraction involving the two variances. Check the final state as well as the gain."
+ },
+ "masc-122": {
+  "video": "J_nh88bWI6o",
+  "start": 935,
+  "end": 1034,
+  "basis": "cue samples",
+  "question": "Which errors remain when a satellite range is estimated precisely?",
+  "check": "GNSS accuracy is background. A submerged navigation trial needs logs during the interval without a fix."
+ },
+ "l15": {
+  "video": "1NMpPZ86OTc",
+  "start": 380,
+  "end": 470,
+  "basis": "cue samples",
+  "question": "Which candidate becomes preferable when one weight grows?",
+  "check": "A weighted design example yields one point. Use the IvP plot to check heading preference independently."
+ },
+ "alpha": {
+  "video": "Fzbc88OIn8c",
+  "start": 323,
+  "end": 383,
+  "basis": "cue samples",
+  "question": "Which leg would move if you changed a single waypoint?",
+  "check": "The field narration reaches pack-up. Require a route overlay and the actual Alpha edit before treating this as a command example."
+ },
+ "l18": {
+  "video": "YzTMROP4qos",
+  "start": 946,
+  "end": 1116,
+  "basis": "cue samples",
+  "question": "Which waypoint transition should increment the counter once?",
+  "check": "The display is zoomed during traversal. Check whether event numbers agree with the count in the log."
+ },
+ "zig": {
+  "video": "NTEHRjiAY2I",
+  "start": 0,
+  "end": 116,
+  "basis": "cue samples",
+  "question": "Which event starts a timed turn and what ends it?",
+  "check": "The state example moves towards execution. Tie the event to an actual change in desired heading."
+ },
+ "l11": {
+  "video": "hP6NiGzOLmI",
+  "start": 172,
+  "end": 307,
+  "basis": "music cues only",
+  "question": "Which contact should expire first when reports stop?",
+  "check": "Music-only cues cannot identify stale reports. Require the contact identifier and update age."
+ },
+ "masc-133": {
+  "video": "8nCH-6cDtMk",
+  "start": 240,
+  "end": 350,
+  "basis": "cue samples",
+  "question": "What does a successful tick tell the behaviour tree?",
+  "check": "The tree example illustrates status returns. An IvP behaviour instead supplies a preference over decisions."
+ },
+ "masc-135": {
+  "video": "v4BMwZOeVmY",
+  "start": 53,
+  "end": 107,
+  "basis": "cue samples",
+  "question": "How much farther does a pulse travel in water during the same time?",
+  "check": "The transducer explanation begins after the speed comparison. Keep pressure propagation separate from the transmitted signal."
+ },
+ "masc-136": {
+  "video": "Gx_4dyWL7-Y",
+  "start": 18,
+  "end": 169,
+  "basis": "cue samples",
+  "question": "How many cycles pass a point in one second?",
+  "check": "Frequency and the spectrum are introduced. Require a fixed propagation speed for the wavelength calculation."
+ },
+ "masc-137": {
+  "video": "ERMrgyIMxdg",
+  "start": 113,
+  "end": 215,
+  "basis": "cue samples",
+  "question": "Which reference value makes a decibel level meaningful?",
+  "check": "The excerpt contrasts relative levels. Confirm which logarithm applies to a pressure ratio."
+ },
+ "masc-138": {
+  "video": "v4BMwZOeVmY",
+  "start": 216,
+  "end": 248,
+  "basis": "cue samples",
+  "question": "What information can a receiver obtain without transmitting a pulse?",
+  "check": "Passive listening contrasts with active sonar. Keep the transition to the next mode outside the cut."
+ },
+ "masc-140": {
+  "video": "umTSWJ3POOk",
+  "start": 13,
+  "end": 83,
+  "basis": "cue samples",
+  "question": "Why does doubling the radius reduce the intensity on a spherical surface?",
+  "check": "Use the sphere diagram to show the area ratio. Do not apply that ratio directly to pressure amplitude."
+ },
+ "masc-141": {
+  "video": "EqM7qoWTJy0",
+  "start": 532,
+  "end": 592,
+  "basis": "cue samples",
+  "question": "Which physical process removes acoustic energy from a travelling wave?",
+  "check": "The example discusses relaxation. Check the frequency axis and units of attenuation."
+ },
+ "ray": {
+  "video": "ZnEgz_7mgq4",
+  "start": 36,
+  "end": 206,
+  "basis": "task only",
+  "question": "Which ray reaches the receiver directly without a reflection?",
+  "check": "The Italian optics example needs verified English support. Transfer geometry separately from acoustic speed and impedance."
+ },
+ "l12": {
+  "video": "kkUfUeE14pI",
+  "start": 226,
+  "end": 376,
+  "basis": "task only",
+  "question": "Which delay depends on the number of bits and which depends on distance?",
+  "check": "The Portuguese networking example needs English support. Repeat the calculation with a marine propagation speed."
+ },
+ "codec": {
+  "video": "EOTWELxHY9E",
+  "start": 6,
+  "end": 155,
+  "basis": "task only",
+  "question": "Which symbol receives the shortest code and why?",
+  "check": "Require a complete tree and the encoded length of an example message. Compare expected length with a fixed field."
+ },
+ "goby": {
+  "video": "_TL1MOF8Crs",
+  "start": 429,
+  "end": 568,
+  "basis": "cue samples",
+  "question": "When may a second transmitter use the same channel?",
+  "check": "The TDMA base station illustrates slots. Add propagation time and a guard for an underwater exchange."
+ },
+ "masc-153": {
+  "video": "clsLOgarPwM",
+  "start": 30,
+  "end": 203,
+  "basis": "cue samples",
+  "question": "What event triggers a retransmission and how is the packet identified?",
+  "check": "TCP provides a timeout analogy. Check whether the original acknowledgement could still be travelling."
+ },
+ "masc-154": {
+  "video": "kkUfUeE14pI",
+  "start": 116,
+  "end": 226,
+  "basis": "task only",
+  "question": "When should an old message be dropped even though it still fits in the queue?",
+  "check": "Verify Portuguese narration and an English explanation. Require message age in addition to queue length."
+ },
+ "l9": {
+  "video": "ZXp7FWfeIGA",
+  "start": 115,
+  "end": 180,
+  "basis": "task only",
+  "question": "How is one robot selected without moving the other?",
+  "check": "Check the namespace and addressed command on screen. The MOOS lab uses a separate named report."
+ },
+ "bridge": {
+  "video": "bjH5qmKKpRk",
+  "start": 162,
+  "end": 283,
+  "basis": "cue samples",
+  "question": "What must happen at both endpoints after renaming a topic?",
+  "check": "The remapping example motivates agreement on names. Confirm the direction of the actual MOOS bridge."
+ },
+ "replan": {
+  "video": "a6zXwTZKFR4",
+  "start": 156,
+  "end": 204,
+  "basis": "task only",
+  "question": "Who owns a station left unvisited after a failure?",
+  "check": "Require a before-and-after task allocation and check that the missed task appears once."
+ },
+ "l10": {
+  "video": "wrn3xc2tAMM",
+  "start": 733,
+  "end": 793,
+  "basis": "cue samples",
+  "question": "How is the spacing between adjacent survey lines selected?",
+  "check": "The selected narration discusses use cases. Confirm a visible coverage footprint and the final turn."
+ },
+ "field": {
+  "video": "P_tFzXagzlA",
+  "start": 578,
+  "end": 749,
+  "basis": "task only",
+  "question": "How would you distinguish current-driven movement from a different transect time?",
+  "check": "Verify English support for the Russian source. Compare time-stamped front positions on a common map."
+ },
+ "l14": {
+  "video": "Kdsp6soqA7o",
+  "start": 98,
+  "end": 221,
+  "basis": "cue samples",
+  "question": "Where in the confusion matrix is a missed positive case counted?",
+  "check": "Confirm the row and column convention in the clinical analogy before transferring labels to marine detections."
+ },
+ "queue": {
+  "video": "fCr6SKWlpAk",
+  "start": 308,
+  "end": 428,
+  "basis": "cue samples",
+  "question": "What happens to waiting time when a single server receives jobs faster than it clears them?",
+  "check": "The bank queue illustrates one server. Check speech language, translation and the arrival units for the classifier."
+ },
+ "threshold": {
+  "video": "kEzvL6ZiIlM",
+  "start": 51,
+  "end": 224,
+  "basis": "cue samples",
+  "question": "Which cost changes when you lower the detection threshold?",
+  "check": "The pump example trades missed failures against false alarms. Compare total cost on a fixed population."
+ },
+ "anneal": {
+  "video": "8eTt0dCQy68",
+  "start": 504,
+  "end": 538,
+  "basis": "cue samples",
+  "question": "What does the cooling schedule change after each epoch?",
+  "check": "The cooling formula and epoch example motivate annealing. Confirm when the search may still accept a worse fit."
+ },
+ "l25": {
+  "video": "vh2smjQyhp8",
+  "start": 183,
+  "end": 324,
+  "basis": "task only",
+  "question": "How does one large residual influence RMSE compared with MAE?",
+  "check": "Verify the Russian explanation and usable English captions. Work both error measures on identical observations."
+ },
+ "logs": {
+  "video": "9kFRecDU1bg",
+  "start": 183,
+  "end": 322,
+  "basis": "cue samples",
+  "question": "Which time range reveals the first departure between two signals?",
+  "check": "The graph example puts two variables together. Trace the earliest mismatch back to a command."
+ },
+ "masc-189": {
+  "video": "a9UrKTVEeZA",
+  "start": 37,
+  "end": 143,
+  "basis": "cue samples",
+  "question": "Which chart makes a difference between two surveys visible?",
+  "check": "The excerpt introduces the motivation for plotting. Require labelled axes and a computed comparison before assigning it."
+ },
+ "defence": {
+  "video": "GPVsHOlRBBI",
+  "start": 33777,
+  "end": 33900,
+  "basis": "cue samples",
+  "question": "Which measurement would you cite to defend a mission decision?",
+  "check": "The closing course advice moves towards career guidance. Replace it with a scientific argument grounded in trial evidence."
+ },
+ "f1": {
+  "video": "i1T70Ev2AYs",
+  "start": 0,
+  "end": 36,
+  "basis": "task only",
+  "question": "Which features show how the vehicle moves and senses without a pilot?",
+  "check": "Confirm an actual autonomous vehicle and distinguish a tether from a launch line before adopting."
+ },
+ "masc-064": {
+  "video": "oScfs0F4GFE",
+  "start": 0,
+  "end": 63,
+  "basis": "task only",
+  "question": "Why does accelerating a submerged vehicle also accelerate some surrounding water?",
+  "check": "Check the demonstration for a comparison at equal force and a visible change in acceleration."
+ },
+ "masc-072": {
+  "video": "aTMMX8NXJqw",
+  "start": 0,
+  "end": 104,
+  "basis": "task only",
+  "question": "Which two trajectories would expose an error in the model?",
+  "check": "Confirm that the initial state, input and time step can be matched, then compare residuals."
+ },
+ "masc-108": {
+  "video": "J9xrZcnUjJc",
+  "start": 0,
+  "end": 76,
+  "basis": "task only",
+  "question": "Which response fails first after a disturbance is introduced?",
+  "check": "Look for a combined heading, depth and speed check under one test condition."
+ },
+ "l6": {
+  "video": "DgPKE2d4OVg",
+  "start": 0,
+  "end": 135,
+  "basis": "task only",
+  "question": "Which desired action follows when several behaviours are active?",
+  "check": "A helm introduction needs a visible preference or decision. Do not infer IvP commands from a generic robot."
+ },
+ "recovery": {
+  "video": "wLZ0EPDwd6g",
+  "start": 0,
+  "end": 25,
+  "basis": "task only",
+  "question": "Where does the recovery crew take control from the vehicle?",
+  "check": "Check the handover and final recovery point. A short retrieval sequence cannot establish the full abort logic."
+ },
+ "masc-142": {
+  "video": "rcZfcn_fRWQ",
+  "start": 0,
+  "end": 133,
+  "basis": "task only",
+  "question": "Which depth has the lowest sound speed in the profile?",
+  "check": "Confirm a labelled sound-speed profile and how a refracted path bends. Metadata alone cannot establish the explanation."
+ },
+ "masc-146": {
+  "video": "3mpaU_uTGdQ",
+  "start": 0,
+  "end": 112,
+  "basis": "task only",
+  "question": "Which reference and units are needed for a repeatable acoustic measurement?",
+  "check": "Verify English support and a visible calibration level before assigning the recording."
+ },
+ "l13": {
+  "video": "JOuJt4_TRP0",
+  "start": 0,
+  "end": 119,
+  "basis": "illustrated transcript",
+  "question": "Which observations return electronically and which require bottles to be closed?",
+  "check": "CSIRO describes descent measurements and ascent sampling in its illustrated transcript. Both public attempts stopped before the end."
+ },
+ "policy": {
+  "video": "zC3HaY6YJLY",
+  "start": 0,
+  "end": 174,
+  "basis": "music cues only",
+  "question": "Which two sensor products can be reduced to a compact report?",
+  "check": "Available cues indicate music. Preserve the reviewed MBARI explanation while checking the alternative visually."
+ },
+ "masc-156": {
+  "video": "m2hFoyinUOA",
+  "start": 0,
+  "end": 56,
+  "basis": "cue samples",
+  "question": "What communication method still works after the vehicle submerges?",
+  "check": "The opening establishes the radio limitation. The closing pressure-vessel example needs a clear link to the communications task."
+ },
+ "masc-167": {
+  "video": "UzUjtliAYYM",
+  "start": 0,
+  "end": 97,
+  "basis": "task only",
+  "question": "Which reading is a direct sensor output and which needs a conversion?",
+  "check": "Require visible conductivity, temperature and pressure measurements with units."
+ },
+ "adapt": {
+  "video": "LQe5giRitgY",
+  "start": 0,
+  "end": 68,
+  "basis": "task only",
+  "question": "Which new measurement would make the pilot change its next transect?",
+  "check": "The short feature-tracing upload needs visual comparison with lesson 188. Separate map interpretation from the later policy comparison."
+ },
+ "l22": {
+  "video": "bAXveeBTZ3A",
+  "start": 0,
+  "end": 163,
+  "basis": "cue samples",
+  "question": "How do the operators divide responsibility for the two vehicles?",
+  "check": "The MIT river trial describes joint commands. Compare the simulated phenomenon with the measurements recorded by each vehicle."
+ },
+ "region": {
+  "video": "D7TCpiDJhQ8",
+  "start": 0,
+  "end": 92,
+  "basis": "cue samples",
+  "question": "What system lets the crew recover the vehicle after the run?",
+  "check": "The launch and recovery sequence gives context. Add an explicit abort threshold to the planning exercise."
+ },
+ "l23": {
+  "video": "0d3KHbGqSMA",
+  "start": 0,
+  "end": 109,
+  "basis": "cue samples",
+  "question": "Which property of the water would you measure during the first crossing?",
+  "check": "The deployment shows an instrumented platform. Require positions and sample times in the Nautilus log."
+ },
+ "masc-188": {
+  "video": "Tzgq2-_Yfqo",
+  "start": 0,
+  "end": 179,
+  "basis": "cue samples",
+  "question": "What changes in the measured data when motor vibration is removed?",
+  "check": "The long feature-tracing video discusses platform sensors and vibration. Avoid repeating any frames already used for lesson 178."
+ }
+}

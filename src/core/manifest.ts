@@ -7,6 +7,7 @@ import { sourceUrl, stamp, usable } from './segment.ts'
 import { reading } from './sources.ts'
 import { forLesson, studies, supplements } from './fieldStudies.ts'
 import { lead, readingFor } from './research.ts'
+import { assignments, toRecord } from './assignments.ts'
 import alternatives from '../../research/alternate-cuts.json' with { type: 'json' }
 
 type Test = Observation & { attempts?: number; passes?: number; normalPasses?: number }
@@ -59,6 +60,7 @@ export function record(index: number, production?: Test, other?: unknown) {
     prerequisites: l.needs,
     watchFor: l.watch,
     transition: l.after,
+    appendixC: toRecord(assignments[r.n-1]),
     discovery: lead(r.id),
     transcriptSelection: readingFor(r.id) ?? null,
     alternateSelection: alternate ?? null,

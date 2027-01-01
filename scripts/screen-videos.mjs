@@ -2,8 +2,7 @@
 // Inspect the opening on Pages, in series. Run check-video.mjs separately for full review.
 import { chromium } from 'playwright'
 import { mkdirSync, appendFileSync, existsSync, readFileSync } from 'node:fs'
-import { originals } from '../src/core/videos.ts'
-import { reviewClips } from '../src/core/research.ts'
+import { reviewOrder as reviewClips } from '../src/core/assignments.ts'
 import { usable, stamp } from '../src/core/segment.ts'
 const target = process.env.OUT || 'test-results/screen'
 const base = 'https://benhaddley.github.io/MASC/#/review/'
@@ -24,14 +23,13 @@ const todo = reviewClips.filter(
   (c) =>
     usable(c) &&
     c.embed !== false &&
-    originals[c.id]?.reason === 'Visual review pending' &&
     (!explicit.length || explicit.includes(c.id)) &&
     ![...full, ...seen].some((a) => exact(a, c)),
 )
 const browser = await chromium.launch({ channel: 'chromium', args: ['--disable-audio-output'] })
 try {
   for (const c of todo) {
-    if (blocked.has(c.v)) continue
+    if (blocked.has(c.v)) break
     const p = await browser.newPage({ viewport: { width: 1360, height: 970 }, serviceWorkers: 'block' })
     p.setDefaultTimeout(10000)
     const a = {
@@ -96,6 +94,7 @@ try {
           if (msg.some((t) => /sign in|confirm you.re not a bot|login required/i.test(t))) {
             a.outcome = 'sign-in'
             blocked.add(c.v)
+            todo.splice(0)
             break
           }
         }

@@ -1,0 +1,1202 @@
+{
+ "i1T70Ev2AYs": {
+  "title": "Autonomous Underwater Vehicle",
+  "creator": "MBARI (Monterey Bay Aquarium Research Institute)",
+  "runtime": 36,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "FTUiUOcFtWg": {
+  "title": "This DIY Submarine Took 6 Months to Perfect",
+  "creator": "Andy Huot Creations",
+  "runtime": 1086,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "PgKLecsFYFw": {
+  "title": "Forces in Fluids: Drag and Buoyancy [IB Physics SL/HL]",
+  "creator": "Revision Village",
+  "runtime": 525,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "dynSWBXu9aA": {
+  "title": "Robotics Programming: PID Algorithm - Wall Following and Balancing",
+  "creator": "Coding Coach",
+  "runtime": 2017,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "b_AlFtX4TdI": {
+  "title": "What Is a Watt-Hour (Wh)? 🔋 Battery Energy Explained Simply",
+  "creator": "Volodymyr Zhyliaev - SEO, websites, digital tools ",
+  "runtime": 159,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "hP6NiGzOLmI": {
+  "title": "GPS Waypoint Navigation for Mobile Robots |  Repeatability & Obstacle Avoidance Demo",
+  "creator": "Clearpath Robotics by Rockwell Automation",
+  "runtime": 415,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "ITvtZgz4UQk": {
+  "title": "First Pool Test for AUV",
+  "creator": "BuildAUV",
+  "runtime": 461,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "jIYucTgdzLQ": {
+  "title": "Cómo instalar C++ en tu computadora fácil y rápido",
+  "creator": "Carlos Azaustre - AprendiendoDEV",
+  "runtime": 393,
+  "embed": true,
+  "language": "es-US",
+  "englishTrack": true
+ },
+ "16d2lHc0Pe8": {
+  "title": "Linux Command Line for Beginners",
+  "creator": "Keep On Coding",
+  "runtime": 3565,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "Tc_jntovCM0": {
+  "title": "Linux Crash Course - The grep Command",
+  "creator": "Learn Linux TV",
+  "runtime": 897,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "6jb_mOt0fFs": {
+  "title": "Relative vs Absolute Paths in Linux",
+  "creator": "Ray Chavez (Linux Guy)",
+  "runtime": 314,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "mAFoROnOfHs": {
+  "title": "Git & GitHub Crash Course for Beginners [2026]",
+  "creator": "freeCodeCamp.org",
+  "runtime": 4879,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "ksJ9bdSX5Yo": {
+  "title": "In 54 Minutes, Understand the whole C and C++ compilation process",
+  "creator": "Mike Shah",
+  "runtime": 3235,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "IC4RY-MMPVs": {
+  "title": "How to Use CMake for C++ with GCC and Visual Studio Code | Build Your First C++ Project with CMake",
+  "creator": "Programming With Berns",
+  "runtime": 443,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "eA9Rmn0miAs": {
+  "title": "1.01 Hello world!",
+  "creator": "Douglas Harder",
+  "runtime": 1210,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "-TkoO8Z07hI": {
+  "title": "C++ Full Course for free ⚡️",
+  "creator": "Bro Code",
+  "runtime": 21600,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "6y0bp-mnYU0": {
+  "title": "C++ Tutorial : C++ Full Course",
+  "creator": "Derek Banas",
+  "runtime": 8572,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "0ebzPwixrJA": {
+  "title": "How to DEBUG C++ in VISUAL STUDIO",
+  "creator": "The Cherno",
+  "runtime": 1159,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "ix9cRaBkVe0": {
+  "title": "Python Full Course for free 🐍",
+  "creator": "Bro Code",
+  "runtime": 43200,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "tIrcxwLqzjQ": {
+  "title": "CS50P - Lecture 5 - Unit Tests",
+  "creator": "CS50",
+  "runtime": 3054,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "bLDbzcHwxM4": {
+  "title": "Data Analysis with Python Full Course Tutorial",
+  "creator": "Learn Skills Daily",
+  "runtime": 11768,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "iYie42M1ZyU": {
+  "title": "Daniel Chen: Cleaning and Tidying Data in Pandas | PyData DC 2018",
+  "creator": "PyData",
+  "runtime": 5242,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "GPVsHOlRBBI": {
+  "title": "Data Analysis with Python Course - Numpy, Pandas, Data Visualization",
+  "creator": "freeCodeCamp.org",
+  "runtime": 35782,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "FYji-5S8D2s": {
+  "title": "Moving Average (Rolling Average) in Pandas and Python - Set Window Size, Change Center of Data",
+  "creator": "datagy",
+  "runtime": 575,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "-9qSUJTuec8": {
+  "title": "How to create a reproducible Jupyter notebook?",
+  "creator": "Serena Bonaretti",
+  "runtime": 488,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "2rUJLzDEUDo": {
+  "title": "How to convert Meter per second into Knot or Nautical mile per hour?",
+  "creator": "ENG MIX PH",
+  "runtime": 306,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "lh1ksqymgIg": {
+  "title": "Lesson: Vectors and Applications of Navigation",
+  "creator": "Divide and Conquer Math",
+  "runtime": 295,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "BzZa1-Or_Xw": {
+  "title": "พื้นฐานคณิตสำหรับฟิสิกส์ ( Ep6) :  : วิธีเปลี่ยน องศา เป็น เรเดียน และ เปลี่ยน เรเดียน เป็นองศา",
+  "creator": "Yuzututor",
+  "runtime": 343,
+  "embed": true,
+  "language": "th",
+  "englishTrack": true
+ },
+ "5G5mwCGU63U": {
+  "title": "TurtleBot3 Go-to-Goal Controller in Gazebo: ROS 2 Humble Tutorial (No Nav2)",
+  "creator": "FusyBots By Karan",
+  "runtime": 415,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "8u9F1eSTcX8": {
+  "title": "Movimiento relativo en un río - Sears y Zemansky",
+  "creator": "Entendiendo La Física",
+  "runtime": 3014,
+  "embed": true,
+  "language": "es-419",
+  "englishTrack": true
+ },
+ "LftL6dA6tzE": {
+  "title": "Using a Homogeneous Transformation Matrix to Combine Rotation and Translation",
+  "creator": "Christopher Lum",
+  "runtime": 3828,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "Z_lFsNwZWDI": {
+  "title": "PRESION FISICA EXPLICACION | Hidrostática: ¿qué es la presión?",
+  "creator": "Emanuel Martin",
+  "runtime": 574,
+  "embed": true,
+  "language": "es-US",
+  "englishTrack": true
+ },
+ "l_rw0RfS5x4": {
+  "title": "Newton's second law | Middle school physics | Khan Academy",
+  "creator": "Khan Academy",
+  "runtime": 556,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "mQqMUZqpkZw": {
+  "title": "Intro to Simulations in Physics: Solving ODEs",
+  "creator": "Beyond the Big Bang",
+  "runtime": 1133,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "AwsVBhO01dY": {
+  "title": "Torque, Lever Arm, Moment Arm, Equilibrium Explained (Step-by-Step with Examples!)",
+  "creator": "Pittman Physics",
+  "runtime": 4541,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "rRyYSwut0XU": {
+  "title": "Why Verification and Validation Matter in Model-Based Design",
+  "creator": "MATLAB",
+  "runtime": 628,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "Hg3EGzB3oqQ": {
+  "title": "Roll-Pitch-Yaw Angles in Robotics | Fundamentals of Robotics | Lesson 11",
+  "creator": "Mecharithm - Robotics and AI",
+  "runtime": 1151,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "wem3Hr96IVA": {
+  "title": "Center of Buoyancy Example Problem – Stability and Metacentric Height",
+  "creator": "Brian Bernard",
+  "runtime": 851,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "oScfs0F4GFE": {
+  "title": "Added Mass & Damping Lab",
+  "creator": "MHL Media",
+  "runtime": 63,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "OmACJJ-XOC4": {
+  "title": "One Dimensional Motion with Quadratic Drag",
+  "creator": "Dot Physics",
+  "runtime": 1011,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "HoK4PWi0gt0": {
+  "title": "How Ship Propellers Work: Thrust, Pitch & Movement Explained",
+  "creator": "marineinsight",
+  "runtime": 465,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "EhqxmbCnGFo": {
+  "title": "How Ship Rudders Work: Steering Gear & Hydrodynamic Forces Explained (Marine Engineering) | VEED",
+  "creator": "Ocean Journey Vlog",
+  "runtime": 160,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "-AiUnUbL5hA": {
+  "title": "How Submarines Work: Explained in Simple Words",
+  "creator": "Science ABC",
+  "runtime": 366,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "sIjtn8DfL1c": {
+  "title": "Estimated Position vs Dead Reckoning: What's the Difference?",
+  "creator": "City Sailing",
+  "runtime": 769,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "HpU5q7smq30": {
+  "title": "Manobra do Navio - A Curva de Giro.",
+  "creator": "Comandante Roberto Andrade",
+  "runtime": 522,
+  "embed": true,
+  "language": "pt-BR",
+  "englishTrack": true
+ },
+ "Gip3iG2A2zE": {
+  "title": "Drag Measurement  - Coastdown Testing",
+  "creator": "AirShaper",
+  "runtime": 306,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "aTMMX8NXJqw": {
+  "title": "AUV Simulation ROS, Gazebo, UUV Simulator",
+  "creator": "Tom Watsham",
+  "runtime": 104,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "O1PgqUqZKTA": {
+  "title": "Publish-Subscribe Architecture (Explained by Example)",
+  "creator": "Hussein Nasser",
+  "runtime": 1802,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "3KtvntX2FD0": {
+  "title": "MOOS-IvP - How to install and run in WSL - Autonomous Ship Framework",
+  "creator": "Autonomous Drones",
+  "runtime": 647,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "AHz7iMZ8oI0": {
+  "title": "ROS2 - 'ros2 topic' Command Line Walk through",
+  "creator": "Robotics Back-End",
+  "runtime": 533,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "1f2XyEPXh0o": {
+  "title": "Ros 2: Understanding Topics - Full Guide",
+  "creator": "Saad Naseer",
+  "runtime": 1009,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "pAdtyJJdk2A": {
+  "title": "Introduction to ROS Part 9: Launch Files | DigiKey",
+  "creator": "DigiKey",
+  "runtime": 1930,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "UdU0IUzH2Y4": {
+  "title": "Record and Play Back Data Using ROS 2 Bag - ROS 2 Jazzy",
+  "creator": "Automatic Addison",
+  "runtime": 1142,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "8bsa_KTVo6M": {
+  "title": "Concurrency Explained — Threads, Locks, Semaphores, Deadlocks & Event Loops  | OS Ch.5",
+  "creator": "Savant Space",
+  "runtime": 1808,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "CIlR6OMyhds": {
+  "title": "C++ Tutorial:  The Observer Software Design Pattern",
+  "creator": "Professor Hank Stalica",
+  "runtime": 509,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "rGsyQHwWObA": {
+  "title": "ROS2 Publisher and Subscriber Package C++",
+  "creator": "Kevin Wood | Robotics & AI",
+  "runtime": 537,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "wfCuPQ_6VbI": {
+  "title": "Create a ROS2 Node with Python and OOP - ROS2 Tutorial 5",
+  "creator": "Robotics Back-End",
+  "runtime": 1450,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "sGFXFJa14v4": {
+  "title": "Triggering and Timing In Motion Control",
+  "creator": "MultiDyne Robotics and Motion Control",
+  "runtime": 230,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "wY8MrBGVxYA": {
+  "title": "ROS2 - YAML Parameters",
+  "creator": "Robotics Back-End",
+  "runtime": 1090,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "gMnB15pdLvw": {
+  "title": "ROS 2 Topics Explained: Publisher and Subscriber in Python | ROS 2 Jazzy Tutorial",
+  "creator": "Robotics & ROS 2 Lab",
+  "runtime": 1471,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "LN4paeHpL3E": {
+  "title": "Open-Source and Marine Autonomy with Michael Benjamin",
+  "creator": "Technology Licensing Office (TLO)",
+  "runtime": 1818,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "HJAE5Pk8Nyw": {
+  "title": "Learn ROS 2: Beginner to Advanced Course (Concepts and Code)",
+  "creator": "Kevin Wood | Robotics & AI",
+  "runtime": 9467,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "ce2L4Y4a4zQ": {
+  "title": "ROS 2 Publisher and Subscriber in C++: Step-by-Step Beginner Tutorial (rclcpp)",
+  "creator": "FusyBots By Karan",
+  "runtime": 1154,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "oogoUzsyPGE": {
+  "title": "[ROS2] 3-7. ROS2 Topic 1｜R2R 입문｜민형기 강사님 무료 강의",
+  "creator": "PinkLAB 핑크랩",
+  "runtime": 633,
+  "embed": true,
+  "language": "ko",
+  "englishTrack": true
+ },
+ "Gg25GfA456o": {
+  "title": "ROS2 Tutorial - ROS2 Humble 2H50 [Crash Course]",
+  "creator": "Robotics Back-End",
+  "runtime": 10201,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "WSoOMjNe9kw": {
+  "title": "ROS 2 QoS and executors explained: why your topic doesn't arrive (Jazzy) | ROS 2 from zero #11",
+  "creator": "Julio Rodriguez",
+  "runtime": 485,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "xJ3WAs8GndA": {
+  "title": "ROS2 - Create a Launch File with Python",
+  "creator": "Robotics Back-End",
+  "runtime": 1095,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "a-O1qM9_S7k": {
+  "title": "ROS2 - Create and Replay a ROS2 Bag",
+  "creator": "Robotics Back-End",
+  "runtime": 608,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "0UW3pi6sN5s": {
+  "title": "03 ROS2 Jazzy Tutorial: Add a Camera Sensor to Your Robot (Gazebo + RViz)",
+  "creator": "RoboFeat",
+  "runtime": 126,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "tFVAaUcOm4I": {
+  "title": "What is a PID Controller? | DigiKey",
+  "creator": "DigiKey",
+  "runtime": 1338,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "IB1Ir4oCP5k": {
+  "title": "How to Tune a PID Controller",
+  "creator": "RealPars",
+  "runtime": 523,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "vbW3SROtZ9s": {
+  "title": "Steady State Error with Unit Step Input: Type 0, 1, and 2 Systems Explained",
+  "creator": "Engineering Funda",
+  "runtime": 715,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "0nS2YBCtBYM": {
+  "title": "#29 - Introduction to PID control [F21]",
+  "creator": "V. Hunter Adams",
+  "runtime": 3062,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "yr6om0e0oAQ": {
+  "title": "Practical Implementation Issues with a PID Controller",
+  "creator": "Christopher Lum",
+  "runtime": 7979,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "KLEH8RJsYgI": {
+  "title": "Building a Lego-powered Submarine 4.0 - automatic depth control",
+  "creator": "Brick Experiment Channel",
+  "runtime": 447,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "QpqczRkkfB0": {
+  "title": "Speed & Position Control – DC Gear Motor with Encoder | MOT 6",
+  "creator": "EEforEveryone",
+  "runtime": 553,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "J9xrZcnUjJc": {
+  "title": "AUV Simulation Progress #01 | Demonstrating basic AUV simulation",
+  "creator": "AUV Society IIITDM",
+  "runtime": 76,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "UfnwQD_5Bdw": {
+  "title": "Introduction to GNSS, GPS & Trilateration Concept | Civil Engineering",
+  "creator": "CiviL TechnO BrickS",
+  "runtime": 867,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "4gUQi2esgWs": {
+  "title": "How to Calibrate Magnetometer/Compass in Betaflight | India | Hindi",
+  "creator": "RikFPV",
+  "runtime": 844,
+  "embed": true,
+  "language": "hi",
+  "englishTrack": true
+ },
+ "RZd6XDx5VXo": {
+  "title": "(Sponsored) Accelerometers and Gyroscopes - Sensor Fusion #1 - Phil's Lab #33",
+  "creator": "Phil’s Lab",
+  "runtime": 890,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "PZRJ3VDg1S0": {
+  "title": "Measuring Depth with Blue Robotics Bar30 Pressure Sensor | Mechatronics Tutorial",
+  "creator": "Phil Parisi",
+  "runtime": 281,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "O_LQSVBdOi8": {
+  "title": "Waterlinked DVL - Deep Trekker ROV Station Keeping",
+  "creator": "Deep Trekker Inc.",
+  "runtime": 102,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "LjtgGiVFQVI": {
+  "title": "Positioning principles - What is USBL?",
+  "creator": "Sonardyne",
+  "runtime": 191,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "J_nh88bWI6o": {
+  "title": "Time Synchronization in GNSS/INS Systems | Positioning Engine Deep Dive (Part 1)",
+  "creator": "Point One Navigation",
+  "runtime": 1327,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "zFmO_b05jU4": {
+  "title": "Why Kalman Filters Work So Well",
+  "creator": "The Synthetic Mind",
+  "runtime": 887,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "GVsBt0h1bl8": {
+  "title": "Sensor Fusion: Linear Kalman Filter (Part 1)",
+  "creator": "Al-khwarizmi (الخوارزمى)",
+  "runtime": 1050,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "DgPKE2d4OVg": {
+  "title": "ATON Marine Autonomous system Framework - MOOS-IvP",
+  "creator": "AROBOTNX GEOS Pvt. Ltd.",
+  "runtime": 135,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "AoJQS10Ewn4": {
+  "title": "Introduction To Optimization: Objective Functions and Decision Variables",
+  "creator": "AlphaOpt",
+  "runtime": 228,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "1NMpPZ86OTc": {
+  "title": "Multi-Objective Optimization & Pareto Efficiency Explained",
+  "creator": "Engineering Devotion",
+  "runtime": 1054,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "Fzbc88OIn8c": {
+  "title": "Testing an RC Electric Robot Boat! 🌊 BlueBoat USV",
+  "creator": "Phil Parisi",
+  "runtime": 437,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "dlaiIqyl8MU": {
+  "title": "How Underwater Gliders Work Pt. 1",
+  "creator": "NASLab",
+  "runtime": 254,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "YzTMROP4qos": {
+  "title": "Autonomous Navigation for a Mobile Robot Using ROS 2 Jazzy",
+  "creator": "Automatic Addison",
+  "runtime": 1213,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "NTEHRjiAY2I": {
+  "title": "How to Code a State Machine | Embedded System Project Series #26",
+  "creator": "Artful Bytes",
+  "runtime": 3780,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "o4T3Ie2HnJU": {
+  "title": "Development of Autonomous Surface Vessel (ASV) using ArduPilot",
+  "creator": "USM Ocean Engineering",
+  "runtime": 1502,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "wLZ0EPDwd6g": {
+  "title": "How to recover an AUV (autonomous underwater vehicle) ￼",
+  "creator": "Nicole Subsea",
+  "runtime": 25,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "8nCH-6cDtMk": {
+  "title": "Inside a Robot’s Mind: How Behavior Trees Make Perfect Decisions | ROS2 Explained",
+  "creator": "DeepLearning & Research . AI",
+  "runtime": 526,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "RtRvOviVQPw": {
+  "title": "MOOS-IvP ASV Survey Path Planning",
+  "creator": "Damian Manda",
+  "runtime": 467,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "v4BMwZOeVmY": {
+  "title": "How Sonar Works: Seeing Underwater With Sound",
+  "creator": "The Cutaway",
+  "runtime": 351,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "Gx_4dyWL7-Y": {
+  "title": "The Physics of Sound and Light Waves: Wavelength, Frequency, Amplitude | Learn with AVIXA",
+  "creator": "AVIXA",
+  "runtime": 423,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "ERMrgyIMxdg": {
+  "title": "The decibel explained! dB SPL (sound pressure level) and dBFS - Ep. 02",
+  "creator": "AwesomeAcoustics in English",
+  "runtime": 1097,
+  "embed": true,
+  "language": null,
+  "englishTrack": true
+ },
+ "sNQfoYm3WI0": {
+  "title": "The dangers of a noisy ocean -- and how we can quiet it down | Nicola Jones",
+  "creator": "TED",
+  "runtime": 783,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "umTSWJ3POOk": {
+  "title": "INVERSE SQUARE LAW of Sound",
+  "creator": "Audio University",
+  "runtime": 255,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "EqM7qoWTJy0": {
+  "title": "Underwater acoustics | Wikipedia audio article",
+  "creator": "wikipedia tts",
+  "runtime": 2538,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "rcZfcn_fRWQ": {
+  "title": "The Invisible Sound Highways in the Ocean",
+  "creator": "Casual Navigation",
+  "runtime": 133,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "RHGr_j4QadA": {
+  "title": "SOFAR channel Oceanography",
+  "creator": "Jack Bird",
+  "runtime": 186,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "ZnEgz_7mgq4": {
+  "title": "Ottica geometrica: rifrazione, riflessione totale e lenti",
+  "creator": "CHRISTIAN SFILIGOI",
+  "runtime": 715,
+  "embed": true,
+  "language": "it",
+  "englishTrack": true
+ },
+ "5HN3zJ3jNG0": {
+  "title": "Design of a MATLAB-Based Underwater Acoustic Communication Simulator",
+  "creator": "WiredWhite",
+  "runtime": 481,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "3mpaU_uTGdQ": {
+  "title": "海洋資源科学実験Ⅰ海洋音響実験分野―音波の伝搬損失の測定―",
+  "creator": "Hokkaido University Balance de Ocean",
+  "runtime": 112,
+  "embed": true,
+  "language": "ja",
+  "englishTrack": true
+ },
+ "kkUfUeE14pI": {
+  "title": "Atraso e perda de pacotes na Internet | Aula 1.5 | Curso Completo de Redes de Computadores",
+  "creator": "Elmano Ramalho Cavalcanti",
+  "runtime": 2215,
+  "embed": true,
+  "language": "pt-BR",
+  "englishTrack": true
+ },
+ "ueqoG3yovHU": {
+  "title": "Packets in Networking (Part 3) - Packet Size",
+  "creator": "Steven Gordon",
+  "runtime": 940,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "Ufe0GRQMMvc": {
+  "title": "Design Acoustic Communication Channel Propagation and Modulation Schemes | AUV Deep Dive, Part 5",
+  "creator": "MATLAB",
+  "runtime": 288,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "JOuJt4_TRP0": {
+  "title": "Measuring our oceans on RV Investigator",
+  "creator": "CSIRO",
+  "runtime": 119,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "EOTWELxHY9E": {
+  "title": "Huffman Coding Explained in Under 3 Minutes (Visual Walkthrough) #coding",
+  "creator": "calculusphile",
+  "runtime": 160,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "_TL1MOF8Crs": {
+  "title": "Time Division Multiple Access | TDMA In Wireless Communication",
+  "creator": "ECIT Engineering",
+  "runtime": 749,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "clsLOgarPwM": {
+  "title": "Retransmission in TCP | Computer Networks",
+  "creator": "Engineering Funda",
+  "runtime": 703,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "zC3HaY6YJLY": {
+  "title": "Taking our ocean's pulse: Underwater Backscattering Networking",
+  "creator": "MIT Media Lab",
+  "runtime": 174,
+  "embed": true,
+  "language": null,
+  "englishTrack": true
+ },
+ "m2hFoyinUOA": {
+  "title": "Underwater Acoustic Navigation and Communication",
+  "creator": "Altium Stories",
+  "runtime": 56,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "TGcgLs9Lnls": {
+  "title": "Özer Özkahraman, Multi-AUV Mission Planning and Execution",
+  "creator": "Swedish Maritime Robotics Centre, SMaRC",
+  "runtime": 1702,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "IPvYjXCsTg8": {
+  "title": "Computer Networking Full Course - OSI Model Deep Dive with Real Life Examples",
+  "creator": "Kunal Kushwaha",
+  "runtime": 14816,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "ZXp7FWfeIGA": {
+  "title": "ROS 2: Multi-Robot Control with RQT Robot Steering | TurtleBot 3 | Gazebo",
+  "creator": "Luis Cruz",
+  "runtime": 205,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "bjH5qmKKpRk": {
+  "title": "ROS2 - Remap Nodes, Topics, Services (with Command Line and Launch File)",
+  "creator": "Robotics Back-End",
+  "runtime": 544,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "mWz3lGOmt6E": {
+  "title": "Recent algorithms for the assignment problem in multi-robot task allocation",
+  "creator": "Institute for Systems Research",
+  "runtime": 3837,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "a6zXwTZKFR4": {
+  "title": "Illustrative Examples | Heterogeneous MRTA for Long-Endurance Missions in Dynamic Scenarios",
+  "creator": "Multirobot & Control Systems. University of Sevile",
+  "runtime": 210,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "wrn3xc2tAMM": {
+  "title": "Getting the Big Picture - Drone Mapping 101 - Part 1",
+  "creator": "Gorillaman's Garage",
+  "runtime": 1663,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "KLDLpS6APSE": {
+  "title": "Stefan Williams (USYD) - Multi-Robot Sensing, Perception and Deployment in Marine Environments",
+  "creator": "HERMES: Multi-Robot Teams in Extreme Environments",
+  "runtime": 1812,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "9QzTo3xELiI": {
+  "title": "Stephanie Gil: Resilient Multi-Robot Systems: Coordination and Learning in the Real-World",
+  "creator": "MIT Robotics",
+  "runtime": 3608,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "zQKk3jPQvvQ": {
+  "title": "Mike Benjamin - Evolving Unmanned Marine Vehicles to Collaborative Cooperative Swarms",
+  "creator": "Collective Behaviour",
+  "runtime": 3384,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "UzUjtliAYYM": {
+  "title": "360˚ Video: Deploying a CTD Rosette",
+  "creator": "Woods Hole Oceanographic Institution",
+  "runtime": 97,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "zUwnp5WfbhE": {
+  "title": "Exploring Ocean Fronts - Project Video",
+  "creator": "National Oceanography Centre",
+  "runtime": 313,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "P_tFzXagzlA": {
+  "title": "Как устроен океан: течения и лёд",
+  "creator": "Курилка Гутенберга",
+  "runtime": 3870,
+  "embed": true,
+  "language": "ru",
+  "englishTrack": true
+ },
+ "MPkNWpwxz7M": {
+  "title": "Como Fazer Regressão Linear em Python (Statsmodels e Scikit-learn)",
+  "creator": "Mario Filho",
+  "runtime": 1462,
+  "embed": true,
+  "language": "pt-BR",
+  "englishTrack": true
+ },
+ "Kdsp6soqA7o": {
+  "title": "Machine Learning Fundamentals: The Confusion Matrix",
+  "creator": "StatQuest with Josh Starmer",
+  "runtime": 432,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "fCr6SKWlpAk": {
+  "title": "Teoría de colas (LÍNEAS DE ESPERA)",
+  "creator": "Conocimiento Puntual",
+  "runtime": 483,
+  "embed": true,
+  "language": "es-US",
+  "englishTrack": true
+ },
+ "4jRBRDbJemM": {
+  "title": "ROC and AUC, Clearly Explained!",
+  "creator": "StatQuest with Josh Starmer",
+  "runtime": 977,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "kEzvL6ZiIlM": {
+  "title": "Choosing a Classification Threshold by Cost | Machine Learning Basics",
+  "creator": "Data Science Lovers",
+  "runtime": 260,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "zlcLipMrmow": {
+  "title": "KNN Explained for Beginners | Classifiers | Regression | Learn Machine Learning",
+  "creator": "AI Sciences",
+  "runtime": 1158,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "6qV3YjFppuc": {
+  "title": "Understanding Sensor Fusion and Tracking, Part 1: What Is Sensor Fusion?",
+  "creator": "MATLAB",
+  "runtime": 755,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "8eTt0dCQy68": {
+  "title": "Simulated Annealing Explained Step by Step | Search Algorithms 17",
+  "creator": "MyCampus",
+  "runtime": 845,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ },
+ "LQe5giRitgY": {
+  "title": "Autonomous Feature Tracing and Adaptive Sampling in Real-World Underwater Environments",
+  "creator": "DISAL EPFL",
+  "runtime": 68,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "bAXveeBTZ3A": {
+  "title": "Using AI to Explore Oceans",
+  "creator": "MIT Mechanical Engineering",
+  "runtime": 163,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "D7TCpiDJhQ8": {
+  "title": "Autosub mission preparation",
+  "creator": "iAtlantic H2020",
+  "runtime": 92,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "0d3KHbGqSMA": {
+  "title": "Autonomous Underwater Vehicle with Gulper Samplers",
+  "creator": "MBARI (Monterey Bay Aquarium Research Institute)",
+  "runtime": 109,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "WroIS3pPfjM": {
+  "title": "4.3.3 Kalman filter tuning and consistency - Motion and measurement models",
+  "creator": "Lars Hammarstrand",
+  "runtime": 432,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "vh2smjQyhp8": {
+  "title": "МЕТРИКИ РЕГРЕССИИ В МАШИННОМ ОБУЧЕНИИ | MAE, MSE, RMSE, R2, коэффициент детерминации.",
+  "creator": "machine learrrning",
+  "runtime": 807,
+  "embed": true,
+  "language": "ru",
+  "englishTrack": true
+ },
+ "9kFRecDU1bg": {
+  "title": "PlotJuggler: The Best Time Series Visualization Tool for ROS",
+  "creator": "Lucas Schulze",
+  "runtime": 1090,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "YDtFhAJ7n4w": {
+  "title": "Mission Planning | Blueye Tutorial",
+  "creator": "Blueye Robotics",
+  "runtime": 1484,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "ZIyOotAOp1Y": {
+  "title": "Teledyne Gavia AUV - Deployment and use",
+  "creator": "Teledyne Marine Vehicles",
+  "runtime": 226,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "eR8TQ2rXTbE": {
+  "title": "Deep Sea Survey and Mapping with the Teledyne Gavia SeaRaptor AUV",
+  "creator": "Teledyne Marine Vehicles",
+  "runtime": 313,
+  "embed": true,
+  "language": null,
+  "englishTrack": null
+ },
+ "Tzgq2-_Yfqo": {
+  "title": "Autonomous Feature Tracing and Adaptive Sampling in Real-World Underwater Environments",
+  "creator": "ICRA 2018",
+  "runtime": 179,
+  "embed": true,
+  "language": "en",
+  "englishTrack": true
+ },
+ "a9UrKTVEeZA": {
+  "title": "Intro to Data Analysis / Visualization with Python, Matplotlib and Pandas | Matplotlib Tutorial",
+  "creator": "CS Dojo",
+  "runtime": 1320,
+  "embed": true,
+  "language": "en-US",
+  "englishTrack": true
+ }
+}

@@ -1,263 +1,390 @@
-import { useEffect, useMemo, useState } from 'react'
-import { rows, strands } from './catalogue'
-import { reviewClips as clips, evidenceKey, lead, reviewStore as KEY, readingFor } from './research'
+import { useEffect, useRef, useState } from 'react'
+import { rows, strands, clips as released } from './catalogue'
+import { evidenceKey, reviewStore as KEY } from './research'
+import {
+  assignments,
+  assignmentChecks,
+  noteFor,
+  completeReview,
+  editorial,
+  factsFor,
+  parsePosition,
+  previewErrors,
+  priority,
+  reviewOrder,
+  toRecord,
+  type ReviewNote as Entry,
+} from './assignments'
 import { originals } from './videos'
 import { lesson } from './lessons'
-import { faults, overlaps, passed, sourceUrl, stamp, usable, type Play, type Clip } from './segment'
+import { faults, passed, sourceUrl, stamp, type Play, type Clip } from './segment'
 import { ClipPlayer } from './ClipPlayer'
 import { download } from '../store'
+import { narrate } from './audio'
 import './core.css'
-type Entry = { verdict?: 'fits' | 'wrong'; reviewer?: string; first?: string; last?: string; notes?: string; plays: Play[] }
-function saved(): Record<string, Entry> {
+import './review.css'
+
+type Log = Record<string, Entry>
+function saved(): Log {
   try {
     const data = JSON.parse(localStorage.getItem(KEY) || '{}')
     return Object.fromEntries(
       Object.entries(data).filter(
         ([key, entry]) => /^[\w-]+@[\w-]+@\d+@\d+$/.test(key) && Array.isArray((entry as Entry)?.plays),
       ),
-    ) as Record<string, Entry>
+    ) as Log
   } catch {
     return {}
   }
 }
-function exportReviews(log: Record<string, Entry>) {
-  const cuts = Object.entries(log).map(([key, entry]) => {
-    const [id, v, start, end] = key.split('@')
-    const interval = { v, start: Number(start), end: Number(end) }
-    const selected = clips.find((c) => evidenceKey(c) === key)
-    const gap = !selected && v === 'null'
+const verified = (c: Clip, e?: Entry) => completeReview(c, e, location.origin)
+const explanation = {
+  Draft: 'Inspect the lead-in, the entire example and the closing sentence.',
+  In: 'A start marker was supplied. Check the last sentence and what follows.',
+  Pair: 'Check that both published chapter markers still match the explanation.',
+  Full: 'Check the opening and closing frames against the reported runtime.',
+}
+function exportReviews(log: Log, id?: string) {
+  const entries = Object.entries(log).filter(([key]) => !id || key.split('@')[0] === id)
+  const cuts = entries.map(([key, entry]) => {
+    const [lessonId, v, a, b] = key.split('@')
+    const interval = { v, start: Number(a), end: Number(b) }
     return {
-      lessonId: id,
-      fallbackId: id,
-      discovery: lead(id),
-      sourceId: gap ? null : v,
-      start: gap ? null : interval.start,
-      end: gap ? null : interval.end,
-      embedAllowed: selected?.embed ?? null,
+      lessonId,
+      fallbackId: lessonId,
+      sourceId: v,
+      ...interval,
+      embedAllowed: factsFor(v)?.embed ?? null,
       reviewer: entry.reviewer?.trim() || null,
       firstTeachingPoint: entry.first?.trim() || null,
       lastTeachingPoint: entry.last?.trim() || null,
+      watchPrompt: entry.question?.trim() || null,
       fit: entry.verdict ?? null,
       notes: entry.notes ?? null,
       plays: entry.plays.map((p) => ({ ...p, complete: passed(interval, p) })),
     }
   })
-  return { exported: new Date().toISOString(), origin: location.origin, log, cuts }
+  return {
+    exported: new Date().toISOString(),
+    origin: location.origin,
+    log: Object.fromEntries(entries),
+    cuts,
+    assignments: assignments
+      .filter((c) => !id || c.id === id)
+      .map((c) => {
+        const e = log[evidenceKey(c)]
+        return { ...toRecord(c), reviewed: editorial(e), verified: verified(c, e), attempts: e?.plays.length ?? 0 }
+      }),
+  }
 }
-const label = {
-  captions: 'Captions read',
-  visual: 'Visual demonstration checked',
-  unheard: 'Needs watching',
-  gap: 'No suitable clip yet',
-}
-const verified = (c: Clip, e?: Entry) =>
-  e?.verdict === 'fits' &&
-  e.reviewer?.trim() &&
-  e.first?.trim() &&
-  e.last?.trim() &&
-  e.plays.filter((p) => p.origin === location.origin && passed(c, p)).length >= 2
+
 export default function Review({ id }: { id: string }) {
   const [log, set] = useState(saved)
-  const i = Math.max(
-    0,
-    clips.findIndex((c) => c.id === id),
-  )
-  const normal = clips[i]
+  const current = useRef(log)
+  const [unsaved, warn] = useState(false)
   const [manual, setManual] = useState<Clip>()
+  const [issue, tell] = useState('')
+  const [talking, say] = useState(false)
+  const stop = useRef<(() => void) | undefined>(undefined)
+  const normal = assignments.find((c) => c.id === id) ?? reviewOrder[0]
+  const i = normal.n - 1
   const c = manual?.id === normal.id ? manual : normal
   const k = evidenceKey(c)
-  const d = lead(c.id)
-  const rec = readingFor(c.id)?.video === c.v ? readingFor(c.id) : undefined
   const e = log[k] ?? { plays: [] }
-  const [issue, tell] = useState('')
+  const task = lesson(c.id)!
+  const production = released[i]
+  const releasedVideo = !originals[c.id]
+  const other = evidenceKey(production) !== evidenceKey(normal)
+  const pos = reviewOrder.indexOf(normal)
+  const flags = c.v === normal.v ? assignmentChecks(normal) : []
+  const siblings = assignments.filter((v) => v.v === c.v && v.id !== c.id)
+  const selected = (v: Clip) => log[evidenceKey(v)]
+  const problems = faults(c)
+  const goto = (n: number) =>
+    (location.hash = '#/review/' + reviewOrder[(n + reviewOrder.length) % reviewOrder.length].id)
   useEffect(() => {
     setManual(undefined)
     tell('')
   }, [id])
-  const problems = useMemo(() => (usable(c) ? faults(c) : []), [c])
   useEffect(() => {
+    say(false)
+    return () => stop.current?.()
+  }, [k])
+  function update(patch: Partial<Entry>) {
+    const next = { ...current.current, [k]: { ...(current.current[k] ?? { plays: [] }), ...patch } }
+    current.current = next
     try {
-      localStorage.setItem(KEY, JSON.stringify(log))
+      localStorage.setItem(KEY, JSON.stringify(next))
+      warn(false)
     } catch {
-      /* Export still works without storage. */
+      warn(true)
     }
-  }, [log])
-  const update = (patch: Partial<Entry>) => set((l) => ({ ...l, [k]: { ...(l[k] ?? { plays: [] }), ...patch } }))
-  const add = (p: Play) => set((l) => ({ ...l, [k]: { ...(l[k] ?? {}), plays: [...(l[k]?.plays ?? []), p].slice(-20) } }))
-  const go = (n: number) => (location.hash = '#/review/' + clips[(n + clips.length) % clips.length].id)
-  const count = {
-    'Course videos': clips.filter((c) => !originals[c.id]).length,
-    'Open lessons': Object.keys(originals).length,
-    'Complete plays here': clips.filter((c) => log[evidenceKey(c)]?.plays.some((p) => passed(c, p))).length,
-    'Reviewed twice here': clips.filter((c) => verified(c, log[evidenceKey(c)])).length,
-    'Autoplay blocked': Object.values(log).filter((e) => e.plays.some((p) => p.autoplayBlocked)).length,
-    'Sign-in reported': Object.values(log).filter((e) => e.plays.some((p) => p.signInReported)).length,
+    set(next)
   }
+  const add = (p: Play) => update({ plays: [...(current.current[k]?.plays ?? []), p] })
+  const count = {
+    Assigned: assignments.length,
+    Reviewed: assignments.filter((x) => editorial(selected(x))).length,
+    'Complete plays here': assignments.filter((x) =>
+      selected(x)?.plays.some((p) => p.origin === location.origin && passed(x, p)),
+    ).length,
+    'Verified here': assignments.filter((x) => verified(x, selected(x))).length,
+    'Autoplay blocked': Object.values(log).filter((x) => x.plays.some((p) => p.autoplayBlocked)).length,
+    'Sign-in reported': Object.values(log).filter((x) => x.plays.some((p) => p.signInReported)).length,
+  }
+  const note = noteFor(c)
+  const prompt = e.question || note?.question || c.watch || task.predict.ask
   return (
-    <div className="sheet review">
-      <h1>Clip review</h1>
-      <p>
-        Review the first and last teaching points against the task. Use Play and Replay to check the whole interval twice.
-        Checks made on {location.origin} stay on this device and never change the course.
-      </p>
+    <div className="sheet review queueReview">
+      <div className="reviewTop">
+        <div>
+          <span className="queueLabel">Nautilus · Appendix C</span>
+          <h1>Clip review</h1>
+        </div>
+        <button onClick={() => download('masc-clip-review.json', exportReviews(current.current))}>Export log</button>
+      </div>
       <dl className="tally">
-        {Object.entries(count).map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd data-count={k}>{v}</dd>
+        {Object.entries(count).map(([key, value]) => (
+          <div key={key}>
+            <dt>{key}</dt>
+            <dd data-count={key}>{value}</dd>
           </div>
         ))}
       </dl>
-      <div className="row">
-        <button onClick={() => go(i - 1)}>Previous</button>
-        <select aria-label="Lesson" value={c.id} onChange={(ev) => (location.hash = '#/review/' + ev.target.value)}>
-          {strands.map((m) => (
-            <optgroup key={m.i} label={`${m.i} · ${m.title}`}>
-              {rows
-                .filter((r) => r.mod === m.i)
-                .map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.n} · {r.title}
-                    {verified(clips[r.n - 1], log[evidenceKey(clips[r.n - 1])])
-                      ? ' ✓'
-                      : clips[r.n - 1].review === 'gap'
-                        ? ' (no clip)'
-                        : ''}
+      <nav className="reviewNav" aria-label="Review queue">
+        <button onClick={() => goto(pos - 1)}>Previous</button>
+        <select
+          aria-label="Lesson"
+          value={normal.id}
+          onChange={(ev) => {
+            location.hash = '#/review/' + ev.target.value
+          }}
+        >
+          {priority.map((kind) => (
+            <optgroup key={kind} label={kind + ' · ' + assignments.filter((t) => t.basis === kind).length}>
+              {reviewOrder
+                .filter((t) => t.basis === kind)
+                .map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.n} · {rows[t.n - 1].title}
+                    {verified(t, selected(t)) ? ' ✓' : ''}
                   </option>
                 ))}
             </optgroup>
           ))}
         </select>
-        <button onClick={() => go(i + 1)}>Next</button>
-        <button onClick={() => download('masc-clip-review.json', exportReviews(log))}>Export log</button>
-      </div>
-      <h2>
-        {c.n} · {rows[i].title}
-      </h2>
-      <p>{rows[i].evidence}</p>
-      <div className="leadCard">
-        <strong>Appendix C · {d.category}</strong>
-        {d.marker !== null ? ' · ' + stamp(d.marker) : ''}
-        {d.boundary !== null ? ' to ' + stamp(d.boundary) : ''}
-        {d.ceiling !== null
-          ? ' · Preview ceiling ' + stamp(d.ceiling) + ' only. Choose an ending after checking the footage.'
-          : ''}
-        <p>
-          {d.category === 'Gap' ? (
-            'No match in this queue.'
-          ) : d.possibleId ? (
-            <>
-              <a
-                href={d.marker === null ? sourceUrl(d.possibleId) : sourceUrl(d.possibleId, d.marker)}
-                target="_blank"
-                rel="noopener"
+        <button onClick={() => goto(pos + 1)}>Next</button>
+      </nav>
+      <p className="queueStatus">Queue {pos + 1} of 190 · Draft → In → Pair → Full · Saved in this browser</p>
+      {unsaved && <p role="alert">Storage is unavailable. Export your log before leaving.</p>}
+      <div className="reviewGrid">
+        <section>
+          <span className="queueLabel">
+            Module {rows[i].mod} · {strands[rows[i].mod].title}
+          </span>
+          <h2>
+            {c.n} · {rows[i].title}
+          </h2>
+          <p>{rows[i].evidence}</p>
+          <div className="leadCard">
+            <strong>
+              {normal.basis} · {stamp(normal.start)} to {stamp(normal.end)}
+            </strong>{' '}
+            · {normal.end - normal.start} s<p>{explanation[normal.basis]}</p>
+            <a href={sourceUrl(normal.v, normal.start)} target="_blank" rel="noopener">
+              {normal.channel} · {normal.title} ↗
+            </a>
+            <p>
+              Runtime {stamp(normal.runtime)} ·{' '}
+              {normal.language === 'unknown' ? 'Language unconfirmed' : normal.language}
+            </p>
+            <details key={normal.id}>
+              <summary>Check another interval</summary>
+              <p>Enter whole seconds or HH:MM:SS. The end is an absolute position. Maximum length 179 seconds.</p>
+              <form
+                onSubmit={(ev) => {
+                  ev.preventDefault()
+                  const form = new FormData(ev.currentTarget)
+                  try {
+                    const v = String(form.get('video')).trim(),
+                      start = parsePosition(String(form.get('start'))),
+                      end = parsePosition(String(form.get('end')))
+                    const f = factsFor(v)
+                    const preview: Clip = {
+                      ...normal,
+                      v,
+                      start,
+                      end,
+                      title: f?.title ?? 'Research preview · ' + v,
+                      channel: f?.creator ?? 'YouTube',
+                      runtime: f?.runtime ?? null,
+                      embed: f?.embed ?? null,
+                      watch: null,
+                      review: 'unheard',
+                      note: 'Manual preview',
+                      action: 'recut',
+                    }
+                    const errors = previewErrors(preview)
+                    if (errors.length) return tell(errors.join(' '))
+                    tell('')
+                    setManual(preview)
+                  } catch {
+                    tell('Enter whole seconds or HH:MM:SS with minutes and seconds from 00 to 59.')
+                  }
+                }}
               >
-                {d.possibleSource} ↗
-              </a>{' '}
-              · Possible source from the earlier catalogue. The pasted table had no link targets.
-            </>
-          ) : (
-            d.possibleSource + ' · Link unavailable.'
+                <label>
+                  Video ID
+                  <input name="video" defaultValue={normal.v} required minLength={11} maxLength={11} />
+                </label>
+                <label>
+                  Start (s)
+                  <input name="start" required defaultValue={normal.start} />
+                </label>
+                <label>
+                  End (s)
+                  <input name="end" required defaultValue={normal.end} />
+                </label>
+                <button>Load interval</button>
+              </form>
+              {issue && <p role="alert">{issue}</p>}
+            </details>
+            {manual?.id === c.id && <button onClick={() => setManual(undefined)}>Return to selected cut</button>}
+          </div>
+          {c !== normal && (
+            <strong>
+              Manual preview · {stamp(c.start)} to {stamp(c.end)} · {c.end - c.start} s
+            </strong>
           )}
-        </p>
-        {c.id === 'masc-028' && (
           <p>
-            The earlier catalogue starts at 6,135 s. The new marker is 5,035 s. Check the source before selecting an interval.
+            <strong>
+              {e.question || c.watch || note?.basis === 'cue samples' ? 'Watch for' : 'Exercise question'}{' '}
+            </strong>
+            {prompt.replaceAll('`', '')}
           </p>
-        )}
-        <details key={normal.id}>
-          <summary>Check another interval</summary>
-          <form
-            onSubmit={(ev) => {
-              ev.preventDefault()
-              const form = new FormData(ev.currentTarget)
-              const v = String(form.get('video')).trim(),
-                start = Number(form.get('start')),
-                end = Number(form.get('end'))
-              const preview: Clip = {
-                ...normal,
-                v,
-                start,
-                end,
-                title: v === normal.v ? normal.title : 'Research preview · ' + v,
-                channel: v === normal.v ? normal.channel : 'YouTube',
-                embed: v === normal.v ? normal.embed : null,
-                runtime: v === normal.v ? normal.runtime : null,
-                review: 'unheard',
-                note: 'Manual interval for review only.',
-                action: 'kept',
-              }
-              const errors = faults(preview)
-              if (errors.length) {
-                tell(errors.join(', '))
-                return
-              }
-              tell('')
-              setManual(preview)
-            }}
-          >
-            <label>
-              Video ID
-              <input name="video" defaultValue={d.possibleId ?? ''} required minLength={11} maxLength={11} />
-            </label>
-            <label>
-              Start (s)
-              <input name="start" type="number" min="0" required defaultValue={d.marker ?? ''} />
-            </label>
-            <label>
-              End (s)
-              <input name="end" type="number" min="1" required defaultValue={d.boundary ?? ''} />
-            </label>
-            <button>Load interval</button>
-          </form>
-          {issue && <p role="alert">{issue}</p>}
-        </details>
-        {manual?.id === normal.id && <button onClick={() => setManual(undefined)}>Return to selected cut</button>}
-      </div>
-      <h3>
-        {manual?.id === normal.id
-          ? 'Manual preview'
-          : rec
-            ? 'Transcript selection'
-            : originals[c.id]
-              ? 'Research candidate'
-              : 'Current lesson clip'}
-      </h3>
-      <p>
-        <span className={'tag ' + c.review}>
-          {c.note.startsWith('Opens') ? 'Opening only · review pending' : label[c.review]}
-        </span>{' '}
-        {c.note}
-      </p>
-      {usable(c) ? (
-        <>
-          {!problems.length && <ClipPlayer key={k} clip={c} onPlay={add} />}
-          {!problems.length && c.embed !== false && <p>Use <strong>Record sign-in request</strong> only when YouTube explicitly asks for an account. This closes the frame and leaves the attempt unverified. A slow start alone cannot establish an access restriction.</p>}
-          <p>
-            <strong>{manual?.id === normal.id ? 'Compare with the lesson question' : 'Watch for'} </strong>{' '}
-            {lesson(c.id)?.watch}
+          {problems.length ? (
+            <p role="alert">{problems.join(' ')}</p>
+          ) : (
+            <ClipPlayer
+              key={k}
+              clip={c}
+              onPlay={add}
+              onPhase={(s) => {
+                if (s === 'playing' || s === 'loading') {
+                  stop.current?.()
+                  say(false)
+                }
+              }}
+            />
+          )}
+          <p className="muted">
+            If YouTube requests an account, use <strong>Record sign-in request</strong>. You can still read the
+            explanation and run the exercise.
           </p>
-          <p>
-            Cut {stamp(c.start)} to {stamp(c.end)}, {c.end - c.start} seconds.
-            {c.action === 'replaced' && ' This is a different source from the original lead.'}
-          </p>
-          {problems.map((p) => (
-            <p key={p} className="no">
-              Problem: {p}.
+          <div className="row">
+            <button
+              onClick={() => {
+                if (talking) {
+                  stop.current?.()
+                  say(false)
+                  return
+                }
+                say(true)
+                stop.current = narrate(
+                  [task.will, task.matters, prompt, note?.check, c.watch, ...flags, ...task.explain]
+                    .filter(Boolean)
+                    .join(' '),
+                  () => say(false),
+                  () => say(false),
+                )
+              }}
+            >
+              {talking ? 'Stop listening' : 'Listen'}
+            </button>
+            <details className="reviewRead">
+              <summary>Read</summary>
+              {task.explain.map((x, j) => (
+                <p key={j}>{x.replaceAll('`', '')}</p>
+              ))}
+            </details>
+            <a href={'#/learn/' + c.id}>Skip to exercise →</a>
+          </div>
+        </section>
+        <aside>
+          <span className="queueLabel">Editorial checks</span>
+          <h3>
+            {verified(c, e) ? 'Verified here' : editorial(e) ? 'Awaiting playback evidence' : 'Check both boundaries'}
+          </h3>
+          {note && (
+            <p>
+              <strong>
+                {note.basis === 'cue samples'
+                  ? 'Caption check'
+                  : note.basis === 'illustrated transcript'
+                    ? 'Illustrated transcript'
+                    : 'Visual check needed'}
+              </strong>{' '}
+              · {note.check}
+            </p>
+          )}
+          {c.watch && (
+            <p>
+              <strong>Apply on Nautilus</strong> · {c.watch}
+            </p>
+          )}
+          {flags.map((f) => (
+            <p className="attention" key={f}>
+              {f}
             </p>
           ))}
-          <div className="reviewEvidence">
+          <p>
+            {releasedVideo
+              ? other
+                ? 'The lesson retains a different reviewed clip.'
+                : 'The lesson uses this cut.'
+              : 'The lesson uses a local demonstration.'}{' '}
+            Reviewing a cut leaves the lesson unchanged.
+          </p>
+          {siblings.length > 0 && (
+            <details>
+              <summary>
+                Same source in {siblings.length} other {siblings.length === 1 ? 'lesson' : 'lessons'}
+              </summary>
+              <p>Recheck every affected cut after a source change.</p>
+              {siblings.map((x) => (
+                <div key={x.id}>
+                  <a href={'#/review/' + x.id}>
+                    {x.n} · {stamp(x.start)}–{stamp(x.end)}
+                  </a>
+                </div>
+              ))}
+            </details>
+          )}
+          <p>
+            Record the idea at each end. Play the entire cut at 1×, then use Replay segment and let it finish again.
+          </p>
+          {note && (
+            <button type="button" disabled={!!e.question?.trim()} onClick={() => update({ question: note.question })}>
+              Use suggested question
+            </button>
+          )}
+          <div className="reviewFields">
+            {(
+              [
+                ['reviewer', 'Reviewer'],
+                ['first', 'First teaching point'],
+                ['last', 'Last teaching point'],
+                ['question', 'Watch question'],
+              ] as const
+            ).map(([name, title]) => (
+              <label key={name}>
+                {title}
+                <input value={e[name] ?? ''} onChange={(ev) => update({ [name]: ev.target.value })} />
+              </label>
+            ))}
             <label>
-              Reviewer
-              <input value={e.reviewer ?? ''} onChange={(ev) => update({ reviewer: ev.target.value })} />
-            </label>
-            <label>
-              First teaching point
-              <input value={e.first ?? ''} onChange={(ev) => update({ first: ev.target.value })} />
-            </label>
-            <label>
-              Last teaching point
-              <input value={e.last ?? ''} onChange={(ev) => update({ last: ev.target.value })} />
+              Notes
+              <textarea rows={2} value={e.notes ?? ''} onChange={(ev) => update({ notes: ev.target.value })} />
             </label>
           </div>
           <div className="row">
@@ -268,22 +395,21 @@ export default function Review({ id }: { id: string }) {
               It doesn’t fit
             </button>
           </div>
-        </>
-      ) : (
-        <p>This lesson opens with its written explanation until a clip is found.</p>
-      )}
-      <label>
-        Notes
-        <textarea rows={2} value={e.notes ?? ''} onChange={(ev) => update({ notes: ev.target.value })} />
-      </label>
+          <button onClick={() => download('masc-review-' + c.id + '.json', exportReviews(current.current, c.id))}>
+            Export lesson log
+          </button>
+        </aside>
+      </div>
       {e.plays.length > 0 && (
         <div style={{ overflowX: 'auto' }}>
           <table>
             <thead>
               <tr>
-                {['When', 'Video', 'Duration', 'Started', 'Stopped', 'Watched', 'Near start', 'Jumps', 'Result'].map((h) => (
-                  <th key={h}>{h}</th>
-                ))}
+                {['When', 'Video', 'Duration', 'Started', 'Stopped', 'Watched', 'Near start', 'Jumps', 'Result'].map(
+                  (h) => (
+                    <th key={h}>{h}</th>
+                  ),
+                )}
               </tr>
             </thead>
             <tbody>
@@ -291,14 +417,13 @@ export default function Review({ id }: { id: string }) {
                 <tr key={n}>
                   <td>{new Date(p.at).toLocaleString('en-AU')}</td>
                   <td>{p.observedId ?? 'Unknown'}</td>
-                  <td>{p.duration?.toFixed(1) ?? '–'}</td>
-                  <td>{p.first === null ? '–' : p.first.toFixed(1) + ' s'}</td>
-                  <td>{p.last === null ? '–' : p.last.toFixed(1) + ' s'}</td>
-                  <td>{p.watched.toFixed(0)} s</td>
-                  <td>{p.nearStart.toFixed(1)} s</td>
+                  {[p.duration, p.first, p.last, p.watched, p.nearStart].map((t, j) => (
+                    <td key={j}>{t == null ? '–' : t.toFixed(1) + ' s'}</td>
+                  ))}
                   <td>{p.seeks}</td>
                   <td>
                     {p.autoplayBlocked ? 'Autoplay blocked · ' : ''}
+                    {p.replayOf ? 'Replay · ' : ''}
                     {passed(c, p) ? 'Complete' : p.stop === 'end' ? 'Evidence incomplete' : (p.error ?? 'Left early')}
                   </td>
                 </tr>
@@ -307,7 +432,6 @@ export default function Review({ id }: { id: string }) {
           </table>
         </div>
       )}
-      {id === '' && overlaps(clips.filter(usable)).length > 0 && <p className="no">Some clips overlap.</p>}
     </div>
   )
 }

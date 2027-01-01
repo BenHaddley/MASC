@@ -19,7 +19,7 @@ export type Clip = {
   checked: string
   played: string | null
 }
-export const LIMIT = 180
+export const LIMIT = 179
 export function parseStamp(text: string) {
   const m = /^(\d{1,2}):([0-5]\d):([0-5]\d)$/.exec(text.trim())
   if (!m) throw Error('Use HH:MM:SS, not ' + text)
@@ -35,8 +35,8 @@ export function faults(c: Pick<Clip, 'v' | 'start' | 'end' | 'runtime'>) {
   if (!Number.isInteger(c.start) || !Number.isInteger(c.end)) out.push('times must be whole seconds')
   if (c.start < 0) out.push('starts before zero')
   if (c.end <= c.start) out.push('zero or negative length')
-  if (c.end - c.start > LIMIT) out.push('longer than 180 seconds')
-  if (c.runtime != null && c.end > c.runtime) out.push('ends after the video does')
+  if (c.end - c.start > LIMIT) out.push('Use at most 179 seconds. A cut of 180 seconds is too long.')
+  if (c.runtime != null && (!Number.isFinite(c.runtime) || c.end > c.runtime)) out.push('ends after the video does')
   return out
 }
 export function overlaps(clips: Clip[]) {
@@ -69,6 +69,8 @@ export type Play = {
   nearStart: number
   autoplayBlocked: boolean
   signInReported?: boolean
+  replayOf?: string
+  rateChanged?: boolean
   errorCode?: number
   route: string
   at: string
@@ -83,7 +85,10 @@ export type Play = {
 /** A pass needs real movement from the assigned start to the assigned end without jumping ahead. */
 export function passed(c: Pick<Clip, 'v' | 'start' | 'end'>, p: Play) {
   return (
-    !!c.v &&
+    !faults({ ...c, runtime: p.duration }).length &&
+    !p.error &&
+    !p.errorCode &&
+    !p.autoplayBlocked &&
     !p.signInReported &&
     p.observedId === c.v &&
     p.playing &&

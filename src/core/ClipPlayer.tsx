@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play as PlayIcon, RotateCcw, ExternalLink } from 'lucide-react'
-import { playerErrors, sourceUrl, stamp, usable, type Clip, type Play } from './segment'
+import { faults, playerErrors, sourceUrl, stamp, usable, type Clip, type Play } from './segment'
 import { signal } from '../store'
 declare global {
   interface Window {
@@ -34,9 +34,9 @@ function load() {
   }))
 }
 type Phase = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'failed'
-type Props = { clip: Clip; onPlay?: (p: Play) => void; onPhase?: (phase: Phase) => void }
+type Props = { clip: Clip; reader?: boolean; onPlay?: (p: Play) => void; onPhase?: (phase: Phase) => void }
 const time = (s: number) => stamp(Math.max(0, s)).replace(/^00:/, '')
-export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
+export function ClipPlayer({ clip: c, onPlay, onPhase, reader }: Props) {
   const key = 'masc-video-' + [c.id, c.v, c.start, c.end].join('-')
   const [phase, set] = useState<Phase>('idle')
   const [error, fail] = useState('')
@@ -84,6 +84,7 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
   function attempt(): Play {
     return {
       at: new Date().toISOString(),
+      replayOf: phase === 'ended' ? endpoint?.at : undefined,
       origin: location.origin,
       route: location.pathname + location.hash,
       first: null,
@@ -146,11 +147,11 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     const quiet = () => {
       const s = live.current
       // While the API or an advert is loading, pauseVideo may be ignored.
-      if (!s.player || (s.log && s.log.first === null)) {
+      if (reader || !s.player || (s.log && s.log.first === null)) {
         close('left')
         teardown()
         mark(false)
-        set((p) => (p === 'loading' || p === 'playing' ? 'idle' : p))
+        set((p) => (p === 'loading' || p === 'playing' || p === 'paused' ? 'idle' : p))
       } else pause()
     }
     const offline = () => broken('You are offline.')
@@ -207,7 +208,10 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
       return
     }
     const identified = id === c.v && Number.isFinite(duration) && duration > 0
+    if (identified && duration + 0.001 < c.end)
+      return broken('The selected end is beyond this video. Check the interval.')
     if (state === 1 && s.log.playing && identified) {
+      if ((p.getPlaybackRate?.() || 1) !== 1) s.log.rateChanged = true
       s.log.observedId = id
       s.log.duration = duration
     }
@@ -261,6 +265,8 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
     signal('pause')
     fail('')
     s.log ??= attempt()
+    const invalid = faults(c)
+    if (invalid.length) return broken(invalid.join(' '))
     if (!navigator.onLine) return broken('You are offline.')
     if (!/^https?:$/.test(location.protocol)) return broken('YouTube needs an HTTP or HTTPS page with a referrer.')
     if (s.player) return begin(from)
@@ -376,7 +382,13 @@ export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
             onClick={() => play(phase === 'ended' ? c.start : Math.floor(now))}
           >
             {phase === 'ended' ? <RotateCcw /> : <PlayIcon />}
-            {phase === 'ended' ? 'Replay segment' : phase === 'failed' ? 'Try again' : 'Play clip'}
+            {phase === 'ended'
+              ? 'Replay segment'
+              : phase === 'failed'
+                ? 'Try again'
+                : reader
+                  ? 'Watch here'
+                  : 'Play clip'}
           </button>
         )}
         {phase === 'loading' && <span role="status">Waiting for the selected excerpt…</span>}

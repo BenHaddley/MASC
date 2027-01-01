@@ -30,7 +30,7 @@ test('17 modules, 190 lessons and every original lesson', () => {
   for (const id of original) assert(rows.some((r) => r.id === id), id)
   for (const r of rows) assert(r.title && r.evidence, r.id)
 })
-test('one clip record per lesson, all at most 180 seconds with no shared footage', () => {
+test('one clip record per lesson, all at most 179 seconds with no shared footage', () => {
   assert.deepEqual(clips.map((c) => c.id), rows.map((r) => r.id))
   for (const c of clips.filter(usable)) assert.deepEqual(faults(c), [], c.n + ' ' + c.id)
   assert.deepEqual(overlaps(clips.filter(usable)), [])
@@ -41,7 +41,7 @@ test('clip rules at their edges', () => {
   const c = { v: 'abcdefghijk', start: 10, end: 189, runtime: 189 }
   assert.deepEqual(faults(c), [])
   const exact = { ...c, end: 190, runtime: 400 }
-  assert.deepEqual(faults(exact), [])
+  assert.match(faults(exact).join(), /179 seconds/)
   assert.equal(guard(exact, 189.9), 'play')
   assert.equal(guard(exact, 190), 'stop')
   assert.equal(faults({ ...exact, end: 191 }).length, 1)
@@ -282,4 +282,43 @@ test('scientific recovery includes return legs, exclusive allocation and a solva
   assert.equal(transfer.craft[1].length.toFixed(1),'280.4')
   assert.throws(()=>scorePlan({routes:[[0,1],[1,2]],fault:true}))
   assert.deepEqual(scorePlan({routes:[[0,1],[2,4,3]],fault:true}).left,[5])
+})
+
+import { assignments, reviewOrder, noteFor, completeReview, validateList, previewErrors, parsePosition } from '../src/core/assignments.ts'
+test('Appendix C honours stable IDs, normal-speed seconds, source durations and priorities',()=>{
+  assert.deepEqual(validateList(assignments),[])
+  assert.equal(new Set(assignments.map(c=>c.v)).size,150)
+  assert.deepEqual(assignments.map(c=>c.id),rows.map(r=>r.id))
+  assert.deepEqual(reviewOrder.map(c=>c.basis),['Draft','In','Pair','Full'].flatMap((k,i)=>Array([28,41,104,17][i]).fill(k)))
+  const questions=new Set()
+  for(const cut of assignments) {
+    const note=noteFor(cut)
+    assert(note?.question && note.check,cut.id)
+    questions.add(note.question)
+    assert.equal(noteFor({...cut,end:cut.end-1}),undefined)
+    assert.equal(noteFor({...cut,v:'changed'}),undefined)
+  }
+  assert.equal(questions.size,190)
+  assert.equal(assignments[27].start,6135)
+  assert.equal(assignments[27].end,6285)
+  assert.equal(assignments[66].end,120)
+  assert.equal(assignments[66].runtime,160)
+  assert.equal(assignments[187].end-assignments[187].start,179)
+  const c=assignments[0]
+  for (const patch of [{v:''},{id:''},{runtime:null},{runtime:0},{end:0},{end:180,runtime:500},{start:-1},{start:.5}])
+    assert(validateList([{...c,...patch},...assignments.slice(1)]).length)
+  assert(validateList([...assignments,c]).some(s=>s.includes('duplicate')))
+  assert(previewErrors({...c,v:assignments[27].v,start:6140,end:6269,runtime:30000}).some(s=>s.includes('Overlaps')))
+  assert.equal(parsePosition('09:22:57'),33777)
+  assert.equal(parsePosition('6135'),6135)
+  for(const invalid of ['','9:15','1.25','00:60:01','-1','1e2'])assert.throws(()=>parsePosition(invalid))
+})
+test('A review requires a complete pass followed by a linked replay, both on the same origin',()=>{
+  const c=assignments[0],origin='https://benhaddley.github.io'
+  const p={observedId:c.v,duration:c.runtime,playing:true,origin,at:'2027-01-01T00:00:00Z',first:c.start,last:c.end,stop:'end',seeks:0,watched:c.end-c.start,nearStart:5,autoplayBlocked:false}
+  const r={...p,at:'2027-01-01T00:01:00Z',replayOf:p.at}
+  const note={verdict:'fits',reviewer:'QA',first:'launch',last:'dive',question:'What changes?',plays:[p,r]}
+  assert(completeReview(c,note,origin))
+  assert(!completeReview(c,{...note,question:' '},origin))
+  for(const patch of [{replayOf:undefined},{origin:'http://localhost'},{rateChanged:true},{seeks:1},{autoplayBlocked:true},{errorCode:150},{duration:c.end-1},{signInReported:true},{stop:'stalled'}])assert(!completeReview(c,{...note,plays:[p,{...r,...patch}]},origin))
 })

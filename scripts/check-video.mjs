@@ -4,7 +4,8 @@ import { chromium, firefox, webkit } from 'playwright'
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { originals } from '../src/core/videos.ts'
 import { clips as course } from '../src/core/catalogue.ts'
-import { reviewClips, evidenceKey, reviewStore } from '../src/core/research.ts'
+import { evidenceKey, reviewStore } from '../src/core/research.ts'
+import { reviewOrder as reviewClips } from '../src/core/assignments.ts'
 import { faults, stamp, usable, passed } from '../src/core/segment.ts'
 const { BASE = 'http://127.0.0.1:4199/MASC/', ROUTE = 'review', OUT = 'test-results', FULL } = process.env
 const trials = process.env.CANDIDATES ? JSON.parse(readFileSync(process.env.CANDIDATES, 'utf8')) : {}
@@ -26,7 +27,7 @@ const clips =
       })
     : course
 const selected = process.argv.includes('--assigned')
-  ? clips.filter((c) => !originals[c.id]).map((c) => c.id)
+  ? clips.filter((c) => ROUTE === 'review' || !originals[c.id]).map((c) => c.id)
   : process.argv.slice(2)
 const queue = (selected.length ? selected.map((id) => clips.find((c) => c.id === id)) : clips).filter(
   (c) => usable(c) && c.embed !== false,
@@ -65,6 +66,17 @@ async function probe(c) {
       const d = await state()
       if (d.phase === 'failed') throw Error(await box.getByRole('status').innerText())
       if (condition(d)) return d.t
+      const embedded = page.frames().find((f) => f.url().startsWith('https://www.youtube.com/embed/'))
+      if (embedded && d.phase !== 'playing') {
+        const visible = await embedded
+          .locator('.ytp-error-content-wrap:visible, .ytp-error-content:visible')
+          .allInnerTexts()
+          .catch(() => [])
+        if (visible.some((text) => /sign in|confirm you.re not a bot|login required/i.test(text))) {
+          log.signInReported = true
+          throw Error('The player requires sign-in. Review stopped.')
+        }
+      }
       await page.waitForTimeout(170)
     } while (Date.now() - before < timeout)
     throw Error('Timeout ' + JSON.stringify(await state()))
@@ -193,6 +205,7 @@ async function probe(c) {
         ([key, id]) => JSON.parse(localStorage.getItem(key))[id]?.plays.at(-1),
         [reviewStore, evidenceKey(c)],
       )
+      log.initialPlay = history
       log.last = history?.last
       log.watched = history?.watched
       log.seeks = history?.seeks
@@ -200,7 +213,22 @@ async function probe(c) {
     await button('Replay segment').click()
     log.replay = await startPlayback('replay', (d) => d.phase === 'playing' && d.t >= c.start && d.t <= c.start + 2)
     log.replayed = await wait((d) => d.phase === 'playing' && d.t > log.replay + 0.5)
-    if (process.env.CONTROLS) {
+    if (FULL && ROUTE === 'review' && process.env.NORMAL_SPEED && process.env.FULL_REPLAY) {
+      await wait((d) => d.phase === 'ended', (c.end - c.start + 20) * 1000)
+      const record = await page.evaluate(
+        ([key, id]) => JSON.parse(localStorage.getItem(key))[id]?.plays.at(-1),
+        [reviewStore, evidenceKey(c)],
+      )
+      log.replayPlay = record
+      if (
+        !record ||
+        !passed(c, record) ||
+        record.rateChanged ||
+        !record.replayOf ||
+        record.replayOf !== log.initialPlay?.at
+      )
+        throw Error('Full replay was not linked to the original interval')
+    } else if (process.env.CONTROLS) {
       const other = box.locator('select')
       await other.selectOption('1.5')
       await page.waitForFunction(
@@ -244,6 +272,7 @@ async function probe(c) {
         : null
     log.autoplayBlocked =
       record?.autoplayBlocked ?? (await box.getAttribute('data-blocked', { timeout: 500 }).catch(() => null)) === 'true'
+    log.interruptedPlay = record
     log.errorCode = record?.errorCode ?? null
     log.observedId ??= record?.observedId ?? null
     log.duration ??= record?.duration ?? null
@@ -256,6 +285,7 @@ async function probe(c) {
       .catch(() => null)
   } finally {
     await page.close()
+    if (log.signInReported) queue.length = 0
     appendFileSync(OUT + '/results.jsonl', JSON.stringify(log) + '\n')
     console.log(
       c.id,

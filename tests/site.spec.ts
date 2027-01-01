@@ -193,6 +193,17 @@ test('continuous lesson advance and restoration with a deterministic speech engi
   await p.getByRole('button', { name: 'Stop', exact: true }).click()
   await p.getByRole('button', { name: 'Read from this paragraph' }).first().click()
   await expect(p.locator('.speaking')).toHaveCount(1)
+  // A deterministic official-player fixture checks reader handoff, never real playback.
+  await p.evaluate(()=>{
+    ;(window as any).YT={Player: class {
+      el:HTMLIFrameElement
+      constructor(host:HTMLElement){
+        this.el=document.createElement('iframe')
+        host.replaceWith(this.el)
+      }
+      destroy(){this.el.remove()}
+    }}
+  })
   await p.getByRole('button', { name: 'Watch here' }).click()
   await expect(p.locator('.speaking')).toHaveCount(0)
   await expect(p.locator('iframe')).toHaveCount(1)

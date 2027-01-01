@@ -1,0 +1,142 @@
+.sheet.queueReview {
+  max-width: 1190px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+.reviewTop,
+.reviewNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.reviewTop h1 {
+  margin: 0;
+}
+.queueLabel {
+  color: var(--teal);
+  font-size: 0.81rem;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  font-weight: 750;
+}
+.queueReview .tally {
+  justify-content: space-between;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  margin: 16px 0;
+}
+.reviewNav select {
+  min-width: 0;
+  flex: 1;
+  max-width: none;
+}
+.queueStatus {
+  font-size: 0.87rem;
+  color: var(--muted);
+  margin: 0.5rem 0 1.5rem;
+}
+.reviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(290px, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+}
+.reviewGrid :is(h2, h3) {
+  margin: 6px 0 10px;
+}
+.reviewGrid .row {
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+.reviewGrid aside {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  align-self: start;
+}
+.reviewGrid :is(aside, .muted, .leadCard) {
+  font-size: 0.92rem;
+}
+.reviewGrid .attention {
+  border-left: 3px solid var(--teal);
+  padding-left: 12px;
+}
+.reviewGrid summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 600;
+}
+.reviewFields {
+  display: grid;
+  gap: 12px;
+}
+.reviewGrid .reviewFields :is(input, textarea) {
+  margin-top: 4px;
+  border-radius: 7px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+}
+.reviewGrid .reviewFields label {
+  min-width: 0;
+}
+.reviewGrid .reviewRead[open] {
+  flex-basis: 100%;
+}
+.reviewGrid .clip .clipFrame {
+  min-height: 200px;
+}
+@media (max-width: 860px) {
+  .reviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reviewTop,
+  .reviewNav {
+    flex-wrap: wrap;
+  }
+  .reviewNav select {
+    min-width: 100%;
+    order: -1;
+  }
+  .reviewTop h1 {
+    font-size: 1.75rem;
+  }
+  .queueReview .tally {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+  }
+  .queueReview .tally dt {
+    font-size: 0.78rem;
+  }
+  .reviewGrid aside {
+    padding: 12px;
+  }
+  .reviewGrid .leadCard {
+    padding: 12px;
+  }
+}
+.sheet.queueReview {
+  gap: 8px;
+  padding-top: 22px;
+}
+.queueReview .tally {
+  margin: 6px 0;
+  padding: 10px 0;
+}
+.queueReview .queueStatus {
+  margin: 2px 0 12px;
+}
+.queueReview .reviewGrid aside p {
+  margin-bottom: 12px;
+}
+.queueReview .leadCard {
+  margin: 12px 0;
+}
+.queueReview .clipFacts {
+  font-size: 0.95rem;
+}
+.queueReview .reviewRead {
+  border: 0;
+}

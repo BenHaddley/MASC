@@ -25,6 +25,9 @@ const publicTests = load('docs/checks/production.json')
 const appendixTests = load('docs/checks/appendix-plays.json')
 const secondary = load('docs/checks/research.json')
 const base = 'https://benhaddley.github.io/MASC/'
+import {assignments,validateList} from '../src/core/assignments.ts'
+assert.deepEqual(validateList(assignments),[])
+assert.equal(new Set(assignments.map(c=>c.v)).size,150)
 const online = rows.filter((r) => !originals[r.id])
 const ids = rows.map((l) => l.id)
 const range = (c) => stamp(c.start) + '–' + stamp(c.end)
@@ -87,7 +90,7 @@ for (const r of rows) {
   assert.equal(q.confirmedEnd,null)
   assert.equal(q.marker===null,['Gap','Source only'].includes(q.category))
   assert.equal(q.boundary!==null,['Whole','Boundaries'].includes(q.category))
-  if(q.category==='Start only')assert.equal(q.ceiling,q.marker+180)
+  if(q.category==='Start only')assert.equal(q.ceiling,q.marker+179)
   else assert.equal(q.ceiling,null)
   if(q.category==='Gap')assert(!q.possibleId && !q.possibleSource)
   if(rec){
@@ -166,7 +169,7 @@ for (const [i, l] of authored.entries()) {
       const demo = cue
         .slice(end - 3, end)
         .map((from, index) => Math.max(10, Math.round(10 * (cue[end - 2 + index] - from)) / 10))
-      assert(demo.reduce((a, b) => a + b, 0) <= 180, id + ' demo duration')
+      assert(demo.reduce((a, b) => a + b, 0) < 180, id + ' demo duration')
       timeline[id] = {
         demo,
         revision: createHash('sha256')

@@ -129,8 +129,9 @@ const testLabel = (r, base, v) => {
       : 'Unverified · ' + runs.length + ' attempts'
 }
 const queue = [
-  '# Video research by stable lesson ID',
-  'The discovery table is the 1 January 2027 Appendix C queue. The active catalogue already contained 190 lessons when the update arrived. The table’s review labels lacked hyperlink targets. Possible source IDs come from the earlier source register joined by ID and topic. Each is a search lead. Lesson 28 gives 5,035 seconds here and 6,135 in the earlier file. Five other non-gap rows lack an earlier video ID.',
+  '# Historical video research by stable lesson ID',
+  'The [timed assignment audit](ASSIGNMENT_AUDIT.md) supersedes this discovery queue. Keep this table for the earlier search history and playback evidence only.',
+  'The discovery table records the earlier partial queue. The active catalogue already contained 190 lessons when the update arrived. The table’s review labels lacked hyperlink targets. Possible source IDs come from the earlier source register joined by ID and topic. Each is a search lead. Lesson 28 gives 5,035 seconds here and 6,135 in the earlier file. Five other non-gap rows lack an earlier video ID.',
   '**Boundaries** gives proposed chapter markers. **Whole** uses the earlier listed runtime. **Start only** has a separate preview ceiling. **Source only** leaves both positions unknown. **Gap** has no link or time. No row in the original queue gains a confirmed end by import.',
   'The course review column counts a recorded content review of the course candidate. Pages 1× counts exact public lesson passes including earlier tests. Those tests did not record all the new player fields. The last column requires the additional checks on both local HTTP and GitHub Pages for the same interval. Neither research leads nor merely loading a player earn a pass.',
   table(

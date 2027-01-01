@@ -79,7 +79,7 @@ See [lesson-level results](VIDEO_VERIFICATION.md), [local observations](../src/c
 - Normal-speed testing caught problems hidden by faster playback. In one Chromium run eight excerpts failed between 42.59 and 46.56 source seconds. A ninth stalled before starting. I reviewed the surrounding captions and tested later starts at the worked example, or earlier stops at a question that can be answered from the material shown. The normal-speed column requires an explicit 1× test and a native rate reading after resume. A complete accelerated run counts only towards general playback.
 - A travelling salesman comparison began before the revised interval was public. Its [separate log](checks/invalidated.json) shows the old player moving past the expected endpoint. It receives no credit for either interval. The test now also checks the displayed beginning and end before pressing Play.
 - One browser host lost connectivity during the final portion of a Pages run. The log includes the disconnected visits and their subsequent attempts. Those visits do not establish a problem with the uploader.
-- The former duration check rejected exactly 180 seconds. The boundary test now admits a 180-second interval, stops at the endpoint and rejects 181 seconds.
+- The current duration check accepts 179 seconds, rejects 180 and treats the end as an exclusive absolute time. The reader and practical path share the same player.
 - Device speech did not reliably start in the test browser. Every lesson now has timed speech recorded from the MASC script. Selected text and dynamic code explanations still depend on a device voice.
 
 ## Automated checks

@@ -137,6 +137,7 @@ export default function Dashboard() {
           </section>
         </div>
       </details>
+      <a className="muted" href="#/review">Review proposed video clips</a>
     </section>
   )
 }

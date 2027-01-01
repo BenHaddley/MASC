@@ -27,11 +27,10 @@ try {
       .locator('article a[href^="https"]')
       .evaluateAll((a) => a.map((x) => x.href)))
       links.add(url)
-    if (!seen.has(video)) {
-      seen.add(video)
-      await p.getByRole('button', { name: 'Watch here' }).click()
-      links.add((await p.locator('iframe').getAttribute('src')).replace('autoplay=1', 'autoplay=0'))
-    }
+    // Reader routes never open the unbounded reference in an iframe.
+    await p.locator('[data-reader-intro]').waitFor()
+    if (await p.locator('iframe').count()) throw Error('Unexpected autoplay on '+id)
+    seen.add(video)
   }
   await p.goto(root + '#/resources')
   await p.locator('.categories').waitFor()
