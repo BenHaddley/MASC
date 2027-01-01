@@ -15,6 +15,7 @@ const wrong = (await Promise.all(lists.map((f) => import('./wrong/' + f)))).flat
 const mine = only ? (await import(`../src/core/modules/${only}.ts`))[only] : authored
 import { award, BACKUP, decode, finished, KEY, OLD, open } from '../src/core/progress.ts'
 import { good, read } from '../src/core/report.ts'
+import { depthFrame } from '../src/core/depthTrace.ts'
 const sh = promisify(execFile)
 const original = fs.readdirSync('src/content').filter((f) => f.endsWith('.md')).sort()
   .flatMap((f) => [...fs.readFileSync('src/content/' + f, 'utf8').matchAll(/^## (\S+)/gm)].map((m) => m[1]))
@@ -146,6 +147,23 @@ async function attempt(task, code, mode = 'submit') {
   })
   return read(out)
 }
+test('narrated sensor replay agrees with both C++ community configurations on every guard tick', async () => {
+  const { task } = authored.find((l) => l.id === 'masc-086')
+  for (const connected of [true, false]) {
+    const code = connected ? task.solution : task.solution.replace(/^ +Run = pDepthRate .*$/m, '')
+    const r = await attempt(task, code, 'run')
+    assert.equal(r.series.length, 143)
+    for (const [seconds, trusted, sensor] of r.series) {
+      const f = depthFrame(seconds, connected)
+      assert(Math.abs(f.depth - sensor) < 1e-6, 'depth at ' + seconds)
+      assert.equal(f.ok, trusted > 0, 'trust at ' + seconds + ' with rate ' + connected)
+    }
+  }
+  assert.equal(depthFrame(14).ok, true)
+  assert.equal(depthFrame(14.25).ok, false)
+  assert.equal(depthFrame(28).rate, 100.5)
+  assert.equal(depthFrame(28.75).rate.toFixed(1), '-101.1')
+})
 const [l2, f4] = [authored.find((l) => l.id === 'l2').task, authored.find((l) => l.id === 'f4').task]
 const cases = [
   ['range solution', l2, l2.solution, []],
