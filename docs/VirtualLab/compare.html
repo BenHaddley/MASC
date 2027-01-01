@@ -58,5 +58,5 @@ $('file').onchange=e=>load(e.target.files[0])
 document.ondragover=e=>e.preventDefault()
 document.ondrop=e=>{e.preventDefault();load(e.dataTransfer.files[0])}
 for(const key of ['mode','region','ref'])$(key).onchange=render
-Promise.all([image('evidence/first.png'),image('evidence/workstation.png')]).then(([a,b])=>{initial=a;final=b;render();document.body.dataset.ready='true'})
+Promise.all([image('evidence/first.png'),image('../integration/workstation.png')]).then(([a,b])=>{initial=a;final=b;render();document.body.dataset.ready='true'})
 </script></html>
