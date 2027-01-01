@@ -29,6 +29,7 @@ jobs:
           - { name: core, browser: webkit, args: 'tests/core.spec.ts tests/explainer.spec.ts' }
           - { name: core, browser: firefox, args: 'tests/core.spec.ts tests/explainer.spec.ts' }
           - { name: lab, browser: chromium, args: 'site tank recovery rendering expedition heading' }
+          - { name: integration, browser: chromium, args: 'tests/integration.spec.ts' }
           - { name: lab, browser: webkit, args: 'site tank recovery rendering expedition heading' }
           - { name: lab, browser: firefox, args: 'site tank recovery rendering expedition heading' }
     name: ${{ matrix.browser }} ${{ matrix.name }}
