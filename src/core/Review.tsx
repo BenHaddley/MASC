@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { clips, rows, strands } from './catalogue'
+import { lesson } from './lessons'
 import { faults, overlaps, passed, stamp, usable, type Play } from './segment'
 import { ClipPlayer } from './ClipPlayer'
 import { download } from '../store'
@@ -85,7 +86,7 @@ export default function Review({ id }: { id: string }) {
         <>
           <ClipPlayer key={c.id} clip={c} onPlay={add} />
           <p>
-            <strong>Watch for.</strong> {c.watch ?? 'Not written yet.'}
+            <strong>Watch for.</strong> {lesson(c.id)?.watch}
           </p>
           <p>
             Cut {stamp(c.start)} to {stamp(c.end)}, {c.end - c.start} seconds.

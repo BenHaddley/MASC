@@ -905,3 +905,12 @@
   border-radius: 0;
   box-shadow: none;
 }
+
+.station footer .voiceStatus {
+  color: #ffe098;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 55vw;
+  display: block;
+}

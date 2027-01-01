@@ -133,7 +133,7 @@ extern "C" int active(int i){
 }
 #ifdef USE_MOOS
 #include "MOOS/libMOOS/MOOSLib.h"
-class Nautilus:public CMOOSApp{
+class NautilusBridge:public CMOOSApp{
  bool OnConnectToServer() override{
    for(auto key:{"NAV_X","NAV_Y","NAV_DEPTH","NAV_HEADING","NAV_SPEED","TEMP","DESIRED_SPEED","DESIRED_HEADING","DESIRED_DEPTH"}) Register(key,0);
    return true;
@@ -149,7 +149,7 @@ class Nautilus:public CMOOSApp{
    return true;
  }
 };
-int main(int argc,char** argv){ if(argc<2)return 1; Nautilus app;app.Run("pNautilus",argv[1]); }
+int main(int argc,char** argv){ if(argc<2)return 1; NautilusBridge app;app.Run("pNautilus",argv[1]); }
 #else
 int main(){
  double servo=0,yaw=0,motor=db["MOTOR"];
