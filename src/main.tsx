@@ -14,6 +14,7 @@ import {
   Box,
   FlaskConical,
   X,
+  Route,
   GraduationCap,
   ArrowUpRight,
 } from 'lucide-react'
@@ -27,8 +28,11 @@ import { Modal } from './ui/common'
 import './style.css'
 const Lab = lazy(() => import('./ui/Lab'))
 const Station = lazy(() => import('./laboratory/Station'))
+const Learn = lazy(() => import('./core/Learn'))
+const Review = lazy(() => import('./core/Review'))
 const nav = [
   ['', 'Course overview', LayoutDashboard],
+  ['learn', 'Nautilus path', Route],
   ['progress', 'My progress', ChartNoAxesCombined],
   ['lab', 'Virtual Robotics Lab', Box],
   ['sim', 'Simulators', FlaskConical],
@@ -80,7 +84,7 @@ function App() {
     }
   }, [page])
   useLayoutEffect(() => {
-    document.title = (inside ? l.title : nav.find((n) => n[0] === page)?.[1] || 'MASC') + ' · MASC'
+    document.title = (inside ? l.title : nav.find((n) => n[0] === page)?.[1] || (page === 'review' ? 'Clip review' : 'Course')) + ' · MASC'
     if (inside) {
       save({ current: l.id })
       expand([l.mod])
@@ -102,6 +106,10 @@ function App() {
     )
   const content = inside ? (
     <LessonPage key={l.id} l={l} focus={focus} onFocus={() => zen(!focus)} />
+  ) : page === 'learn' || page === 'review' ? (
+    <Suspense fallback={<div className="sheet">Loading…</div>}>
+      {page === 'learn' ? <Learn id={id} /> : <Review id={id} />}
+    </Suspense>
   ) : page === 'exam' && modules[+id] ? (
     <Exam key={id} m={+id} />
   ) : page === 'sim' ? (
@@ -235,7 +243,9 @@ function App() {
         <main tabIndex={-1} id="content">
           {content}
         </main>
-        <Player key={inside ? l.id : 'home'} lesson={l} inside={inside} />
+        {page !== 'learn' && page !== 'review' && (
+          <Player key={inside ? l.id : 'home'} lesson={l} inside={inside} />
+        )}
       </div>
       {search && <SearchModal close={() => find(false)} />}
       {term && (

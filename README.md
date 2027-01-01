@@ -26,6 +26,7 @@ Lessons live in numbered Markdown files in [src/content](src/content). The four 
 ## Study and verification records
 
 - [Coverage and changes to the MIT sequence](COURSE_COVERAGE.md)
+- [The 190-lesson Nautilus path](NAUTILUS_PATH.md) and [its coverage](NAUTILUS_PATH_COVERAGE.md)
 - [Content, attribution and media](CONTENT_SOURCES.md)
 - [Development plan](DEVELOPMENT_PLAN.md) and [compatibility](SOFTWARE_COMPATIBILITY.md)
 - [Test evidence](TEST_RESULTS.md), [changes](CHANGELOG.md) and [handover](SESSION_HANDOVER.md)

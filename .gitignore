@@ -9,3 +9,11 @@ test-results/
 public/masc-labs.zip
 __pycache__/
 public/toolchain-*/
+research/captions
+research/ids*.txt
+research/*.log
+research/meta*.json
+research/candidates*.json
+research/second.json
+research/sources.json
+research/cuts.json
