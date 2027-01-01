@@ -2390,5 +2390,833 @@
         "Hundredfold physical disagreement"
       ]
     ]
+  },
+  "masc-100": {
+    "answer": "No. A fast rise can overshoot or remain unsettled.",
+    "model": [
+      "Target 20°, peak 24°.",
+      "Count only excursion beyond target.",
+      "Overshoot is 4°."
+    ],
+    "symptom": "Step 0° to 30°, peak 32°. Report says 30° overshoot.",
+    "repair": "Measure excess beyond target",
+    "wrong": "Use largest absolute initial error",
+    "variants": [
+      [
+        "Double step to 40°. Peak 45°. Overshoot?",
+        "5",
+        "#°"
+      ],
+      [
+        "Double step to 40°. Peak 48°. Overshoot?",
+        "8",
+        "#°"
+      ]
+    ]
+  },
+  "masc-101": {
+    "answer": "Proportional steering needs error to oppose a persistent disturbance.",
+    "model": [
+      "Wait for settling.",
+      "Average signed errors 2° and 4°.",
+      "Mean +3° sustains a counter-command."
+    ],
+    "symptom": "Steady mean includes a 60° launch error despite a flat final trace.",
+    "repair": "Use the settled interval",
+    "wrong": "Average from launch",
+    "variants": [
+      [
+        "Bias reverses. Final signed errors −2,−4°. Mean?",
+        "-3",
+        "#°"
+      ],
+      [
+        "Bias reverses. Final signed errors +2,+6°. Mean?",
+        "4",
+        "#°"
+      ]
+    ]
+  },
+  "masc-102": {
+    "answer": "No. Each increment includes elapsed time.",
+    "model": [
+      "Error 4° over two half-second steps.",
+      "Add 2 degree-seconds twice.",
+      "Total 4 degree-seconds."
+    ],
+    "symptom": "At twice the tick rate the same 3 s error gives twice the integral.",
+    "repair": "Accumulate error times dt",
+    "wrong": "Sum error alone",
+    "variants": [
+      [
+        "After bias removal, error zero for 3 s. Integral starts at 5. Final value without leakage?",
+        "5",
+        "#degree-seconds"
+      ],
+      [
+        "After bias removal, error zero for 6 s. Integral starts at 5. Final value without leakage?",
+        "5",
+        "#degree-seconds"
+      ]
+    ]
+  },
+  "masc-103": {
+    "answer": "Stored integral can sustain the old turn after reversal.",
+    "model": [
+      "Demand 14° exceeds 10° limit.",
+      "Skip increments pushing further positive.",
+      "Allow negative ones to unwind."
+    ],
+    "symptom": "At upper limit error becomes negative but integral never changes.",
+    "repair": "Permit increments towards the allowed range",
+    "wrong": "Freeze all integration while clipped",
+    "variants": [
+      [
+        "At lower limit for 5 s a positive error arrives. Integrate?",
+        "Yes, towards release",
+        "No, stay frozen"
+      ],
+      [
+        "At lower limit for 8 s a positive error arrives. Integrate?",
+        "Yes, towards release",
+        "No, stay frozen"
+      ]
+    ]
+  },
+  "masc-104": {
+    "answer": "No. Damping on measurement sees only actual motion.",
+    "model": [
+      "Measure 20° then 24° in 2 s.",
+      "Rate is +2°/s.",
+      "Damping has negative sign."
+    ],
+    "symptom": "Command jumps, compass flat, damping spikes.",
+    "repair": "Differentiate measured heading",
+    "wrong": "Differentiate setpoint error",
+    "variants": [
+      [
+        "Compass 359→1° over 0.5 s. Wrapped rate?",
+        "4",
+        "#°/s"
+      ],
+      [
+        "Compass 1→359° over 0.5 s. Wrapped rate?",
+        "-4",
+        "#°/s"
+      ]
+    ]
+  },
+  "masc-105": {
+    "answer": "Less jitter can mean more delay.",
+    "model": [
+      "Compare filters on one trace.",
+      "Measure command spread.",
+      "Also time the first half-height crossing."
+    ],
+    "symptom": "Flat output scores perfect smoothness but never reaches the step.",
+    "repair": "Report latency alongside jitter",
+    "wrong": "Rank by minimum variation alone",
+    "variants": [
+      [
+        "Double noise with seed 4. Isolate filter effect by using which input?",
+        "Same noisy trace for both",
+        "Separate random draws"
+      ],
+      [
+        "Double noise with seed 9. Isolate filter effect by using which input?",
+        "Same noisy trace for both",
+        "Separate random draws"
+      ]
+    ]
+  },
+  "masc-106": {
+    "answer": "Below the target depth command a shallower trajectory.",
+    "model": [
+      "Use positive-down depth.",
+      "At 6 m aiming for 4 m compute −2 m.",
+      "Ask for climb."
+    ],
+    "symptom": "At 6 m for a 5 m target the command increases depth.",
+    "repair": "Reverse the depth correction",
+    "wrong": "Continue descending",
+    "variants": [
+      [
+        "Reduced flow at 8 m, target 7 m. Depth error target minus actual?",
+        "-1",
+        "#m"
+      ],
+      [
+        "Reduced flow at 9 m, target 7 m. Depth error target minus actual?",
+        "-2",
+        "#m"
+      ]
+    ]
+  },
+  "masc-107": {
+    "answer": "Use speed relative to water for a through-water setpoint.",
+    "model": [
+      "Measure 2 m/s over ground.",
+      "Subtract a 0.5 m/s following current.",
+      "Through-water speed is 1.5 m/s."
+    ],
+    "symptom": "Following current increases. Through-water speed steady, controller reports overspeed.",
+    "repair": "Feed back water-relative speed",
+    "wrong": "Feed back uncorrected ground speed",
+    "variants": [
+      [
+        "Target and actual water speed 2 m/s. Following current 0.4 m/s. Ground speed?",
+        "2.4",
+        "#m/s"
+      ],
+      [
+        "Target and actual water speed 2 m/s. Following current 0.8 m/s. Ground speed?",
+        "2.8",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-108": {
+    "answer": "Check which demand reaches its own actuator limit first.",
+    "model": [
+      "Rudder reaches 30° at 2 s.",
+      "Thrust reaches its limit at 4 s.",
+      "Steering saturated first."
+    ],
+    "symptom": "Speed and depth loops alternately overwrite thrust at one tick.",
+    "repair": "Assign one writer per actuator",
+    "wrong": "Let the last callback win",
+    "variants": [
+      [
+        "Speed drops from 2 to 1 m/s in a turn. With no wash, fin authority?",
+        "Reduced",
+        "Increased"
+      ],
+      [
+        "Speed drops from 2 to 0.5 m/s in a turn. With no wash, fin authority?",
+        "Reduced",
+        "Increased"
+      ]
+    ]
+  },
+  "masc-109": {
+    "answer": "No. The timestamp bounds how current a fix is.",
+    "model": [
+      "Dive at 3 s.",
+      "Last fix at 2 s.",
+      "At 10 s its age is 8 s."
+    ],
+    "symptom": "GNSS disabled, but last fix timestamp advances.",
+    "repair": "Preserve the original fix stamp",
+    "wrong": "Use the current tick as fix time",
+    "variants": [
+      [
+        "Last fix at 4 s, surface at 14 s. Wait 2 s. Age before fresh fix?",
+        "12",
+        "#s"
+      ],
+      [
+        "Last fix at 4 s, surface at 14 s. Wait 5 s. Age before fresh fix?",
+        "15",
+        "#s"
+      ]
+    ]
+  },
+  "masc-110": {
+    "answer": "No. Wrapped measured minus reference is +4°.",
+    "model": [
+      "Reference 355°, reading 1°.",
+      "Wrap −354° to +6°.",
+      "Subtract 6° and normalise."
+    ],
+    "symptom": "North crossing produces a −356° calibration estimate.",
+    "repair": "Wrap the angular difference",
+    "wrong": "Use linear subtraction",
+    "variants": [
+      [
+        "Measured 2°, bias −4°. Corrected heading?",
+        "6",
+        "#°"
+      ],
+      [
+        "Measured 2°, bias −7°. Corrected heading?",
+        "9",
+        "#°"
+      ]
+    ]
+  },
+  "masc-111": {
+    "answer": "12° of drift.",
+    "model": [
+      "Bias 0.1°/s.",
+      "Multiply by 30 s.",
+      "Subtract 3° accumulated bias."
+    ],
+    "symptom": "Corrected stationary gyro drifts twice as fast.",
+    "repair": "Subtract the estimated rate bias",
+    "wrong": "Add bias to the measured rate",
+    "variants": [
+      [
+        "0.2°/s bias over intervals 1, 3 and 6 s. Drift?",
+        "2",
+        "#°"
+      ],
+      [
+        "0.2°/s bias over intervals 1, 3 and 11 s. Drift?",
+        "3",
+        "#°"
+      ]
+    ]
+  },
+  "masc-112": {
+    "answer": "No. A constant acceleration bias creates growing velocity error.",
+    "model": [
+      "Bias 0.2 m/s².",
+      "Multiply by 5 s.",
+      "Velocity error reaches 1 m/s."
+    ],
+    "symptom": "Same motion sampled at double rate gives double velocity.",
+    "repair": "Scale acceleration by each dt",
+    "wrong": "Add acceleration each tick",
+    "variants": [
+      [
+        "Static acceleration and measured bias both 0.1 m/s². Corrected velocity gain over 10 s?",
+        "0",
+        "#m/s"
+      ],
+      [
+        "Static acceleration and measured bias both 0.3 m/s². Corrected velocity gain over 10 s?",
+        "0",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-113": {
+    "answer": "The atmosphere loads the surface. Subtract its measured pressure once.",
+    "model": [
+      "Read 110 kPa.",
+      "Remove a 100 kPa baseline.",
+      "Gauge pressure is 10 kPa."
+    ],
+    "symptom": "At surface with 101 kPa absolute, gauge reads −101 kPa.",
+    "repair": "Subtract surface pressure once",
+    "wrong": "Subtract it again after calibration",
+    "variants": [
+      [
+        "Absolute 120 kPa. New surface 99 kPa. Gauge pressure?",
+        "21",
+        "#kPa"
+      ],
+      [
+        "Absolute 120 kPa. New surface 102 kPa. Gauge pressure?",
+        "18",
+        "#kPa"
+      ]
+    ]
+  },
+  "masc-114": {
+    "answer": "No. Mark bottom velocity unavailable.",
+    "model": [
+      "Lock reports 1 m/s.",
+      "Bottom return vanishes.",
+      "Mark a gap until lock returns."
+    ],
+    "symptom": "Every loss of bottom lock produces a perfect zero-speed sample.",
+    "repair": "Propagate missing status",
+    "wrong": "Insert a zero measurement",
+    "variants": [
+      [
+        "Water track 1 m/s plus following current 0.2 m/s. Ground speed?",
+        "1.2",
+        "#m/s"
+      ],
+      [
+        "Water track 1 m/s plus following current 0.6 m/s. Ground speed?",
+        "1.6",
+        "#m/s"
+      ]
+    ]
+  },
+  "masc-117": {
+    "answer": "Use acquisition time for the physical position.",
+    "model": [
+      "Positions 2 and 8 m at 0 and 3 s.",
+      "One second is a third of the interval.",
+      "Interpolate 4 m."
+    ],
+    "symptom": "Same source stamps but a delayed delivery changes estimated position.",
+    "repair": "Interpolate using sample stamps",
+    "wrong": "Use arrival stamps",
+    "variants": [
+      [
+        "Position 0 to 12 m over 2 s. Packet for t = 1 arrives at 4 s. Position at acquisition?",
+        "6",
+        "#m"
+      ],
+      [
+        "Position 0 to 16 m over 2 s. Packet for t = 1 arrives at 4 s. Position at acquisition?",
+        "8",
+        "#m"
+      ]
+    ]
+  },
+  "masc-118": {
+    "answer": "No. Independent variances add. Take the square root for deviation.",
+    "model": [
+      "Start with 9 m².",
+      "Add 7 m².",
+      "√16 gives 4 m."
+    ],
+    "symptom": "Deviations 3 and 4 m combine to 7 m for independent errors.",
+    "repair": "Add variances then take root",
+    "wrong": "Add standard deviations directly",
+    "variants": [
+      [
+        "Prior variance 9 m². Add zero noise. New deviation?",
+        "3",
+        "#m"
+      ],
+      [
+        "Prior variance 25 m². Add zero noise. New deviation?",
+        "5",
+        "#m"
+      ]
+    ]
+  },
+  "masc-119": {
+    "answer": "The lower-variance reading carries more weight.",
+    "model": [
+      "Use 6 and 12 m with equal variance.",
+      "Normalise equal weights.",
+      "Estimate 9 m."
+    ],
+    "symptom": "A variance of 9 gets nine times the weight of variance 1.",
+    "repair": "Weight by inverse variance",
+    "wrong": "Weight by variance",
+    "variants": [
+      [
+        "Positions 10 and 20 m, variances 4 and 1. Fused position?",
+        "18",
+        "#m"
+      ],
+      [
+        "Positions 10 and 20 m, variances 9 and 1. Fused position?",
+        "19",
+        "#m"
+      ]
+    ]
+  },
+  "masc-120": {
+    "answer": "Move a fraction P/(P+R) of the residual towards the observation.",
+    "model": [
+      "Prior 4 m, observation 8 m.",
+      "Equal variances give gain 0.5.",
+      "Update to 6 m."
+    ],
+    "symptom": "Measurement-only correction raises variance from 4 to 6.",
+    "repair": "Multiply prior variance by one minus gain",
+    "wrong": "Add measurement variance to prior",
+    "variants": [
+      [
+        "P = 4, R = 16, prior 10 m, observation 15 m. Posterior position?",
+        "11",
+        "#m"
+      ],
+      [
+        "P = 4, R = 16, prior 10 m, observation 20 m. Posterior position?",
+        "12",
+        "#m"
+      ]
+    ]
+  },
+  "masc-121": {
+    "answer": "No. Compare with combined uncertainty.",
+    "model": [
+      "Residual 6 m.",
+      "Divide by combined deviation 2 m.",
+      "Exactly three deviations passes an inclusive gate."
+    ],
+    "symptom": "Gate rejects 4 m for both 1 m and 5 m combined deviation.",
+    "repair": "Scale residual by deviation",
+    "wrong": "Apply a fixed metre limit",
+    "variants": [
+      [
+        "Keep 5 m residual. Combined deviation rises to 2 m. Three-sigma gate?",
+        "Accept",
+        "Flag"
+      ],
+      [
+        "Keep 5 m residual. Combined deviation rises to 3 m. Three-sigma gate?",
+        "Accept",
+        "Flag"
+      ]
+    ]
+  },
+  "masc-122": {
+    "answer": "No. Compare errors at matching times without exposing truth to either estimator.",
+    "model": [
+      "Withhold fixes for 5 s.",
+      "Log independent estimates.",
+      "Use truth only for scoring."
+    ],
+    "symptom": "During outage estimated position exactly follows hidden truth after a gust.",
+    "repair": "Remove truth from estimator inputs",
+    "wrong": "Feed truth as an emergency fix",
+    "variants": [
+      [
+        "Second seed adds 0.1°/s gyro bias. Fair comparison?",
+        "Both estimators on that seed",
+        "Compare against a different sea state"
+      ],
+      [
+        "Second seed adds 0.3°/s gyro bias. Fair comparison?",
+        "Both estimators on that seed",
+        "Compare against a different sea state"
+      ]
+    ]
+  },
+  "l6": {
+    "answer": "Inactive behaviour contributes no score.",
+    "model": [
+      "Active A gives 6.",
+      "Inactive B offers 9.",
+      "Only A participates."
+    ],
+    "symptom": "Disabled behaviour still changes the selected heading.",
+    "repair": "Filter inactive objectives first",
+    "wrong": "Score every objective",
+    "variants": [
+      [
+        "Disable winner. Only remaining active choice scores 4. Inactive choice scores 9. Winner score?",
+        "4",
+        "#points"
+      ],
+      [
+        "Disable winner. Only remaining active choice scores 7. Inactive choice scores 9. Winner score?",
+        "7",
+        "#points"
+      ]
+    ]
+  },
+  "l15": {
+    "answer": "Yes. Weighted total depends on all objectives.",
+    "model": [
+      "Utilities 4 and 3.",
+      "Apply weights 2 and 1.",
+      "Total 11."
+    ],
+    "symptom": "Swapping priorities leaves raw sums as the deciding scores.",
+    "repair": "Weight before summing",
+    "wrong": "Rank unweighted sums",
+    "variants": [
+      [
+        "Both totals 12. Tie policy chooses lower ID. IDs 2 and 7. Winner?",
+        "2",
+        "#ID"
+      ],
+      [
+        "Both totals 18. Tie policy chooses lower ID. IDs 2 and 7. Winner?",
+        "2",
+        "#ID"
+      ]
+    ]
+  },
+  "alpha": {
+    "answer": "Only legs incident on the edited waypoint move.",
+    "model": [
+      "Route A, B, C.",
+      "Move B east.",
+      "Check A and C remain fixed."
+    ],
+    "symptom": "Moving middle waypoint 5 m east shifts the finish too.",
+    "repair": "Edit the selected vertex only",
+    "wrong": "Translate the whole route",
+    "variants": [
+      [
+        "Reverse A B C. New start?",
+        "C",
+        "A"
+      ],
+      [
+        "Reverse P Q R. New start?",
+        "R",
+        "P"
+      ]
+    ]
+  },
+  "bravo": {
+    "answer": "Start the timer once on phase entry.",
+    "model": [
+      "Enter at 8 s.",
+      "Wait 4 simulated seconds.",
+      "Exit at 12 s."
+    ],
+    "symptom": "Loiter has lasted 20 s yet elapsed time resets to zero every tick.",
+    "repair": "Store entry time on transition",
+    "wrong": "Set entry time on every update",
+    "variants": [
+      [
+        "Loiter elapsed 3 s. Pause for 5 wall seconds. Elapsed simulation time?",
+        "3",
+        "#s"
+      ],
+      [
+        "Loiter elapsed 3 s. Pause for 15 wall seconds. Elapsed simulation time?",
+        "3",
+        "#s"
+      ]
+    ]
+  },
+  "l18": {
+    "answer": "No. Trigger once on entry and rearm after exit.",
+    "model": [
+      "Enter within 3 m.",
+      "Stay at 2 m.",
+      "Count just one arrival."
+    ],
+    "symptom": "One stay inside produces ten arrival messages.",
+    "repair": "Latch entry until clear exit",
+    "wrong": "Publish on every inside tick",
+    "variants": [
+      [
+        "Enter at 5 m, exit beyond 7 m. After entry jitter reaches 5.5 m then returns. Total visits?",
+        "1",
+        "#visit"
+      ],
+      [
+        "Enter at 5 m, exit beyond 7 m. After entry jitter reaches 6.8 m then returns. Total visits?",
+        "1",
+        "#visit"
+      ]
+    ]
+  },
+  "zig": {
+    "answer": "Repeated mail for the same event must not extend it.",
+    "model": [
+      "Start 340°, add 30°.",
+      "Wrap 370° to 10°.",
+      "After duration restore 340°."
+    ],
+    "symptom": "Repeated copies of one event keep resetting the deadline.",
+    "repair": "Deduplicate by event ID",
+    "wrong": "Restart for every copy",
+    "variants": [
+      [
+        "Start 5°. Offset −20°. Wrapped course?",
+        "345",
+        "#°"
+      ],
+      [
+        "Start 10°. Offset −20°. Wrapped course?",
+        "350",
+        "#°"
+      ]
+    ]
+  },
+  "l11": {
+    "answer": "No. Only fresh reports can reactivate a contact.",
+    "model": [
+      "Report age 7 s.",
+      "Limit 5 s.",
+      "Mark expired and wait for a fresh stamp."
+    ],
+    "symptom": "Expired peer reappears on an even older packet.",
+    "repair": "Check source age before revival",
+    "wrong": "Use arrival alone",
+    "variants": [
+      [
+        "A age 1 s, B age 7 s. Limit 5 s. Active track count?",
+        "1",
+        "#track"
+      ],
+      [
+        "A age 1 s, B age 12 s. Limit 5 s. Active track count?",
+        "1",
+        "#track"
+      ]
+    ]
+  },
+  "masc-131": {
+    "answer": "Oppose signed lateral displacement from the intended line.",
+    "model": [
+      "Track north.",
+      "Drift 2 m east.",
+      "Steer partly west to reduce the miss."
+    ],
+    "symptom": "East error increases after another eastward correction.",
+    "repair": "Steer against the signed miss",
+    "wrong": "Amplify the lateral displacement",
+    "variants": [
+      [
+        "Reversed current places vehicle 3 m west of northbound track. Correct towards?",
+        "East",
+        "West"
+      ],
+      [
+        "Reversed current places vehicle 6 m west of northbound track. Correct towards?",
+        "East",
+        "West"
+      ]
+    ]
+  },
+  "recovery": {
+    "answer": "No. A latched return keeps priority.",
+    "model": [
+      "Request sample and return together.",
+      "Check the return latch first.",
+      "Inhibit sampling."
+    ],
+    "symptom": "A new sample request interrupts low-energy recovery.",
+    "repair": "Give the return latch priority",
+    "wrong": "Obey newest request regardless of state",
+    "variants": [
+      [
+        "Recovery triggered early in loiter. Next mode?",
+        "Return",
+        "Sample"
+      ],
+      [
+        "Recovery triggered late in loiter. Next mode?",
+        "Return",
+        "Sample"
+      ]
+    ]
+  },
+  "masc-133": {
+    "answer": "Record completed station IDs and inhibit repeats.",
+    "model": [
+      "Visit A, then B.",
+      "Store both IDs.",
+      "Revisit A without another bottle."
+    ],
+    "symptom": "Returning to completed station 7 fills a second bottle.",
+    "repair": "Check the completed set",
+    "wrong": "Sample on every entry",
+    "variants": [
+      [
+        "Complete station 3, interrupt, then re-enter it. Total bottles for this station?",
+        "1",
+        "#bottle"
+      ],
+      [
+        "Complete station 8, interrupt, then re-enter it. Total bottles for this station?",
+        "1",
+        "#bottle"
+      ]
+    ]
+  },
+  "masc-134": {
+    "answer": "Exactly one active phase owns steering.",
+    "model": [
+      "Finish transit.",
+      "Release transit command.",
+      "Let loiter issue the next command."
+    ],
+    "symptom": "Transit and loiter publish different headings on the same tick.",
+    "repair": "Transfer ownership atomically",
+    "wrong": "Allow both until the next phase",
+    "variants": [
+      [
+        "Return requested during transit before sampling. Next owner?",
+        "Recovery",
+        "Sampler"
+      ],
+      [
+        "Return requested in loiter before sampling. Next owner?",
+        "Recovery",
+        "Sampler"
+      ]
+    ]
+  },
+  "masc-135": {
+    "answer": "Water arrives first under the stated sound speeds.",
+    "model": [
+      "Use 750 m.",
+      "Divide by 1500 m/s underwater.",
+      "Arrival after 0.5 s."
+    ],
+    "symptom": "Underwater arrival at 1500 m shown as 4.37 s.",
+    "repair": "Use water speed for water path",
+    "wrong": "Use air speed for both paths",
+    "variants": [
+      [
+        "Halve original 1500 m range. Speed 1500 m/s. Underwater delay?",
+        "0.5",
+        "#s"
+      ],
+      [
+        "Halve original 900 m range. Speed 1500 m/s. Underwater delay?",
+        "0.3",
+        "#s"
+      ]
+    ]
+  },
+  "masc-136": {
+    "answer": "Higher frequency shortens wavelength at constant speed.",
+    "model": [
+      "Use 3 kHz.",
+      "Convert to 3000 Hz.",
+      "At 1500 m/s the wavelength is 0.5 m."
+    ],
+    "symptom": "1 kHz underwater displays wavelength 1500 m.",
+    "repair": "Convert kHz to Hz first",
+    "wrong": "Divide by the kHz digits",
+    "variants": [
+      [
+        "Speed 1480 m/s at 2 kHz. Wavelength?",
+        "0.74",
+        "#m"
+      ],
+      [
+        "Speed 1520 m/s at 2 kHz. Wavelength?",
+        "0.76",
+        "#m"
+      ]
+    ]
+  },
+  "masc-137": {
+    "answer": "It rises by about 6.02 dB for a pressure ratio of two.",
+    "model": [
+      "Pressure ratio 10.",
+      "Take log base ten.",
+      "Multiply by 20 for 20 dB."
+    ],
+    "symptom": "Doubled pressure gives +3.01 dB.",
+    "repair": "Use 20 times log of pressure ratio",
+    "wrong": "Use 10 times log of pressure ratio",
+    "variants": [
+      [
+        "Pressure halves from 4 Pa. Level change?",
+        "−6.021",
+        "#dB"
+      ],
+      [
+        "Pressure halves from 8 Pa. Level change?",
+        "−6.021",
+        "#dB"
+      ]
+    ]
+  },
+  "masc-138": {
+    "answer": "Time in seconds and calibrated pressure in pascals.",
+    "model": [
+      "Read 0.6 V.",
+      "Divide by 0.2 V/Pa.",
+      "Pressure is 3 Pa."
+    ],
+    "symptom": "0.2 V at 0.1 V/Pa displays 0.02 Pa.",
+    "repair": "Divide by sensitivity",
+    "wrong": "Multiply by sensitivity",
+    "variants": [
+      [
+        "Double rate from 1 kHz. New sample spacing in ms?",
+        "0.5",
+        "#ms"
+      ],
+      [
+        "Double rate from 2 kHz. New sample spacing in ms?",
+        "0.25",
+        "#ms"
+      ]
+    ]
   }
 }

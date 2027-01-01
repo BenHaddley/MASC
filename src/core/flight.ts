@@ -56,7 +56,7 @@ export function flight(n:number,change=false,seed=0):Trial|undefined {
       return {shape:'timeline',values:[rate],query:'Fixed 1,500 m at 1,500 m/s. Send 800 bits at '+rate+' bit/s. Wait 0.25 s after full receipt. Return 200 bits at the same rate. No losses, contention or overhead. When does the last reply bit arrive?',answer:last,unit:'s',events,why:'Two seconds accounts only for propagation. The first bit starts the reply window. Its last bit arrives another 200 ÷ '+rate+' seconds later. Change rate and compare the widths.'}
     }
     case 152:{
-      const guard=change?.25+.1*d:0
+      const guard=change?+(.2+.05*d).toFixed(2):0
       const {earliest,events}=windows(1,guard)
       return {shape:'timeline',values:[guard],query:'Sound travels at 1,500 m/s. One receiver, one-second packets. A at 1,500 m sends at 0 s. B at 750 m sends at 1 s. How early can B start to arrive after A with a '+guard+' s guard? Touching endpoints are safe.',answer:earliest,unit:'s',events,why:'Compare arrivals, not sends. A occupies [1, 2) s. B initially occupies [1.5, 2.5) s, overlapping by 0.5 s. Subtract B’s half-second travel from the end of the protected interval.'}
     }
