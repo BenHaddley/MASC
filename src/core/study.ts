@@ -1,5 +1,5 @@
 import type { Core } from './progress'
-import { rows, strands } from './catalogue'
+import { rows, strands } from './rows.ts'
 export const day=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')
 export function streak(c:Core){
   const dates=new Set(Object.values(c.passed).map(p=>day(new Date(p.at))))
@@ -13,7 +13,7 @@ export function streak(c:Core){
 export function resume(core:Core) {
   const recent=rows.find(r=>r.id===core.current)
   const open=(r:typeof rows[number])=>!core.passed[r.id]&&!core.credited.includes(r.id)
-  if(recent && !core.passed[recent.id])return recent
+  if(recent && open(recent))return recent
   return rows.slice(recent?.n||0).find(open)??rows.find(open)??recent??rows[0]
 }
 export function badges(c:Core) {

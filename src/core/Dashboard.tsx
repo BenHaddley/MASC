@@ -1,9 +1,8 @@
 import { ArrowRight, CheckCircle2, Circle } from 'lucide-react'
-import { useCore } from './Learn'
+import { useCore, usePath } from './shelf'
 import { rows,row,strands } from './catalogue'
 import { lesson } from './lessons'
-import { finished } from './progress'
-import { day,resume,streak,badges } from './study'
+import { day,streak,badges } from './study'
 import { intros,originals } from './videos'
 import { stamp } from './segment'
 const skills=[
@@ -14,7 +13,7 @@ const skills=[
 ]
 export default function Dashboard(){
   const {core,save,message}=useCore()
-  const done=finished(core), next=resume(core), l=lesson(next.id)!, module=strands[next.mod]
+  const {done,next}=usePath(), l=lesson(next.id)!, module=strands[next.mod]
   const count=rows.filter(r=>r.mod===next.mod&&done.has(r.id)).length
   const recent=Object.entries(core.passed).sort((a,b)=>b[1].at.localeCompare(a[1].at))
   const today=recent.filter(([,p])=>day(new Date(p.at))===day()).length
@@ -25,7 +24,7 @@ export default function Dashboard(){
     <div className="hero">
       <div className="eyebrow"><b/>MASC-01 · NAUTILUS</div>
       <h1>Marine Autonomy, Sensing and Communications</h1>
-      <div className="row pathNumbers"><span>{done.size}/{rows.length} lessons · {Math.round(100*done.size/rows.length)}%</span><span>{core.xp} XP</span><span>{streak(core)} day streak</span></div>
+      <div className="row pathNumbers"><span>{rows.length} lessons · {done.size} complete ({Math.round(100*done.size/rows.length)}%)</span><span>{core.xp} XP</span><span>{streak(core)} day streak</span></div>
       <a href={'#/learn/'+l.id} className="button primary">Continue Learning <ArrowRight/></a>
     </div>
     {message&&<p role="status">{message}</p>}
