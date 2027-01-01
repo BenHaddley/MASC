@@ -869,3 +869,39 @@
   height: 1px;
   white-space: nowrap;
 }
+
+.engineeringEditor {
+  font-size: max(13px, calc(20 * var(--px) * var(--font)));
+  position: relative;
+  min-width: 0;
+}
+.engineeringPanel label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.engineeringPanel label select {
+  width: auto;
+  max-width: 100%;
+}
+.engineeringPanel details {
+  border-top: var(--edge);
+  padding: 10px 0;
+  font-size: 0.94em;
+}
+.engineeringPanel summary {
+  cursor: pointer;
+  color: #9ae9ef;
+}
+.engineeringPanel input[type='range'] {
+  width: 100%;
+}
+.station .engineeringEditor .monaco-editor textarea {
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}

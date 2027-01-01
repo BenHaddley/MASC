@@ -13,7 +13,9 @@ self.onmessage = ({ data }) => {
     if (delta) sim.update(delta)
     const finished = sim.step(count || 0, true)
     if (sim.boats[1]) sim.boats[1].history.length = 0
+    const { memory, calls, elapsed } = sim.boats[0]
     self.postMessage({
+      metrics: memory ? { bytes: memory.buffer.byteLength, calls, elapsed } : undefined,
       finished,
       frames: sim.boats.map((b) => b.frame()),
       history: sim.boats[0].history.splice(0),

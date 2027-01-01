@@ -38,6 +38,10 @@ export const spec = {
   mass: 120,
   payload: 0,
   trim: 0.18,
+  cgZ: 0.025,
+  finArea: 0.022,
+  cd: 0.46,
+  controlHz: 20,
   efficiency: 1,
   capacity: 600,
   charge: 100,
@@ -73,6 +77,7 @@ export const spec = {
 }
 export const defaults = {
   ...spec,
+  engineering: false,
   pilot: false,
   cruise: false,
   site: 0,
@@ -158,6 +163,8 @@ export const hull = () => ({
   p: 0,
   motor: 0,
   rudder: 0,
+  lights: 0.65,
+  scan: 0,
   planes: 0,
   thrust: 0,
   ax: 0,
@@ -211,6 +218,15 @@ export function move(a: Hull, c: Config, u: Signals, t: number, power: number) {
   a.x += dt * a.east
   a.y += dt * a.north
   a.distance += dt * Math.hypot(a.east, a.north)
+  account(a, c, power, drive)
+}
+export function optics(a: Hull, u: Signals) {
+  const demand = a.battery ? clip(u.LIGHTS ?? 0.65, 0, 1) : 0
+  a.lights += ((demand - a.lights) * dt) / 0.12
+  a.scan += clip(clip(u.SCAN ?? 0, -65, 65) - a.scan, -90 * dt, 90 * dt)
+  return 14 * a.lights + Math.abs(a.scan - clip(u.SCAN ?? 0, -65, 65)) * 0.005
+}
+export function account(a: Hull, c: Config, power: number, drive: number) {
   a.watts =
     drive *
     (16 +

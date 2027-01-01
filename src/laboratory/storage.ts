@@ -75,7 +75,9 @@ function validateSnapshot(p: Snapshot) {
       Object.values(p.files).every((v) => typeof v === 'string'),
   )
   requireThat(
-    typeof p.notes === 'object' && p.notes && Object.values(p.notes).every((v) => typeof v === 'string'),
+    typeof p.notes === 'object' &&
+      p.notes &&
+      Object.values(p.notes).every((v) => typeof v === 'string'),
   )
   for (const a of [p.passed, p.checks])
     requireThat(Array.isArray(a) && a.every((k) => typeof k === 'string'))
@@ -83,6 +85,7 @@ function validateSnapshot(p: Snapshot) {
   p.id = task(p.id).id
   const c = { ...defaults, ...p.c, hardware: { ...defaults.hardware, ...p.c?.hardware } }
   for (const k of Object.keys(spec) as (keyof typeof spec)[]) requireThat(Number.isFinite(c[k]))
+  requireThat(typeof c.engineering === 'boolean' && [5, 10, 20].includes(c.controlHz))
   requireThat(Number.isInteger(c.site) && c.site >= 0 && c.site <= 5)
   if (p.peer) {
     requireThat(
@@ -109,7 +112,16 @@ function validateSnapshot(p: Snapshot) {
     )
   for (const [k, v] of Object.entries(c.hardware)) {
     requireThat(Object.hasOwn(defaults.hardware, k) && typeof v?.failed === 'boolean')
-    for (const key of ['hz', 'noise', 'latency', 'watts', 'limit', 'bias', 'drift', 'accuracy'] as const)
+    for (const key of [
+      'hz',
+      'noise',
+      'latency',
+      'watts',
+      'limit',
+      'bias',
+      'drift',
+      'accuracy',
+    ] as const)
       requireThat(Number.isFinite(v[key]))
   }
   p.c = c

@@ -272,3 +272,86 @@ test('the heading lab executes arbitrary C++ with external headers, saturation, 
   assert.equal(sim.boats[0].history[1].DESIRED_HEADING, 120)
   assert.ok(Math.abs(sim.boats[0].a.h - 70) < 1)
 })
+
+import { compare } from '../src/laboratory/validate.ts'
+import { Hydrodynamics, nautilus } from '../src/laboratory/engineering.ts'
+const fixture = JSON.parse(fs.readFileSync('public/reference/remus.json', 'utf8'))
+test('PythonVehicleSimulator oracle covers both models, all motions, feedback and coast thresholds', () => {
+  assert.equal(fixture.rev, '85a47da8d861f715e217d1803539b8eb7fcfe5b6')
+  const checks = compare(fixture)
+  for (const model of ['Nautilus', 'REMUS']) {
+    assert.deepEqual(
+      checks.filter((c) => c.model === model).map((c) => c.scenario),
+      ['coast', 'circle', 'current', 'feedback'],
+    )
+  }
+  for (const result of checks) assert.ok(result.pass, JSON.stringify(result))
+  assert.ok(checks.every((c) => Object.keys(c.errors).length >= 11))
+  assert.ok(fixture.runs.every((run) => run.rows.length === Math.floor(run.steps / 100)))
+  const changed = structuredClone(fixture)
+  changed.runs[2].rows[4][3] += 0.0001
+  assert.equal(compare(changed)[2].pass, false)
+})
+test('engineering limits, hydrostatics and tied controller / physics clocks', async () => {
+  const h = new Hydrodynamics(nautilus(defaults))
+  h.step([0, 0, 0])
+  assert.ok(h.nu[2] < 0)
+  assert.ok(h.added.every((x) => x > 0))
+  assert.throws(() => new Hydrodynamics(nautilus({ ...defaults, finArea: 0 })), /fin/)
+  const { mod: controller } = await compile(runClang, {
+    ...ref,
+    'heading.cpp': `
+#include "sensors.hpp"
+#include "actuators.hpp"
+void heading(Vehicle& v){
+ static int calls=0;
+ v.publish("CALLS",++calls);
+ v.publish("INTERVAL",v.dt());
+ v.setPropeller(.9);
+ v.setDivePlanes(.2);
+ v.setRudder(2);
+ Nautilus::illuminate(v,.2,87);
+}
+`,
+  })
+  const exports = WebAssembly.Module.exports(controller).map((x) => x.name)
+  for (const name of ['controller_init', 'controller_update', 'tick', 'memory'])
+    assert.ok(exports.includes(name))
+  for (const controlHz of [5, 10, 20]) {
+    const c = { ...defaults, engineering: true, controlHz, hooks: ['heading'] }
+    const sim = new Simulation({ id: 'heading', c }, controller)
+    sim.step(80)
+    const f = sim.boats[0].frame()
+    assert.equal(f.CALLS, 4 * controlHz)
+    assert.equal(f.INTERVAL, 1 / controlHz)
+    assert.equal(f.scan, 65)
+    assert.ok(f.rudderDeg > 29.99 && f.rudderDeg <= 30)
+    // Acceleration below the centre of buoyancy initially pitches the body down.
+    assert.ok(f.speed > 1 && f.lights < 0.21 && f.pitch < 0)
+    assert.ok(Math.abs(f.planes - 0.2) < 1e-6)
+    sim.step(80)
+    assert.ok(sim.boats[0].a.pitch > 3)
+    assert.equal(f.MOTOR, 0.9)
+    sim.update({ poke: { DEPLOY: 0 } })
+    sim.step(20)
+    assert.equal(sim.boats[0].frame().CALLS, 8 * controlHz)
+    assert.ok(sim.boats[0].a.motor < 0.1)
+  }
+})
+test('Bravo resolves competing survey and shallow objectives before depth control', () => {
+  const c = { ...defaults, hooks: ['behavior', 'depth'] }
+  const sim = new Simulation({ id: 'behavior', c }, mod)
+  sim.update({ poke: { GUARD_DEPTH: 1, GUARD_WEIGHT: 60 } })
+  sim.step(1)
+  const boat = sim.boats[0]
+  assert.equal(boat.db.DESIRED_DEPTH, 1)
+  assert.equal(boat.db.GUARD_ACTIVE, 1)
+  boat.at = 1
+  sim.step(2)
+  assert.equal(boat.db.SURVEY_DEPTH, 4)
+  assert.equal(boat.db.DESIRED_DEPTH, 4)
+  assert.equal(boat.db.GUARD_ACTIVE, 0)
+  sim.update({ poke: { GUARD_WEIGHT: 80 } })
+  sim.step(1)
+  assert.equal(boat.db.DESIRED_DEPTH, 1)
+})

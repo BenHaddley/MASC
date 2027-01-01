@@ -1,3 +1,4 @@
+import { launch, integrate, type Hydrodynamics } from './engineering.ts'
 import { connect, type Signals } from './program.ts'
 import { sequence, lines, cross } from './missions.ts'
 import {
@@ -10,6 +11,7 @@ import {
   bearing,
   hull,
   move,
+  optics,
   Instruments,
   environment,
   balance,
@@ -30,11 +32,18 @@ export type Delta = {
 }
 export class Boat {
   a = hull()
+  hydro?: Hydrodynamics
+  calls = 0
+  elapsed = 0
+  memory?: WebAssembly.Memory
+  trimMotor = 0.36
   m: Signals = {}
   u: Signals = {}
   db: Signals = {}
   custom: Signals = {}
   active = ''
+  depthBid?: number
+  priority = 0
   n = 0
   x = 0
   y = 0
@@ -93,7 +102,10 @@ export class Boat {
     this.y = c.north
     c.charge = slot ? c.peerCharge : c.charge
     Object.assign(this.a, { x: this.x, y: this.y, z: c.depth, h: c.heading, battery: c.charge })
-    if (c.cruise) Object.assign(this.a, { speed: 1.5, motor: 0.36 })
+    if (![5, 10, 20].includes(c.controlHz)) c.controlHz = 20
+    if (c.engineering) this.trimMotor = 0.65
+    if (c.cruise) Object.assign(this.a, { speed: 1.5, motor: this.trimMotor })
+    if (c.engineering) this.hydro = launch(this.a, c)
     this.sense = new Instruments(c.seed + slot)
     // Populate delayed sensor queues while moored before tick zero.
     for (let n = -60; n < 0; n++) this.sense.sense(this.a, c, n)
@@ -108,8 +120,8 @@ export class Boat {
       DEPLOY: 1,
       RETURN: 0,
     }
-    if (mod)
-      this.code = connect(mod, {
+    if (mod) {
+      const program = connect(mod, {
         active: (id) => this.enabled(id),
         read: (k) => this.read(k),
         write: (k, v) => this.write(k, v),
@@ -121,6 +133,9 @@ export class Boat {
           this.log(String(v))
         },
       })
+      this.code = program
+      this.memory = program.memory
+    }
     this.observe()
   }
   log(msg: string) {
@@ -128,6 +143,21 @@ export class Boat {
       this.logs.push({ msg: msg.slice(0, 160), boat: this.slot, t: this.n * dt })
   }
   enabled(id: string) {
+    if (this.active === 'behavior' && this.depthBid != null) {
+      // Two depth objectives, scored by weighted absolute distance. At equal
+      // weight the full interval ties, so take the shallower endpoint.
+      const survey = this.depthBid,
+        rival = this.db.GUARD_DEPTH,
+        weight = this.db.GUARD_WEIGHT
+      const guard =
+        weight > 0 &&
+        Number.isFinite(rival) &&
+        (weight > this.priority || (weight === this.priority && rival < survey))
+      this.custom.SURVEY_DEPTH = survey
+      this.custom.GUARD_ACTIVE = +guard
+      this.db.DESIRED_DEPTH = guard ? rival : survey
+      this.depthBid = undefined
+    }
     this.active = id
     if (!this.enabledIds.has(id)) return false
     if (id === 'startup' || id === 'sensors') return !this.n
@@ -143,7 +173,7 @@ export class Boat {
   read(k: string) {
     if (k === 'SPACING') return this.c.spacing
     if (k === 'TIME') return this.n * dt
-    if (k === 'DT') return dt
+    if (k === 'DT') return 1 / this.c.controlHz
     if (k === 'ID') return this.slot
     if (k === 'KP') return this.c.kp
     if (k === 'KI') return this.c.ki
@@ -161,7 +191,11 @@ export class Boat {
     if (!/^[A-Z][A-Z_0-9]{0,25}$/.test(k)) return
     const t = this.n * dt
     const point: Point = [this.x, this.y]
-    if (k === 'DIVIDE') {
+    if (k === 'DESIRED_DEPTH' && this.active === 'behavior') {
+      this.depthBid = v
+    } else if (k === 'PRIORITY') {
+      this.custom.PRIORITY = this.priority = clip(v, 0, 1000)
+    } else if (k === 'DIVIDE') {
       this.divided = !!v
     } else if (k === 'PLAN') {
       if (!this.planned) {
@@ -246,6 +280,7 @@ export class Boat {
     else if (k === 'TX') this.tx = v
     else if (k === 'FIX_X') this.x = v
     else if (k === 'FIX_Y') this.y = v
+    else if (k === 'SCAN' || k === 'LIGHTS') this.u[k] = k === 'SCAN' ? clip(v, -65, 65) : clip(v, 0, 1)
     else if (['MOTOR', 'RUDDER', 'PLANES', 'THRUST'].includes(k)) {
       this.u[k] = clip(v, k === 'MOTOR' ? 0 : -1, 1)
     } else if (['DESIRED_SPEED', 'DESIRED_DEPTH', 'DESIRED_HEADING', 'DEPLOY', 'RETURN'].includes(k)) {
@@ -289,6 +324,8 @@ export class Boat {
       BEARING: bearing(here, wp),
       RANGE: dist(here, wp),
       COMPLETE: +(this.at >= this.route.length),
+      GUARD_WEIGHT: this.db.GUARD_WEIGHT ?? 0,
+      GUARD_DEPTH: this.db.GUARD_DEPTH ?? 1,
       DESIRED_HEADING: this.db.DESIRED_HEADING,
       DESIRED_DEPTH: this.db.DESIRED_DEPTH,
       DESIRED_SPEED: this.db.DESIRED_SPEED,
@@ -315,9 +352,16 @@ export class Boat {
     const t = this.n * dt
     if (this.peer) this.separation = dist([this.x, this.y], [this.peer.x, this.peer.y])
     this.failed = !!(this.slot && this.c.fault === 15 && t >= 22) || this.a.battery <= 0
-    this.u = this.c.cruise ? { MOTOR: 0.36 } : {}
     if (this.manual) this.u = this.manual
-    else if (this.db.DEPLOY && !this.failed) this.code()
+    else if (!this.db.DEPLOY || this.failed) this.u = {}
+    else if (this.n % (20 / this.c.controlHz) === 0) {
+      this.u = this.c.cruise ? { MOTOR: this.trimMotor } : {}
+      this.priority = 0
+      const start = performance.now()
+      this.code()
+      this.elapsed += performance.now() - start
+      this.calls++
+    }
     if (this.tx != null) {
       const emit = Math.max(t, this.mailAt)
       if (emit - t < 5 && this.packets.length < 2000) {
@@ -354,7 +398,9 @@ export class Boat {
     for (const k in this.u) this.duty[k] = (this.duty[k] || 0) + 1
 
     if (this.c.fault === 10) this.a.battery = this.c.charge = 0
-    move(this.a, this.c, this.u, this.n * dt, this.sense.power + (t < this.mailAt ? 22 : 0))
+    const power = this.sense.power + optics(this.a, this.u) + (t < this.mailAt ? 22 : 0)
+    if (this.hydro) integrate(this.hydro, this.a, this.c, this.u, t, power)
+    else move(this.a, this.c, this.u, t, power)
     this.n++
     this.observe()
     this.bad ||= Math.abs(this.a.x) > 120 || Math.abs(this.a.y) > 120 || !this.a.battery
@@ -409,8 +455,14 @@ export class Simulation {
         b.route = d.route
         b.at = Math.min(b.at, b.route.length)
       }
-      if (d.apps) b.c.apps = d.apps
-      if (d.fault != null) b.c.fault = d.fault
+      if (d.apps) {
+        b.c.apps = d.apps
+        if (!d.apps.includes('Control')) b.u = {}
+      }
+      if (d.fault != null) {
+        b.c.fault = d.fault
+        if (d.fault === 9) b.u = {}
+      }
       if (d.control) Object.assign(b.c, d.control)
       if (d.poke) Object.assign(b.db, d.poke)
     }
