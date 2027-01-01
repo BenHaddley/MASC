@@ -2,13 +2,33 @@
 
 Tested on 2 January 2027, New Zealand time. The recorded timestamps in the playback logs use UTC. The public origin is [GitHub Pages](https://benhaddley.github.io/MASC/). Tests used isolated browser profiles. They did not read or replace a student's saved project.
 
+## Published course
+
+[GitHub Actions run 53183523130](https://github.com/BenHaddley/MASC/actions/runs/53183523130) published [ec0ea28](https://github.com/BenHaddley/MASC/commit/ec0ea28). All 1,024 tests, TypeScript validation, production build, native and Python examples and the public asset check passed. The served application file matched the local build, `index-COT41V1I.js`. A fresh visit covered all 17 modules and the live 3D laboratory. The two offline checks covered all 190 lessons again on this release.
+
+The [video report](VIDEO_VERIFICATION.md) combines real, full runs across releases at identical sources and boundaries. The last eight additions are the tank, compass calibration, pressure calibration, route following, direct arrival, multipath, shared observations and model fit exercises. Open the [review notes](checks/opening-review.json) for the trial intervals, failures and exclusions.
+
+**All 97 assigned introductions from 97 distinct videos passed at normal speed on the published course at least once.** The other 93 lessons use narrated MASC demonstrations first and retain an open video gap. Each of the 190 lessons has a local alternative. The assigned excerpts last 30–47 seconds, below the preferred 60–150 seconds. The [video library](VIDEO_LIBRARY.md) explains each interval and lists further study options.
+
+| Public lesson checks | Result |
+| --- | --- |
+| Attempts on the exact current source and interval | 135 of 155 passed across both playback speeds. |
+| Intervals with both successful and unsuccessful attempts | 17 of 97. The [attempt log](checks/attempts.json) preserves the failures. |
+| Tank controls | The player stopped at 51.16 s and 51.86 s in two trials. A subsequent Firefox run reached 52.02 s, then replayed and advanced normally. |
+| Route following | Chromium stalled before the first frame. Firefox reached 39.08 s and passed the replay check. |
+| Pressure calibration | An unexpected jump invalidated one trial despite reaching the end. The second run passed with no seeks. |
+
+The 155 attempts include rechecks and deliberate retries of earlier failures. These counts describe this test campaign. They cannot predict the probability of success on another connection. When a lesson is interrupted, choose **Use MASC demo** or continue with the local explanation that appears after a player error.
+
+## Earlier public checks
+
 [GitHub Actions run 53180198416](https://github.com/BenHaddley/MASC/actions/runs/53180198416) published [af2fb22](https://github.com/BenHaddley/MASC/commit/af2fb22). All 1,024 tests passed. The TypeScript check, production build and native example checks succeeded. GitHub also reported a runtime deprecation warning for actions that still target Node 20. The course build itself uses Node 24.
 
 I repeated the student walkthrough and both offline route checks on af2fb22. The [video report](VIDEO_VERIFICATION.md) combines tests across releases. The 29 unchanged excerpts had already passed at normal speed on Pages. The other 31 received fresh tests after publication because their boundaries had changed. A pass applies only to the specified lesson, source and time range.
 
 All 60 excerpts in af2fb22 passed at 1× at least once. Across the exact assigned intervals, 98 of 110 public lesson attempts passed at either tested speed. Eleven excerpts had both a failure and a pass. For example, the bearing lesson completed the first viewing but stalled on replay. Another browser stalled before starting. A third attempt completed the full check. This is why the local teaching path remains available alongside the video.
 
-[The following deployment](https://github.com/BenHaddley/MASC/actions/runs/53182631551) published [390ed8d](https://github.com/BenHaddley/MASC/commit/390ed8d) with 29 additional excerpts. The TypeScript check, 1,024 tests, production build, example programs and public asset check passed. These 29 had already passed a local 1× test. They were then checked individually on the public lesson pages. Earlier clips retain their measured results for the same IDs and time ranges.
+[The following deployment](https://github.com/BenHaddley/MASC/actions/runs/53182631551) published [390ed8d](https://github.com/BenHaddley/MASC/commit/390ed8d) with 29 additional excerpts. The TypeScript check, 1,024 tests, production build, example programs and public asset check passed. All 29 additions passed the full test on local HTTP and on the public lesson pages at 1×. For the ROS 2 graph exercise the first full viewing stalled on replay. After a second unsuccessful attempt, a fresh Firefox session played, paused, resumed, stopped, replayed and advanced successfully. Earlier clips retain their measured results for the same IDs and time ranges.
 
 ## Following the course for the first time
 
@@ -35,6 +55,10 @@ Additional live frames show [Osaka Metropolitan University’s vehicle compariso
 [The MIT river mission](student/16-river.png) shows the 22–55 s introduction playing alongside the Python brief on 390ed8d. The classroom segment passed the complete public test. The later field comparison is a direct link for further study. Both attempted embedded runs of the longer interval stopped near 1:00.
 
 The [optional chapter checks](checks/chapters.json) opened each link in Chromium, WebKit and Firefox. All 21 new tabs opened on the expected YouTube video and timestamp with the lesson still open in the original tab. This test checks the link destination. It gives no playback credit. The [regression test](../tests/study.spec.ts) also checks the seven links without contacting YouTube.
+
+### First tank mission on ec0ea28
+
+I checked [the piloting lesson](student/17-tank-pilot.png) in a new session. After five dive commands I reloaded the page and checked that the display still read 10 seconds. The vehicle passed the first gate at 13.0 s, the second at 27.2 s and surfaced at 40 s. Submitting without a saved replay produced an explanation. Saving the [MASC-01 replay](checks/tank-replay.json) and submitting passed [all four assessment checks](student/18-assessment.png) and awarded 10 XP. I also recomputed the track from the 20 exported commands using the [tank model](../src/core/modules/tank.ts). All 201 sampled poses matched the downloaded path.
 
 ## What the playback evidence means
 
@@ -63,6 +87,7 @@ See [lesson-level results](VIDEO_VERIFICATION.md), [local observations](../src/c
 - [Programme cases](../tests/core.mjs) exercise lesson order, old completions, progress recovery, duplicate passes, starter and reference code, and intentionally incorrect examples. Browser exercises ran 34 groups of starter and reference programmes. The two focused C++ cases, range and heading, were also run on Pages. The course has 170 code assignments, eight shell exercises and twelve instrument, simulator or mission tasks.
 - [Offline audit](../scripts/student-route-audit.mjs) installed the published service worker, went offline and reloaded. All 190 lesson routes passed at both 1400 × 900 and 390 × 844. It checked a local visual, reading controls, prediction choices, a wrong answer, a correct retry, no embedded frame and no horizontal overflow. All 5,576 displayed passages across lesson text, predictions and assignments matched the recording index in each viewport. See the [route lists](checks/routes.json). This does not test every compiler or reference download offline.
 - [Accessibility checks](../tests/core.spec.ts) passed in Chromium across 15 screens at 1672 × 941, 820 × 1100 and 390 × 844. These checks cover the application main region. They do not certify third-party overlays or substitute for assistive technology testing on hardware.
+- Eleven Chromium checks on the production build covered optional chapters, eight error cases, audio handoff and delayed callbacks. The chapter test also passed on the public release in Chromium, Firefox and WebKit.
 - [Fault simulations](../tests/study.spec.ts) covered invalid IDs, player error 5, removed or private videos, creator blocks, missing identification, failed network requests and a nonresponsive API. They checked fallback, progression, independent positions and mutual exclusion between speech and video. A separate delayed error test checked replay. These simulations contribute zero verified videos.
 - [Long reading test](../scripts/lesson-speech.mjs) used a fresh profile with nine explicitly pre-passed assignments to exercise automatic progression. One press in the published app played the ten first-module readings at 1.25× in 572 seconds. Each of the 191 text passages had a corresponding advancing audio clock. The reader stopped for the tenth prediction with no remaining highlight. [Timing log](checks/listening.txt). Output was muted for automated testing. This measures continuity and does not establish a listener's judgement of pronunciation.
 - [Recording check](../scripts/check-recordings.mjs) decoded all 190 files with ffmpeg, checked duration against the last cue and detected signal in all 6,194 passages over 30,432 seconds. The separately hashed course index joins each file to its text and cue points.
