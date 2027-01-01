@@ -3362,7 +3362,7 @@
   "id": "l12",
   "v": "Ed4KkVo23kQ",
   "start": 0,
-  "end": 47,
+  "end": 36,
   "title": "Transmission Delay vs Propagation Delay: The Ultimate Guide",
   "channel": "Edgaged",
   "runtime": 62,
@@ -3375,7 +3375,7 @@
   ],
   "action": "replaced",
   "review": "captions",
-  "note": "Captions contrast packet length over rate at 12 s with distance over speed at 26 s. Stop after the fibre and copper comparison, before the recap.",
+  "note": "The speaker names the two delays, relates packet length to bit rate at 12–23 s, then traces a single bit across a link at 24–36 s. Stop after distance and propagation speed, before the equation is restated. Have the student calculate both times and replace the radio path by water.",
   "watch": null,
   "checked": "2027-01-02",
   "played": null

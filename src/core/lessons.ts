@@ -297,7 +297,7 @@ const link: CoreLesson = {
   needs: ['masc-135', 'masc-136'],
   success: 'You choose a timeout that waits for the reply without wasting more than a quarter of that time, on two different links.',
   watch: 'Listen for the difference between transmitting bits and a signal travelling. What changes when that signal is sound in water?',
-  after: 'The video describes fibre and copper, where signals move near the speed of light. In seawater, sound manages about 1,500 m/s, so the distance delay takes over.',
+  after: 'Divide the packet length in bits by the bit rate to find airtime. Divide the range by the signal speed to find travel time. Across 3 km a radio signal in air takes about 10 microseconds. Sound at 1,500 m/s in seawater takes 2 seconds each way.',
   explain: [
     'Two separate delays add up on any link. Airtime is how long the modem takes to send the bits, packet size divided by data rate. Propagation is how long the signal takes to cross the gap, distance divided by wave speed.',
     'On a radio link you can usually ignore propagation. Light crosses 3 km in about 10 microseconds. Sound in seawater takes 2 seconds for the same 3 km, about 200,000 times longer.',
