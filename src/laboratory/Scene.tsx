@@ -472,7 +472,22 @@ export default function Scene(props: SceneProps & Options) {
           ctrl.target.add(offset)
         }
         lastH = h
+        if (!free) {
+          // Bound the orbit by geometric clearance. A fixed polar angle alone
+          // allows a zoomed-out observer to dive through the terrain.
+          const floor = -environment(c, -cam.position.z, cam.position.x, 0, f.t).seabed
+          const offset =
+            (floor + (c.cruise ? 0.6 : 0.9) - ctrl.target.y) / Math.max(ctrl.getDistance(), 0.01)
+          ctrl.maxPolarAngle = Math.acos(T.MathUtils.clamp(offset, -1, 0.98))
+        }
         ctrl.update()
+        const floor = -environment(c, -cam.position.z, cam.position.x, 0, f.t).seabed
+        const minHeight = floor + (free ? 0.09 : c.cruise ? 0.6 : 0.9)
+        if (cam.position.y < minHeight) {
+          cam.position.y = minHeight
+          cam.lookAt(ctrl.target)
+        }
+        box.dataset.clearance = String(cam.position.y - floor)
       } else {
         target.copy(focus)
         eye.set(0, 0.001, Math.max(1.65, 4.26 / cam.aspect))
