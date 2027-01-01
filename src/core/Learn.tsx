@@ -1,16 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Play, Check as Tick, X, Download, RotateCcw } from 'lucide-react'
 import { clip, row, rows, strands } from './catalogue'
-import { authored, lesson, original, solutions, starters, type CoreLesson, type Files } from './lessons'
-import { helper } from './modules/check'
+import { authored, lesson, original, program, solutions, starters, type CoreLesson, type Files } from './lessons'
 import { usable } from './segment'
 import { award, decode, finished, KEY, open, type Core } from './progress'
 import { fingerprint, good, type Check, type Report } from './report'
+import type { ShellTask } from './shell'
 import { dispose, run } from './runner'
 import { ClipPlayer } from './ClipPlayer'
 import { HeadingPlot, LineChart, RangeChart } from './Plots'
 import { LinkLab } from './LinkLab'
+import { Parts, Pilot, Rig } from './Hands'
+import { Terminal } from './Terminal'
+import { Defence } from './Defence'
 import { Listen } from './Listen'
+import { Explainer } from './Explainer'
 import Editor from './Editor'
 import { Equation } from '../ui/common'
 import { download } from '../store'
@@ -118,6 +122,8 @@ function Lesson({ l }: { l: CoreLesson }) {
   const t = l.task
   const first: Files = t.kind === 'code' ? starters(t) : {}
   const files: Files = { ...first, ...core.drafts[l.id] }
+  // Code from earlier lessons. The last version that passed is used, never a draft.
+  const kept = Object.fromEntries((t.kind === 'code' ? (t.uses ?? []) : []).map((id) => [id, core.checkpoints[id]?.files]))
   const [file, pickFile] = useState(t.kind === 'code' ? t.file : '')
   const [tab, view] = useState<'read' | 'work'>('read')
   const [stage, say] = useState('')
@@ -153,7 +159,7 @@ function Lesson({ l }: { l: CoreLesson }) {
     grade(undefined)
     tell('')
     view('work')
-    const result = await run({ ...source, 'main.cpp': t.harness, 'check.hpp': helper }, mode + '\n', say, t.link)
+    const result = await run(program(t, source, kept), mode + '\n', say, t.link)
     say('')
     if (result.kind !== 'ran') {
       // A failed build leaves the last checkpoint alone and never scores an older program.
@@ -162,13 +168,13 @@ function Lesson({ l }: { l: CoreLesson }) {
     } else {
       show(result.report)
       tell(result.log)
-      if (mode === 'submit') settle(result.report.checks, await fingerprint(source), source)
+      if (mode === 'submit') settle(result.report.checks, await fingerprint(source), { ...source, ...result.report.files })
     }
     out.current?.focus()
   }
   function kit() {
     if (t.kind !== 'code') return
-    Object.entries({ ...files, 'main.cpp': t.harness, 'check.hpp': helper }).forEach(([name, text], i) => setTimeout(() => download(name, text), 300 * i))
+    Object.entries(program(t, files, kept)).forEach(([name, text], i) => setTimeout(() => download(name, text), 300 * i))
   }
   const failed = checks?.find((x) => !x.ok)
   return (
@@ -186,7 +192,7 @@ function Lesson({ l }: { l: CoreLesson }) {
         <p className="muted">
           About {l.minutes} minutes. {l.success}
         </p>
-        <p className="muted">
+        {l.needs.length > 0 && <p className="muted">
           Builds on{' '}
           {l.needs.map((id, i) => (
             <span key={id}>
@@ -195,23 +201,25 @@ function Lesson({ l }: { l: CoreLesson }) {
             </span>
           ))}
           .
-        </p>
+        </p>}
         {message && <p role="status" className="no">{message}</p>}
         <Listen root={text} />
         {c && usable(c) && !skipped ? (
           <section>
             <ClipPlayer clip={c} />
             <p>
-              <strong>Watch for.</strong> {l.watch}
+              <strong>Watch for.</strong> <Prose text={l.watch} />
             </p>
-            <p className="muted">{l.after}</p>
+            <p className="muted"><Prose text={l.after} /></p>
             <button className="link" onClick={() => skip(true)}>Skip the clip</button>
           </section>
         ) : (
           <p className="muted">
-            {l.after} {skipped && <button className="link" onClick={() => skip(false)}>Show the clip</button>}
+            <Prose text={l.after} /> {skipped && <button className="link" onClick={() => skip(false)}>Show the clip</button>}
           </p>
         )}
+        {/* These three cover a different topic under the same ID here. They are on the original lesson pages. */}
+        {!['l1', 'l2', 'objects'].includes(l.id) && <Explainer key={l.id} id={l.id} open={!c || !usable(c)} />}
         <h2 data-read="heading">How it works</h2>
         {l.explain.map((p) => (
           <p key={p} data-read="prose"><Prose text={p} /></p>
@@ -251,7 +259,7 @@ function Lesson({ l }: { l: CoreLesson }) {
         {hint < l.hints.length ? (
           <button onClick={() => reveal(hint + 1)}>{hint ? 'Next hint' : 'Show a hint'}</button>
         ) : (
-          t.kind === 'code' && Object.entries(solutions(t)).map(([name, text]) => <Diff key={name} name={name} from={files[name]} to={text} />)
+          t.kind === 'code' ? Object.entries(solutions(t)).map(([name, text]) => <Diff key={name} name={name} from={files[name]} to={text} />) : t.kind === 'shell' && <Worked t={t} />
         )}
         {original(l.id) && (
           <p className="muted">
@@ -275,24 +283,34 @@ function Lesson({ l }: { l: CoreLesson }) {
                 <RotateCcw /> Starter
               </button>
               {core.checkpoints[l.id] && !same(core.checkpoints[l.id].files) && (
-                <button onClick={() => put(core.checkpoints[l.id].files)}>Last passing version</button>
+                <button onClick={() => put(Object.fromEntries(Object.keys(first).map((k) => [k, core.checkpoints[l.id].files[k]])))}>Last passing version</button>
               )}
               <button onClick={() => go('run')} disabled={!!stage}>
                 <Play /> Run
               </button>
               <button className="primary" onClick={() => go('submit')} disabled={!!stage}>Submit</button>
             </div>
+            {t.uses?.map((id) => (
+              <p key={id} className="muted">
+                {kept[id] ? 'This runs your own code from' : 'You have not passed an earlier lesson yet, so this runs the worked solution from'} <Earlier id={id} />.
+              </p>
+            ))}
             <Editor file={file} value={files[file]} change={edit} run={() => go('run')} log={log} />
             {t.plot === 'chart' ? <RangeChart report={report} /> : t.plot === 'heading' ? <HeadingPlot report={report} /> : t.plot && <LineChart graph={t.plot} report={report} />}
           </>
         ) : (
-          <LinkLab attempt={tried} onResult={(list) => settle(list, 'answers-' + (tried + 1), {})} />
+          <Hands t={t} tried={tried} kept={Object.fromEntries(Object.entries(core.checkpoints).map(([id, c]) => [id, c.files]))} draft={core.drafts[l.id]} keep={put} settle={(list, source = {}) => (settle(list, 'answers-' + (tried + 1), source), setTimeout(() => out.current?.scrollIntoView({ block: 'nearest' })))} />
         )}
         <div className="results" ref={out} tabIndex={-1} role="status" aria-label="Results">
-          {stage && <p>{stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}</p>}
+          {stage && <p>{stage}… {stage === 'Compiling' && 'The first time downloads the compiler, about 27 MB.'}{stage === 'Starting Python' && 'The first time downloads Python, about 7 MB.'}</p>}
           {log && report && <p>The compiler built this with a warning. It is often worth fixing.</p>}
           {log && <pre className={report ? '' : 'no'}>{log}</pre>}
           {report?.text && <pre>{report.text}</pre>}
+          {report?.files && (
+            <p className="row">
+              {Object.entries(report.files).map(([name, text]) => <button key={name} onClick={() => download(name, text)}><Download size={16} /> {name}</button>)}
+            </p>
+          )}
           {checks?.map((x) => (
             <p key={x.name} className={x.ok ? 'yes' : 'no'}>
               {x.ok ? <Tick size={16} /> : <X size={16} />} <strong>{x.name}.</strong> {x.detail}. {!x.ok && x.advice}
@@ -300,7 +318,7 @@ function Lesson({ l }: { l: CoreLesson }) {
           ))}
           {failed && (
             <p>
-              <Prose text={l.cause.text} /> <Earlier id={l.cause.lesson} />.
+              <Prose text={l.cause.text} /> {l.cause.lesson && <><Earlier id={l.cause.lesson} />.</>}
             </p>
           )}
           {checks && !failed && (
@@ -317,10 +335,30 @@ function Lesson({ l }: { l: CoreLesson }) {
         </div>
         {t.kind === 'code' && (
           <button className="link" onClick={kit}>
-            <Download size={16} /> Download {Object.keys(first).join(', ')}, main.cpp and check.hpp to build on your computer
+            <Download size={16} /> Download {Object.keys(program(t, files, kept)).join(', ')} to run on your computer
           </button>
         )}
       </section>
+    </div>
+  )
+}
+type HandsProps = { t: Exclude<CoreLesson['task'], { kind: 'code' }>; tried: number; kept: Record<string, Files>; draft?: Files; keep: (f: Files) => void; settle: (c: Check[], f?: Files) => void }
+function Hands({ t, tried, kept, draft, keep, settle }: HandsProps) {
+  switch (t.kind) {
+    case 'link': return <LinkLab attempt={tried} onResult={settle} />
+    case 'rig': return <Rig t={t} attempt={tried} onResult={settle} />
+    case 'parts': return <Parts attempt={tried} onResult={settle} />
+    case 'pilot': return <Pilot draft={draft} keep={keep} onResult={settle} />
+    case 'defence': return <Defence attempt={tried} kept={kept} draft={draft} keep={keep} onResult={settle} />
+    case 'shell': return <Terminal t={t} draft={draft} keep={keep} onResult={settle} />
+  }
+}
+function Worked({ t }: { t: ShellTask }) {
+  const [open, set] = useState(false)
+  return (
+    <div>
+      <button aria-expanded={open} onClick={() => set(!open)}>{open ? 'Hide the worked solution' : 'Show a worked solution'}</button>
+      {open && <pre className="diff">{t.worked.map((x) => (typeof x === 'string' ? x : `\n${x.file.split('/').at(-1)} now reads:\n${x.text}`)).join('\n')}</pre>}
     </div>
   )
 }

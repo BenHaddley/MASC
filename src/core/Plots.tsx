@@ -88,12 +88,13 @@ function ticks(low: number, high: number) {
   for (let v = Math.ceil(low / step - 1e-9); v * step <= high + step * 1e-6; v++) list.push(+(v * step).toPrecision(6))
   return list
 }
-/** Plots the rows a run printed. The caption comes from the program, so it always matches the data. */
-export function LineChart({ graph: g, report }: { graph: Graph; report?: Report }) {
-  const rows = report?.series.filter((r) => r.every(Number.isFinite)) ?? []
-  const words = rows.length ? (report?.say ?? '') : 'Run your code to draw the chart.'
-  const xs = rows.map((r) => r[0])
-  const ys = rows.flatMap((r) => r.slice(1))
+/** Plots the rows a run printed. A value that is not a number leaves a gap in its line. The caption comes from the program, so it always matches the data. */
+export function LineChart({ graph, report, idle = 'Run your code to draw the chart.' }: { graph: Graph; report?: Report; idle?: string }) {
+  const g = { ...graph, ...(report?.axes && { x: report.axes[0], y: report.axes[1] }) }
+  const rows = report?.series ?? []
+  const words = rows.length ? (report?.say ?? '') : idle
+  const xs = rows.map((r) => r[0]).filter(Number.isFinite)
+  const ys = rows.flatMap((r) => r.slice(1)).filter(Number.isFinite)
   const span = (v: number[]) => {
     const [a, b] = v.length ? [Math.min(...v), Math.max(...v)] : [0, 1]
     return a === b ? [a - 1, b + 1] : [a, b]
@@ -103,6 +104,8 @@ export function LineChart({ graph: g, report }: { graph: Graph; report?: Report 
   const [y0, y1] = [low - (high - low) * 0.06, high + (high - low) * 0.06]
   const X = (v: number) => 52 + ((v - x0) / (x1 - x0)) * 352
   const Y = (v: number) => 226 - ((v - y0) / (y1 - y0)) * 206
+  const there = (r: number[] | undefined, i: number) => !!r && Number.isFinite(r[0]) && Number.isFinite(r[i])
+  const path = (i: number) => rows.map((r, n) => (there(r, i) ? (there(rows[n - 1], i) ? 'L' : 'M') + X(r[0]).toFixed(1) + ' ' + Y(r[i]).toFixed(1) : '')).join('')
   return (
     <figure>
       <svg viewBox="0 0 420 270" role="img" aria-label={`${g.y} against ${g.x}. ${words}`}>
@@ -118,12 +121,12 @@ export function LineChart({ graph: g, report }: { graph: Graph; report?: Report 
         <text x="52" y="14">{g.y}</text>
         <text x="404" y="260" textAnchor="end">{g.x}</text>
         {g.lines.map((name, i) => (
-          <path key={name} className={i ? 'reach' : 'trace'} fill="none" d={rows.map((r, n) => (n ? 'L' : 'M') + X(r[0]).toFixed(1) + ' ' + Y(r[i + 1]).toFixed(1)).join('')} />
+          <path key={name} className={['trace', 'reach', 'third'][i] ?? 'third'} fill="none" d={path(i + 1)} />
         ))}
       </svg>
       <figcaption>
         {g.lines.map((name, i) => (
-          <span key={name}><i className={'key ' + (i ? 'reach' : 'trace')} /> {name} </span>
+          <span key={name}><i className={'key ' + (['trace', 'reach', 'third'][i] ?? 'third')} /> {name} </span>
         ))}
         <span className="said">{words}</span>
       </figcaption>

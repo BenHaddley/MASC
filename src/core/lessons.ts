@@ -1,11 +1,26 @@
 // Authored lessons for the 190-lesson path. Only finished lessons belong here.
 import { rows } from './catalogue.ts'
+import type { Check } from './report.ts'
+import type { ShellTask } from './shell.ts'
+import { tank } from './modules/tank.ts'
+import { tools } from './modules/tools.ts'
+import { helper } from './modules/check.ts'
+import { pyHelper } from './modules/check.py.ts'
+import { data } from './modules/data.ts'
 import { cpp } from './modules/cpp.ts'
 import { physics } from './modules/physics.ts'
 import { hydro } from './modules/hydro.ts'
 import { control } from './modules/control.ts'
 import { acoustics } from './modules/acoustics.ts'
 import { comms } from './modules/comms.ts'
+import { moos } from './modules/moos.ts'
+import { ros } from './modules/ros.ts'
+import { navigation } from './modules/navigation.ts'
+import { behaviours } from './modules/behaviours.ts'
+import { fleet } from './modules/fleet.ts'
+import { ocean } from './modules/ocean.ts'
+import { adaptive } from './modules/adaptive.ts'
+import { expedition } from './modules/expedition.ts'
 export type Choice = { text: string; right?: true; why: string }
 export type Graph = { x: string; y: string; lines: string[] }
 export type CodeTask = {
@@ -19,8 +34,37 @@ export type CodeTask = {
   others?: { file: string; starter: string; solution: string }[]
   /** Source files built separately and linked with main.cpp. */
   link?: string[]
+  /** Read-only files the harness or the student includes. */
+  extra?: Files
+  /** Earlier lessons whose passed files are built into this one. */
+  uses?: string[]
+  /** Lessons whose code is stamped with one revision, in revision.hpp. */
+  freeze?: string[]
+  /** Files a passing run leaves for later lessons, here from the worked solution. */
+  made?: Files
 }
 export type LinkTask = { kind: 'link' }
+/** A setting the student changes before a run, or an answer they give before submitting. */
+export type Control =
+  | { id: string; label: string; min: number; max: number; step: number; value: number; unit?: string }
+  | { id: string; label: string; options: string[]; value: string }
+  | { id: string; label: string; number: true; unit?: string }
+export type Settings = Record<string, number | string>
+export type Trial = { rows?: number[][]; axes?: [string, string]; say: string; facts?: [string, string][] }
+export type RigTask = {
+  kind: 'rig'
+  controls: Control[]
+  plot?: Graph
+  run: (s: Settings) => Trial
+  /** Questions change with each attempt, so a remembered answer does not pass. */
+  ask: (attempt: number) => { text: string; items: Control[] }
+  judge: (runs: Settings[], answers: Settings, attempt: number) => Check[]
+  /** Used by the tests: runs and answers that should pass. */
+  worked: (attempt: number) => { runs: Settings[]; answers: Settings }
+}
+export type PartsTask = { kind: 'parts' }
+export type PilotTask = { kind: 'pilot' }
+export type DefenceTask = { kind: 'defence' }
 export type CoreLesson = {
   id: string
   will: string
@@ -35,9 +79,10 @@ export type CoreLesson = {
   predict: { ask: string; choices: Choice[] }
   steps: string[]
   hints: string[]
-  cause: { text: string; lesson: string }
+  /** The first lesson has no earlier one to go back to. */
+  cause: { text: string; lesson?: string }
   gained: string
-  task: CodeTask | LinkTask
+  task: CodeTask | LinkTask | RigTask | PartsTask | PilotTask | DefenceTask | ShellTask
 }
 const range: CoreLesson = {
   id: 'l2',
@@ -290,10 +335,29 @@ const link: CoreLesson = {
   task: { kind: 'link' },
 }
 const place = (id: string) => rows.findIndex((r) => r.id === id)
-export const authored: CoreLesson[] = [range, feedback, link, ...cpp, ...physics, ...hydro, ...control, ...acoustics, ...comms].sort((a, b) => place(a.id) - place(b.id))
+export const authored: CoreLesson[] = [range, feedback, link, ...tank, ...tools, ...cpp, ...data, ...physics, ...hydro, ...control, ...acoustics, ...comms, ...moos, ...ros, ...navigation, ...behaviours, ...fleet, ...ocean, ...adaptive, ...expedition].sort((a, b) => place(a.id) - place(b.id))
 export type Files = Record<string, string>
 export const starters = (t: CodeTask): Files => Object.fromEntries([[t.file, t.starter], ...(t.others ?? []).map((o) => [o.file, o.starter])])
 export const solutions = (t: CodeTask): Files => Object.fromEntries([[t.file, t.solution], ...(t.others ?? []).map((o) => [o.file, o.solution])])
+export const python = (t: CodeTask) => t.file.endsWith('.py')
+const earlier = (id: string, kept: Record<string, Files | undefined>): Files => {
+  const t = lesson(id)!.task as CodeTask
+  return kept[id] ?? { ...solutions(t), ...t.made }
+}
+/** A short stamp for a set of earlier code, so a log can say which version made it. */
+export function revision(ids: string[], kept: Record<string, Files | undefined> = {}) {
+  let h = 0x811c9dc5
+  for (const c of JSON.stringify(ids.map((id) => Object.entries(earlier(id, kept)).sort(([a], [b]) => (a < b ? -1 : 1))))) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193)
+  return (h >>> 0).toString(16).padStart(8, '0')
+}
+/** Everything needed to run a lesson, here or on the student's own computer. */
+export const program = (t: CodeTask, files: Files, kept: Record<string, Files | undefined> = {}): Files => ({
+  ...Object.assign({}, ...(t.uses ?? []).map((id) => earlier(id, kept))),
+  ...(t.freeze && { 'revision.hpp': `#pragma once\n// Worked out from the code of ${t.freeze.length} earlier lessons. It changes when any of them does.\ninline const char* revision = "${revision(t.freeze, kept)}";\n` }),
+  ...t.extra,
+  ...files,
+  ...(python(t) ? { 'main.py': t.harness, 'check.py': pyHelper } : { 'main.cpp': t.harness, 'check.hpp': helper }),
+})
 export const original = (id: string) => !id.startsWith('masc-')
 export const lesson = (id: string) => authored.find((l) => l.id === id)
 export type Link = { metres: number; speed: number; bytes: number; bps: number; processing: number }

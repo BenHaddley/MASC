@@ -1,5 +1,14 @@
 # Changes
 
+## Nautilus path, all 190 lessons
+
+- Wrote the other 15 modules, 168 lessons. All 190 are now in the app, from choosing a vehicle to defending a research result.
+- Added Python in the browser, a practice terminal with a real compiler, a ballast tank, a parts bench and a mission pilot.
+- The final expedition runs the student’s own heading, range, bearing and turn code. They compare a fixed survey with an adaptive one, analyse the logs, answer a surprise fault and download the whole project.
+- Brought the 16 short explainers into the lesson pages, with a question each.
+- Fixed a fault that stopped a Python lesson from running a second time.
+- Added source, physics and test records. 17 lessons still have no clip, and no clip has been approved by a person.
+
 ## Nautilus path, C++ module
 
 - Finished Module 2, all 20 lessons of C++ for Nautilus, from a first program to a sample monitor. That makes 22 of 190 lessons.

@@ -1,4 +1,5 @@
 import { practicum } from '../laboratory/map'
+import { Explainer } from '../core/Explainer'
 import { assessments } from '../content/assessment'
 import { unit } from '../course'
 import { Flow } from './Diagram'
@@ -626,6 +627,7 @@ export function LessonPage({ l, focus, onFocus }: { l: Lesson; focus: boolean; o
             {before ? <a href={href(before)}>{before.title}</a> : 'No prior experience required'}
           </small>
         </div>
+        <Explainer id={l.id} />
         <h2 id="concept" data-read="heading">
           Why it matters
         </h2>

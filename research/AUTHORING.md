@@ -33,6 +33,12 @@ Put code inside sentences between backticks.
 - Use `plot` when a picture helps. Print rows with `row(x, a, b)` and the caption with `say(...)`. The caption must come from the measured result.
 - If you simulate anything, use a fixed time step and no random numbers without a fixed seed. Say in a comment that it is a simple teaching model. Do not claim it matches a real vehicle.
 
+## Python, shared files and earlier code
+
+- A lesson is Python when its file ends in `.py`. `data.ts` and `data.mjs` show the pattern. The helper is `check.py`. Only Python's own library is available, with no numpy or pandas.
+- `extra` holds read-only files that the harness or student includes, such as a small teaching version of a library. Say in the lesson, in plain words, that it is a teaching version and what the real tool does differently.
+- `uses: ['f4']` builds the files the student passed in that lesson into this one, so their own controller keeps working in later missions. Include them by file name, such as `#include "steer.cpp"`. Never ask for something that lesson did not teach them to write. File names must be different from the ones in this lesson.
+
 ## Conventions
 
 - Position is east and north in metres. Depth is in metres, positive down.
