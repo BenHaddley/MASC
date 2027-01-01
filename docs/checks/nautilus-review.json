@@ -502,5 +502,103 @@
   "replay": 9.07,
   "replayed": 9.75,
   "ok": true
+ },
+ {
+  "id": "l3",
+  "video": "VJo4w9kBbPY",
+  "start": 6,
+  "end": 51,
+  "url": "http://127.0.0.1:52764/MASC/#/review/l3",
+  "date": "2027-01-01T19:47:53.213Z",
+  "engine": "chromium",
+  "first": 6.02,
+  "advanced": 7.28,
+  "referrer": "http://127.0.0.1:52764/",
+  "media": 7.291134,
+  "paused": 7.42,
+  "held": 7.42,
+  "requestedRate": 1,
+  "rate": 1,
+  "error": "This browser could not play the video.",
+  "state": {
+   "phase": "failed",
+   "t": 49.25,
+   "ready": false
+  },
+  "detail": "This browser could not play the video."
+ },
+ {
+  "id": "l3",
+  "video": "VJo4w9kBbPY",
+  "start": 6,
+  "end": 39,
+  "url": "http://127.0.0.1:52764/MASC/#/review/l3",
+  "date": "2027-01-01T19:49:29.371Z",
+  "engine": "chromium",
+  "first": 6.02,
+  "advanced": 7.17,
+  "referrer": "http://127.0.0.1:52764/",
+  "media": 7.300103,
+  "paused": 7.58,
+  "held": 7.58,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 38.99205604768372,
+  "watched": 32.9699290782013,
+  "seeks": 0,
+  "replay": 6.02,
+  "replayed": 6.54,
+  "ok": true
+ },
+ {
+  "video": "O1PgqUqZKTA",
+  "start": 670,
+  "end": 815,
+  "url": "http://127.0.0.1:4199/MASC/#/review/l3",
+  "date": "2027-01-01T15:38:33.542Z",
+  "error": "This browser could not play the video.",
+  "state": {
+   "phase": "failed",
+   "t": 670,
+   "ready": false
+  },
+  "id": "l3"
+ },
+ {
+  "id": "masc-004",
+  "video": "2IDCuhZ9mAU",
+  "start": 11,
+  "end": 33,
+  "url": "http://127.0.0.1:52764/MASC/#/review/masc-004",
+  "date": "2027-01-01T19:51:15.634Z",
+  "engine": "chromium",
+  "first": 11.09,
+  "advanced": 12.38,
+  "referrer": "http://127.0.0.1:52764/",
+  "media": 12.418463,
+  "paused": 14.12,
+  "held": 14.12,
+  "requestedRate": 1,
+  "rate": 1,
+  "last": 32.98865312588501,
+  "watched": 21.980508270843504,
+  "seeks": 0,
+  "replay": 11.03,
+  "replayed": 11.57,
+  "ok": true
+ },
+ {
+  "video": "PgKLecsFYFw",
+  "start": 306,
+  "end": 483,
+  "url": "http://127.0.0.1:4199/MASC/#/review/masc-004",
+  "date": "2027-01-01T15:08:24.967Z",
+  "error": "This browser could not play the video.",
+  "state": {
+   "phase": "failed",
+   "t": 306,
+   "ready": false
+  },
+  "id": "masc-004"
  }
 ]

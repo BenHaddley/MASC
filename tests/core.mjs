@@ -121,6 +121,12 @@ test('authored lessons are complete and teach in order', () => {
     assert(l.will.startsWith('You’ll ') && l.matters.startsWith('This matters because '), l.id)
     const words = l.explain.join(' ').split(/\s+/).length
     assert(words >= 100 && words <= 250, `${l.id} explanation is ${words} words`)
+    // These paragraphs also play offline, after Skip and when a creator blocks embedding.
+    assert.doesNotMatch(
+      l.explain.join(' '),
+      /\b(?:the|this) (?:video|clip)\b/i,
+      `${l.id} needs a standalone explanation. Put clip commentary in the watch prompt or transition.`,
+    )
     assert.equal(l.predict.choices.filter((c) => c.right).length, 1)
     for (const c of l.predict.choices) assert(c.why.length > 20)
     assert.equal(l.hints.length, 3)

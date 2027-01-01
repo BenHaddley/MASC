@@ -471,8 +471,8 @@ export const moos: CoreLesson[] = [
     minutes: '10–15',
     needs: ['f2', 'masc-035'],
     success: 'The helm receives every depth, and your drawing names the sender, the variable and the reader.',
-    watch: 'Once something is published to the box in the middle, what does that box take care of?',
-    after: 'The video passes uploaded videos between web services. On Nautilus the box in the middle is called MOOSDB, and it passes measurements between programs on the vehicle.',
+    watch: 'Which software lets the programs share information, and which program makes decisions for the vehicle?',
+    after: 'MOOS lets programs publish and subscribe. The helm is one of those programs. The captions may spell MOOS as “Moose”. Draw a path from the depth sensor through the shared database, MOOSDB, to the helm.',
     explain: [
       'So far your code has been one program. A real vehicle runs many, so a fault in the camera cannot stop the steering. Each running program is called a process.',
       'MOOS is a set of tools that lets them share data. In the middle is a database called MOOSDB. A program publishes a value under a name with `Notify`, and asks for a name with `Register`. Whenever that name is published, MOOSDB sends a copy to everyone who asked.',

@@ -1366,7 +1366,7 @@ int main() {
       'A header, ending in .h, says what exists. A source file, ending in .cpp, says how it works. Other files include the header and never need to see the source.',
       'A line such as `double rudder(double commanded, double measured);` is a declaration. It is a promise that the function is somewhere. The version with a body is the definition.',
       'The build has two stages. First each .cpp is compiled by itself. Then the linker joins them and looks for everything that was promised. If the definition takes different inputs from the declaration, C++ treats them as two different functions. Each file compiles, and then the linker reports an undefined symbol.',
-      'A header can also be included twice by accident, which defines its contents twice. Put `#pragma once` at the top to stop that. The video does the same job with two lines that start with `#ifndef` and `#define`.',
+      'Two files can include the same header, bringing a definition into one compilation twice. Put `#pragma once` at the top of the header. Another common guard begins with `#ifndef` and `#define` using the same name and ends with `#endif`. The second time through, the compiler skips the guarded text.',
       'So read the message before you fix anything. Redefinition means the header. Undefined symbol means a promise nobody kept.',
     ],
     predict: {

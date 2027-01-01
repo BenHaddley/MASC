@@ -64,7 +64,7 @@ export const tools: CoreLesson[] = [
     watch: 'What are the two things you need before you can write C++?',
     after: 'The video installs an editor on a PC. Here both tools are already in the page.',
     explain: [
-      'You need a text editor, to write source code, and a compiler, to turn it into a program the machine can run. The video’s VS Code is an editor. GCC and Clang are compilers.',
+      'You write source code in a text editor. A compiler translates it into instructions a machine can run. VS Code is an editor. GCC and Clang are compilers.',
       'The terminal beside this text is for practice. It has its own small set of files and cannot touch your computer. The compiler in it is the real Clang. The small commands, git and cmake are imitations made for this course, and they behave like the real ones for everything you do here.',
       'To find out whether a tool is there, type `which c++`. If it is installed you get its location. If not, you get “not found”. Most tools also answer `--version`.',
       'Write down what you find. When something fails later, the first question is always which tools and which versions, so a text file with the answer saves time.',

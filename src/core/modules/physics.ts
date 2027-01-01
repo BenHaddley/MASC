@@ -1099,7 +1099,7 @@ int main() {
     watch: 'Which motion would you look for to tell whether a force has turned the body?',
     after: 'A force can move Nautilus sideways and turn it at the same time. At the same force, increasing the perpendicular distance from the centre gives a larger turning moment.',
     explain: [
-      'A moment is the turning effect of a force, which the video calls torque. It is the force times the lever arm, the distance from the turning point to where the force acts. Its unit is the newton metre.',
+      'A moment, or torque, measures the turning effect of a force. Multiply the force by its lever arm, the perpendicular distance from the pivot to the line along which the force acts. The unit is the newton metre.',
       'Measure the arm from the centre of mass, positive towards the bow and negative towards the stern. A sideways force is positive to starboard. A positive moment swings the bow to starboard.',
       'Push 10 N to starboard, 0.8 m ahead of the centre. The moment is 8 N m. Move the push 0.8 m behind the centre and it is −8 N m, so the bow swings to port. Push at the centre and nothing turns.',
       'Moment of inertia does for turning what mass does for straight motion. Take 40 kg m² for Nautilus. Then 8 N m gives 0.2 radians per second squared. From rest, the angle is half × that × time squared. After 2 s it is 0.4 radians, about 23°.',

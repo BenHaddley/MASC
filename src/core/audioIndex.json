@@ -1,11 +1,11 @@
 {
  "f1": {
   "demo": [
-   10.3,
-   10.6,
-   14.1
+   10,
+   10.5,
+   13.7
   ],
-  "revision": "3c479f01cbddc4bd"
+  "revision": "11af858ccdd41faf"
  },
  "masc-002": {
   "demo": [
@@ -26,10 +26,10 @@
  "masc-004": {
   "demo": [
    10,
-   15.3,
-   11.7
+   15.7,
+   15.7
   ],
-  "revision": "d77930ffa75d21b7"
+  "revision": "af07004c27121418"
  },
  "masc-005": {
   "demo": [
@@ -81,11 +81,11 @@
  },
  "l1": {
   "demo": [
-   12,
+   10.2,
    10,
-   14.1
+   13.9
   ],
-  "revision": "3d3bde3dee0aab17"
+  "revision": "97bf6e376ad53e53"
  },
  "f5": {
   "demo": [
@@ -281,11 +281,11 @@
  },
  "masc-036": {
   "demo": [
-   11.7,
-   10.2,
-   12.5
+   11.9,
+   10.3,
+   12.7
   ],
-  "revision": "2cc61aeca62a10e4"
+  "revision": "b9f1cbf1f0e7387b"
  },
  "objects": {
   "demo": [
@@ -465,11 +465,11 @@
  },
  "masc-059": {
   "demo": [
-   11.3,
-   11.5,
-   17.8
+   12.3,
+   11.2,
+   18.1
   ],
-  "revision": "76dcebb8ac5a1768"
+  "revision": "892d04584e154911"
  },
  "masc-060": {
   "demo": [

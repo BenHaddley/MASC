@@ -14,7 +14,9 @@
  },
  "masc-004": {
   "query": "AUV thrust drag NTNU",
-  "outcome": "No distinct result in the search shortlist for “AUV thrust drag NTNU”. Use the local activity."
+  "outcome": "No distinct result in the search shortlist for “AUV thrust drag NTNU”. Use the local activity.",
+  "priorCandidate": "https://www.youtube.com/watch?v=PgKLecsFYFw&t=306s",
+  "resolution": "AMALearning. Read the diagrams in the official player. A question at 11–16 s leads into increasing resistance at 19–22 s. The arrows balance at 25 s. At 28–32 s the falling body continues at constant speed. Stop before the parachute. Transfer the force balance from a falling body in air to a thruster driving through water."
  },
  "f2": {
   "query": "sense plan act autonomous robots university",
@@ -300,7 +302,9 @@
   "outcome": "A marine lecture alone does not demonstrate processes connecting to MOOSDB.",
   "id": "uE3iHd-9W6Q",
   "title": "Ocean Worlds: Controlling the Seas - Infrastructure and Robotics for Exploration of our Ocean World",
-  "channel": "NCBA - CESMI FORUM"
+  "channel": "NCBA - CESMI FORUM",
+  "priorCandidate": "https://www.youtube.com/watch?v=O1PgqUqZKTA&t=670s",
+  "resolution": "Technology Licensing Office (TLO). From the red autonomy box to MOOS publish and subscribe. The lecturer identifies the helm as one of the applications and introduces behaviours at 34–39 s. Stop before the mail cycle example. The automatic captions spell MOOS phonetically. Draw the depth sensor, MOOSDB and the helm in the exercise."
  },
  "b1": {
   "query": "launch MOOSDB community MOOS-IvP",

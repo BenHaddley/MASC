@@ -157,8 +157,8 @@ export const tank: CoreLesson[] = [
     explain: [
       'There are three common kinds. An AUV, or autonomous underwater vehicle, swims under its own power with no cable and follows a plan. Nautilus is an AUV. An ROV, or remotely operated vehicle, is joined to a ship by a cable and a person steers it. A USV, or uncrewed surface vehicle, is a robot boat.',
       'Two questions settle most choices. Where does the sensor have to be, and how soon do you need the data?',
-      'Water blocks radio. An AUV at 60 m cannot send live video or a full data set. It stores its readings and sends them by radio after it surfaces. It can pass short messages by sound on the way.',
-      'An ROV’s cable carries power down and live video up, but the ship has to stay with it. A USV always has radio and can charge from the sun, but its sensors stay near the surface.',
+      'Seawater rapidly weakens ordinary radio signals. At 60 m, this AUV stores its video for a radio upload after it surfaces. While submerged it can pass short messages by sound.',
+      'A tether can carry power down to an ROV and live video back to the ship. A USV can keep its radio antenna above water and carry solar panels. Its hull sensors sample near the surface.',
     ],
     predict: {
       ask: 'You need temperature along a 5 km line, 60 m down. Why not send a robot boat?',
@@ -320,14 +320,14 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: ['masc-003'],
     success: 'You can say which setting ends up faster, and predict the speed for four times the thrust.',
-    watch: 'Why does the falling object stop getting faster?',
-    after: 'The video’s object falls until drag matches gravity. Nautilus speeds up until drag matches its propeller.',
+    watch: 'When the arrows become equal, does the skydiver stop moving or stop accelerating?',
+    after: 'The skydiver keeps moving when air resistance balances weight. For Nautilus, turn the force diagram sideways. The propeller supplies thrust and the water resists motion. Compare the speeds at which drag balances two different thrust settings.',
     explain: [
       'Thrust is the push from the propeller, in newtons. Full thrust on Nautilus is 150 N. Drag is the water pushing back.',
       'At the start there is no drag, so all the thrust goes into speeding up. As speed rises, drag rises too. When drag equals thrust nothing is left over, and the speed stays steady. It has not run out of power. The two forces balance.',
       'For a vehicle this size, drag grows with the square of speed. Twice the speed meets four times the drag. Turn that round, and four times the thrust gives only twice the speed.',
       'In this model drag in newtons is 24 times speed squared. At 40% thrust, 60 N, the balance is at about 1.6 m/s. Check it: 24 × 1.58 × 1.58 is 60.',
-      'The video uses a law for tiny slow objects, where drag grows in step with speed. That one does not fit a 2 m vehicle.',
+      'A tiny particle creeping through water can experience drag proportional to speed. Our quadratic model describes Nautilus at survey speeds. Compare both predictions when you double the speed.',
     ],
     equation: ['v=\\sqrt{\\frac{T}{24}}', 'Steady speed v in metres per second equals the square root of thrust T in newtons divided by 24.'],
     predict: {
