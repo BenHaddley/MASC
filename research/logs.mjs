@@ -1,5 +1,6 @@
 // Runs the worked expedition and keeps its logs, for students who open a later lesson first.
 // Use: node --experimental-strip-types research/logs.mjs
+import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -15,7 +16,7 @@ export function fly(id) {
   fs.rmSync(dir, { recursive: true })
   return r
 }
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const save = (v) => fs.writeFileSync(new URL('../src/core/modules/expedition.logs.json', import.meta.url), JSON.stringify(v, null, 1) + '\n')
   const [a, b] = [fly('masc-187'), fly('masc-188')]
   Object.assign(lesson('masc-187').task, { made: a.files })

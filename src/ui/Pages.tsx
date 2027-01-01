@@ -1,6 +1,6 @@
 import { referenceSections } from '../content/handbook'
 import { steps } from '../course'
-import { useEffect, useState } from 'react'
+import { lazy,Suspense,useEffect, useState } from 'react'
 import {
   ChevronDown,
   ChevronRight,
@@ -102,6 +102,7 @@ export function SimLinks() {
     </div>
   )
 }
+const Dashboard=lazy(()=>import('../core/Dashboard'))
 export function Home() {
   const user = useStudent(),
     next = suggested(),
@@ -113,41 +114,11 @@ export function Home() {
   const [opened, set] = useState<number[]>([])
   return (
     <div className="home">
-      <div className="hero">
-        <div className="eyebrow">
-          <b />
-          Marine robotics course
-        </div>
-        <h1>
-          Marine Autonomy,
-          <br />
-          Sensing and
-          <br className="narrowBreak" /> Communications
-        </h1>
-        <div className="row facts">
-          <span>
-            <Layers />
-            10 modules
-          </span>
-          <span>
-            <BookOpen />
-            {lessons.length} lessons
-          </span>
-          <span>
-            <FlaskConical />
-            26 labs
-          </span>
-        </div>
-        <div className="row">
-          <a href={href(next)} className="primary button">
-            {started ? 'Continue learning' : 'Start learning'}
-            <ArrowRight />
-          </a>
-          <button onClick={() => playLesson(next)}>
-            <Headphones />
-            Listen
-          </button>
-        </div>
+      <Suspense fallback={<div className="hero">Opening your Nautilus course…</div>}><Dashboard/></Suspense>
+      <div className="row classicCourse">
+        <strong>MIT course reader</strong> · 26 labs · {lessons.length} readings
+        <a href={href(next)}>{started?'Resume reading':'Start learning'} <ArrowRight size={15}/></a>
+        <button onClick={() => playLesson(next)}><Headphones/> Listen</button>
       </div>
       <div className="homeGrid">
         <section>

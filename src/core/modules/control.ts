@@ -80,6 +80,7 @@ export const control: CoreLesson[] = [
     task: {
       kind: 'code',
       file: 'error.cpp',
+      uses: ['f4'],
       plot: { x: 'Seconds', y: 'Degrees from north, east positive', lines: ['Nautilus', 'Setpoint'] },
       starter: cc`#include <cmath>
 
@@ -116,6 +117,7 @@ bool corrects(double error, double rudder) {
 `,
       harness: cc`#include "check.hpp"
 #include "error.cpp"
+#include "steer.cpp"
 ${yaw}
 // Headings here are not wrapped, so a turn through north is one smooth line.
 static std::vector<double> turn(double start, double setpoint) {
@@ -125,7 +127,10 @@ static std::vector<double> turn(double start, double setpoint) {
     path.push_back(boat.heading);
     double compass = boat.heading - 360 * std::floor(boat.heading / 360);
     double goal = setpoint - 360 * std::floor(setpoint / 360);
-    boat.step(0.02 * headingError(goal, compass));
+    // The student's error supplies direction. Keep even a wrong long turn
+    // signed, so the previous controller cannot silently wrap it a second time.
+    const double e = std::clamp(headingError(goal, compass), -179.99, 179.99);
+    boat.step(rudder(compass + e, compass));
   }
   return path;
 }

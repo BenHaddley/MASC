@@ -1,0 +1,92 @@
+// Real YouTube, no request interception, fake clock, fabricated player events or altered headers.
+// Run with BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs l2 f1 l12
+import { chromium, firefox, webkit } from 'playwright'
+import { appendFileSync, mkdirSync } from 'node:fs'
+import { clips } from '../src/core/catalogue.ts'
+import { faults, usable } from '../src/core/segment.ts'
+const { BASE = 'http://127.0.0.1:4199/MASC/', ROUTE = 'review', OUT = 'test-results', FULL, WORKERS='2' } = process.env
+const selected = process.argv.slice(2)
+const queue = (selected.length ? selected.map(id=>clips.find(c=>c.id===id)) : clips).filter(c=>usable(c) && c.embed!==false)
+mkdirSync(OUT, {recursive:true})
+const browser = await (process.env.ENGINE==='firefox'?firefox.launch({firefoxUserPrefs:{'media.volume_scale':'0.0'}}):process.env.ENGINE==='webkit'?webkit.launch():chromium.launch({channel:'chromium',args:['--disable-audio-output']}))
+async function probe(c) {
+  const page = await browser.newPage({viewport:{width:1440,height:960}, serviceWorkers:'block'})
+  const url = BASE+'#/'+ROUTE+'/'+c.id
+  page.setDefaultTimeout(10000)
+  const log = {id:c.id, video:c.v, start:c.start, end:c.end, url, date:new Date().toISOString()}
+  const box = page.locator('.clip')
+  const button = name=>box.getByRole('button',{name})
+  const state = async()=> box.evaluate(el=>({phase:el.dataset.phase,t:+el.dataset.time,ready:el.dataset.ready==='true'}))
+  async function wait(condition, timeout=15000) {
+    const before = Date.now()
+    do {
+      const d = await state()
+      if (d.phase === 'failed') throw Error(await box.getByRole('status').innerText())
+      if (condition(d)) return d.t
+      await page.waitForTimeout(170)
+    } while(Date.now()-before<timeout)
+    throw Error('Timeout '+JSON.stringify(await state()))
+  }
+  try {
+    if (faults(c).length) throw Error(faults(c).join())
+    await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000})
+    await button('Play clip').click()
+    await box.scrollIntoViewIfNeeded()
+    if(await box.getAttribute('data-source')!==c.v) throw Error('Stale version')
+    log.first=await wait(d=>d.ready && d.phase==='playing' && d.t>=c.start-.15 && d.t>0,85000)
+    log.advanced=await wait(d=>d.phase==='playing'&& d.t>log.first+1.1)
+    const frame=page.frames().find(f=>f.url().startsWith('https://www.youtube.com/embed/'+c.v+'?'))
+    if (!frame) throw Error('Missing official frame')
+    log.referrer=await frame.evaluate(()=>document.referrer)
+    log.media=await frame.evaluate(()=>document.querySelector('video')?.currentTime)
+    if(process.env.SHOTS?.split(',').includes(c.id)) await page.screenshot({path:OUT+'/'+c.id+'.png'})
+    await button('Pause video').click()
+    await wait(d=>d.phase==='paused')
+    await page.waitForTimeout(400)
+    log.paused=(await state()).t
+    await page.waitForTimeout(650)
+    log.held=(await state()).t
+    if(Math.abs(log.paused-log.held)>.26) throw Error('Clock moved while paused')
+    await button('Resume video').click()
+    await wait(d=>d.phase==='playing' && d.t>log.held+.35)
+    const speeds=box.locator('select')
+    if(await speeds.locator('option[value="2"]').count()) await speeds.selectOption('2')
+    if (!FULL && c.end-c.start>16) {
+      // Use the supported IFrame API. A sampled endpoint is NOT a full viewing.
+      log.sampled=await box.locator('iframe').evaluate((frame,to)=>{
+        const p=window.YT.get?.(frame.id)
+        if(!p?.seekTo) return false
+        p.seekTo(to,true)
+        return true
+      },c.end-4)
+    }
+    log.last=await wait(d=>d.phase==='ended',(c.end-c.start+16)*1000)
+    const observed=await box.getAttribute('data-observed')
+    if(observed!=null) log.last=Number(observed)
+    if(ROUTE==='review'){
+      const history=await page.evaluate(id=>JSON.parse(localStorage.getItem('masc-clip-review-1'))[id]?.plays.at(-1),c.id)
+      log.last=history?.last
+      log.watched=history?.watched
+      log.seeks=history?.seeks
+    }
+    await button('Replay segment').click()
+    log.replay=await wait(d=>d.phase==='playing' && d.t>=c.start && d.t<=c.start+2,85000)
+    log.replayed=await wait(d=>d.phase==='playing' && d.t>log.replay+.5)
+    if (ROUTE==='learn') {
+      await button('Pause video').click()
+      await page.getByRole('button',{name:'Skip video'}).click()
+      log.continue=await page.getByRole('heading',{name:'How it works'}).isVisible()
+    }
+    log.ok=Math.abs(log.first-c.start)<=2 && Math.abs(log.last-c.end)<=1.2 && Number.isFinite(log.media) && log.media>0 && log.advanced>log.first && log.replayed>log.replay && log.continue!==false
+  } catch(e) {
+    log.error=e.message.split('\n')[0].slice(0,175)
+    log.state=await state().catch(()=>null)
+    log.detail=await box.locator('[role=status]').innerText({timeout:300}).catch(()=>null)
+  } finally {
+    await page.close()
+    appendFileSync(OUT+'/results.jsonl',JSON.stringify(log)+'\n')
+    console.log(c.id,log.ok?'PASS':'UNVERIFIED',log.first,log.last,log.sampled?'sampled':'',log.error||'',queue.length)
+  }
+}
+try { await Promise.all(Array.from({length: +WORKERS},async()=>{while(queue.length)await probe(queue.shift())})) }
+finally { await browser.close() }

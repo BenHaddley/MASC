@@ -152,8 +152,8 @@ export const tank: CoreLesson[] = [
     minutes: '5–10',
     needs: [],
     success: 'You match three jobs to a platform, and explain how an AUV returns its measurements.',
-    watch: 'Can you see a cable or a person steering this vehicle?',
-    after: 'The clip shows an AUV at work. Nautilus is one too.',
+    watch: 'Which robot gets power and live instructions through a cable?',
+    after: 'Osaka distinguishes a crewed submersible, an ROV and an AUV. Here we add a fourth option, the uncrewed surface vessel, for jobs that do not require a dive.',
     explain: [
       'There are three common kinds. An AUV, or autonomous underwater vehicle, swims under its own power with no cable and follows a plan. Nautilus is an AUV. An ROV, or remotely operated vehicle, is joined to a ship by a cable and a person steers it. A USV, or uncrewed surface vehicle, is a robot boat.',
       'Two questions settle most choices. Where does the sensor have to be, and how soon do you need the data?',

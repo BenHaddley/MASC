@@ -31,10 +31,10 @@ const mine = (text) => ({ f4: { 'steer.cpp': text } })
 test('the expedition', { concurrency: 4 }, (t) =>
   Promise.all([
     t.test('an early student controller still steers the final expedition', async () => {
-      const [worked, slow, dead] = await Promise.all([fly('masc-188'), fly('masc-188', mine(steer.replace('0.02', '0.01'))), fly('masc-187', mine(steer.replace('0.02', '0')))])
+      const [worked, slow, dead] = await Promise.all([fly('masc-188'), fly('masc-188', mine(steer.replace('0.6', '0.3'))), fly('masc-187', mine(steer.replace('0.6', '0')))])
       assert(good(worked) && good(slow))
       assert.notEqual(slow.files['adaptive.csv'], worked.files['adaptive.csv'], 'a different controller must fly a different track')
-      assert.match(slow.files['adaptive.csv'], new RegExp('revision=' + revision(lesson('masc-188').task.freeze, mine(steer.replace('0.02', '0.01')))))
+      assert.match(slow.files['adaptive.csv'], new RegExp('revision=' + revision(lesson('masc-188').task.freeze, mine(steer.replace('0.6', '0.3')))))
       assert(!good(dead) && dead.checks.find((c) => c.name === 'Every waypoint is reached').ok === false, 'a controller that does nothing must fail the survey')
     }),
     t.test('a plan made before the code changed is refused', async () => {
@@ -66,7 +66,7 @@ test('the expedition', { concurrency: 4 }, (t) =>
     }),
     t.test('the downloaded project builds and runs by itself', async () => {
       const at = path.join(dir, 'project')
-      for (const [name, text] of Object.entries(project(answers(0), mine(steer.replace('0.02', '0.03'))))) {
+      for (const [name, text] of Object.entries(project(answers(0), mine(steer.replace('0.6', '0.9'))))) {
         fs.mkdirSync(path.dirname(path.join(at, name)), { recursive: true })
         fs.writeFileSync(path.join(at, name), text)
       }

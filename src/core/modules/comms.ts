@@ -9,7 +9,7 @@ export const comms: CoreLesson[] = [
     minutes: '10–15',
     needs: ['masc-022', 'masc-034', 'l12'],
     success: 'You get the useful rate for any format, and pick the better one on a slow link and on a fast one.',
-    watch: 'Why does the speaker call headers and trailers overhead, and why must they still be sent?',
+    watch: 'Which fields must be sent every time, even with a tiny payload?',
     after: 'The video counts bytes only. An acoustic modem also spends time on a sound before each packet, so your sum needs time as well.',
     explain: [
       'A packet carries payload, the bytes you want, and overhead, the header and checks that get it there. The useful data rate is the payload in bits divided by all the time the packet takes.',
@@ -797,8 +797,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-026', 'masc-030', 'masc-034'],
     success: 'Each report sent is the newest observation waiting, nothing over 60 s old goes out, and an empty queue is safe.',
-    watch: 'What happens at the router when the fast network sends more than the slow link can carry?',
-    after: 'The video’s router drops packets so that the sender slows down. Nautilus cannot slow the ocean down, so it chooses what to send.',
+    watch: 'How much slower is the link between the two fast networks?',
+    after: 'The slow link sets the sustainable rate. An acoustic modem can accumulate old reports while the computer keeps generating new ones.',
     explain: [
       'When reports are made faster than the link can carry them, a queue grows. Changing the order does not make the link faster. It only decides what gets through.',
       'Sending the oldest first is fair, and on a busy link it means everything arrives late. Here Nautilus makes a report every 5 s and the link takes one every 15 s. After ten minutes the report being sent is more than six minutes old.',
@@ -1118,8 +1118,8 @@ int main() {
     minutes: '20–30',
     needs: ['masc-038', 'masc-153', 'l12'],
     success: 'Every observation arrives on three different loss patterns, with no copy sent while a good reply is on its way.',
-    watch: 'Why does the speaker say radio falls short for a swimmer, and what carries the data to the pool side instead?',
-    after: 'The video links a swimmer to the pool side over a short distance. Your link is 1,500 m, so each reply takes seconds.',
+    watch: 'When can the radio in the swimming example transmit data?',
+    after: 'Radio contact at the surface and sound underwater have different constraints. Measure useful deliveries before trading battery life for retries.',
     explain: [
       'This puts the module together. You know how long a reply takes, when to try again and why early copies do harm. Now you’ll write a class that remembers where it is up to.',
       'The method is called stop and wait. Send one observation, then stay quiet. If its acknowledgement comes, move on to the next. If the timer runs out first, send the same one again.',

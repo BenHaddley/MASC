@@ -153,8 +153,8 @@ export const expedition: CoreLesson[] = [
     matters: 'This matters because a result nobody can trace back to its software cannot be checked or repeated.',
     needs: ['l22', 'region', 'logs'],
     success: 'The plan covers the whole area, fits the energy, comes home and knows when your code has changed.',
-    watch: 'How does the operator build a mission before the vehicle is connected?',
-    after: 'The video builds a mission from buttons. You’ll write yours as code, so its version can be recorded.',
+    watch: 'Which movements and camera actions can the pilot put into a plan?',
+    after: 'The operator combines instructions. You will specify movements and sampling in code, which lets a teammate reproduce your mission.',
     explain: [
       'You have built all the parts. Now they fly together. Nautilus will use your `rudder`, `distanceTo`, `bearingTo` and `turnTo` exactly as you last passed them.',
       'The question is where the temperature front lies across an area 400 m wide. A fixed survey answers it first. That is the baseline, and the adaptive one has to beat it under the same conditions.',
@@ -530,8 +530,8 @@ int main() {
     matters: 'This matters because samples taken far from the front say almost nothing about where it is.',
     needs: ['masc-187', 'adapt', 'share'],
     success: 'The two vehicles meet in the middle, use no more energy than the baseline and place the front more accurately.',
-    watch: 'What did the robot measure to tell that it was still inside the layer?',
-    after: 'The video follows a layer of bacteria by how cloudy the water is. You’ll follow a front by its temperature.',
+    watch: 'What can a moving robot resolve that a fixed instrument cannot?',
+    after: 'A mobile sensor can follow a changing feature. Your job is to steer towards a temperature boundary without spending the whole battery searching.',
     explain: [
       'The baseline spends most of its time in water that is plainly warm or plainly cold. An adaptive survey zigzags across the front and turns back soon after it has crossed.',
       'Turn too early and noise fools you. One reading can be wrong by 0.15°, and readings near the front are close to 13.5 anyway. So wait until the last three good readings are all at least 0.6° past 13.5. Going north that is below 12.9, and going south it is above 14.1. Skip missing readings. They tell you nothing.',
@@ -861,8 +861,8 @@ if submit:
     matters: 'This matters because the next crew will act on what you write, and they were not there.',
     needs: ['masc-189', 'logs'],
     success: 'You find the fault in a run you have not seen, your claim stands on your own results, and your project runs on another computer.',
-    watch: 'What are the three parts of the argument, and what does the last one add?',
-    after: 'The video uses this for school science reports. It is the same shape as a good mission report.',
+    watch: 'What turns a claim into something that a second person can test?',
+    after: 'Name the result, the units and the conditions. Point to an observed run that could have disproved the claim.',
     explain: [
       'A claim answers a question in one or two sentences. Evidence is the numbers that support it. Reasoning says why those numbers support that claim, and what they cannot show.',
       'You have evidence. Your analysis gave an error, an uncertainty, an energy and a coverage for each survey. Quote the numbers with their units, and name the revision that made them.',

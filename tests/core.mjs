@@ -173,11 +173,11 @@ const cases = [
   ['range rounded down', l2, l2.solution.replace('double distanceTo', 'int distanceTo'), ['Long']],
   ['range small radius', l2, l2.solution.replace('= 55', '= 45'), ['50 m away']],
   ['steer solution', f4, f4.solution, []],
-  ['steer one line', f4, 'double rudder(double c, double m) { return (c - m) * 0.015; }', []],
-  ['steer starter', f4, f4.starter, ['A fresh', 'Turns right', 'Turns left', 'Follows']],
-  ['steer zero gain', f4, f4.solution.replace('0.02', '0'), ['The rudder moves', 'A fresh', 'Turns right', 'Turns left', 'Follows']],
-  ['steer backwards', f4, f4.solution.replace('commanded - measured', 'measured - commanded'), ['A fresh', 'Turns right', 'Turns left', 'Follows']],
-  ['steer fixed target', f4, f4.solution.replace('commanded - measured', '90 - measured'), ['Turns left', 'Follows']],
+  ['steer one line', f4, 'double rudder(double c, double m) { return std::clamp(std::remainder(c-m,360.0)*.02,-1.,1.); }', []],
+  ['steer starter', f4, f4.starter, ['Cross north', 'Signed', 'A fresh', 'Turns right', 'Turns left', 'Follows']],
+  ['steer zero gain', f4, f4.solution.replace('0.6', '0'), ['Cross north', 'Actuator', 'Signed', 'The rudder moves', 'A fresh', 'Turns right', 'Turns left', 'Follows']],
+  ['steer backwards', f4, f4.solution.replace('commanded - heading', 'heading - commanded'), ['Cross north', 'Actuator', 'Signed', 'A fresh', 'Turns right', 'Turns left', 'Follows']],
+  ['steer fixed target', f4, f4.solution.replace('commanded - heading', '90 - heading'), ['Cross north', 'Turns left', 'Follows']],
 ]
 for (const [name, id, edits, fails] of wrong) {
   const task = authored.find((l) => l.id === id).task

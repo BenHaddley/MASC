@@ -96,8 +96,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-020', 'masc-135'],
     success: 'You get the right wavelength for a 12 kHz and a 120 kHz ping, and half of it for the spacing.',
-    watch: 'If the frequency goes up, what happens to the wavelength?',
-    after: 'The video uses feet and air. 1,130 Hz at 1,130 feet per second is a wave one foot long. You’ll use metres, kilohertz and seawater.',
+    watch: 'What counts as one complete cycle, and what does 60 hertz tell you?',
+    after: 'At a fixed speed, doubling the number of cycles per second halves the distance one cycle occupies. Now put the wave in seawater.',
     explain: [
       'Frequency is how many cycles pass each second, in hertz (Hz). Wavelength is the length of one cycle, in metres. In one second the wave covers its own speed, and all of that second’s cycles have to fit in that distance. So wavelength is speed divided by frequency.',
       'The sum needs hertz. Sonar is usually described in kilohertz (kHz), and 1 kHz is 1,000 Hz. Forget to convert and your answer is 1,000 times too long.',
@@ -384,8 +384,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-031', 'masc-137'],
     success: 'The same 95 dB beacon stands 15 dB above a quiet sea and 9 dB below the noise when the ship is closest.',
-    watch: 'Which sounds do people add to the ocean, and which were there already?',
-    after: 'The talk gives decibels without saying what they are compared with. Every level in your task is in dB re 1 µPa.',
+    watch: 'Can you still distinguish the call when a ship passes the hydrophone?',
+    after: 'Compare the sound you care about with the background in the same frequency band. A louder background leaves less margin for detection.',
     explain: [
       'Ambient noise is everything the hydrophone hears that is not your signal. Wind, rain, snapping shrimp and distant ships all add to it. It changes with the hour and the place.',
       'What counts is how far the signal stands above the noise. Both are levels in dB re 1 µPa, so you subtract. A 95 dB beacon over 80 dB of noise has a margin of 15 dB. In radio you call this signal-to-noise ratio. Many receivers need about 10 dB.',
@@ -486,8 +486,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-025', 'masc-137'],
     success: 'The loss is 0 dB at 1 m and rises 20 dB for each ten times in range, until the seabed gets in the way. Then it rises 10 dB.',
-    watch: 'The radius goes from 2 feet to 4 feet. What happens to the area of the sphere, and to the energy on each square metre?',
-    after: 'The video has open space all round. Nautilus works between a surface and a seabed, so its sphere soon runs out of room.',
+    watch: 'Where does the same amount of wave energy go when the radius doubles?',
+    after: 'A spherical wave covers four times the area at twice the range. Boundaries and absorption can change that ideal result in the ocean.',
     explain: [
       'A small source in open water sends sound out as a growing sphere. The area of a sphere grows with the square of its radius. At twice the range the same energy covers four times the area, and the level drops by 6 dB.',
       'Source levels are given at 1 m, so loss is counted from there. It is 20 × log10(range), with range in metres. That is 0 dB at 1 m, 20 dB at 10 m and 40 dB at 100 m.',
@@ -685,8 +685,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-034', 'masc-135'],
     success: 'Your speeds match a published formula, and you name the main cause of a change in four different places.',
-    watch: 'Which two things set the speed of sound in this clip, and which one changes most as you go down from the surface?',
-    after: 'The video leaves out salt. Your model includes it, because Nautilus may work near a river mouth.',
+    watch: 'What changes between layers of the ocean that lets sound follow an unusual path?',
+    after: 'Use a measured depth profile. Where the sound speed changes, a slanted ray bends, and a minimum can guide the sound.',
     explain: [
       'The speed of sound is not fixed. It rises when water is warmer, saltier or deeper. A sound-speed profile is a chart of speed against depth.',
       'You’ll use Medwin’s formula from 1975. T is temperature in °C. S is salinity, the grams of salt in each kilogram of seawater, about 35 in the open ocean. z is depth in metres. It holds from 0 to 35 °C and down to 1,000 m.',
@@ -1193,7 +1193,7 @@ int main() {
     minutes: '20–30',
     needs: ['masc-034', 'masc-135', 'masc-142'],
     success: 'You recover the true sound speed and the clock error from two trials, and name the cause in five different cases.',
-    watch: 'What do both probes measure on the way down, and what does the one used while the boat is moving save?',
+    watch: 'Which two readings does the probe record, and why is a deep cast slow?',
     after: 'The survey crew measure the water to get its sound speed. You’ll work the speed out from travel times, then see what is left over.',
     explain: [
       'A prediction is range ÷ speed. Measured time minus predicted time is called the residual. One residual tells you something is wrong. It cannot tell you what.',

@@ -176,8 +176,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-030', 'masc-034', 'masc-045'],
     success: 'You report the middle and the gradient of the steepest step, whatever the spacing, and noise between two close samples does not fool you.',
-    watch: 'What does a front separate, and how wide does the speaker say one usually is?',
-    after: 'The project looked for fronts tens of kilometres wide from several vehicles. You’ll look for a narrower one along a single track.',
+    watch: 'Where can a glider sample that a surface vehicle cannot? What separates two water masses?',
+    after: 'A front is a transition across a spatial interval. Compare neighbouring measurements at the same depth before placing a boundary.',
     explain: [
       'A front is a narrow zone between two bodies of water. Temperature changes slowly on each side and quickly across it. So look for the largest gradient, which is the change in temperature divided by the distance it took.',
       'Suppose one pair of samples is 1,500 m apart and differs by 1.2 °C. That is 0.8 °C per km. Another pair is 100 m apart and differs by 0.7 °C. That is 7 °C per km. The second pair has the front, although its change is smaller.',
@@ -841,8 +841,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-029', 'masc-154', 'l14'],
     success: 'Your waiting times are right for steady, crowded and uneven arrivals, and you can say when the classifier cannot keep up.',
-    watch: 'Which two rates does the clip divide to get the capacity utilisation of one server?',
-    after: 'The clip has people waiting at a counter. Here the customers are observations and the server is a classifier on board.',
+    watch: 'Which rate counts arrivals and which counts the work finished in a second?',
+    after: 'Each new image is an arrival. If the classifier processes fewer per second than the camera produces, the backlog grows.',
     explain: [
       'The classifier needs a fixed time for each observation, here 30 s. It does one at a time, in order. An observation that arrives while it is busy has to wait.',
       'An observation starts when it has arrived and the classifier is free, whichever is later. Its wait is the start time minus the arrival time. The classifier is then busy until 30 s after that start.',

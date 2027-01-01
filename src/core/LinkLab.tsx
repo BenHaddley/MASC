@@ -11,7 +11,7 @@ export function Timeline({ k, timeout }: { k: Link; timeout: number }) {
   const parts: [number, number, string, string][] = [
     [0, air, 'near', 'air'],
     [air, travel, 'water', 'travel'],
-    [air + travel, processing, 'far', 'work'],
+    [air + travel, processing, 'far', 'processing'],
     [air + travel + processing, air, 'far', 'air'],
     [2 * air + travel + processing, travel, 'water', 'travel'],
   ]
@@ -39,7 +39,7 @@ export function Timeline({ k, timeout }: { k: Link; timeout: number }) {
         <text x={Math.min(x(timeout), 320)} y="13">Timeout {sec(timeout)}</text>
       </svg>
       <figcaption>
-        <i className="key air" /> Sending <i className="key travel" /> Travelling <i className="key work" /> Processing. {words}
+        <i className="key air" /> Sending <i className="key travel" /> Travelling <i className="key processing" /> Processing. {words}
       </figcaption>
     </figure>
   )

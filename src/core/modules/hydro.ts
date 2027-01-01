@@ -9,8 +9,8 @@ export const hydro: CoreLesson[] = [
     minutes: '15–20',
     needs: ['masc-034', 'masc-051', 'masc-054'],
     success: 'Each of the six motions shows up alone when it happens alone, and all six are right when they happen together.',
-    watch: 'Which three motions turn the ship about an axis, and which three move it along a straight line?',
-    after: 'The video shows a ship moved about by wind and waves. Nautilus has the same six motions under the surface.',
+    watch: 'Watch the bow during pitch. Which axis does the vessel roll around?',
+    after: 'Both movements are rotations. A bow rising as the stern falls differs from the whole vehicle moving up.',
     explain: [
       'A body in water can move in six ways. Three are along straight lines. Surge is forward and back, sway is side to side and heave is up and down. Three are turns. Roll tilts it from side to side, pitch lifts or drops the bow, and yaw swings the bow left or right.',
       'The signs follow Nautilus’s axes. Surge is positive forward, sway to starboard and heave downwards, like depth. Roll is positive with the starboard side down, pitch with the bow up and yaw with the bow to starboard.',
@@ -1252,8 +1252,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-057', 'masc-064', 'masc-065'],
     success: 'Your estimate of k is within 5% for different hulls and masses, and the drag coefficient follows from it.',
-    watch: 'Which of the two forces grows with the square of speed, and which one does not change?',
-    after: 'A car has rolling tyres as well, so the video has two unknowns. This model of Nautilus has drag only, so you have one.',
+    watch: 'Which force in the coast-down model grows with speed squared?',
+    after: 'Tyre friction belongs to the car. Keep the idea of a decaying speed trace and estimate water resistance from your own run.',
     explain: [
       'In a coast-down test you reach a steady speed, cut the motor and log the speed. Only drag is left, so the slowing tells you how big the drag is.',
       'Newton’s second law gives the force. Drag equals mass × deceleration. Use the mass plus the added mass, 132 kg for Nautilus, because the water around it has to slow down too.',

@@ -9,6 +9,12 @@ export type Core = {
   guesses: Record<string, { first: number; right: boolean }>
   xp: number
   migrated: string | null
+  current?: string
+  scores?:Record<string,{best:number;total:number;latest:number;attempts:number}>
+  activity?:Record<string,number>
+  notes?:Record<string,string>
+  reviewed?:Record<string,boolean>
+  goal?:number
 }
 export type Shelf = Pick<Storage, 'getItem' | 'setItem'>
 export const OLD = 'masc-progress-1'

@@ -44,7 +44,7 @@ body[data-theme='dark'] .core .no { color: #ffae94; }
 .core .mark.hit { fill: #55ead4; }
 .core .bar.air, .core .key.air { fill: #ffc94a; background: #ffc94a; }
 .core .bar.travel, .core .key.travel { fill: #58b7ff; background: #58b7ff; }
-.core .bar.work, .core .key.work { fill: #c9a7ff; background: #c9a7ff; }
+.core .bar.processing, .core .key.processing { fill: #c9a7ff; background: #c9a7ff; }
 .core .arrive { stroke: #fff; stroke-width: 2; }
 .core .limit { stroke: #55ead4; stroke-width: 2; stroke-dasharray: 5 4; }
 .core .limit.bad { stroke: #ff8f70; }
@@ -128,3 +128,6 @@ body[data-theme='dark'] .review .tag.gap { color: #ffae94; }
 .core .term form button { padding: 6px 12px; min-height: 0; }
 .core .field.wide { justify-items: stretch; }
 .core .field textarea { padding: 9px; border: 1px solid #7c93a6; border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; resize: vertical; }
+.clip .clipFrame { min-height:200px }
+.filmTime { font-variant-numeric:tabular-nums; white-space:nowrap; display:flex; gap:12px; align-items:center; font-size:13px; margin:10px 0 }
+.filmTime progress { flex:1; min-width:0 }

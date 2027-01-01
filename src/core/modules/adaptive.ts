@@ -609,8 +609,8 @@ if submitting():
     minutes: '20–25',
     needs: ['masc-027', 'masc-054', 'recovery', 'l22'],
     success: 'Clearance is right inside, on and outside the edge, and the most serious problem always decides what Nautilus does.',
-    watch: 'What does the ship have to give Autosub before its mission starts, and why does Autosub need it?',
-    after: 'The clip does not show survey limits. But the team leaves and comes back the next day, so the vehicle has to keep to its limits alone. You’ll write two of those decisions.',
+    watch: 'What do the scientists choose and what do the engineers add before launch?',
+    after: 'A track alone leaves gaps. The team adds dive and ascent stages. Your mission also needs geographic limits and a condition that triggers an abort.',
     explain: [
       'The survey area is a shape with straight edges. Its corners are listed clockwise, seen from above. Sail along any edge in that order and the inside is always to starboard. This works for areas with no dents. Split an area with a dent into two.',
       'For each edge, work out how far Nautilus is to starboard of the line. The smallest answer is the clearance. Positive is inside, 0 is on the edge and negative is outside.',
@@ -780,7 +780,7 @@ int main() {
     minutes: '15–20',
     needs: ['masc-044', 'field', 'masc-117'],
     success: 'Every message gives one row, placed where the water was measured, and every bad reading is kept and flagged.',
-    watch: 'What does Dorado carry as well as its sensors, and what does the speaker say about places and times?',
+    watch: 'What does Dorado carry besides electronic sensors? Where are its sample containers?',
     after: 'Dorado collects water in samplers that are studied after the dive. Your log is simpler. It needs the same care, because a sample is useful only if you know where and when it was taken.',
     explain: [
       'The thermometer on this boat is slow to report. Each message holds the time of the measurement and the time it arrived, 8 s later. At 2 m/s the boat has moved 16 m by then.',

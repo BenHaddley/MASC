@@ -1,3 +1,5 @@
+import {useEffect, useState} from 'react'
+import {Dial} from './Walkthrough'
 import type { Report } from './report'
 import type { Graph } from './lessons'
 /** The chart uses the range the learner's own code returned, next to the true position of the waypoint. */
@@ -41,11 +43,31 @@ export function RangeChart({ report }: { report?: Report }) {
 }
 export function HeadingPlot({ report }: { report?: Report }) {
   const rows = report?.series ?? []
+  const [frame,show]=useState(0)
+  const [running,play]=useState(false)
+  const [active,set]=useState(true)
+  useEffect(()=>{
+    const toggle=(e:Event)=>set((e as CustomEvent).detail)
+    window.addEventListener('masc-chart-active',toggle)
+    return ()=>window.removeEventListener('masc-chart-active',toggle)
+  },[])
+  useEffect(()=>{
+    const animate=!!report&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+    show(animate?0:Math.max(0,rows.length-1))
+    play(animate)
+  },[report])
+  useEffect(()=>{
+    if(!running||!active)return
+    const timer=setInterval(()=>show(i=>Math.min(rows.length-1,i+1)),100)
+    return ()=>clearInterval(timer)
+  },[running,active,rows.length])
+  useEffect(()=>{if(frame>=rows.length-1)play(false)},[frame,rows.length])
+  const [seconds,command,current,u]=rows[frame]||[0,90,70,0]
   const top = 130
   const low = 50
   const x = (t: number) => 42 + t * 9.1
   const y = (h: number) => 20 + ((top - Math.max(low, Math.min(top, h))) / (top - low)) * 220
-  const line = (i: number) => rows.map((r, n) => (n ? 'L' : 'M') + x(r[0]).toFixed(1) + ' ' + y(r[i]).toFixed(1)).join('')
+  const line = (i: number) => rows.slice(0,frame+1).map((r, n) => (n ? 'L' : 'M') + x(r[0]).toFixed(1) + ' ' + y(r[i]).toFixed(1)).join('')
   const last = rows.at(-1)
   const off = last ? Math.abs(last[2] - last[1]) : 0
   const words = !last
@@ -55,6 +77,19 @@ export function HeadingPlot({ report }: { report?: Report }) {
       : `After 40 seconds the heading is ${off.toFixed(0)}° from the command.${last[2] > top ? ' It has gone off the top of the chart.' : ''}`
   return (
     <figure>
+      <svg className="helmDial" viewBox="0 0 420 200" role="img" aria-label={`Heading ${current.toFixed(1)} degrees, target ${command}`}>
+        <Dial heading={current} target={command}/>
+        <text x="213" y="35">{seconds.toFixed(1)} s · 20 Hz</text>
+        <text x="213" y="68">Target {command}°</text>
+        <text x="213" y="99">Heading {current.toFixed(1)}°</text>
+        <text x="213" y="130">Error {(command-current).toFixed(1)}°</text>
+        <text x="213" y="161">Rudder {(u*30).toFixed(1)}°</text>
+      </svg>
+      {rows.length>0&&<div className="row">
+        <button onClick={()=>{if(frame===rows.length-1)show(0);play(!running)}}>{running?'Pause trace':'Play trace'}</button>
+        <input type="range" aria-label="Response time" max={rows.length-1} value={frame} onChange={e=>{show(+e.target.value);play(false)}}/>
+        <small>2× replay</small>
+      </div>}
       <svg viewBox="0 0 420 270" role="img" aria-label={words}>
         <rect width="420" height="270" className="sea" />
         {[50, 70, 90, 110, 130].map((h) => (

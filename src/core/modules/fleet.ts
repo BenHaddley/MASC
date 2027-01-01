@@ -693,7 +693,7 @@ if submitting():
     minutes: '20–25',
     needs: ['l2', 'masc-030', 'masc-031'],
     success: 'Every point goes to the nearer start, every vehicle visits its points once, and its route is no longer than nearest-first.',
-    watch: 'What does the problem ask you to choose, and when are approximate answers used instead of exact ones?',
+    watch: 'What is being minimised? Which visits must the route include before it returns?',
     after: 'The video has one salesman who returns to the start. You have two vehicles, so first decide whose points they are. They do not have to return here.',
     explain: [
       'Assigning decides which vehicle gets a point. Here each point goes to the vehicle that starts nearest to it. If two are equally near, the first one takes it. The start positions come from the mission plan, so both vehicles can work this out before launch.',
@@ -1148,8 +1148,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-051', 'masc-029', 'paths'],
     success: 'The tracks cover the whole area with the overlap you asked for, using no more tracks than needed.',
-    watch: 'If a drone holds its height and the ground rises, what happens to each photo and to the overlap?',
-    after: 'The video plans photos from a drone. Nautilus looks down at the seabed with a sonar or camera, and the geometry is the same.',
+    watch: 'What happens to the number of passes when the camera moves closer to the ground?',
+    after: 'Replace altitude with height above the seabed. Allow extra overlap because current can carry Nautilus sideways between passes.',
     explain: [
       'A downward sensor sees a strip of seabed called the swath. Its width depends on the altitude, which is the height above the seabed, and on the beam angle from edge to edge.',
       'Half the beam makes a right triangle with the seabed. So half the swath is altitude times the tangent of half the angle. At 10 m with a 90° beam, half the swath is 10 × tan 45° = 10 m, and the whole swath is 20 m. This assumes a flat seabed and a level vehicle.',

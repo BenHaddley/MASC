@@ -425,8 +425,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-041', 'masc-043'],
     success: 'Every row comes back with a flag of ok, missing or duplicate, and the original log is untouched.',
-    watch: 'What should you compare before and after every conversion?',
-    after: 'The video drops rows with pandas. You’ll keep them all and add a note to each.',
+    watch: 'When would filling a blank with zero change the meaning of the data?',
+    after: 'A missing depth does not mean Nautilus surfaced. Check what was recorded before calculating an average.',
     explain: [
       'Real logs have gaps and repeats. A sensor fails, or a message is sent twice because its acknowledgement was lost. You have seen that on any network.',
       'Deleting bad rows feels tidy, but it cannot be undone. If your rule was wrong, the evidence is gone. Add a flag to a copy instead. Later steps can choose the rows marked ok, and the raw log stays as it was recorded.',

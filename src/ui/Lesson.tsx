@@ -590,6 +590,7 @@ export function LessonPage({ l, focus, onFocus }: { l: Lesson; focus: boolean; o
           </div>
         </div>
         <h1 data-read="title">{l.title}</h1>
+        <a href={'#/learn/'+l.id} className="button">Interactive lesson and assignment →</a>
         <div className="row facts">
           <span>
             {l.lab ? 'Lab ' + pad(l.lab) : 'Supplement'} · {pad(l.idx + 1)} / {lessons.length}

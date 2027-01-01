@@ -1,3 +1,4 @@
+import { adapter, controllerStarter, controllerSolution } from './controller.ts'
 // Authored lessons for the 190-lesson path. Only finished lessons belong here.
 import { rows } from './catalogue.ts'
 import type { Check } from './report.ts'
@@ -87,7 +88,7 @@ export type CoreLesson = {
 const range: CoreLesson = {
   id: 'l2',
   will: 'You’ll calculate how far Nautilus is from its next waypoint.',
-  matters: 'This matters because the vehicle must know when it is close enough to move on.',
+  matters: 'This matters because Nautilus must decide when to advance. Adding the lengths of the east and north legs overstates the direct distance.',
   minutes: '10–15',
   needs: ['masc-022', 'masc-023'],
   success: 'Your function gives the right range for five offsets, and a 50 m range counts as arrived.',
@@ -96,7 +97,7 @@ const range: CoreLesson = {
   explain: [
     'The chart puts Nautilus at the centre. A waypoint is a pair of offsets in metres, one east and one north. West and south are negative.',
     'The two offsets meet at a right angle, so the straight line to the waypoint is the long side of a triangle. Square each offset, add them, then take the square root. In C++ the cmath library does this in one call, std::hypot(east, north).',
-    'Adding the offsets gives the length of a dog-leg route, along one side and then the other. That is always at least as long as the direct line, so the vehicle would believe it is further away than it is.',
+    'Adding the absolute values of the offsets gives the length of a dog-leg route, along one side and then the other. That is always at least as long as the direct line, so the vehicle would believe it is further away than it is.',
     'Squaring removes the sign. A waypoint 30 m west is as far away as one 30 m east. The bearing does change, because bearing depends on which side the waypoint is on.',
     'The arrival radius is a circle around the waypoint. Inside it, the vehicle counts the waypoint as reached and moves to the next one. A radius smaller than the position error can leave a vehicle circling a point it has already passed.',
   ],
@@ -114,7 +115,7 @@ const range: CoreLesson = {
   },
   steps: [
     'Press Run. The starter adds the two offsets. Compare the dashed range with the real position of the waypoint.',
-    'Change distanceTo so it returns the straight-line range. Run again and check the dashed circle passes through the waypoint.',
+    'Change distanceTo so it returns the straight-line range. Run again. Verify (30, 40), (−30, 40) and (0, 0) return 50 m, 50 m and 0 m. Why does reversing east change the bearing but leave the range unchanged?',
     'Nautilus is 50 m away and the arrival radius is 45 m. Predict what a 55 m radius changes, then set it and run.',
     'Submit. Your function is tested with offsets you have not seen, including negative ones and zero.',
   ],
@@ -170,7 +171,10 @@ int main() {
   std::cout << "@value|range|" << range << "\\n@value|radius|" << arrivalRadius << '\\n';
   std::cout << "Waypoint 30 m east, 40 m north\\nRange " << range << " m, arrival radius " << arrivalRadius << " m\\n";
   std::cout << (arrived ? "Arrived. Moving to the next waypoint.\\n" : "Not there yet. Keep steering.\\n");
-  if (mode != "submit") return 0;
+  if (mode != "submit") {
+    std::cout << "Range (−30, 40) = " << distanceTo(-30,40) << " m\\nRange (0, 0) = " << distanceTo(0,0) << " m\\n";
+    return 0;
+  }
   check("30 m east, 40 m north", 30, 40, 50, "The answer should be the direct line, not both sides added.");
   check("30 m west, 40 m north", -30, 40, 50, "A negative offset should not change the range. Square it first.");
   check("Already at the waypoint", 0, 0, 0, "Zero offsets should give zero.");
@@ -186,16 +190,16 @@ const feedback: CoreLesson = {
   id: 'f4',
   will: 'You’ll make Nautilus steer from its latest compass reading.',
   matters: 'This matters because a command based on an old reading keeps turning the vehicle after it should stop.',
-  minutes: '10–15',
+  minutes: '10',
   needs: ['masc-031', 'masc-052'],
   success: 'Nautilus settles within 2° of the heading, from either side, and follows a new target.',
-  watch: 'What does the closed loop have that the open loop does not?',
-  after: 'The video controls a car’s speed with a speed sensor. Nautilus controls heading with a compass. The loop is the same shape.',
+  watch: 'Watch how a controller compares where a system is with where it should be.',
+  after: 'Brian Douglas reduces walking speed as the remaining distance shrinks. Nautilus eases the rudder as the remaining angle shrinks. The plant is the physical system we steer.',
   explain: [
     'A controller compares what you asked for with what the sensor says. The difference is the error. On Nautilus, error is commanded heading minus measured heading, in degrees. Positive error means turn to starboard, the right.',
     'Say the command is 90° and the compass reads 70°. The error is 20°. A moment later the compass reads 84°. The error is now 6°, so the rudder should ease off. This only works if the controller reads the compass again each time.',
     'A loop that sends a command without checking the result is open. It can be right by luck on a calm day. A current, a slow rudder or a different speed will push it off and nothing corrects it.',
-    'You already know this idea from networking. An acknowledgement tells a sender what really happened, and the sender adjusts. The comparison has a limit. A packet either arrives or it does not, but a heading drifts all the time, so the vehicle must keep measuring 20 times a second.',
+    'A compass wraps at north. With a target of 10° and a reading of 350°, raw subtraction gives −340°. `std::remainder(commanded - heading, 360.0)` returns the short turn of +20°. Each degree of error requests 0.6° of rudder. A 20° error requests 12°. The servo limits travel to ±30°.',
     'Gain sets how hard the rudder responds to each degree of error. Zero gain ignores the error completely. Too much gain swings the vehicle past the target.',
   ],
   equation: [
@@ -203,46 +207,33 @@ const feedback: CoreLesson = {
     'Rudder command u equals gain K times the commanded heading minus the measured heading.',
   ],
   predict: {
-    ask: 'The command is 90°. The compass read 70° and now reads 84°. Should the rudder command stay the same?',
+    ask: 'Nautilus is facing 60° and its target is 90°. What is the heading error?',
     choices: [
-      { text: 'Yes, the target is still 90°', why: 'The target has not moved, but the vehicle has. The error fell from 20° to 6°, so the same rudder would carry it past 90°.' },
-      { text: 'No, it should be smaller', right: true, why: 'Yes. The error fell from 20° to 6°, so the correction should shrink with it.' },
-      { text: 'No, it should reverse', why: 'The heading is still below 90°, so the vehicle still needs to turn right. It reverses only after passing the target.' },
+      {text:'15°',why:'That halves the difference. Calculate the full error before multiplying by a gain.'},
+      {text:'30°',right:true,why:'90° − 60° = 30°. Positive means a starboard turn. At a gain of 0.6 that calls for 18° of rudder.'},
+      {text:'60°',why:'That is the measured heading. The error is how far the measurement is from the command.'},
+      {text:'150°',why:'Adding the readings gives 150°. Subtract the measured heading from the target.'},
     ],
   },
   steps: [
-    'Press Run. The starter uses a fixed error of 20°, as if the compass never changed. Watch the heading line pass 90° and keep going.',
-    'Change the error line so it uses commanded and measured. Run again and compare the trace.',
-    'Try a gain of 0, then 0.2. Say what each one will do before you run it.',
-    'Submit with a gain that settles. You are tested turning right, turning left and after the target changes.',
+    'Run the fixed command. Watch the trace pass 90° because the starter keeps requesting 12° of rudder.',
+    'In update, subtract the measured heading from the new command. Wrap that difference onto the shortest turn. Keep the reference in Vehicle& so changes reach the simulated submarine.',
+    'Multiply error by kp. Pass the result in degrees to auv.setRudder. Run again and watch the rudder ease as the heading settles.',
+    'Submit to test both directions, a changed target, crossing north and actuator limits. Open the full laboratory to fly the saved controller.',
   ],
   hints: [
-    'The function receives a fresh measured heading every time it is called. The starter never uses it.',
-    'Error is what you asked for minus what you have.',
-    'double error = commanded - measured; with a gain near 0.02 settles well.',
+    'The measured value changes 20 times a second. Read it inside update. The trial starts with a 90° command and also asks for other headings.',
+    'Use std::remainder(commanded - heading, 360.0) for signed error. Positive rudder should increase the compass reading.',
+    'double rudder = kp * error; followed by auv.setRudder(rudder); passes degrees to the servo. It limits the command to ±30°.',
   ],
   cause: { text: 'If it turns away from the target, the subtraction is the wrong way round. For turns across north, go back to', lesson: 'masc-052' },
-  gained: 'Nautilus can now hold a heading by measuring, correcting and measuring again.',
+  gained: 'You have implemented your first autonomous heading controller.',
   task: {
     kind: 'code',
     file: 'steer.cpp',
     plot: 'heading',
-    starter: `// Called 20 times a second with a fresh compass reading.
-// Returns the rudder from -1 (full port) to 1 (full starboard).
-double rudder(double commanded, double measured) {
-  double gain = 0.02;
-  double error = 20;
-  return gain * error;
-}
-`,
-    solution: `// Called 20 times a second with a fresh compass reading.
-// Returns the rudder from -1 (full port) to 1 (full starboard).
-double rudder(double commanded, double measured) {
-  double gain = 0.02;
-  double error = commanded - measured;
-  return gain * error;
-}
-`,
+    starter: controllerStarter,
+    solution: controllerSolution,
     harness: `#include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -283,6 +274,11 @@ int main() {
   check("The rudder moves the vehicle", r.moved > 5, r.moved, " degrees turned", "The heading never changed. Check the gain is not zero.");
   check("A fresh reading eases the rudder", std::fabs(next) < std::fabs(first) && first > 0, next, " rudder at 84 degrees", "The command should shrink as the error falls from 20 to 6 degrees. Use measured in the error.");
   check("Turns right and settles on 90", r.end < 2, r.end, " degrees off", "Error is commanded minus measured. If it swings, lower the gain.");
+  const double right = rudder(10, 350), port = rudder(350, 10);
+  check("Cross north by the short turn", std::fabs(right - 0.4) < .01 && std::fabs(port + 0.4) < .01, right * 30, " degrees, expected +12 and -12 in reverse", "Wrap the difference with std::remainder before multiplying by 0.6.");
+  const double hard = rudder(170, 10);
+  check("Actuator limit", std::isfinite(hard) && hard > 0 && hard <= 1 && std::fabs(rudder(10,170)) <= 1, hard*30, " degrees, expected positive up to 30", "Use setRudder in degrees. A 96 degree request saturates at 30.");
+  check("Signed correction", std::fabs(first-.4)<.01 && std::fabs(next-.12)<.01, first*30, " degrees at 70, expected 12", "With gain 0.6, errors of 20 and 6 request 12 and 3.6 degrees.");
   Result left = trial(200, 150, 150, false);
   check("Turns left and settles on 150", left.end < 2, left.end, " degrees off", "A negative error should turn to port.");
   Result moved = trial(100, 130, 95, false);
@@ -293,12 +289,12 @@ int main() {
 }
 const link: CoreLesson = {
   id: 'l12',
-  will: 'You’ll work out the earliest time a reply can come back through water.',
-  matters: 'This matters because a short timeout sends a retry while the first reply is still travelling.',
+  will: 'You’ll calculate when a reply can arrive.',
+  matters: 'This matters because a short timeout can trigger a retry while the first reply is still travelling.',
   minutes: '10–15',
   needs: ['masc-135', 'masc-136'],
   success: 'You choose a timeout that waits for the reply without wasting more than a quarter of that time, on two different links.',
-  watch: 'Which delay grows with packet size, and which grows with distance?',
+  watch: 'Listen for the difference between transmitting bits and a signal travelling. What changes when that signal is sound in water?',
   after: 'The video describes fibre and copper, where signals move near the speed of light. In seawater, sound manages about 1,500 m/s, so the distance delay takes over.',
   explain: [
     'Two separate delays add up on any link. Airtime is how long the modem takes to send the bits, packet size divided by data rate. Propagation is how long the signal takes to cross the gap, distance divided by wave speed.',
@@ -351,11 +347,14 @@ export function revision(ids: string[], kept: Record<string, Files | undefined> 
   return (h >>> 0).toString(16).padStart(8, '0')
 }
 /** Everything needed to run a lesson, here or on the student's own computer. */
+function linked(files:Files):Files {
+  return files['steer.cpp'] ? {...files,'steer.cpp':adapter(files['steer.cpp'])} : files
+}
 export const program = (t: CodeTask, files: Files, kept: Record<string, Files | undefined> = {}): Files => ({
-  ...Object.assign({}, ...(t.uses ?? []).map((id) => earlier(id, kept))),
+  ...Object.assign({}, ...(t.uses ?? []).map((id) => linked(earlier(id, kept)))),
   ...(t.freeze && { 'revision.hpp': `#pragma once\n// Worked out from the code of ${t.freeze.length} earlier lessons. It changes when any of them does.\ninline const char* revision = "${revision(t.freeze, kept)}";\n` }),
   ...t.extra,
-  ...files,
+  ...linked(files),
   ...(python(t) ? { 'main.py': t.harness, 'check.py': pyHelper } : { 'main.cpp': t.harness, 'check.hpp': helper }),
 })
 export const original = (id: string) => !id.startsWith('masc-')

@@ -82,3 +82,6 @@ export function passed(c: Pick<Clip, 'start' | 'end'>, p: Play) {
     p.watched >= (c.end - c.start) * 0.95 - 1.5
   )
 }
+export function sourceUrl(id: string, start = 0) {
+  return 'https://www.youtube.com/watch?v=' + id + (start ? '&t=' + start + 's' : '')
+}

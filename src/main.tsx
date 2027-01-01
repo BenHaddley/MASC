@@ -98,6 +98,8 @@ function App() {
   useEffect(() => {
     if (mobile) document.querySelector<HTMLElement>('.sidebar .closeNav')?.focus()
   }, [mobile])
+  if (page === 'learn' && id)
+    return <main className="courseRoom" tabIndex={-1} id="content"><Suspense fallback={<div className="sheet">Opening your lesson…</div>}><Learn id={id}/></Suspense></main>
   if (page === 'lab' || page === 'heading')
     return (
       <Suspense fallback={<div className="sheet">Loading the robotics lab…</div>}>

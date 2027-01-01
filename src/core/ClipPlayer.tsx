@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Play as PlayIcon, RotateCcw, ExternalLink } from 'lucide-react'
-import { guard, playerErrors, stamp, usable, type Clip, type Play } from './segment'
+import { playerErrors, sourceUrl, stamp, usable, type Clip, type Play } from './segment'
 import { signal } from '../store'
 declare global {
   interface Window {
@@ -34,14 +34,34 @@ function load() {
   }))
 }
 type Phase = 'idle' | 'loading' | 'playing' | 'paused' | 'ended' | 'failed'
-export function ClipPlayer({ clip: c, onPlay }: { clip: Clip; onPlay?: (p: Play) => void }) {
+type Props = { clip: Clip; onPlay?: (p: Play) => void; onPhase?: (phase: Phase) => void }
+const time = (s: number) => stamp(Math.max(0, s)).replace(/^00:/, '')
+export function ClipPlayer({ clip: c, onPlay, onPhase }: Props) {
+  const key = 'masc-video-' + [c.id, c.v, c.start, c.end].join('-')
   const [phase, set] = useState<Phase>('idle')
   const [error, fail] = useState('')
-  const [now, at] = useState(c.start)
+  const [now, at] = useState(() => {
+    try {
+      const stored = onPlay ? 0 : Number(localStorage.getItem(key))
+      if (stored > c.start && stored < c.end - 1) return Math.floor(stored)
+    } catch { /* a private session */ }
+    return c.start
+  })
+  const [rate, speed] = useState(1)
+  const [endpoint, seen] = useState<number>()
+  const [ready, mark] = useState(false)
   const host = useRef<HTMLDivElement>(null)
-  const live = useRef({ player: null as any, timer: 0, wait: 0, token: 0, log: null as Play | null, prev: null as number | null, clock: 0, early: 0 })
+  const live = useRef({ player: null as any, timer: 0, wait: 0, token: 0, log: null as Play | null,
+    prev: null as number | null, clock: 0, early: 0, movement: 0, sample: -1, saved: -1, paused: false, ended: false })
   const report = useRef(onPlay)
   report.current = onPlay
+  useEffect(() => onPhase?.(phase), [phase, onPhase])
+  function remember(t: number) {
+    const s = live.current
+    if (report.current || s.saved === Math.floor(t)) return
+    s.saved = Math.floor(t)
+    try { localStorage.setItem(key, String(s.saved)) } catch { /* still playable */ }
+  }
   function close(stop: Play['stop'], text?: string) {
     const s = live.current
     if (!s.log) return
@@ -53,90 +73,121 @@ export function ClipPlayer({ clip: c, onPlay }: { clip: Clip; onPlay?: (p: Play)
     s.token++
     clearInterval(s.timer)
     clearTimeout(s.wait)
-    try {
-      s.player?.destroy()
-    } catch {
-      /* The frame may already be gone. */
-    }
+    try { s.player?.destroy() } catch { /* a blocked frame might already be gone */ }
     s.player = null
     host.current?.replaceChildren()
   }
-  function broken(text: string) {
-    close('error', text)
+  function broken(text: string, stalled = false) {
+    close(stalled ? 'stalled' : 'error', text)
     teardown()
+    mark(false)
     fail(text)
     set('failed')
   }
+  function pause() {
+    const s = live.current
+    s.paused = true
+    s.player?.pauseVideo?.()
+    if (s.player && !s.ended) set('paused')
+  }
   useEffect(() => {
-    const quiet = () => live.current.player?.pauseVideo?.()
+    const quiet = () => {
+      const s = live.current
+      // While the API or an advert is loading, pauseVideo may be ignored.
+      if (!s.player || (s.log && s.log.first === null)) {
+        close('left')
+        teardown()
+        mark(false)
+        set(p => p === 'loading' || p === 'playing' ? 'idle' : p)
+      } else pause()
+    }
+    const offline = () => broken('You are offline.')
     window.addEventListener('masc-unload-video', quiet)
+    window.addEventListener('offline', offline)
     return () => {
       window.removeEventListener('masc-unload-video', quiet)
+      window.removeEventListener('offline', offline)
       close('left')
       teardown()
     }
   }, [c.id])
+  function finish() {
+    const s = live.current
+    if (s.ended) return
+    seen(s.log?.last ?? undefined)
+    s.ended = true
+    s.player?.pauseVideo()
+    clearInterval(s.timer)
+    close('end')
+    remember(c.start)
+    at(c.end)
+    set('ended')
+  }
   function watch() {
     const s = live.current
-    const t: number | undefined = s.player?.getCurrentTime?.()
-    if (t === undefined || !s.log) return
-    const running = s.player.getPlayerState() === 1
-    if (running) {
-      const act = guard(c, t)
-      if (act === 'rewind') {
-        // YouTube sometimes ignores the start time on the first load. Allow a moment, then move to the cut.
-        s.early ||= performance.now()
-        if (performance.now() - s.early > 900) {
-          s.early = 0
-          s.player.seekTo(c.start, true)
-        }
-        return
+    if (!s.player || !s.log) return
+    const p = s.player
+    const t = p.getCurrentTime() as number
+    const state = p.getPlayerState()
+    const clock = performance.now()
+    // This clock is only a failure detector. Only media time can finish an excerpt.
+    if (state === 2 || s.paused || (state === 1 && Number.isFinite(t) && Math.abs(t - s.sample) > .035)) {
+      s.movement = clock
+      s.sample = t
+    } else if (clock - s.movement > (s.log.first == null ? 75000 : 28000)) {
+      broken('Playback stalled. Check the connection or the browser’s media permissions.', true)
+      return
+    }
+    if (![1,2,0].includes(state) || !Number.isFinite(t)) return
+    if (t < c.start - .15) {
+      s.early ||= clock
+      if (clock - s.early > 350) {
+        s.early = 0
+        p.seekTo(c.start, true)
+        if (state === 2) p.pauseVideo()
       }
-      s.early = 0
+      return
+    }
+    s.early = 0
+    if (state === 1) {
       s.log.first ??= t
       if (s.prev !== null) {
         const moved = t - s.prev
-        // Compare with real time, so a slow timer in a background tab is not mistaken for a jump.
-        const most = ((performance.now() - s.clock) / 1000) * (s.player.getPlaybackRate?.() || 1) * 1.25 + 1
+        const most = ((clock - s.clock) / 1000) * (p.getPlaybackRate?.() || 1) * 1.25 + 1
         if (moved < -0.5 || moved > most) s.log.seeks++
         else s.log.watched += Math.max(0, moved)
       }
-      s.prev = s.log.last = t
-      s.clock = performance.now()
-      at(t)
-      if (act === 'stop') {
-        s.player.pauseVideo()
-        clearInterval(s.timer)
-        close('end')
-        set('ended')
-      }
+      s.prev = t
+      s.clock = clock
     }
+    s.log.last = t
+    if (t >= c.end - .05) return finish()
+    remember(t)
+    at(t)
   }
-  function begin(player: any) {
+  function begin(from: number) {
     const s = live.current
+    close('left')
+    set('loading')
+    at(from)
     s.log = { at: new Date().toISOString(), origin: location.origin, first: null, last: null, watched: 0, seeks: 0, stop: 'left' }
+    seen(undefined)
+    s.ended = s.paused = false
     s.prev = null
+    s.sample = -1
     s.early = 0
+    s.movement = performance.now()
     clearInterval(s.timer)
-    s.timer = window.setInterval(watch, 200)
-    clearTimeout(s.wait)
-    s.wait = window.setTimeout(() => {
-      if (live.current.log && live.current.log.first === null) {
-        close('stalled', 'The video did not start.')
-        fail('The video did not start. YouTube may be asking you to sign in or to press play inside the video.')
-      }
-    }, 15000)
-    player.loadVideoById({ videoId: c.v, startSeconds: c.start, endSeconds: c.end })
+    s.timer = window.setInterval(watch, 120)
+    s.player.loadVideoById({ videoId: c.v, startSeconds: from, endSeconds: c.end })
   }
-  async function play() {
+  async function play(from: number) {
     const s = live.current
     signal('pause')
     fail('')
-    if (s.player) {
-      set('loading')
-      begin(s.player)
-      return
-    }
+    if (!navigator.onLine) return broken('You are offline.')
+    if (!/^https?:$/.test(location.protocol)) return broken('YouTube needs an HTTP or HTTPS page with a referrer.')
+    if (s.player) return begin(from)
     set('loading')
     const token = ++s.token
     try {
@@ -144,33 +195,46 @@ export function ClipPlayer({ clip: c, onPlay }: { clip: Clip; onPlay?: (p: Play)
       if (token !== s.token || !host.current) return
       const spot = document.createElement('div')
       host.current.replaceChildren(spot)
+      s.wait = window.setTimeout(() => broken('The embedded player did not become ready.'), 25000)
       const player = new YT.Player(spot, {
-        width: '100%',
-        height: '100%',
-        videoId: c.v,
-        playerVars: { playsinline: 1, rel: 0, origin: location.origin, start: c.start, end: c.end },
+        width: '100%', height: '100%', videoId: c.v,
+        playerVars: { controls: 1, fs: 1, playsinline: 1, rel: 0, origin: location.origin, cc_lang_pref: 'en', cc_load_policy: 1, start: from, end: c.end },
         events: {
           onReady: () => {
             if (token !== s.token) return
+            clearTimeout(s.wait)
             player.getIframe()?.setAttribute('title', c.title)
             s.player = player
-            begin(player)
+            mark(true)
+            begin(from)
           },
+          onAutoplayBlocked: () => {
+            if (s.token !== token) return
+            s.paused = true
+            set('paused')
+            fail('Press Play inside the YouTube player to give this browser permission.')
+          },
+          onPlaybackRateChange: (e: { data: number }) => token === s.token && speed(e.data),
           onError: (e: { data: number }) => token === s.token && broken(playerErrors[e.data] ?? 'YouTube reported error ' + e.data + '.'),
           onStateChange: (e: { data: number }) => {
-            if (token !== s.token) return
+            if (token !== s.token || !s.player) return
+            if (s.ended) {
+              if (e.data === 1) s.player.pauseVideo()
+              return
+            }
             if (e.data === 1) {
               signal('pause')
+              s.paused = false
               fail('')
               set('playing')
-            } else if (e.data === 2) set((p) => (p === 'ended' ? p : 'paused'))
-            else if (e.data === 0) {
               watch()
-              if (s.log) {
-                clearInterval(s.timer)
-                close('end')
-              }
-              set('ended')
+            } else if (e.data === 2) {
+              set('paused')
+              watch()
+            } else if (e.data === 0 && s.log?.first != null) {
+              watch()
+              if (s.log && Math.max(s.log.last ?? 0, s.prev ?? 0) >= c.end - 1.2) finish()
+              else if (s.log) broken('YouTube ended before the assigned explanation finished.')
             }
           },
         },
@@ -181,36 +245,41 @@ export function ClipPlayer({ clip: c, onPlay }: { clip: Clip; onPlay?: (p: Play)
   }
   if (!usable(c)) return null
   const length = c.end - c.start
-  const open = phase !== 'idle' && phase !== 'failed'
+  const open = phase !== 'idle' && phase !== 'failed' && phase !== 'ended'
   return (
-    <div className="clip" data-phase={phase}>
+    <div className="clip" data-phase={phase} data-ready={ready} data-observed={endpoint} data-time={now.toFixed(2)} data-source={c.v}>
       <div ref={host} className="clipFrame" hidden={!open} />
       <p className="clipFacts">
         <strong>{c.title}</strong>
-        <span>
-          {c.channel} · {stamp(c.start).replace(/^00:/, '')} to {stamp(c.end).replace(/^00:/, '')} · {length} seconds
-        </span>
+        <span>{c.channel} · {time(c.start)} to {time(c.end)}</span>
       </p>
-      {open && (
+      <div className="filmTime">
         <progress max={length} value={Math.min(length, Math.max(0, now - c.start))} aria-label="Clip progress" />
-      )}
+        <span>{time(now-c.start)} / {time(length)}</span>
+      </div>
       <div className="row">
-        {c.embed !== false && (phase === 'idle' || phase === 'failed' || phase === 'ended') && (
-          <button className={phase === 'idle' ? 'primary' : ''} onClick={play}>
+        {c.embed !== false && !open && (
+          <button className={phase === 'idle' ? 'primary' : ''} onClick={() => play(phase === 'ended' ? c.start : Math.floor(now))}>
             {phase === 'ended' ? <RotateCcw /> : <PlayIcon />}
-            {phase === 'ended' ? 'Replay' : phase === 'failed' ? 'Try again' : 'Play clip'}
+            {phase === 'ended' ? 'Replay segment' : phase === 'failed' ? 'Try again' : 'Play clip'}
           </button>
         )}
-        <a href={`https://www.youtube.com/watch?v=${c.v}&t=${c.start}s`} target="_blank" rel="noreferrer">
-          Open on YouTube <ExternalLink size={14} />
-        </a>
+        {phase === 'loading' && <span role="status">Waiting for the selected excerpt…</span>}
+        {(phase === 'playing' || phase === 'paused') && <>
+          <button onClick={() => {
+            if(phase === 'playing') pause()
+            else { signal('pause'); live.current.paused = false; live.current.player?.playVideo() }
+          }}>{phase === 'playing' ? 'Pause video' : 'Resume video'}</button>
+          <label>Speed <select aria-label="Video speed" value={rate} onChange={e=>live.current.player?.setPlaybackRate?.(+e.target.value)}>
+            {(live.current.player?.getAvailablePlaybackRates?.() || [.5,1,1.5,2]).map((v:number)=><option key={v} value={v}>{v}×</option>)}
+          </select></label>
+        </>}
+        {ready && open && phase !== 'loading' && <button onClick={() => play(c.start)}>Restart</button>}
+        <a href={sourceUrl(c.v!)} target="_blank" rel="noopener">Watch full video <ExternalLink size={14} /></a>
       </div>
-      {c.embed === false && <p className="muted">Its owner only lets it play on YouTube. Stop at {stamp(c.end).replace(/^00:/, '')}.</p>}
-      {error && (
-        <p role="status" className="no">
-          {error} You can keep going without it. The explanation below covers the same idea.
-        </p>
-      )}
+      {open && <small>Use the player for captions, volume and fullscreen.</small>}
+      {c.embed === false && <p className="muted">Its owner only lets it play on YouTube. Stop at {time(c.end)}.</p>}
+      {error && <p role="status" className="no">{error}</p>}
     </div>
   )
 }

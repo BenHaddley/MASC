@@ -93,8 +93,8 @@ int main() {
     minutes: '10–15',
     needs: ['l2', 'masc-034', 'masc-049'],
     success: 'Bearings are right in every direction, from 0° up to 360°, and velocities are in metres per second.',
-    watch: 'Which reference line does the teacher draw before measuring the 27 degree bearing?',
-    after: 'The video solves one ship’s triangle by hand. You’ll write a function that works for a point in any direction.',
+    watch: 'From which axis is the first angle measured? Where does the second leg begin?',
+    after: 'Read the turn clockwise from north. Now mark the two endpoints on a local chart in metres.',
     explain: [
       'A local chart puts a known point at the centre. Every other point is an offset, east and north in metres. West and south are negative. Over a few kilometres you can treat the sea as flat.',
       'A compass bearing starts at north, grows clockwise and runs from 0° up to 360°. East is 90°, south is 180° and west is 270°.',
@@ -222,8 +222,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-031', 'masc-034', 'f3'],
     success: 'The needle points the right way at six headings, including a negative one.',
-    watch: 'How does the video turn 68 degrees into radians?',
-    after: 'The video converts one angle on paper. Your dial has to convert every heading before it draws the needle.',
+    watch: 'How many radians describe the same turn as 360 degrees?',
+    after: 'Half a turn is π radians. Change the units before passing the bearing to a C++ trigonometric function.',
     explain: [
       'A radian is another unit of angle. A full circle is 360°, or 2π radians, about 6.28. So one radian is about 57.3°. To go from degrees to radians, multiply by π and divide by 180.',
       '`std::sin` and `std::cos` expect radians. They accept any number, so `std::sin(90)` builds and runs. It reads 90 as radians, more than 14 full turns, and gives 0.894. The sine of 90° is 1.',
@@ -693,7 +693,7 @@ int main() {
     minutes: '10–15',
     needs: ['masc-031', 'masc-049'],
     success: 'Depth is 0 at the surface and right in both salt and fresh water, at any air pressure.',
-    watch: 'How does the pressure at 10 m compare with the pressure at sea level?',
+    watch: 'Which ice cube has more water pressing down on it, and why?',
     after: 'The video explains why pressure grows with depth. You’ll run that backwards, from a pressure to a depth.',
     explain: [
       'Water presses on Nautilus because of the weight of the water above it. Pressure is force per square metre, measured in pascals. A kilopascal, kPa, is 1,000 of them.',
@@ -1192,8 +1192,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-030', 'masc-057'],
     success: 'The largest error is right whichever way it goes, and its cause is named correctly.',
-    watch: 'What is the difference between validation and verification in the video?',
-    after: 'In the video’s words, comparing with a formula is verification. It shows that you solved the model correctly. Validation would need measurements from a real tank.',
+    watch: 'What two different questions can the team ask before building a prototype?',
+    after: 'Verification checks the implementation against a rule. Validation compares its predictions with the real vehicle in the conditions of interest.',
     explain: [
       'Some models can be solved on paper. The formula gives an exact, or analytical, answer. A simulator of the same model should land close to it. The gap that is left is called the residual error.',
       'Take the gap at every time and keep its size, not its sign. Reading 0.08 m/s too high is as wrong as 0.08 m/s too low. `std::fabs` removes the sign. The largest gap is the worst case.',

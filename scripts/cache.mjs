@@ -8,6 +8,7 @@ const files = readdirSync('dist', { recursive: true }).filter(
     f !== 'sw.js' &&
     !f.startsWith('toolchain-') &&
     !/^assets\/(Monaco-|editor\.worker-)/.test(f) &&
+    !f.startsWith('narration/course/') &&
     !f.startsWith('reference/') &&
     !f.endsWith('.glb'),
 )
@@ -42,7 +43,7 @@ self.addEventListener('fetch',e=>{
    const cached=await c.match(e.request,{ignoreSearch:true,ignoreVary:true})
    if(cached)return serveCached(e.request,cached)
    return fetch(e.request).then(res=>{
-   if(res.ok && (e.request.url.includes('/toolchain-')||e.request.url.endsWith('.glb')||e.request.url.includes('/assets/Monaco-')||e.request.url.includes('/assets/editor.worker-')||e.request.url.includes('/reference/'))) c.put(e.request,res.clone()).catch(()=>{})
+   if(res.status===200 && (e.request.url.includes('/narration/course/')||e.request.url.includes('/toolchain-')||e.request.url.endsWith('.glb')||e.request.url.includes('/assets/Monaco-')||e.request.url.includes('/assets/editor.worker-')||e.request.url.includes('/reference/'))) c.put(e.request,res.clone()).catch(()=>{})
    return res
  })}))
 })`,

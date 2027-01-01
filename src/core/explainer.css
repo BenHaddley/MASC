@@ -10,3 +10,7 @@
 .explainer .stack button { justify-content: flex-start; text-align: left; }
 .explainer .right { border-color: #0a8a6c; background: var(--highlight); }
 .explainer .wrong { border-color: #c4573a; }
+.explainer .currentStep { background:var(--highlight); border-radius:10px; padding:9px }
+.explainer .currentStep path { animation: compassIn .8s ease-out; transform-origin:30px 30px }
+@keyframes compassIn {from { transform:rotate(-45deg) }}
+@media(prefers-reduced-motion:reduce){.explainer .currentStep path{animation:none}}

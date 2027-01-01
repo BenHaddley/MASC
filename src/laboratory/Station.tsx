@@ -1,3 +1,5 @@
+import {missionCopy, type PassingController} from './course'
+type ReturnToLesson={active:boolean;leave:()=>void;controller?:PassingController}
 import { lazy, Suspense, useEffect, useState, useRef, useMemo } from 'react'
 import { Play, Pause, Square, ChevronRight, Check } from 'lucide-react'
 import { tasks, task, fileOf, starter } from './curriculum'
@@ -76,7 +78,7 @@ function restoreUI(key: string): typeof initialUI {
 function sourceOf(p: Pick<Project, 'id' | 'c'>) {
   return p.c.cruise ? controller : fileOf(p.id === 'inspection' ? 'startup' : p.id)
 }
-export default function Station({ id }: { id: string }) {
+export default function Station({ id, course }: { id: string; course?:ReturnToLesson }) {
   const [data, open] = useState<Store>(),
     [notice, say] = useState('Opening project…')
   useEffect(() => {
@@ -119,9 +121,9 @@ export default function Station({ id }: { id: string }) {
         )}
       </main>
     )
-  return <Workbench init={data} id={id} notice={notice} />
+  return <Workbench init={data} id={id} notice={notice} course={course} />
 }
-function Workbench({ init, id, notice }: { init: Store; id: string; notice: string }) {
+function Workbench({ init, id, notice, course }: { init: Store; id: string; notice: string; course?:ReturnToLesson }) {
   const [desk, replace] = useState(init),
     [saveMsg, mark] = useState(notice)
   const p = desk.projects[desk.index],
@@ -255,6 +257,25 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
       solo(false)
     }
   }
+  useEffect(()=>{
+    if(!course||course.active)return
+    quiet()
+    if(running)tank.toggle()
+  },[course?.active,running])
+  useEffect(()=>{
+    if(!course?.controller)return
+    const copy=missionCopy(p,course.controller)
+    if(!p.versions.some(v=>v.title===copy.title))edit({versions:[copy,...p.versions]})
+  },[course?.controller?.revision])
+  function openTrial(){
+    if(!course?.controller)return
+    const version=missionCopy(p,course.controller)
+    const {date,title,description,stable,...trial}=version
+    switchProject({...trial,branch:title,runs:[],versions:[]})
+    open('')
+    view('3D simulation')
+    say('Your saved controller is in a separate trial project. Press Build & Run.')
+  }
   function switchProject(v: Project | number) {
     tank.reset()
     quiet()
@@ -318,7 +339,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
               ? 'Chart'
               : '3D simulation',
     )
-    if (location.hash.split('/')[2] && location.hash.split('/')[2] !== key)
+    if (!course && location.hash.split('/')[2] && location.hash.split('/')[2] !== key)
       history.replaceState(null, '', '#/lab')
   }
   useEffect(() => {
@@ -558,6 +579,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
       }
     >
       <header>
+        {course&&<button onClick={()=>{commit();course.leave()}}>← Lesson</button>}
         <a href="#/" title="Return to MASC course" className="dbrand" onClick={() => commit()}>
           <svg viewBox="0 0 70 24" aria-hidden>
             <path
@@ -567,7 +589,7 @@ function Workbench({ init, id, notice }: { init: Store; id: string; notice: stri
           </svg>
           MASC
         </a>
-        <span className="dtitle">Virtual Robotics Lab</span>
+        {course?.controller?<button onClick={openTrial} disabled={busy}>Open my controller in a copy</button>:<span className="dtitle">Virtual Robotics Lab</span>}
         <ChevronRight className="crumb" />
         <button
           title="Guide and laboratory navigator"

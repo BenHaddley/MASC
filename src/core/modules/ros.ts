@@ -1273,8 +1273,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-090', 'masc-091'],
     success: 'You can tell which pairs of settings connect, the depth arrives, and a node that starts late still gets the plan.',
-    watch: 'Can a subscriber ask for more than the publisher offers?',
-    after: 'The video breaks a chat topic from the command line. You’ll write the rule, then repair a depth topic and a plan that is sent only once.',
+    watch: 'Why might two ROS 2 nodes agree on topic and type but still exchange no data?',
+    after: 'A request for guaranteed delivery cannot be met by a publisher offering only best effort. Match the policies in the emulator.',
     explain: [
       'Each end of a topic has a quality of service, or QoS. It says how carefully messages are handled. Two parts matter here.',
       'Reliability is RELIABLE or BEST_EFFORT. Reliable sends a lost message again. Best effort does not, which suits a fast sensor, because the next reading is along soon.',
