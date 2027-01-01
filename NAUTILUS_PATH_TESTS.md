@@ -14,6 +14,7 @@
 |---|---|---|
 | [GitHub, Linux, g++](https://github.com/BenHaddley/MASC/actions/runs/53131643946) | 1,019 of 1,019 passed | All 190 lessons and the original course. The build step also passed. That run was on a branch, so GitHub refused its publish step, as it should |
 | Mac, Apple Clang | 960 of 960 passed, before the last module was added. Its 80 checks then passed | The same lessons with a second compiler |
+| [GitHub, before publishing a556eab](https://github.com/BenHaddley/MASC/actions/runs/53156362147) | Passed | The same checks with the newest home page and lab. The same code passed 1,022 of 1,022 on the Mac before the last merge |
 | Old progress | Passed | New, partial, finished, damaged and repeated saves. The old record is never changed |
 
 One of these puts a faulty heading controller, written in Module 8, into the final expedition. The expedition fails, so early work really is used at the end.
@@ -39,6 +40,7 @@ Later runs of the same tests:
 | [53148647265](https://github.com/BenHaddley/MASC/actions/runs/53148647265) | 16 more clips | All parts passed |
 | [53150400629](https://github.com/BenHaddley/MASC/actions/runs/53150400629) | The lab update in 3d64611 | The path passed. Three laboratory tests failed in Chromium |
 | [53153087068](https://github.com/BenHaddley/MASC/actions/runs/53153087068) | The lab updates up to 99bd2d0 | All ten parts passed, including those three |
+| [53155391778](https://github.com/BenHaddley/MASC/actions/runs/53155391778) | The home page, module map, search and depth replay | All ten parts passed |
 
 ## Live site
 
@@ -46,8 +48,9 @@ Later runs of the same tests:
 |---|---|---|
 | [53146596072](https://github.com/BenHaddley/MASC/actions/runs/53146596072) | b2e1ca6 | All seven parts passed |
 | [53152443068](https://github.com/BenHaddley/MASC/actions/runs/53152443068) | 694cc71, with 16 more clips | All seven parts passed |
+| [53156957809](https://github.com/BenHaddley/MASC/actions/runs/53156957809) | a556eab, with the new home page and the depth replay | All seven parts passed |
 
-Both opened https://benhaddley.github.io/MASC/ and ran the lesson path tests in Chromium (59), WebKit (31) and Firefox (31), and the original course tests in Chromium (12). The laboratory tests were not run on the live site.
+Each opened https://benhaddley.github.io/MASC/. The last one ran 62 lesson path tests in Chromium, 33 in WebKit and 33 in Firefox, and the 12 original course tests in Chromium. [Screenshots](docs/NautilusPath) are from the live site. The laboratory tests were not run on the live site.
 
 After an update, a browser that has used the course before can show the old version once. The next load shows the new one.
 
@@ -64,12 +67,13 @@ The tests use a stand-in for YouTube. These clips were played for real on the li
 
 Each played once. Two full plays and a person's approval are needed before a clip counts as verified, so none do. Every clip's page was asked whether other sites may show it, and only masc-070 says no.
 
-## Faults found by these tests and fixed
+## Faults found and fixed
 
 - A Python lesson failed the second time it was run.
 - Chart captions used a role that screen readers do not allow there.
 - The code editor was not marked as focusable when it was long enough to scroll.
 - In the adaptive survey chart, a line joined the two vehicles' tracks.
+- The home page still offered only the original 64 lessons, and search did not find the new ones.
 - Sensor dropouts in the expedition fell in step with the survey legs and hid front crossings.
 
 ## Not tested
