@@ -38,16 +38,18 @@ try {
     }
   })
   const base = process.env.BASE || 'http://127.0.0.1:4198/MASC/'
-  await page.goto(base + '#/learn/f1')
+  const moduleId = process.env.THROUGH ? Number(process.env.MODULE ?? 0) : 0
+  const ids = rows.filter((r) => r.mod === moduleId).map((r) => r.id)
+  if (!ids.length) throw Error('Unknown course module ' + moduleId)
+  await page.goto(base + '#/learn/' + ids[0])
   await page.locator('.listen').waitFor()
   await page.locator('.listen summary').click()
   await page.getByLabel('Skip sentences containing code').uncheck()
   await page.locator('.listen summary').click()
   const start = Date.now()
   if (process.env.THROUGH) {
-    const ids = rows.filter((r) => r.mod === 0).map((r) => r.id)
-    // A fresh browser with an explicitly synthetic completion history for the
-    // first nine activities. No student save or player events are modified.
+    // Only this fresh profile gets synthetic credits for preceding activities.
+    // No student save or player events are modified.
     await page.evaluate((ids) => {
       const key = 'masc-core-2'
       const core = JSON.parse(localStorage.getItem(key))
@@ -59,13 +61,17 @@ try {
     await page.reload({ waitUntil: 'domcontentloaded' })
     await page.locator('.listen summary').click()
     await page.getByLabel('Listen through course').check()
-    await page.getByLabel('Reading speed').selectOption('1.25')
+    const rate = process.env.RATE || '1.25'
+    await page.getByLabel('Reading speed').selectOption(rate)
+    console.log(base, 'module', moduleId, 'rate', rate, 'prior credits in test profile', ids.length - 1)
     await page.locator('.listen summary').click()
     await page.locator('.listen').getByRole('button', { name: 'Listen', exact: true }).click()
     let total = 0
     for (const [i, id] of ids.entries()) {
       await page.waitForFunction((id) => location.hash === '#/learn/' + id, id, { timeout: 160000 })
-      const count = await page.locator('[data-narrate=lesson]').count()
+      const passages = page.locator('[data-narrate=lesson]')
+      await passages.first().waitFor({ state: 'attached' })
+      const count = await passages.count()
       if (i === ids.length - 1)
         await page.waitForFunction(() => document.querySelector('.listen')?.textContent.includes('Your turn'), null, {
           timeout: 160000,
@@ -75,14 +81,17 @@ try {
       const complete = runs.filter((r) => r.to > r.from + 0.15 && r.until > r.at + 100).length
       total += complete
       console.log(id, count, 'expected', complete, 'moved', Math.round((Date.now() - start) / 1000), 's')
-      if (count !== complete || complete < 5) throw Error('Narration gap at ' + id)
+      if (count !== complete || runs.length !== count || complete < 5) throw Error('Narration gap at ' + id)
+      if (runs.some((r) => !r.text?.trim())) throw Error('Missing highlight at ' + id)
     }
     await page.waitForTimeout(1500)
-    console.log(
-      total,
-      'passages, one Play gesture, stopped for activity',
-      await page.evaluate(() => [location.hash, window.events.length, document.querySelectorAll('.speaking').length]),
-    )
+    const end = await page.evaluate(() => [
+      location.hash,
+      window.events.length,
+      document.querySelectorAll('.speaking').length,
+    ])
+    console.log(total, 'passages, one Play gesture, stopped for activity', end)
+    if (end[0] !== '#/learn/' + ids.at(-1) || end[1] || end[2]) throw Error('Audio fallback or incorrect stop')
   } else
     for (const lesson of ['f1', 'masc-002', 'masc-003', 'l2']) {
       await page.goto(base + '#/learn/' + lesson)

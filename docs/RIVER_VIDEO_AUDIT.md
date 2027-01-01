@@ -6,7 +6,7 @@ The baseline at d86532d had 110 public lesson successes and 80 local introductio
 
 ## Current results
 
-**111 / 190** public normal-speed lesson plays · 112 different assigned sources · 7 exact intervals checked under the expanded controls on both origins · 78 using local introductions.
+**112 / 190** public normal-speed lesson plays · 112 different assigned sources · 7 exact intervals checked under the expanded controls on both origins · 78 using local introductions.
 
 The normal-speed total counts distinct assigned intervals with a successful public lesson trial on record. It includes earlier results. The two-origin count covers the separate review route on localhost and GitHub Pages. The two columns overlap. A reviewer can finish an interval while a learner encounters an error. All remaining assigned lesson checks appear in the [verification register](VIDEO_VERIFICATION.md).
 
@@ -14,7 +14,7 @@ The expanded checks include measured video identity, source duration, a real PLA
 
 | Module | Lessons | Original + new | Assignments | Public 1× | Both review origins | Local introduction IDs |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 · Marine robotics fundamentals | 10 | 2 + 8 | 8 rig, 1 parts, 1 pilot | 8 | 3 | masc-009 |
+| 0 · Marine robotics fundamentals | 10 | 2 + 8 | 8 rig, 1 parts, 1 pilot | 9 | 3 | masc-009 |
 | 1 · Linux, Git and development tools | 8 | 3 + 5 | 8 shell | 5 | 1 | l1, bench, masc-018 |
 | 2 · C++ for Nautilus | 20 | 2 + 18 | 20 code | 17 | 0 | masc-019, masc-036, objects |
 | 3 · Python for marine data | 10 | 0 + 10 | 10 code | 7 | 0 | masc-045, masc-047, masc-048 |
@@ -31,7 +31,7 @@ The expanded checks include measured video identity, source duration, a real PLA
 | 14 · Oceanographic sensing and decisions | 10 | 9 + 1 | 10 code | 7 | 0 | field, l14, l17 |
 | 15 · Adaptive scientific missions | 8 | 8 + 0 | 8 code | 6 | 0 | l25, logs |
 | 16 · Final Nautilus research expedition | 6 | 2 + 4 | 5 code, 1 defence | 3 | 0 | masc-186, masc-187, masc-189 |
-| All | 190 | 64 + 126 | 8 rig, 1 parts, 1 pilot, 8 shell, 170 code, 1 link, 1 defence | 111 | 7 | 78 lessons |
+| All | 190 | 64 + 126 | 8 rig, 1 parts, 1 pilot, 8 shell, 170 code, 1 link, 1 defence | 112 | 7 | 78 lessons |
 
 ## How to read the 80 decisions
 
@@ -49,7 +49,7 @@ The interval column opens the tested selection, including a reviewed alternative
 
 | Module | Lesson | Discovery | Current decision | Pages review interval | Playback observation | Observation UTC | Why this matters for the task |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007) | Boundaries | Learner check outstanding | [00:00:00–00:00:32](https://benhaddley.github.io/MASC/#/review/masc-007) | Both reviews passed. Browser blocked the public lesson start. | 2027-01-01 21:51 | The submarine example isolates the antenna position. MASC separates receiving a position from sending it to shore. |
+| 0 | [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007) | Boundaries | New primary | [00:00:00–00:00:32](https://benhaddley.github.io/MASC/#/review/masc-007) | Local and Pages review plus public lesson at 1× | 2027-01-01 23:15 | The submarine example isolates the antenna position. MASC separates receiving a position from sending it to shore. |
 | 0 | [masc-009](https://benhaddley.github.io/MASC/#/learn/masc-009) | Boundaries | Playback unverified | [00:00:18–00:00:56](https://benhaddley.github.io/MASC/#/review/masc-009) | HTML5 error 5 | 2027-01-01 21:09 | A waypoint animation loses the transition rules. Look for a launch, sample trigger, return condition and separate recovery. |
 | 1 | [l1](https://benhaddley.github.io/MASC/#/learn/l1) | Boundaries | Playback unverified | [00:01:24–00:02:18](https://benhaddley.github.io/MASC/#/review/l1) | HTML5 error 5 | 2027-01-01 21:10 | The clip needs an actual tool version check. Installation alone leaves the learner unable to decide which environment can run the assignment. |
 | 1 | [bench](https://benhaddley.github.io/MASC/#/learn/bench) | Boundaries | Visual review pending | [00:30:00–00:32:08](https://benhaddley.github.io/MASC/#/review/bench) | This browser could not play the video. | 2027-01-01 21:27 | Require two distinct diagnostics. A compiler cannot find a header. A linker cannot find a definition. |

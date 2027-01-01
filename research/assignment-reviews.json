@@ -1,0 +1,68 @@
+{
+ "masc-010@ITvtZgz4UQk@0@145": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Opening in the official player and timed captions at both boundaries",
+  "first": "The crew handles the vehicle before a low-power tank trial.",
+  "last": "The stop interrupts a question about activation. The learner does not get its answer.",
+  "question": "What can a crew learn by inspecting the vehicle straight after the pool test?",
+  "notes": "Keep the manoeuvring introduction. A replacement needs a complete input, visible motion, an inspection and a definite recovery outcome."
+ },
+ "masc-049@2rUJLzDEUDo@0@157": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Timed captions at both boundaries",
+  "first": "After an introduction the calculation sets out to convert a speed into knots.",
+  "last": "The example is partway through the time conversion when the interval ends.",
+  "question": "Which factors turn one metre per second into knots?",
+  "notes": "The assessment starts with knots and needs metres per second. Teach both changes of unit with the animated ruler. Choose a full worked conversion in that direction."
+ },
+ "masc-086@LN4paeHpL3E@90@244": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Timed captions at both boundaries and inside the cut",
+  "first": "The speaker is finishing a discussion of research laboratories.",
+  "last": "The discussion turns to a physical vehicle in operation.",
+  "question": "Which running process should receive the depth update and how would you recognise silence?",
+  "notes": "There is no demonstrated depth subscriber with an ageing reading in these cues. The local dive shows a missing depth message and recovery. Require a named database, publishers and message age for the primary MOOS example."
+ },
+ "f1@i1T70Ev2AYs@0@36": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Full normal-speed plays and linked replays on both origins. Visual checks at the title, vessel, submerged vehicle and closing credit.",
+  "first": "MBARI introduces the vehicle. At 18 seconds the support vessel and the vehicle are visible separately.",
+  "last": "The submerged AUV moves away under its own power. The sequence closes on an institute credit.",
+  "question": "After the AUV leaves the vessel, can you see a cable carrying measurements back to the crew?",
+  "notes": "A useful visual example of an AUV. A vehicle alone in the frame cannot establish its data link or explain the contrasting roles of a tether and a surface vehicle. The current introduction compares vehicle classes directly. Retain it for the platform decision and use this film to ask what evidence of a data path is missing."
+ },
+ "recovery@wLZ0EPDwd6g@0@25": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Full normal-speed plays and linked replays on both origins. Visual review of the on-screen instructions and the handover at about 3, 12, 19 and 24 seconds.",
+  "first": "The crew prepares equipment while the operator brings the AUV to the surface.",
+  "last": "A recovery line brings the vehicle alongside and the crew returns it to the vessel.",
+  "question": "What changes when the surfaced vehicle comes under the control of the recovery crew?",
+  "notes": "The deck operation is useful after surfacing. The programming task asks when an onboard rule must override the survey and remain engaged after loss of contact. The film starts after that decision. Keep the existing decision example and pair it with the vehicle exercise."
+ },
+ "masc-156@m2hFoyinUOA@0@55": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Timed English cues and inspection of the corrected 55-second excerpt at the opening, 27 seconds and the closing second.",
+  "first": "A vehicle is shown near the surface while the captions discuss radio underwater.",
+  "last": "After introducing the acoustic modem, the presenter holds a pressure enclosure and describes its pressure rating.",
+  "question": "What communication method still works after the vehicle submerges?",
+  "notes": "An introductory example of why the medium matters. It ends on housing pressure. The assignment requires reliable delivery through three patterns of packet loss. Keep the packet delivery introduction and require an example with a missing acknowledgement before replacing it."
+ }
+}

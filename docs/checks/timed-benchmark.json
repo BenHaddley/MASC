@@ -1,0 +1,84 @@
+{
+  "revision": "e65238e687f81bc742507fa9b0e3bdc7525eed82",
+  "cold": {
+    "url": "https://benhaddley.github.io/MASC/#/lab/heading",
+    "browser": "161.0.8219.4",
+    "wall": 4039.7347499999996,
+    "first": {
+      "heading": "75.00130192525569",
+      "depth": "6.4",
+      "speed": "1.5",
+      "rudder": "2.4899320514406993",
+      "command": "8.963755385186516",
+      "time": "0.05",
+      "physics": "beginner",
+      "buildMs": "3544.7000000029802",
+      "memory": "262144",
+      "calls": "1",
+      "runtimeMs": "0.29999999701976776"
+    },
+    "files": [
+      {
+        "file": "bundle.js",
+        "assetBytes": 254250,
+        "wireBody": 27911,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core.wasm.bin",
+        "assetBytes": 22594270,
+        "wireBody": 22667465,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm-resources.tar.bin",
+        "assetBytes": 4300576,
+        "wireBody": 4303052,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core2.wasm.bin",
+        "assetBytes": 13789,
+        "wireBody": 14235,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core3.wasm.bin",
+        "assetBytes": 1597,
+        "wireBody": 1932,
+        "encoding": "gzip",
+        "worker": false
+      },
+      {
+        "file": "llvm.core4.wasm.bin",
+        "assetBytes": 467,
+        "wireBody": 711,
+        "encoding": "gzip",
+        "worker": false
+      }
+    ],
+    "bytes": 27164949
+  },
+  "engineering": {
+    "end": {
+      "heading": "89.96823812850732",
+      "depth": "5.686388118482338",
+      "speed": "1.5023378203214908",
+      "rudder": "0.014007151343157833",
+      "command": "0.04479883448001374",
+      "time": "60",
+      "physics": "engineering",
+      "buildMs": "205.79999999701977",
+      "memory": "262144",
+      "calls": "1200",
+      "runtimeMs": "11.400000020861626"
+    },
+    "meanUs": 9.500000017384687
+  },
+  "archive": "Native archive verified 39",
+  "limits": "One Chromium run with other browser checks running. Memory covers the controller WebAssembly linear buffer. The figures exclude total browser memory and are not device limits."
+}

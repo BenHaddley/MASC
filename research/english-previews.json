@@ -1,0 +1,50 @@
+{
+  "l1": {
+    "video": "-TkoO8Z07hI",
+    "start": 88,
+    "end": 125,
+    "observedSourceDuration": 21600,
+    "creator": "Bro Code",
+    "basis": "English caption boundaries",
+    "opening": "An editor is the first of the tools used to prepare a program.",
+    "ending": "The compiler converts the source into machine instructions.",
+    "question": "Which program translates the source file, and what could a version check prove?",
+    "limit": "An orientation only. The learner must still run the version checks and build a test program."
+  },
+  "field": {
+    "video": "wJF_EKTDqiI",
+    "start": 682,
+    "end": 746,
+    "observedSourceDuration": 2389,
+    "creator": "University of California Television",
+    "basis": "English caption boundaries",
+    "opening": "The lecturer moves from data collection to the resulting survey.",
+    "ending": "A mapped section south of the Azores separates water masses with different temperatures and densities.",
+    "question": "What else must accompany the positions of two crossings before you can infer drift?",
+    "limit": "The map introduces spatial structure. The two timed passes and estimated drift belong to the exercise."
+  },
+  "l25": {
+    "video": "SH4soR1O7fY",
+    "start": 57,
+    "end": 200,
+    "observedSourceDuration": 364,
+    "creator": "Mahesh Huddar",
+    "basis": "English caption boundaries",
+    "opening": "The calculation starts with the mean absolute residual.",
+    "ending": "A square root restores the original units before the speaker changes to a different metric.",
+    "question": "Why does one large error affect the root mean square more than the mean absolute error?",
+    "limit": "Check the notation against the displayed formula and use paired observations from the same mission."
+  },
+  "masc-028": {
+    "video": "-TkoO8Z07hI",
+    "start": 6137,
+    "end": 6299,
+    "observedSourceDuration": 21600,
+    "creator": "Bro Code",
+    "basis": "English timed caption boundaries",
+    "opening": "The for-loop introduction follows the last sentence about a do-while loop.",
+    "ending": "The example with a zero start and a step of two prints the five even values below ten.",
+    "question": "If the loop starts at zero and advances by two, which sensor samples does it skip?",
+    "limit": "Verify the last spoken word and the printed output. The second example deliberately visits only alternate indices. The assignment needs every reading."
+  }
+}

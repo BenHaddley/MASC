@@ -8,8 +8,8 @@ A primary clip needs content review, a matching public source with embedding all
 
 | Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages passed at 1× | Pages unresolved among assigned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 112 | 112 | 112 | 78 | 48 | 111 | 111 | 1 |
-| 0 · Marine robotics fundamentals | 10 | 9 | 9 | 9 | 1 | 1 | 8 | 8 | 1 |
+| All | 190 | 112 | 112 | 112 | 78 | 48 | 112 | 112 | 0 |
+| 0 · Marine robotics fundamentals | 10 | 9 | 9 | 9 | 1 | 1 | 9 | 9 | 0 |
 | 1 · Linux, Git and development tools | 8 | 5 | 5 | 5 | 3 | 3 | 5 | 5 | 0 |
 | 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
@@ -53,13 +53,13 @@ Numbers after a pass are source seconds at first movement, later playback, the p
 
 **Assigned lessons sharing a source for review**  None
 
-**Pages verified introductions**  f1, masc-002, masc-003, masc-004, masc-005, f2, masc-008, masc-010, f5, masc-013, masc-014, masc-015, masc-017, masc-020, masc-021, masc-022, masc-023, l2, masc-025, masc-026, masc-027, masc-028, masc-029, masc-030, masc-031, masc-032, masc-033, masc-034, masc-035, masc-038, masc-039, masc-040, masc-041, masc-042, masc-043, masc-044, masc-046, f3, masc-051, masc-053, masc-054, masc-055, masc-056, masc-058, masc-059, masc-060, masc-061, masc-062, masc-063, masc-064, masc-065, masc-067, masc-069, masc-071, l3, masc-087, masc-089, masc-092, masc-093, masc-095, f4, masc-100, masc-101, masc-103, masc-105, masc-107, masc-108, masc-110, masc-111, masc-113, masc-114, l21, masc-118, masc-121, masc-131, recovery, masc-134, masc-135, masc-136, masc-137, masc-139, masc-140, masc-142, ray, masc-145, masc-146, l12, masc-148, masc-153, masc-154, policy, masc-156, paths, l10, share, masc-167, l19, l20, queue, roc, threshold, fuse, anneal, adapt, l22, region, l23, l24, l26, masc-188, defence
+**Pages verified introductions**  f1, masc-002, masc-003, masc-004, masc-005, f2, masc-007, masc-008, masc-010, f5, masc-013, masc-014, masc-015, masc-017, masc-020, masc-021, masc-022, masc-023, l2, masc-025, masc-026, masc-027, masc-028, masc-029, masc-030, masc-031, masc-032, masc-033, masc-034, masc-035, masc-038, masc-039, masc-040, masc-041, masc-042, masc-043, masc-044, masc-046, f3, masc-051, masc-053, masc-054, masc-055, masc-056, masc-058, masc-059, masc-060, masc-061, masc-062, masc-063, masc-064, masc-065, masc-067, masc-069, masc-071, l3, masc-087, masc-089, masc-092, masc-093, masc-095, f4, masc-100, masc-101, masc-103, masc-105, masc-107, masc-108, masc-110, masc-111, masc-113, masc-114, l21, masc-118, masc-121, masc-131, recovery, masc-134, masc-135, masc-136, masc-137, masc-139, masc-140, masc-142, ray, masc-145, masc-146, l12, masc-148, masc-153, masc-154, policy, masc-156, paths, l10, share, masc-167, l19, l20, queue, roc, threshold, fuse, anneal, adapt, l22, region, l23, l24, l26, masc-188, defence
 
-**Assigned with no complete Pages pass**  masc-007
+**Assigned with no complete Pages pass**  None
 
-**Assigned without a measured normal-speed Pages pass**  masc-007
+**Assigned without a measured normal-speed Pages pass**  None
 
-**Mixed results on Pages**  f2, masc-010, f5, masc-013, masc-017, masc-021, masc-039, f3, masc-054, masc-062, masc-087, masc-113, l21, masc-131, masc-134, masc-140, l23, l26, masc-188
+**Mixed results on Pages**  f2, masc-007, masc-010, f5, masc-013, masc-017, masc-021, masc-039, f3, masc-054, masc-062, masc-087, masc-113, l21, masc-131, masc-134, masc-140, l23, l26, masc-188
 
 **Unresolved YouTube introductions**  masc-009, l1, bench, masc-018, masc-019, masc-036, objects, masc-045, masc-047, masc-048, masc-049, masc-052, masc-057, masc-066, masc-068, masc-070, masc-072, b1, b2, b3, b4, b5, b6, masc-080, l4, masc-082, tester, masc-084, masc-085, masc-086, masc-088, masc-090, masc-091, masc-094, masc-096, masc-098, masc-099, masc-102, masc-104, masc-106, masc-109, masc-112, masc-115, masc-117, masc-119, masc-120, masc-122, l6, l16, l15, alpha, bravo, l18, zig, l11, masc-133, masc-138, masc-141, l5, modem, l13, codec, goby, l7, l8, l9, bridge, replan, masc-165, competition, field, l14, l17, l25, logs, masc-186, masc-187, masc-189
 
@@ -73,7 +73,7 @@ Numbers after a pass are source seconds at first movement, later playback, the p
 | [masc-004](https://benhaddley.github.io/MASC/#/learn/masc-004) | [AMALearning](https://www.youtube.com/watch?v=2IDCuhZ9mAU&t=11s) · 2IDCuhZ9mAU | 00:00:11 | 00:00:33 | 22 | Visual review | Pass · 11.09 / 12.38 / 14.12 / 32.99 / 11.57 | Pass · 11.09 / 12.35 / 12.42 / 33 / 11.78 (1/1 passed) | 1/1 passed | 2027-01-01T19:56:45.458Z | — | Pass | YouTube |
 | [masc-005](https://benhaddley.github.io/MASC/#/learn/masc-005) | [Ocean Journey Vlog](https://www.youtube.com/watch?v=EhqxmbCnGFo&t=20s) · EhqxmbCnGFo | 00:00:20 | 00:00:51 | 31 | Caption review | Pass · 20.09 / 21.27 / 21.4 / 51 / 20.78 | Pass · 20.02 / 21.33 / 21.42 / 51.01 / 20.68 (1/1 passed) | 1/1 passed | 2027-01-01T18:28:49.536Z | — | Pass | YouTube |
 | [f2](https://benhaddley.github.io/MASC/#/learn/f2) | [World Science Festival](https://www.youtube.com/watch?v=tUs2nyDcls8&t=22s) · tUs2nyDcls8 | 00:00:22 | 00:00:53 | 31 | Caption review | Pass · 22.71 / 24.15 / 24.26 / 53 / 22.7 | Pass · 22.1 / 23.32 / 23.46 / 53.01 / 22.57 (2/3 passed) | 1/2 passed | 2027-01-01T18:23:28.250Z | — | Pass | YouTube |
-| [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007) | [New Horizon TV](https://www.youtube.com/watch?v=jQHTi-vm8ww) · jQHTi-vm8ww | 00:00:00 | 00:00:32 | 32 | Caption review | Pass · 0.11 / 3.47 / 3.66 / 32 / 0.53 | Timeout {"phase":"paused","t":0,"ready":true,"blocked":true} (0/6 passed) | 0/1 passed | 2027-01-01T21:51:00.956Z | Pages unverified | Pass | YouTube |
+| [masc-007](https://benhaddley.github.io/MASC/#/learn/masc-007) | [New Horizon TV](https://www.youtube.com/watch?v=jQHTi-vm8ww) · jQHTi-vm8ww | 00:00:00 | 00:00:32 | 32 | Caption review | Pass · 0.11 / 3.47 / 3.66 / 32 / 0.53 | Pass · 0.02 / 3.38 / 3.52 / 32 / 0.6 (1/8 passed) | 1/3 passed | 2027-01-01T23:15:10.048Z | — | Pass | YouTube |
 | [masc-008](https://benhaddley.github.io/MASC/#/learn/masc-008) | [Cleversolarpower by Nick](https://www.youtube.com/watch?v=6T86ytUX0Ak) · 6T86ytUX0Ak | 00:00:00 | 00:00:45 | 45 | Caption review | Pass · 0.04 / 3.27 / 3.36 / 45.02 / 0.67 | Pass · 0.12 / 3.49 / 3.61 / 45.04 / 0.77 (1/1 passed) | 1/1 passed | 2027-01-01T20:59:30.759Z | — | Pass | YouTube |
 | [masc-009](https://benhaddley.github.io/MASC/#/learn/masc-009) | [CPSdrone](https://www.youtube.com/watch?v=nMnOE_XJ5O4&t=18s) · nMnOE_XJ5O4 | 00:00:18 | 00:00:56 | 38 | Caption review | This browser could not play the video. | Untested | Unverified | 2027-01-01T19:15:07.367Z | Playback unverified | Pass | MASC |
 | [masc-010](https://benhaddley.github.io/MASC/#/learn/masc-010) | [Deep Trekker Inc.](https://www.youtube.com/watch?v=JmrcRl5Jna4&t=15s) · JmrcRl5Jna4 | 00:00:15 | 00:00:52 | 37 | Caption review | Pass · 16.13 / 17.76 / 17.94 / 51.98 / 15.63 | Pass · 15.06 / 16.18 / 16.3 / 52.02 / 15.75 (1/3 passed) | 1/3 passed | 2027-01-01T18:58:26.963Z | — | Pass | YouTube |

@@ -1,0 +1,1340 @@
+{
+ "date": "2027-01-01T23:08:54.358Z",
+ "base": "https://benhaddley.github.io/MASC/",
+ "revision": "70c51941c937440074ccaa9055aac55f0cd27d4a",
+ "browser": "161.0.8219.4",
+ "media": "No Play gesture in this route check",
+ "checks": [
+  {
+   "id": "masc-010",
+   "review": "ITvtZgz4UQk@0-145",
+   "exercise": "First tank mission",
+   "intro": "JmrcRl5Jna4",
+   "reader": false
+  },
+  {
+   "id": "masc-049",
+   "review": "2rUJLzDEUDo@0-157",
+   "exercise": "SI units and scale",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-070",
+   "review": "HpU5q7smq30@30-190",
+   "exercise": "Turning circle",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-071",
+   "review": "Gip3iG2A2zE@0-145",
+   "exercise": "Coast-down test",
+   "intro": "Gip3iG2A2zE",
+   "reader": false
+  },
+  {
+   "id": "b1",
+   "review": "3KtvntX2FD0@480-635",
+   "exercise": "Launch MOOSDB",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-080",
+   "review": "CIlR6OMyhds@0-150",
+   "exercise": "Register a subscription",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "tester",
+   "review": "sGFXFJa14v4@20-170",
+   "exercise": "Test timing and output",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-086",
+   "review": "LN4paeHpL3E@90-244",
+   "exercise": "Community integration",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "l16",
+   "review": "AoJQS10Ewn4@0-155",
+   "exercise": "Heading preferences",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "bravo",
+   "review": "dlaiIqyl8MU@0-165",
+   "exercise": "Loiter and surface",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-131",
+   "review": "o4T3Ie2HnJU@60-225",
+   "exercise": "Route following in current",
+   "intro": "ZVduCCEWiLc",
+   "reader": false
+  },
+  {
+   "id": "masc-134",
+   "review": "RtRvOviVQPw@0-157",
+   "exercise": "Autonomy integration",
+   "intro": "RtRvOviVQPw",
+   "reader": false
+  },
+  {
+   "id": "masc-139",
+   "review": "sNQfoYm3WI0@15-176",
+   "exercise": "Ambient noise",
+   "intro": "sNQfoYm3WI0",
+   "reader": false
+  },
+  {
+   "id": "l5",
+   "review": "RHGr_j4QadA@7-178",
+   "exercise": "Rays in a layered ocean",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-145",
+   "review": "5HN3zJ3jNG0@30-186",
+   "exercise": "Multipath arrivals",
+   "intro": "7EnncEkFLhA",
+   "reader": false
+  },
+  {
+   "id": "masc-148",
+   "review": "ueqoG3yovHU@0-155",
+   "exercise": "Payload and overhead",
+   "intro": "ueqoG3yovHU",
+   "reader": false
+  },
+  {
+   "id": "modem",
+   "review": "Ufe0GRQMMvc@0-138",
+   "exercise": "Follow a Goby packet",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l7",
+   "review": "TGcgLs9Lnls@90-250",
+   "exercise": "Connect two communities",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "paths",
+   "review": "mWz3lGOmt6E@120-280",
+   "exercise": "Assign survey points",
+   "intro": "1pmBjIZ20pE",
+   "reader": true
+  },
+  {
+   "id": "share",
+   "review": "KLDLpS6APSE@100-255",
+   "exercise": "Share observations",
+   "intro": "ZSf5Cea3P60",
+   "reader": true
+  },
+  {
+   "id": "masc-165",
+   "review": "9QzTo3xELiI@105-255",
+   "exercise": "Coordinate recovery",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "competition",
+   "review": "zQKk3jPQvvQ@90-254",
+   "exercise": "Paired survey trial",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l19",
+   "review": "zUwnp5WfbhE@0-158",
+   "exercise": "Locate an ocean front",
+   "intro": "zUwnp5WfbhE",
+   "reader": true
+  },
+  {
+   "id": "fuse",
+   "review": "6qV3YjFppuc@35-185",
+   "exercise": "Combine reports",
+   "intro": "Jn0j4ZriZIk",
+   "reader": true
+  },
+  {
+   "id": "l24",
+   "review": "WroIS3pPfjM@0-150",
+   "exercise": "Sensor outage",
+   "intro": "MesFiHtxH-8",
+   "reader": true
+  },
+  {
+   "id": "l26",
+   "review": "YDtFhAJ7n4w@0-160",
+   "exercise": "Build the research mission",
+   "intro": "YDtFhAJ7n4w",
+   "reader": true
+  },
+  {
+   "id": "masc-186",
+   "review": "ZIyOotAOp1Y@0-160",
+   "exercise": "Preflight review",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-187",
+   "review": "eR8TQ2rXTbE@0-150",
+   "exercise": "Baseline expedition",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "f5",
+   "review": "16d2lHc0Pe8@187-332",
+   "exercise": "Navigate a shell and start a repository",
+   "intro": "gd7BXuUQ91w",
+   "reader": true
+  },
+  {
+   "id": "masc-020",
+   "review": "-TkoO8Z07hI@810-955",
+   "exercise": "Variables and units",
+   "intro": "4psGUiKacPQ",
+   "reader": false
+  },
+  {
+   "id": "masc-021",
+   "review": "-TkoO8Z07hI@1454-1580",
+   "exercise": "Constants and types",
+   "intro": "MwQEaCsS6UM",
+   "reader": false
+  },
+  {
+   "id": "masc-022",
+   "review": "-TkoO8Z07hI@2598-2740",
+   "exercise": "Arithmetic and conversion",
+   "intro": "Fj9HjbqHto8",
+   "reader": false
+  },
+  {
+   "id": "masc-023",
+   "review": "-TkoO8Z07hI@2825-2985",
+   "exercise": "Input and validation",
+   "intro": "imiIhu9u670",
+   "reader": false
+  },
+  {
+   "id": "masc-025",
+   "review": "-TkoO8Z07hI@3524-3674",
+   "exercise": "Branching",
+   "intro": "kO3eEn_hgQc",
+   "reader": false
+  },
+  {
+   "id": "masc-026",
+   "review": "-TkoO8Z07hI@4733-4880",
+   "exercise": "Boolean logic",
+   "intro": "UiF-QgCBOhM",
+   "reader": false
+  },
+  {
+   "id": "masc-027",
+   "review": "-TkoO8Z07hI@3820-3970",
+   "exercise": "Mission states",
+   "intro": "Bx9b12FCF5o",
+   "reader": false
+  },
+  {
+   "id": "masc-028",
+   "review": "-TkoO8Z07hI@6135-6285",
+   "exercise": "Bounded iteration",
+   "intro": "gP22X_ykkxI",
+   "reader": false
+  },
+  {
+   "id": "masc-029",
+   "review": "-TkoO8Z07hI@10271-10418",
+   "exercise": "Arrays and vectors",
+   "intro": "QFrJQq6Iox8",
+   "reader": false
+  },
+  {
+   "id": "masc-030",
+   "review": "-TkoO8Z07hI@10894-11046",
+   "exercise": "Loop over a transect",
+   "intro": "qnEUB25TRaY",
+   "reader": false
+  },
+  {
+   "id": "masc-031",
+   "review": "-TkoO8Z07hI@7833-7972",
+   "exercise": "Functions and return values",
+   "intro": "d89IvsCh__E",
+   "reader": false
+  },
+  {
+   "id": "masc-032",
+   "review": "-TkoO8Z07hI@8389-8525",
+   "exercise": "Scope and lifetime",
+   "intro": "Q7ZFHAO-oxI",
+   "reader": false
+  },
+  {
+   "id": "masc-033",
+   "review": "-TkoO8Z07hI@14431-14596",
+   "exercise": "References and copying",
+   "intro": "ao0I1ViVV6U",
+   "reader": false
+  },
+  {
+   "id": "masc-034",
+   "review": "-TkoO8Z07hI@18229-18388",
+   "exercise": "Structs and timestamps",
+   "intro": "ObUUe9ujYoY",
+   "reader": false
+  },
+  {
+   "id": "masc-035",
+   "review": "-TkoO8Z07hI@19772-19928",
+   "exercise": "Classes and constructors",
+   "intro": "5z3KEX9AZEQ",
+   "reader": false
+  },
+  {
+   "id": "masc-038",
+   "review": "-TkoO8Z07hI@20571-20724",
+   "exercise": "C++ integration challenge",
+   "intro": "5_GQw06deQg",
+   "reader": false
+  },
+  {
+   "id": "masc-039",
+   "review": "ix9cRaBkVe0@349-500",
+   "exercise": "Python console and values",
+   "intro": "LKFrQXaoSMQ",
+   "reader": false
+  },
+  {
+   "id": "masc-040",
+   "review": "ix9cRaBkVe0@8583-8740",
+   "exercise": "Lists and slicing",
+   "intro": "KAXvMbD1Zac",
+   "reader": false
+  },
+  {
+   "id": "masc-041",
+   "review": "ix9cRaBkVe0@11007-11155",
+   "exercise": "Dictionaries and missing keys",
+   "intro": "MZZSMaEAC2g",
+   "reader": false
+  },
+  {
+   "id": "masc-043",
+   "review": "bLDbzcHwxM4@1217-1350",
+   "exercise": "CSV and time series",
+   "intro": "q5uM4VKywbA",
+   "reader": false
+  },
+  {
+   "id": "masc-045",
+   "review": "GPVsHOlRBBI@22003-22157",
+   "exercise": "Plot a transect",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-047",
+   "review": "GPVsHOlRBBI@18105-18248",
+   "exercise": "Compare two mission runs",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-054",
+   "review": "LftL6dA6tzE@84-235",
+   "exercise": "Body and world coordinates",
+   "intro": "H_94DTWd8ck",
+   "reader": false
+  },
+  {
+   "id": "masc-057",
+   "review": "mQqMUZqpkZw@399-548",
+   "exercise": "Time integration",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "l3",
+   "review": "O1PgqUqZKTA@672-815",
+   "exercise": "A vehicle made of processes",
+   "intro": "VJo4w9kBbPY",
+   "reader": true
+  },
+  {
+   "id": "b3",
+   "review": "1f2XyEPXh0o@638-795",
+   "exercise": "Inject a test value",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "b4",
+   "review": "pAdtyJJdk2A@57-205",
+   "exercise": "Launch with pAntler",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-082",
+   "review": "wfCuPQ_6VbI@1143-1295",
+   "exercise": "Separate mail and iteration",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-090",
+   "review": "Gg25GfA456o@4445-4600",
+   "exercise": "Write a publisher",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-091",
+   "review": "Gg25GfA456o@5596-5750",
+   "exercise": "Write a subscriber",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-092",
+   "review": "HJAE5Pk8Nyw@1464-1610",
+   "exercise": "Services and actions",
+   "intro": "NurWZbpJBes",
+   "reader": false
+  },
+  {
+   "id": "masc-096",
+   "review": "0UW3pi6sN5s@90-126",
+   "exercise": "Bridge the same sensor",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-098",
+   "review": "dynSWBXu9aA@272-415",
+   "exercise": "Setpoints and signed error",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-103",
+   "review": "0nS2YBCtBYM@1695-1850",
+   "exercise": "Actuator limits and windup",
+   "intro": "NVLXCwc8HzM",
+   "reader": false
+  },
+  {
+   "id": "masc-105",
+   "review": "yr6om0e0oAQ@560-715",
+   "exercise": "Noisy measurements",
+   "intro": "7dUVdrs1e18",
+   "reader": false
+  },
+  {
+   "id": "masc-121",
+   "review": "GVsBt0h1bl8@296-450",
+   "exercise": "Outlier handling",
+   "intro": "lUVuZoL1JvY",
+   "reader": false
+  },
+  {
+   "id": "l8",
+   "review": "IPvYjXCsTg8@2063-2220",
+   "exercise": "Distribute a simulation",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l20",
+   "review": "MPkNWpwxz7M@134-285",
+   "exercise": "Filter and fit",
+   "intro": "4hUHwfSHJ7E",
+   "reader": true
+  },
+  {
+   "id": "roc",
+   "review": "4jRBRDbJemM@432-580",
+   "exercise": "Detection trade-offs",
+   "intro": "QBVzZBsif20",
+   "reader": true
+  },
+  {
+   "id": "l17",
+   "review": "zlcLipMrmow@141-295",
+   "exercise": "Object resemblance",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-002",
+   "review": "FTUiUOcFtWg@668-734",
+   "exercise": "Inspect Nautilus",
+   "intro": "eR8TQ2rXTbE",
+   "reader": false
+  },
+  {
+   "id": "masc-003",
+   "review": "PgKLecsFYFw@135-275",
+   "exercise": "Buoyancy in the tank",
+   "intro": "Y-7hEziRHlI",
+   "reader": false
+  },
+  {
+   "id": "masc-004",
+   "review": "PgKLecsFYFw@308-485",
+   "exercise": "Propulsion and drag",
+   "intro": "2IDCuhZ9mAU",
+   "reader": false
+  },
+  {
+   "id": "masc-005",
+   "review": "FTUiUOcFtWg@198-252",
+   "exercise": "Steering surfaces",
+   "intro": "EhqxmbCnGFo",
+   "reader": false
+  },
+  {
+   "id": "f2",
+   "review": "dynSWBXu9aA@95-272",
+   "exercise": "Sense, decide, act",
+   "intro": "tUs2nyDcls8",
+   "reader": true
+  },
+  {
+   "id": "masc-007",
+   "review": "FTUiUOcFtWg@273-363",
+   "exercise": "Surface and submerged links",
+   "intro": "jQHTi-vm8ww",
+   "reader": false
+  },
+  {
+   "id": "masc-008",
+   "review": "b_AlFtX4TdI@64-150",
+   "exercise": "Energy and endurance",
+   "intro": "6T86ytUX0Ak",
+   "reader": false
+  },
+  {
+   "id": "masc-009",
+   "review": "hP6NiGzOLmI@10-82",
+   "exercise": "Mission phases",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "l1",
+   "review": "jIYucTgdzLQ@223-370",
+   "exercise": "Choose a development environment",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-013",
+   "review": "Tc_jntovCM0@118-238",
+   "exercise": "Read a mission log",
+   "intro": "-eo8Td8NC-M",
+   "reader": false
+  },
+  {
+   "id": "masc-014",
+   "review": "6jb_mOt0fFs@102-256",
+   "exercise": "Reproduce a configuration",
+   "intro": "6jb_mOt0fFs",
+   "reader": false
+  },
+  {
+   "id": "masc-015",
+   "review": "mAFoROnOfHs@3266-3350",
+   "exercise": "Track a change in Git",
+   "intro": "hwP7WQkmECE",
+   "reader": false
+  },
+  {
+   "id": "bench",
+   "review": "ksJ9bdSX5Yo@1800-1925",
+   "exercise": "Compile and link",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-017",
+   "review": "IC4RY-MMPVs@315-434",
+   "exercise": "Automate a build",
+   "intro": "nCorGsj0lDw",
+   "reader": false
+  },
+  {
+   "id": "masc-018",
+   "review": "mAFoROnOfHs@3624-3796",
+   "exercise": "Recover a working version",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-019",
+   "review": "eA9Rmn0miAs@627-735",
+   "exercise": "First console program",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "l2",
+   "review": "-TkoO8Z07hI@3363-3524",
+   "exercise": "Range to a waypoint",
+   "intro": "LvfUeY4-_1k",
+   "reader": true
+  },
+  {
+   "id": "masc-036",
+   "review": "6y0bp-mnYU0@3037-3202",
+   "exercise": "Headers and source files",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "objects",
+   "review": "0ebzPwixrJA@152-220",
+   "exercise": "Debug a controller class",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-042",
+   "review": "tIrcxwLqzjQ@620-738",
+   "exercise": "Functions and tests",
+   "intro": "6cnpRCUWhMY",
+   "reader": false
+  },
+  {
+   "id": "masc-044",
+   "review": "iYie42M1ZyU@1495-1538",
+   "exercise": "Cleaning measurements",
+   "intro": "pi367KQ2y8U",
+   "reader": false
+  },
+  {
+   "id": "masc-046",
+   "review": "FYji-5S8D2s@170-310",
+   "exercise": "Windowed statistics",
+   "intro": "Ogd02qCVsnw",
+   "reader": false
+  },
+  {
+   "id": "masc-048",
+   "review": "-9qSUJTuec8@74-165",
+   "exercise": "Reproducible science report",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "f3",
+   "review": "lh1ksqymgIg@0-166",
+   "exercise": "Local charts and bearings",
+   "intro": "lh1ksqymgIg",
+   "reader": true
+  },
+  {
+   "id": "masc-051",
+   "review": "BzZa1-Or_Xw@6-118",
+   "exercise": "Degrees and radians",
+   "intro": "wqSykwZuhYU",
+   "reader": false
+  },
+  {
+   "id": "masc-052",
+   "review": "5G5mwCGU63U@151-226",
+   "exercise": "Angle wrapping",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-053",
+   "review": "8u9F1eSTcX8@371-548",
+   "exercise": "Vectors and currents",
+   "intro": "bUfXCh0xBzg",
+   "reader": false
+  },
+  {
+   "id": "masc-055",
+   "review": "Z_lFsNwZWDI@390-536",
+   "exercise": "Depth and pressure",
+   "intro": "xP3cg6W0Zys",
+   "reader": false
+  },
+  {
+   "id": "masc-056",
+   "review": "l_rw0RfS5x4@261-439",
+   "exercise": "Force and acceleration",
+   "intro": "l_rw0RfS5x4",
+   "reader": false
+  },
+  {
+   "id": "masc-058",
+   "review": "b_AlFtX4TdI@0-36",
+   "exercise": "Work and power",
+   "intro": "b_AlFtX4TdI",
+   "reader": false
+  },
+  {
+   "id": "masc-059",
+   "review": "AwsVBhO01dY@328-445",
+   "exercise": "Moments and lever arms",
+   "intro": "ByJ0ht1_Er4",
+   "reader": false
+  },
+  {
+   "id": "masc-060",
+   "review": "rRyYSwut0XU@0-165",
+   "exercise": "Model validation",
+   "intro": "rRyYSwut0XU",
+   "reader": false
+  },
+  {
+   "id": "masc-061",
+   "review": "Hg3EGzB3oqQ@87-229",
+   "exercise": "Six degrees of freedom",
+   "intro": "bh7cfI9K3-0",
+   "reader": false
+  },
+  {
+   "id": "masc-062",
+   "review": "FTUiUOcFtWg@68-154",
+   "exercise": "Displacement and trim",
+   "intro": "MqdBrTbhL78",
+   "reader": false
+  },
+  {
+   "id": "masc-063",
+   "review": "wem3Hr96IVA@172-314",
+   "exercise": "Restoring moments",
+   "intro": "njcYFf1zkKE",
+   "reader": false
+  },
+  {
+   "id": "masc-065",
+   "review": "OmACJJ-XOC4@64-164",
+   "exercise": "Quadratic drag",
+   "intro": "OmACJJ-XOC4",
+   "reader": false
+  },
+  {
+   "id": "masc-066",
+   "review": "HoK4PWi0gt0@240-342",
+   "exercise": "Propeller response",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-067",
+   "review": "EhqxmbCnGFo@45-120",
+   "exercise": "Rudder authority",
+   "intro": "ddfW2j_JPH0",
+   "reader": false
+  },
+  {
+   "id": "masc-068",
+   "review": "-AiUnUbL5hA@77-113",
+   "exercise": "Stern planes and pitch",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-069",
+   "review": "sIjtn8DfL1c@85-182",
+   "exercise": "Cross-current drift",
+   "intro": "A5WLDJYFDvM",
+   "reader": false
+  },
+  {
+   "id": "b2",
+   "review": "AHz7iMZ8oI0@41-187",
+   "exercise": "Scope variables",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "b5",
+   "review": "UdU0IUzH2Y4@265-372",
+   "exercise": "Timed messages and history",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "b6",
+   "review": "8bsa_KTVo6M@1396-1474",
+   "exercise": "Diagnose pXRelay",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l4",
+   "review": "rGsyQHwWObA@92-246",
+   "exercise": "Write a MOOS application",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-084",
+   "review": "wY8MrBGVxYA@425-592",
+   "exercise": "Mission configuration",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-085",
+   "review": "gMnB15pdLvw@860-945",
+   "exercise": "Monitor community health",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-087",
+   "review": "HJAE5Pk8Nyw@586-685",
+   "exercise": "Nodes and graphs",
+   "intro": "oVOR74D8A3U",
+   "reader": false
+  },
+  {
+   "id": "masc-088",
+   "review": "ce2L4Y4a4zQ@26-152",
+   "exercise": "Build a package",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-089",
+   "review": "oogoUzsyPGE@187-319",
+   "exercise": "Topics and message types",
+   "intro": "50d_jMa6fEw",
+   "reader": false
+  },
+  {
+   "id": "masc-093",
+   "review": "WSoOMjNe9kw@13-173",
+   "exercise": "Quality of service",
+   "intro": "WSoOMjNe9kw",
+   "reader": false
+  },
+  {
+   "id": "masc-094",
+   "review": "xJ3WAs8GndA@207-356",
+   "exercise": "Launch files and parameters",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-095",
+   "review": "a-O1qM9_S7k@0-119",
+   "exercise": "Record and replay a bag",
+   "intro": "a-O1qM9_S7k",
+   "reader": false
+  },
+  {
+   "id": "f4",
+   "review": "tFVAaUcOm4I@173-306",
+   "exercise": "Close the feedback loop",
+   "intro": "iGM5Vk92PIM",
+   "reader": true
+  },
+  {
+   "id": "masc-099",
+   "review": "tFVAaUcOm4I@306-457",
+   "exercise": "Proportional control",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-100",
+   "review": "IB1Ir4oCP5k@284-359",
+   "exercise": "Gain and overshoot",
+   "intro": "Y1sMxQKHR6c",
+   "reader": false
+  },
+  {
+   "id": "masc-101",
+   "review": "vbW3SROtZ9s@77-208",
+   "exercise": "Steady disturbances",
+   "intro": "PXxveGoNRUw",
+   "reader": false
+  },
+  {
+   "id": "masc-102",
+   "review": "IB1Ir4oCP5k@124-186",
+   "exercise": "Integral action",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-104",
+   "review": "IB1Ir4oCP5k@186-234",
+   "exercise": "Derivative damping",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-106",
+   "review": "KLEH8RJsYgI@156-228",
+   "exercise": "Depth controller",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-107",
+   "review": "QpqczRkkfB0@125-240",
+   "exercise": "Speed controller",
+   "intro": "bg3Ra0B3cUc",
+   "reader": false
+  },
+  {
+   "id": "masc-109",
+   "review": "UfnwQD_5Bdw@234-376",
+   "exercise": "Surface fixes",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-110",
+   "review": "4gUQi2esgWs@621-680",
+   "exercise": "Compass calibration",
+   "intro": "cGI8mrIanpk",
+   "reader": false
+  },
+  {
+   "id": "masc-111",
+   "review": "RZd6XDx5VXo@588-714",
+   "exercise": "Angular rate and drift",
+   "intro": "C4TmeaIP9eU",
+   "reader": false
+  },
+  {
+   "id": "masc-112",
+   "review": "RZd6XDx5VXo@267-438",
+   "exercise": "Acceleration and velocity",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-113",
+   "review": "PZRJ3VDg1S0@154-225",
+   "exercise": "Pressure sensor calibration",
+   "intro": "xtKCkxkwNzM",
+   "reader": false
+  },
+  {
+   "id": "masc-114",
+   "review": "O_LQSVBdOi8@13-96",
+   "exercise": "Doppler velocity logs",
+   "intro": "-uJd1xDVG_c",
+   "reader": false
+  },
+  {
+   "id": "masc-115",
+   "review": "LjtgGiVFQVI@24-123",
+   "exercise": "Acoustic ranging",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "l21",
+   "review": "sIjtn8DfL1c@0-85",
+   "exercise": "Dead reckoning between fixes",
+   "intro": "IFeCIbljreY",
+   "reader": true
+  },
+  {
+   "id": "masc-117",
+   "review": "J_nh88bWI6o@1095-1200",
+   "exercise": "Sensor time alignment",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-118",
+   "review": "zFmO_b05jU4@101-215",
+   "exercise": "Uncertainty",
+   "intro": "zFmO_b05jU4",
+   "reader": false
+  },
+  {
+   "id": "masc-119",
+   "review": "zFmO_b05jU4@330-468",
+   "exercise": "Weighted sensor fusion",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-120",
+   "review": "zFmO_b05jU4@215-330",
+   "exercise": "Scalar Kalman update",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-122",
+   "review": "J_nh88bWI6o@935-1034",
+   "exercise": "Navigation trial",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "l15",
+   "review": "1NMpPZ86OTc@380-470",
+   "exercise": "Conflicting objectives",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "alpha",
+   "review": "Fzbc88OIn8c@323-383",
+   "exercise": "Modify Alpha",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l18",
+   "review": "YzTMROP4qos@946-1116",
+   "exercise": "Waypoint events",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "zig",
+   "review": "NTEHRjiAY2I@0-116",
+   "exercise": "ZigLeg behaviour",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l11",
+   "review": "hP6NiGzOLmI@172-307",
+   "exercise": "Contact life cycles",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-133",
+   "review": "8nCH-6cDtMk@240-350",
+   "exercise": "Custom behaviour",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-135",
+   "review": "v4BMwZOeVmY@53-107",
+   "exercise": "Sound in seawater",
+   "intro": "v4BMwZOeVmY",
+   "reader": false
+  },
+  {
+   "id": "masc-136",
+   "review": "Gx_4dyWL7-Y@18-169",
+   "exercise": "Frequency and wavelength",
+   "intro": "Gx_4dyWL7-Y",
+   "reader": false
+  },
+  {
+   "id": "masc-137",
+   "review": "ERMrgyIMxdg@113-215",
+   "exercise": "Pressure and decibels",
+   "intro": "CqnmYmTZDxA",
+   "reader": false
+  },
+  {
+   "id": "masc-138",
+   "review": "v4BMwZOeVmY@216-248",
+   "exercise": "Hydrophones",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-140",
+   "review": "umTSWJ3POOk@13-83",
+   "exercise": "Geometric spreading",
+   "intro": "umTSWJ3POOk",
+   "reader": false
+  },
+  {
+   "id": "masc-141",
+   "review": "EqM7qoWTJy0@532-592",
+   "exercise": "Absorption",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "ray",
+   "review": "ZnEgz_7mgq4@36-206",
+   "exercise": "Direct arrival",
+   "intro": "uyKvSe6Ltgs",
+   "reader": true
+  },
+  {
+   "id": "l12",
+   "review": "kkUfUeE14pI@226-376",
+   "exercise": "Budget an acoustic link",
+   "intro": "Ed4KkVo23kQ",
+   "reader": true
+  },
+  {
+   "id": "codec",
+   "review": "EOTWELxHY9E@6-155",
+   "exercise": "Efficient coding",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "goby",
+   "review": "_TL1MOF8Crs@429-568",
+   "exercise": "Schedule delayed traffic",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-153",
+   "review": "clsLOgarPwM@30-203",
+   "exercise": "Loss and retries",
+   "intro": "gNLNhT8c9O4",
+   "reader": false
+  },
+  {
+   "id": "masc-154",
+   "review": "kkUfUeE14pI@116-226",
+   "exercise": "Queues and freshness",
+   "intro": "7rLROSYcQU8",
+   "reader": false
+  },
+  {
+   "id": "l9",
+   "review": "ZXp7FWfeIGA@115-180",
+   "exercise": "Deliver a message",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "bridge",
+   "review": "bjH5qmKKpRk@162-283",
+   "exercise": "Diagnose a silent bridge",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "replan",
+   "review": "a6zXwTZKFR4@156-204",
+   "exercise": "Reassign missed visits",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l10",
+   "review": "wrn3xc2tAMM@733-793",
+   "exercise": "Plan a coverage pattern",
+   "intro": "Be5lL0pcAL4",
+   "reader": true
+  },
+  {
+   "id": "field",
+   "review": "P_tFzXagzlA@578-749",
+   "exercise": "Model a moving front",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "l14",
+   "review": "Kdsp6soqA7o@98-221",
+   "exercise": "Detection and classification",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "queue",
+   "review": "fCr6SKWlpAk@308-428",
+   "exercise": "Manage a classifier backlog",
+   "intro": "Yo7LG_JeJos",
+   "reader": true
+  },
+  {
+   "id": "threshold",
+   "review": "kEzvL6ZiIlM@51-224",
+   "exercise": "Decision costs",
+   "intro": "qjnYZLUx4II",
+   "reader": true
+  },
+  {
+   "id": "anneal",
+   "review": "8eTt0dCQy68@504-538",
+   "exercise": "Fit a front by annealing",
+   "intro": "8eTt0dCQy68",
+   "reader": true
+  },
+  {
+   "id": "l25",
+   "review": "vh2smjQyhp8@183-324",
+   "exercise": "Evaluate the estimate",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "logs",
+   "review": "9kFRecDU1bg@183-322",
+   "exercise": "Reconstruct a failed run",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "masc-189",
+   "review": "a9UrKTVEeZA@37-143",
+   "exercise": "Scientific analysis",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "defence",
+   "review": "GPVsHOlRBBI@33777-33900",
+   "exercise": "Defend the mission",
+   "intro": "vBU1hybL8uk",
+   "reader": true
+  },
+  {
+   "id": "f1",
+   "review": "i1T70Ev2AYs@0-36",
+   "exercise": "Choose an AUV, ROV or USV",
+   "intro": "l8QMKAIXiSs",
+   "reader": true
+  },
+  {
+   "id": "masc-064",
+   "review": "oScfs0F4GFE@0-63",
+   "exercise": "Added mass",
+   "intro": "oScfs0F4GFE",
+   "reader": false
+  },
+  {
+   "id": "masc-072",
+   "review": "aTMMX8NXJqw@0-103",
+   "exercise": "Reference-model comparison",
+   "intro": "local",
+   "reader": false
+  },
+  {
+   "id": "masc-108",
+   "review": "J9xrZcnUjJc@0-76",
+   "exercise": "Integrated controller trial",
+   "intro": "J9xrZcnUjJc",
+   "reader": false
+  },
+  {
+   "id": "l6",
+   "review": "DgPKE2d4OVg@0-135",
+   "exercise": "How the IvP Helm decides",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "recovery",
+   "review": "wLZ0EPDwd6g@0-25",
+   "exercise": "Recovery behaviour",
+   "intro": "vhA0rTt_iUg",
+   "reader": true
+  },
+  {
+   "id": "masc-142",
+   "review": "rcZfcn_fRWQ@0-132",
+   "exercise": "Sound-speed profiles",
+   "intro": "uLM7HDxtYsA",
+   "reader": false
+  },
+  {
+   "id": "masc-146",
+   "review": "3mpaU_uTGdQ@0-112",
+   "exercise": "Acoustic measurement practical",
+   "intro": "kUjpNXWESqI",
+   "reader": false
+  },
+  {
+   "id": "l13",
+   "review": "JOuJt4_TRP0@0-119",
+   "exercise": "Encode a CTD sample",
+   "intro": "local",
+   "reader": true
+  },
+  {
+   "id": "policy",
+   "review": "zC3HaY6YJLY@0-173",
+   "exercise": "Choose a sensor pair and link policy",
+   "intro": "D50Rhy4NTro",
+   "reader": true
+  },
+  {
+   "id": "masc-156",
+   "review": "m2hFoyinUOA@0-55",
+   "exercise": "Link integration trial",
+   "intro": "wBjkL-E7fmc",
+   "reader": false
+  },
+  {
+   "id": "masc-167",
+   "review": "UzUjtliAYYM@0-96",
+   "exercise": "CTD measurements",
+   "intro": "NTCxu2XvBbI",
+   "reader": false
+  },
+  {
+   "id": "adapt",
+   "review": "LQe5giRitgY@0-67",
+   "exercise": "Adapt a transect",
+   "intro": "LQe5giRitgY",
+   "reader": true
+  },
+  {
+   "id": "l22",
+   "review": "bAXveeBTZ3A@0-162",
+   "exercise": "Brief a simulated river mission",
+   "intro": "bAXveeBTZ3A",
+   "reader": true
+  },
+  {
+   "id": "region",
+   "review": "D7TCpiDJhQ8@0-91",
+   "exercise": "Survey limits and abort plan",
+   "intro": "D7TCpiDJhQ8",
+   "reader": true
+  },
+  {
+   "id": "l23",
+   "review": "0d3KHbGqSMA@0-108",
+   "exercise": "First river transect",
+   "intro": "0d3KHbGqSMA",
+   "reader": true
+  },
+  {
+   "id": "masc-188",
+   "review": "Tzgq2-_Yfqo@0-178",
+   "exercise": "Adaptive expedition",
+   "intro": "Tzgq2-_Yfqo",
+   "reader": false
+  }
+ ],
+ "entryScript": "/MASC/assets/index-D9BUixK5.js"
+}

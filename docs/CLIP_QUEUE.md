@@ -10,7 +10,7 @@ The course review column counts a recorded content review of the course candidat
 
 | Module | Rows | Boundaries | Whole | Start only | Source only | Gap | Course content reviewed | Pages 1× | Both origins, new checks |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 · Marine robotics fundamentals | 10 | 8 | 1 | 0 | 1 | 0 | 10 | 8 | 3 |
+| 0 · Marine robotics fundamentals | 10 | 8 | 1 | 0 | 1 | 0 | 10 | 9 | 3 |
 | 1 · Linux, Git and development tools | 8 | 7 | 0 | 1 | 0 | 0 | 6 | 5 | 1 |
 | 2 · C++ for Nautilus | 20 | 4 | 0 | 16 | 0 | 0 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 4 | 0 | 6 | 0 | 0 | 7 | 7 | 0 |
@@ -27,7 +27,7 @@ The course review column counts a recorded content review of the course candidat
 | 14 · Oceanographic sensing and decisions | 10 | 4 | 1 | 3 | 2 | 0 | 8 | 7 | 0 |
 | 15 · Adaptive scientific missions | 8 | 3 | 1 | 0 | 4 | 0 | 7 | 6 | 0 |
 | 16 · Final Nautilus research expedition | 6 | 2 | 0 | 0 | 3 | 1 | 3 | 3 | 0 |
-| Total | 190 | 90 | 4 | 37 | 37 | 22 | 124 | 111 | 7 |
+| Total | 190 | 90 | 4 | 37 | 37 | 22 | 124 | 112 | 7 |
 
 ## Transcript selections
 
@@ -68,7 +68,7 @@ The review player uses the [YouTube IFrame API](https://developers.google.com/yo
 | 4 · [masc-004](https://benhaddley.github.io/MASC/#/review/masc-004) | Run two thrust settings and identify which reaches a higher steady speed. | Boundaries | 308 | 485 | — | [PgKLecsFYFw](https://www.youtube.com/watch?v=PgKLecsFYFw&t=308s) | 2IDCuhZ9mAU 11–33 | masc-004 |
 | 5 · [masc-005](https://benhaddley.github.io/MASC/#/review/masc-005) | Compare a rudder command at rest and while moving. | Boundaries | 198 | 252 | — | [FTUiUOcFtWg](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=198s) | EhqxmbCnGFo 20–51 | masc-005 |
 | 6 · [f2](https://benhaddley.github.io/MASC/#/review/f2) | Trace one compass reading through the controller to the next measured heading. | Boundaries | 95 | 272 | — | [dynSWBXu9aA](https://www.youtube.com/watch?v=dynSWBXu9aA&t=95s) | tUs2nyDcls8 22–53 | f2 |
-| 7 · [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) | Dive the vehicle and explain which measurements become unavailable. | Boundaries | 273 | 363 | — | [FTUiUOcFtWg](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=273s) | Public check outstanding | masc-007 |
+| 7 · [masc-007](https://benhaddley.github.io/MASC/#/review/masc-007) | Dive the vehicle and explain which measurements become unavailable. | Boundaries | 273 | 363 | — | [FTUiUOcFtWg](https://www.youtube.com/watch?v=FTUiUOcFtWg&t=273s) | jQHTi-vm8ww 0–32 | masc-007 |
 | 8 · [masc-008](https://benhaddley.github.io/MASC/#/review/masc-008) | Choose a survey time that leaves a stated recovery reserve. | Boundaries | 64 | 150 | — | [b_AlFtX4TdI](https://www.youtube.com/watch?v=b_AlFtX4TdI&t=64s) | 6T86ytUX0Ak 0–45 | masc-008 |
 | 9 · [masc-009](https://benhaddley.github.io/MASC/#/review/masc-009) | Arrange launch, transit, sample, return and recovery with valid transitions. | Boundaries | 10 | 82 | — | [hP6NiGzOLmI](https://www.youtube.com/watch?v=hP6NiGzOLmI&t=10s) | Playback unverified | masc-009 |
 | 10 · [masc-010](https://benhaddley.github.io/MASC/#/review/masc-010) | Pilot through two gates, surface and save a replay with the original vehicle ID. | Source only | — | — | — | [ITvtZgz4UQk](https://www.youtube.com/watch?v=ITvtZgz4UQk) | JmrcRl5Jna4 15–52 | masc-010 |

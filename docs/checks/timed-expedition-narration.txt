@@ -1,0 +1,8 @@
+https://benhaddley.github.io/MASC/ module 16 rate 1 prior credits in test profile 5
+l26 23 expected 23 moved 83 s
+masc-186 23 expected 23 moved 161 s
+masc-187 19 expected 19 moved 239 s
+masc-188 23 expected 23 moved 333 s
+masc-189 23 expected 23 moved 434 s
+defence 23 expected 23 moved 514 s
+134 passages, one Play gesture, stopped for activity [ '#/learn/defence', 0, 0 ]

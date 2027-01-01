@@ -1,5 +1,9 @@
 # MASC · Marine Autonomy, Sensing and Communications
 
+[Start or resume a lesson](https://benhaddley.github.io/MASC/#/learn) · [Review the 190 proposed video cuts](https://benhaddley.github.io/MASC/#/review) · [Playback results by lesson](docs/ASSIGNMENT_AUDIT.md) · [Release checks and screenshots](docs/TIMED_RELEASE.md)
+
+Try [the baseline survey](https://benhaddley.github.io/MASC/#/learn/masc-187) and [the two-vehicle survey](https://benhaddley.github.io/MASC/#/learn/masc-188). Choose **Use MASC demo** when a video is offered. Step through a sensor outage, then reveal the reference front to judge the routes. The review page keeps proposed videos and the current student introductions separate.
+
 [Charles River survey](https://benhaddley.github.io/MASC/#/survey) · [Field guide, readings and model limits](docs/RIVER_SURVEY.md)
 
 Balance Nautilus, check its steering against an exact solution and schedule two acoustic modems. Inject a sensor outage, compare two survey routes and test your Python analysis in the browser. The optional survey links 46 course lessons. Its measurements are simulated.
@@ -8,7 +12,7 @@ Balance Nautilus, check its steering against an exact solution and schedule two 
 
 See [the river trial and checks](docs/RIVER_RELEASE.md), [video evidence and missing clips by module](docs/RIVER_VIDEO_AUDIT.md#current-results), [a video lesson](docs/student/23-video.png), [a guided assignment](docs/student/24-exercise.png) and [the running laboratory](docs/student/25-laboratory.png).
 
-Open [the first lesson](https://benhaddley.github.io/MASC/#/learn/f1), scroll to **Investigate further** and select **Balance Nautilus before launch**. Record a trial with the battery forward, move it to the centre, then inspect the result. The [field study guide](docs/FIELD_STUDIES.md) maps all 21 optional investigations to their lessons. The [video queue](docs/CLIP_QUEUE.md) separates proposed chapter positions from tested introductions.
+Open [the first lesson](https://benhaddley.github.io/MASC/#/learn/f1), scroll to **Investigate further** and select **Balance Nautilus before launch**. Record a trial with the battery forward, move it to the centre, then inspect the result. The [field study guide](docs/FIELD_STUDIES.md) maps all 21 optional investigations to their lessons. See the [timing and language checks](docs/CLIP_REPAIRS.md) for the decisions behind the proposed introductions.
 
 The map links 17 modules. The original 64 reading units remain available alongside their practical activities. Choose **Your work** at the bottom of the map to transfer the course, reader and lab together.
 

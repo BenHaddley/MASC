@@ -1,0 +1,11 @@
+f1 17 expected 17 moved 59 s
+masc-002 18 expected 18 moved 111 s
+masc-003 20 expected 20 moved 167 s
+masc-004 22 expected 22 moved 235 s
+masc-005 18 expected 18 moved 289 s
+f2 22 expected 22 moved 357 s
+masc-007 19 expected 19 moved 414 s
+masc-008 19 expected 19 moved 479 s
+masc-009 21 expected 21 moved 535 s
+masc-010 19 expected 19 moved 592 s
+195 passages, one Play gesture, stopped for activity [ '#/learn/masc-010', 0, 0 ]

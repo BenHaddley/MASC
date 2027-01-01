@@ -4,8 +4,8 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 
 | Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages passed at 1× | Pages unresolved among assigned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 112 | 112 | 112 | 78 | 48 | 111 | 111 | 1 |
-| 0 · Marine robotics fundamentals | 10 | 9 | 9 | 9 | 1 | 1 | 8 | 8 | 1 |
+| All | 190 | 112 | 112 | 112 | 78 | 48 | 112 | 112 | 0 |
+| 0 · Marine robotics fundamentals | 10 | 9 | 9 | 9 | 1 | 1 | 9 | 9 | 0 |
 | 1 · Linux, Git and development tools | 8 | 5 | 5 | 5 | 3 | 3 | 5 | 5 | 0 |
 | 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |

@@ -1,5 +1,6 @@
 // Real YouTube, no request interception, fake clock, fabricated player events or altered headers.
 // Run with BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs l2 f1 l12
+import { observePrompt } from './player-prompts.mjs'
 import { chromium, firefox, webkit } from 'playwright'
 import { appendFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { originals } from '../src/core/videos.ts'
@@ -49,9 +50,15 @@ async function probe(c) {
     end: c.end,
     url,
     date: new Date().toISOString(),
+    origin: new URL(url).origin,
+    planned: FULL ? 'full' : 'sample',
+    replayPlanned: !!(FULL && process.env.FULL_REPLAY && process.env.NORMAL_SPEED),
     engine: browser.browserType().name(),
   }
   const box = page.locator('.clip')
+  // Replay creates another official frame. Its visible player prompts and
+  // consent state are independent of the first frame.
+  let replayPrompt
   const button = (name) => box.getByRole('button', { name })
   const state = async () =>
     box.evaluate((el) => ({
@@ -68,14 +75,10 @@ async function probe(c) {
       if (condition(d)) return d.t
       const embedded = page.frames().find((f) => f.url().startsWith('https://www.youtube.com/embed/'))
       if (embedded && d.phase !== 'playing') {
-        const visible = await embedded
-          .locator('.ytp-error-content-wrap:visible, .ytp-error-content:visible')
-          .allInnerTexts()
-          .catch(() => [])
-        if (visible.some((text) => /sign in|confirm you.re not a bot|login required/i.test(text))) {
-          log.signInReported = true
-          throw Error('The player requires sign-in. Review stopped.')
-        }
+        await observePrompt(embedded, replayPrompt ?? log)
+        if (replayPrompt?.skipClicked) log.replaySkipClicked = true
+        if (replayPrompt?.signInReported) log.signInReported = true
+        if (log.signInReported) throw Error('The player requires sign-in. Review stopped.')
       }
       await page.waitForTimeout(170)
     } while (Date.now() - before < timeout)
@@ -167,9 +170,19 @@ async function probe(c) {
     log.rate = await frame.evaluate(() => document.querySelector('video')?.playbackRate)
     if (FULL && process.env.SHOTS?.split(',').includes(c.id) && c.end - c.start > 12) {
       await page.mouse.move(20, 100)
-      const moment = c.start + 0.77 * (c.end - c.start)
-      await wait((d) => d.phase === 'playing' && d.t >= moment, (c.end - c.start + 12) * 1000)
-      await page.screenshot({ path: OUT + '/' + c.id + '-example.png' })
+      // Inspect the labelled player in context, including the final teaching
+      // point. Leave the media clock alone. Keep review stills outside the app.
+      const points = process.env.CHECK_BOUNDARIES
+        ? [
+            ['middle', c.start + 0.5 * (c.end - c.start)],
+            ['closing', c.end - 1.2],
+          ]
+        : [['example', c.start + 0.77 * (c.end - c.start)]]
+      for (const [label, moment] of points) {
+        const time = await wait((d) => d.phase === 'playing' && d.t >= moment, (c.end - c.start + 12) * 1000)
+        log[label + 'ObservedAt'] = time
+        await page.screenshot({ path: OUT + '/' + c.id + '-' + label + '.png' })
+      }
     }
     if (!FULL && c.end - c.start > 16) {
       // Use the supported IFrame API. A sampled endpoint is NOT a full viewing.
@@ -210,6 +223,7 @@ async function probe(c) {
       log.watched = history?.watched
       log.seeks = history?.seeks
     }
+    replayPrompt = {}
     await button('Replay segment').click()
     log.replay = await startPlayback('replay', (d) => d.phase === 'playing' && d.t >= c.start && d.t <= c.start + 2)
     log.replayed = await wait((d) => d.phase === 'playing' && d.t > log.replay + 0.5)
@@ -284,6 +298,9 @@ async function probe(c) {
       .innerText({ timeout: 300 })
       .catch(() => null)
   } finally {
+    log.stop = log.signInReported
+      ? 'sign-in'
+      : (log.interruptedPlay?.stop ?? log.initialPlay?.stop ?? (log.ok ? 'end' : 'unverified'))
     await page.close()
     if (log.signInReported) queue.length = 0
     appendFileSync(OUT + '/results.jsonl', JSON.stringify(log) + '\n')
