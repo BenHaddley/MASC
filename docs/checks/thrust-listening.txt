@@ -1,0 +1,16 @@
+masc-004 chunks 22 moved 22 tail {
+  id: 'masc-004',
+  from: 0,
+  at: 1798833888425,
+  text: 'v=T24v=\\sqrt{\\frac{T}{24}}v=24T​​',
+  to: 6.786629,
+  until: 1798833895297
+}
+masc-004 84 {
+  started: 0,
+  ended: 0,
+  errors: 0,
+  tail: undefined,
+  pending: false,
+  playing: false
+}

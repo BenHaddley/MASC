@@ -4,23 +4,23 @@ Generated from the current curriculum with `npm run audit:videos -- --write`. Nu
 
 | Module | Lessons | Assigned YouTube | Unique sources | Distinct verified cuts | MASC first / unresolved | Failed HTTP candidates | Pages passed | Pages passed at 1× | Pages unresolved among assigned |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| All | 190 | 106 | 106 | 106 | 84 | 53 | 97 | 97 | 9 |
-| 0 · Marine robotics fundamentals | 10 | 7 | 7 | 7 | 3 | 3 | 5 | 5 | 2 |
+| All | 190 | 106 | 106 | 106 | 84 | 53 | 106 | 106 | 0 |
+| 0 · Marine robotics fundamentals | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
 | 1 · Linux, Git and development tools | 8 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 0 |
 | 2 · C++ for Nautilus | 20 | 17 | 17 | 17 | 3 | 3 | 17 | 17 | 0 |
 | 3 · Python for marine data | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
 | 4 · Physics and mathematics | 12 | 9 | 9 | 9 | 3 | 3 | 9 | 9 | 0 |
-| 5 · Submarine hydrodynamics | 12 | 7 | 7 | 7 | 5 | 3 | 6 | 6 | 1 |
-| 6 · MOOS-IvP middleware | 14 | 1 | 1 | 1 | 13 | 1 | 0 | 0 | 1 |
+| 5 · Submarine hydrodynamics | 12 | 7 | 7 | 7 | 5 | 3 | 7 | 7 | 0 |
+| 6 · MOOS-IvP middleware | 14 | 1 | 1 | 1 | 13 | 1 | 1 | 1 | 0 |
 | 7 · ROS 2 robotics | 10 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 0 |
-| 8 · Feedback and PID control | 12 | 6 | 6 | 6 | 6 | 5 | 5 | 5 | 1 |
-| 9 · Navigation and sensor fusion | 14 | 7 | 7 | 7 | 7 | 6 | 6 | 6 | 1 |
-| 10 · Autonomous behaviours | 12 | 3 | 3 | 3 | 9 | 4 | 1 | 1 | 2 |
+| 8 · Feedback and PID control | 12 | 6 | 6 | 6 | 6 | 5 | 6 | 6 | 0 |
+| 9 · Navigation and sensor fusion | 14 | 7 | 7 | 7 | 7 | 6 | 7 | 7 | 0 |
+| 10 · Autonomous behaviours | 12 | 3 | 3 | 3 | 9 | 4 | 3 | 3 | 0 |
 | 11 · Underwater acoustics | 12 | 9 | 9 | 9 | 3 | 3 | 9 | 9 | 0 |
 | 12 · Underwater communications | 10 | 5 | 5 | 5 | 5 | 1 | 5 | 5 | 0 |
 | 13 · Multi-vehicle autonomy | 10 | 3 | 3 | 3 | 7 | 3 | 3 | 3 | 0 |
 | 14 · Oceanographic sensing and decisions | 10 | 7 | 7 | 7 | 3 | 3 | 7 | 7 | 0 |
-| 15 · Adaptive scientific missions | 8 | 6 | 6 | 6 | 2 | 2 | 5 | 5 | 1 |
+| 15 · Adaptive scientific missions | 8 | 6 | 6 | 6 | 2 | 2 | 6 | 6 | 0 |
 | 16 · Final Nautilus research expedition | 6 | 3 | 3 | 3 | 3 | 1 | 3 | 3 | 0 |
 
 A primary clip needs content review, a matching public source with embedding allowed, a full HTTP playback test with pause and replay, and no conflicting use of the excerpt. Pages results are recorded separately. A failed test counts a current excerpt that failed here. A creator block or a missing demonstration can leave a gap without a playback attempt.
@@ -212,7 +212,7 @@ The original 16 explainers are revision activities. They contribute zero to the 
 | [ray](https://benhaddley.github.io/MASC/#/learn/ray) | [The Organic Chemistry Tutor](https://www.youtube.com/watch?v=uyKvSe6Ltgs&t=10s) · uyKvSe6Ltgs | Angle of Elevation and Depression Word Problems Trigonometry, Finding Sides, Angles, Right Triangles | 00:00:10–00:00:51 | YouTube | The example supplies 800 feet of horizontal range and 30 degrees above horizontal. End after the definition of elevation. Transfer the geometry to the direct acoustic path. | [FPSchazly · Dangerous Waters Concepts: Sound Speed Profile](https://www.youtube.com/watch?v=Euy8U763N4I) · The opening describes named sound profiles in a game. It does not give the geometry for a direct arrival. |
 | [masc-145](https://benhaddley.github.io/MASC/#/learn/masc-145) | [Telecom Education](https://www.youtube.com/watch?v=7EnncEkFLhA&t=12s) · 7EnncEkFLhA | Fading & Multipath Explained – Fast Fading, Rayleigh vs Rician, Delay Spread (LTE / 5G) | 00:00:12–00:00:47 | YouTube | Compare a direct radio path with reflected copies. Stop after the receiver adds the paths, before constructive interference. Apply only the geometry to sound. | [WiredWhite · Design of a MATLAB-Based Underwater Acoustic Communication Simulator](https://www.youtube.com/watch?v=5HN3zJ3jNG0) · At 6:36–7:05 the simulator lists the multipath model with Doppler and noise. That passage does not show how to pair received timestamps with one transmission. Use the timed arrivals in the MASC exercise. |
 | [masc-146](https://benhaddley.github.io/MASC/#/learn/masc-146) | [iXblue Pty Ltd](https://www.youtube.com/watch?v=kUjpNXWESqI&t=6s) · kUjpNXWESqI | Sound Velocity Probes //iXblue // Marine Survey Specialists | 00:00:06–00:00:40 | YouTube | Begin at the two probe styles. Follow a portable probe lowered by hand. The vessel must stop. Pause at the shallow-water use case before moving to larger boats. | See primary review |
-| [l12](https://benhaddley.github.io/MASC/#/learn/l12) | [Edgaged](https://www.youtube.com/watch?v=Ed4KkVo23kQ) · Ed4KkVo23kQ | Transmission Delay vs Propagation Delay: The Ultimate Guide | 00:00:00–00:00:47 | YouTube | Captions contrast packet length over rate at 12 s with distance over speed at 26 s. Stop after the fibre and copper comparison, before the recap. | See primary review |
+| [l12](https://benhaddley.github.io/MASC/#/learn/l12) | [Edgaged](https://www.youtube.com/watch?v=Ed4KkVo23kQ) · Ed4KkVo23kQ | Transmission Delay vs Propagation Delay: The Ultimate Guide | 00:00:00–00:00:36 | YouTube | The speaker names the two delays, relates packet length to bit rate at 12–23 s, then traces a single bit across a link at 24–36 s. Stop after distance and propagation speed, before the equation is restated. Have the student calculate both times and replace the radio path by water. | See primary review |
 | [masc-148](https://benhaddley.github.io/MASC/#/learn/masc-148) | [Steven Gordon](https://www.youtube.com/watch?v=ueqoG3yovHU&t=13s) · ueqoG3yovHU | Packets in Networking (Part 3) - Packet Size | 00:00:13–00:00:48 | YouTube | English cues at 13, 25, 37 and 47 s. Begin with packet size. Identify the minimum header size and pause at the required packet fields, before optional fields. | See primary review |
 | [modem](https://benhaddley.github.io/MASC/#/learn/modem) | [MATLAB](https://www.youtube.com/watch?v=Ufe0GRQMMvc) · Ufe0GRQMMvc | Design Acoustic Communication Channel Propagation and Modulation Schemes &#124; AUV Deep Dive, Part 5 | 00:00:00–00:02:11 | MASC · No verified command demonstration | Opening caption located. Full explanation still needs review. | No distinct result in the search shortlist for “WHOI Micro Modem Goby DCCL packet”. Use the local activity. |
 | [l13](https://benhaddley.github.io/MASC/#/learn/l13) | [CSIRO](https://www.youtube.com/watch?v=JOuJt4_TRP0) · JOuJt4_TRP0 | Measuring our oceans on RV Investigator | 00:00:00–00:01:59 | MASC · Visual review pending | No usable English captions. Needs a person to watch it. | [euronews · Echoes From The Deep - futuris](https://www.youtube.com/watch?v=62MN0QhqpWI) · Detection and processing on a remote device at 19–49 s. No CTD value is quantised or reconstructed. |

@@ -1,0 +1,392 @@
+{
+ "base": "https://benhaddley.github.io/MASC/",
+ "date": "2027-01-01T19:58:17.934Z",
+ "browser": "161.0.8219.4",
+ "errors": [],
+ "checks": [
+  {
+   "id": "f1",
+   "reader": "Introduction to marine robotics",
+   "order": 1,
+   "assignment": "Choose an AUV, ROV or USV"
+  },
+  {
+   "id": "f2",
+   "reader": "Sensors, actuators and the mission loop",
+   "order": 6,
+   "assignment": "Sense, decide, act"
+  },
+  {
+   "id": "f3",
+   "reader": "Charts, bearings and velocity",
+   "order": 50,
+   "assignment": "Local charts and bearings"
+  },
+  {
+   "id": "f4",
+   "reader": "Feedback and steering",
+   "order": 97,
+   "assignment": "Close the feedback loop"
+  },
+  {
+   "id": "f5",
+   "reader": "Linux, the terminal and Git",
+   "order": 12,
+   "assignment": "Navigate a shell and start a repository"
+  },
+  {
+   "id": "l1",
+   "reader": "Prepare a robotics workstation",
+   "order": 11,
+   "assignment": "Choose a development environment"
+  },
+  {
+   "id": "bench",
+   "reader": "Build and inspect the toolchain",
+   "order": 16,
+   "assignment": "Compile and link"
+  },
+  {
+   "id": "l2",
+   "reader": "Write a C++ route calculator",
+   "order": 24,
+   "assignment": "Range to a waypoint"
+  },
+  {
+   "id": "objects",
+   "reader": "Functions, classes and debugging",
+   "order": 37,
+   "assignment": "Debug a controller class"
+  },
+  {
+   "id": "l3",
+   "reader": "A vehicle made of processes",
+   "order": 73,
+   "assignment": "A vehicle made of processes"
+  },
+  {
+   "id": "b1",
+   "reader": "Launch the MOOS database",
+   "order": 74,
+   "assignment": "Launch MOOSDB"
+  },
+  {
+   "id": "b2",
+   "reader": "Scope variables with uXMS and uMS",
+   "order": 75,
+   "assignment": "Scope variables"
+  },
+  {
+   "id": "b3",
+   "reader": "Inject a test value with uPokeDB",
+   "order": 76,
+   "assignment": "Inject a test value"
+  },
+  {
+   "id": "b4",
+   "reader": "Launch processes with pAntler",
+   "order": 77,
+   "assignment": "Launch with pAntler"
+  },
+  {
+   "id": "b5",
+   "reader": "Script time and record history",
+   "order": 78,
+   "assignment": "Timed messages and history"
+  },
+  {
+   "id": "b6",
+   "reader": "Break the pXRelay stalemate",
+   "order": 79,
+   "assignment": "Diagnose pXRelay"
+  },
+  {
+   "id": "l4",
+   "reader": "Write a MOOS application",
+   "order": 81,
+   "assignment": "Write a MOOS application"
+  },
+  {
+   "id": "tester",
+   "reader": "Test output and budget work",
+   "order": 83,
+   "assignment": "Test timing and output"
+  },
+  {
+   "id": "l5",
+   "reader": "Sound rays in a layered ocean",
+   "order": 143,
+   "assignment": "Rays in a layered ocean"
+  },
+  {
+   "id": "ray",
+   "reader": "Calculate a direct arrival angle",
+   "order": 144,
+   "assignment": "Direct arrival"
+  },
+  {
+   "id": "l6",
+   "reader": "How the IvP Helm decides",
+   "order": 123,
+   "assignment": "How the IvP Helm decides"
+  },
+  {
+   "id": "alpha",
+   "reader": "Modify the Alpha mission",
+   "order": 126,
+   "assignment": "Modify Alpha"
+  },
+  {
+   "id": "bravo",
+   "reader": "Bravo loiters, dives and resurfaces",
+   "order": 127,
+   "assignment": "Loiter and surface"
+  },
+  {
+   "id": "l7",
+   "reader": "Connect two vehicle communities",
+   "order": 157,
+   "assignment": "Connect two communities"
+  },
+  {
+   "id": "paths",
+   "reader": "Assign and order visit points",
+   "order": 161,
+   "assignment": "Assign survey points"
+  },
+  {
+   "id": "l8",
+   "reader": "Move a simulation across hosts",
+   "order": 158,
+   "assignment": "Distribute a simulation"
+  },
+  {
+   "id": "replan",
+   "reader": "Replan from actual visits",
+   "order": 162,
+   "assignment": "Reassign missed visits"
+  },
+  {
+   "id": "l9",
+   "reader": "Deliver an inter-vehicle message",
+   "order": 159,
+   "assignment": "Deliver a message"
+  },
+  {
+   "id": "bridge",
+   "reader": "Diagnose silent sensor bridges",
+   "order": 160,
+   "assignment": "Diagnose a silent bridge"
+  },
+  {
+   "id": "l10",
+   "reader": "Design a coverage pattern",
+   "order": 163,
+   "assignment": "Plan a coverage pattern"
+  },
+  {
+   "id": "roc",
+   "reader": "Trade detection against false alarms",
+   "order": 173,
+   "assignment": "Detection trade-offs"
+  },
+  {
+   "id": "l11",
+   "reader": "Create and retire contact behaviours",
+   "order": 130,
+   "assignment": "Contact life cycles"
+  },
+  {
+   "id": "fuse",
+   "reader": "Merge a hazard report and score it",
+   "order": 176,
+   "assignment": "Combine reports"
+  },
+  {
+   "id": "l12",
+   "reader": "Budget an acoustic link",
+   "order": 147,
+   "assignment": "Budget an acoustic link"
+  },
+  {
+   "id": "modem",
+   "reader": "Follow a packet through Goby",
+   "order": 149,
+   "assignment": "Follow a Goby packet"
+  },
+  {
+   "id": "goby",
+   "reader": "Schedule delayed traffic",
+   "order": 152,
+   "assignment": "Schedule delayed traffic"
+  },
+  {
+   "id": "l13",
+   "reader": "Encode a CTD sample",
+   "order": 150,
+   "assignment": "Encode a CTD sample"
+  },
+  {
+   "id": "codec",
+   "reader": "Compress unevenly distributed data",
+   "order": 151,
+   "assignment": "Efficient coding"
+  },
+  {
+   "id": "l14",
+   "reader": "Separate detection from classification",
+   "order": 171,
+   "assignment": "Detection and classification"
+  },
+  {
+   "id": "queue",
+   "reader": "Manage the classifier backlog",
+   "order": 172,
+   "assignment": "Manage a classifier backlog"
+  },
+  {
+   "id": "l15",
+   "reader": "Optimise conflicting behaviour scores",
+   "order": 125,
+   "assignment": "Conflicting objectives"
+  },
+  {
+   "id": "threshold",
+   "reader": "Choose a decision threshold",
+   "order": 174,
+   "assignment": "Decision costs"
+  },
+  {
+   "id": "l16",
+   "reader": "Build a heading preference",
+   "order": 124,
+   "assignment": "Heading preferences"
+  },
+  {
+   "id": "policy",
+   "reader": "Choose a link policy and sensor pair",
+   "order": 155,
+   "assignment": "Choose a sensor pair and link policy"
+  },
+  {
+   "id": "l17",
+   "reader": "Estimate object resemblance",
+   "order": 175,
+   "assignment": "Object resemblance"
+  },
+  {
+   "id": "competition",
+   "reader": "Run a paired search trial",
+   "order": 166,
+   "assignment": "Paired survey trial"
+  },
+  {
+   "id": "l18",
+   "reader": "Detect a waypoint event",
+   "order": 128,
+   "assignment": "Waypoint events"
+  },
+  {
+   "id": "zig",
+   "reader": "Turn a pulse into a ZigLeg",
+   "order": 129,
+   "assignment": "ZigLeg behaviour"
+  },
+  {
+   "id": "l19",
+   "reader": "Measure an ocean front",
+   "order": 168,
+   "assignment": "Locate an ocean front"
+  },
+  {
+   "id": "field",
+   "reader": "Construct a moving front model",
+   "order": 169,
+   "assignment": "Model a moving front"
+  },
+  {
+   "id": "l20",
+   "reader": "Filter readings and fit parameters",
+   "order": 170,
+   "assignment": "Filter and fit"
+  },
+  {
+   "id": "anneal",
+   "reader": "Test an annealing schedule",
+   "order": 177,
+   "assignment": "Fit a front by annealing"
+  },
+  {
+   "id": "l21",
+   "reader": "Navigate between position fixes",
+   "order": 116,
+   "assignment": "Dead reckoning between fixes"
+  },
+  {
+   "id": "adapt",
+   "reader": "Adapt a transect to the front",
+   "order": 178,
+   "assignment": "Adapt a transect"
+  },
+  {
+   "id": "l22",
+   "reader": "Brief the Charles River exercise",
+   "order": 179,
+   "assignment": "Brief a simulated river mission"
+  },
+  {
+   "id": "region",
+   "reader": "Check a working area and abort plan",
+   "order": 180,
+   "assignment": "Survey limits and abort plan"
+  },
+  {
+   "id": "l23",
+   "reader": "Log the first river transect",
+   "order": 181,
+   "assignment": "First river transect"
+  },
+  {
+   "id": "share",
+   "reader": "Add a collaborator’s observations",
+   "order": 164,
+   "assignment": "Share observations"
+  },
+  {
+   "id": "l24",
+   "reader": "Handle a sensor outage",
+   "order": 182,
+   "assignment": "Sensor outage"
+  },
+  {
+   "id": "recovery",
+   "reader": "Rehearse autonomous recovery",
+   "order": 132,
+   "assignment": "Recovery behaviour"
+  },
+  {
+   "id": "l25",
+   "reader": "Evaluate the front estimate",
+   "order": 183,
+   "assignment": "Evaluate the estimate"
+  },
+  {
+   "id": "logs",
+   "reader": "Reconstruct a failed run",
+   "order": 184,
+   "assignment": "Reconstruct a failed run"
+  },
+  {
+   "id": "l26",
+   "reader": "Build the research mission",
+   "order": 185,
+   "assignment": "Build the research mission"
+  },
+  {
+   "id": "defence",
+   "reader": "Defend your final mission",
+   "order": 190,
+   "assignment": "Defend the mission"
+  }
+ ]
+}

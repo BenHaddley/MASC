@@ -1,0 +1,130 @@
+{
+ "deployedCommit": "768afd7e557750127782c74e08806483c78dc366",
+ "workflow": "https://github.com/BenHaddley/MASC/actions/runs/53190870611",
+ "cold": [
+  {
+   "date": "2027-01-01T19:58:03.685Z",
+   "browser": "161.0.8219.4",
+   "ready": 819.5025,
+   "url": "https://benhaddley.github.io/MASC/",
+   "title": "Course overview · MASC",
+   "coldDOMContentMs": 416.70000000298023,
+   "heap": 14856520,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-oFuDcahF.js",
+   "compiler": 0
+  },
+  {
+   "date": "2027-01-01T19:58:04.715Z",
+   "browser": "161.0.8219.4",
+   "ready": 653.324208,
+   "url": "https://benhaddley.github.io/MASC/#/learn/l2",
+   "title": "Range to a waypoint",
+   "coldDOMContentMs": 260.79999999701977,
+   "heap": 19836900,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-oFuDcahF.js",
+   "compiler": 0
+  },
+  {
+   "date": "2027-01-01T19:58:05.712Z",
+   "browser": "161.0.8219.4",
+   "ready": 716.4444160000003,
+   "url": "https://benhaddley.github.io/MASC/#/learn/f4",
+   "title": "Close the feedback loop",
+   "coldDOMContentMs": 272.40000000596046,
+   "heap": 20039524,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-oFuDcahF.js",
+   "compiler": 0
+  },
+  {
+   "date": "2027-01-01T19:58:06.716Z",
+   "browser": "161.0.8219.4",
+   "ready": 659.3845839999994,
+   "url": "https://benhaddley.github.io/MASC/#/learn/l12",
+   "title": "Budget an acoustic link",
+   "coldDOMContentMs": 268.79999999701977,
+   "heap": 19077944,
+   "entry": "https://benhaddley.github.io/MASC/assets/index-oFuDcahF.js",
+   "compiler": 0
+  }
+ ],
+ "heading": {
+  "url": "https://benhaddley.github.io/MASC/#/lab/heading",
+  "browser": "161.0.8219.4",
+  "wall": 5837.600875,
+  "first": {
+   "heading": "75.02089480812168",
+   "depth": "6.4",
+   "speed": "1.5",
+   "rudder": "6.56557226537352",
+   "command": "9.048624886795892",
+   "time": "0.2",
+   "physics": "beginner",
+   "buildMs": "5032.699999988079",
+   "memory": "262144",
+   "calls": "4",
+   "runtimeMs": "0.29999999701976776"
+  },
+  "files": [
+   {
+    "file": "bundle.js",
+    "assetBytes": 254250,
+    "wireBody": 27904,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm-resources.tar.bin",
+    "assetBytes": 4300576,
+    "wireBody": 4302407,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core.wasm.bin",
+    "assetBytes": 22594270,
+    "wireBody": 22667455,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core2.wasm.bin",
+    "assetBytes": 13789,
+    "wireBody": 14351,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core3.wasm.bin",
+    "assetBytes": 1597,
+    "wireBody": 1824,
+    "encoding": "gzip",
+    "worker": false
+   },
+   {
+    "file": "llvm.core4.wasm.bin",
+    "assetBytes": 467,
+    "wireBody": 669,
+    "encoding": "gzip",
+    "worker": false
+   }
+  ],
+  "bytes": 27164949
+ },
+ "engineering": {
+  "end": {
+   "heading": "89.96823812850732",
+   "depth": "5.686388118482338",
+   "speed": "1.5023378203214908",
+   "rudder": "0.014007151343157833",
+   "command": "0.04479883448001374",
+   "time": "60",
+   "physics": "engineering",
+   "buildMs": "149.70000000298023",
+   "memory": "262144",
+   "calls": "1200",
+   "runtimeMs": "10.800000011920929"
+  },
+  "meanUs": 9.000000009934107
+ },
+ "archive": "Native archive verified 39"
+}
