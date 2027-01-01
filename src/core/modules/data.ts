@@ -324,8 +324,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-034', 'masc-041'],
     success: 'Every row has its own time, depth and temperature as numbers, even if the columns are in another order.',
-    watch: 'In the small data set, what is the key and what is stored under it?',
-    after: 'The video uses pandas, an extra library. You’ll use the csv tool that comes with Python, so the script runs anywhere.',
+    watch: 'Which line names the fields? What symbol separates one field from the next?',
+    after: 'A contact list has names and addresses. A dive log has timestamps and sensor values. Read the header first, so a change in column order will not silently swap time and depth.',
     explain: [
       'A CSV file is plain text. Each line is a row, and commas separate the values. The first line names the columns.',
       '`csv.DictReader` reads the file and gives you each row as a dictionary. You ask for `line["depth"]` by name, so nothing breaks if someone adds a column or changes the order.',
@@ -630,8 +630,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-030', 'masc-042'],
     success: 'The mean uses only readings so far, works from the first one, and you can say how many samples late it is.',
-    watch: 'With a window of five, why do the first four rows have no value?',
-    after: 'The video leaves those four blank. Nautilus needs an answer from the start, so yours uses whatever it has so far.',
+    watch: 'Does the current row belong to the window of thirty? How many earlier rows does that leave?',
+    after: 'Thirty readings include the current one and 29 earlier ones. Use five temperatures here. A growing window gives Nautilus an answer even before all five have arrived.',
     explain: [
       'A moving mean replaces each reading with the average of the last few. The number you average is the window. Random noise goes up as often as down, so it mostly cancels out.',
       'At reading i with a window of 5, use readings i − 4 to i. In Python that is `values[i - 4:i + 1]`, because a slice stops before its second number. At the start there are fewer than five, and i − 4 is negative. Use `max(0, i - 4)` so the slice starts at 0.',

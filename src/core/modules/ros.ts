@@ -410,8 +410,8 @@ export const ros: CoreLesson[] = [
     minutes: '10–15',
     needs: ['l3', 'masc-041'],
     success: 'You list the exact publishers and subscribers of any topic, and a similar topic name does not confuse you.',
-    watch: 'What does node info list about a single node?',
-    after: 'The video looks at one node from a turtle simulator. You’ll look across every node on Nautilus for a single topic.',
+    watch: 'Which program produces motion commands and which one draws the moving turtle?',
+    after: 'The keyboard node publishes commands. The simulation node receives them. Look for that direction in the graph, then identify who publishes depth and who uses it on Nautilus.',
     explain: [
       'ROS 2 is another set of tools for joining robot programs together. You have met the ideas in MOOS, with other names. A program contains nodes. A named stream of messages is a topic, such as /depth. A node publishes to a topic or subscribes to it.',
       'The big difference is the middle. MOOS has one database that every message passes through. In ROS 2 there is none. Nodes find each other on the network and send directly, which is called discovery. Nothing keeps the last value for you unless you ask for it.',
@@ -712,8 +712,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-034', 'masc-042', 'masc-087'],
     success: 'Temperature and pressure go out in the right type and unit, stamped with the time they were measured.',
-    watch: 'Does a publisher have to send at a set rate?',
-    after: 'The video sends what a robot sees from one part of it to another, on a single topic. You’ll send temperature and pressure, and choose the message type for each.',
+    watch: 'The first program prints a count. Why can the other nodes still miss it?',
+    after: 'Printing a number lets a person see it. Publishing a typed message lets another node receive it. Include the measurement time, so the receiver knows how old the sample is.',
     explain: [
       'In MOOS a message is a name with one number or one piece of text. ROS 2 messages have a type, which lists their fields and the unit of each. Both ends must use the same type, or they never connect.',
       'Temperature has a field called temperature, in degrees Celsius. FluidPressure has one called fluid_pressure, in pascals. Nautilus’s sensor gives kilopascals, so multiply by 1,000. 201.875 kPa is 201,875 Pa.',
@@ -1107,8 +1107,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-090', 'masc-091'],
     success: 'The snapshot answers at once. The survey reports each leg, and a cancel stops it before the next leg with the finished legs counted.',
-    watch: 'What does the turtle program report when F is pressed before the turn is finished?',
-    after: 'The video cancels a turn that a turtle is making. You’ll write the part that carries out the work, for a survey of several legs.',
+    watch: 'Which communication pattern fits a single answer? Which one can describe a long job?',
+    after: 'Use a service to return a snapshot. A survey action needs time, so it can report progress and accept cancellation while it runs.',
     explain: [
       'A topic is for values that keep coming. Some jobs are a question with an answer.',
       'A service takes one request and gives one response. It suits quick work, such as one temperature. The caller waits, hears nothing on the way and cannot call it off.',
@@ -1619,8 +1619,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-041', 'masc-085', 'masc-091'],
     success: 'The replay keeps every gap, including a sensor dropout, and your measure shows when one does not.',
-    watch: 'What has to be running before you can record a topic?',
-    after: 'The video records a topic of text messages. You’ll replay a topic of depths in which the sensor goes quiet.',
+    watch: 'Why start a talker before recording? What data would you have if the publisher stayed silent?',
+    after: 'A recorder can wait for a topic, but it cannot record messages that nobody publishes. Start by checking for a live depth stream, then compare the recording with the original.',
     explain: [
       'A bag is a recording of ROS 2 topics. It holds each message with its topic and the time it was recorded. It does the job of the .alog file in MOOS.',
       'To replay a bag, send each message again with the same waits between them. Nautilus’s bag starts at 100 s. If you start the replay at 0 s, a message recorded at 103.5 s is sent at 0 + 103.5 − 100 = 3.5 s.',

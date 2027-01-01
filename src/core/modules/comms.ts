@@ -657,8 +657,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-026', 'l12', 'goby'],
     success: 'Twenty packets cross a lossy 3 km link with no needless copies, and Nautilus gives up after four tries.',
-    watch: 'What has to run out before host one sends the lost segment again, and what tells it that the second copy arrived?',
-    after: 'The video’s sender can use a short timer. Over 3 km of water the first reply takes more than five seconds.',
+    watch: 'Which event starts the timer and which event cancels it? What if the second event never happens?',
+    after: 'A late acknowledgement and a lost request can look identical to the sender. Make the timer long enough for both crossings before spending energy on another copy.',
     explain: [
       'A sender cannot tell a lost packet from a slow one. All it knows is that no acknowledgement has come yet. So it waits, and after a while it guesses.',
       'TCP starts with a timer of 1 second and adjusts it once it has seen some round trips. Over 3 km of water that timer runs out with nothing lost. Each early copy costs airtime and can spoil the reply already on its way.',

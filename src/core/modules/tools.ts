@@ -236,8 +236,8 @@ export const tools: CoreLesson[] = [
     minutes: '10–15',
     needs: ['f5'],
     success: 'Every file in the configuration is found, including after the whole project is moved.',
-    watch: 'What does `..` mean, and how does that path differ from one that starts with a slash?',
-    after: 'The video moves between folders by hand. Here a configuration file has to find its data in the same way.',
+    watch: 'Which symbol marks the root of the tree? Where in that tree is the shell now?',
+    after: 'A path starting with a slash begins at the root. A relative path begins at the directory used by the program. Each pair of dots takes you up one level.',
     explain: [
       'An absolute path starts at the top, with `/`. A relative path starts from some folder, and `..` means the folder above.',
       'Always ask, relative to what? A command uses the folder you are in. A configuration file usually uses the folder the file itself is in. This project follows that second rule.',
@@ -430,8 +430,8 @@ export const tools: CoreLesson[] = [
     minutes: '10–15',
     needs: ['bench'],
     success: 'A build from nothing makes one program called nautilus, and it runs.',
-    watch: 'Which line in the file names the program and its source files?',
-    after: 'The video builds with one source file. Yours has two and a folder of headers.',
+    watch: 'What does CMake generate? Which command lists the generators installed on this machine?',
+    after: 'CMake reads the project description and generates instructions for another tool to build the program. Find the target name in add_executable and check the list of source files before you run the build.',
     explain: [
       'CMake reads a file called `CMakeLists.txt` and works out the compiler commands for you. You say what the program is made of. It decides how to build it.',
       'Three lines are enough here. `project(nautilus CXX)` names the project. `add_executable(nautilus src/main.cpp src/range.cpp)` names the program, then lists its source files. `target_include_directories(nautilus PRIVATE include)` says where the headers are.',

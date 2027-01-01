@@ -1452,8 +1452,8 @@ if submitting():
     minutes: '25–30',
     needs: ['masc-119', 'share', 'l17'],
     success: 'Sightings merge only when their uncertainty allows it, better sightings count for more, and repeated copies change nothing.',
-    watch: 'In which three ways does the speaker say a fused answer should be better than one from a single source?',
-    after: 'The video fuses different sensors on one car. You’ll fuse the same kind of report from two vehicles, and some arrive twice.',
+    watch: 'When the car enters the tunnel, is its position known exactly? What else should travel with the estimated position?',
+    after: 'Every sighting needs an uncertainty as well as a position. Use those uncertainties when you decide if two vehicles saw the same object and how much weight each report deserves.',
     explain: [
       'Each vehicle reports an object’s position with a standard deviation, sd, in metres. A small sd means a precise sighting. The errors are assumed to be independent and the same in every direction.',
       'First, are two sightings the same object? Their gap should be small compared with their combined uncertainty, which is the square root of the two sd values squared and added. With 3 m and 4 m that is 5 m. Accept a gap of up to three times this, here 15 m. Two precise sightings 4 m apart may be two objects. Two rough ones 12 m apart may be one.',

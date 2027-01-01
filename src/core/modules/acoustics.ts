@@ -10,8 +10,8 @@ export const acoustics: CoreLesson[] = [
     minutes: '10–15',
     needs: ['masc-022', 'masc-031'],
     success: 'Your functions give the right travel time for water, air and a cold lake, and the right head start at three distances.',
-    watch: 'How does the narrator compare the speed of sound in air with its speed in the sea?',
-    after: 'The video gives 760 mph for air, which is 340 m/s. On Nautilus every speed is in metres per second, and seawater gets 1,500 m/s.',
+    watch: 'A single pulse returns as an echo. How many times did it travel the distance between hull and seabed?',
+    after: 'For an echo, sound travels down and back. For the first calculation here it travels one way. Use the same path length in air and water so that only the speed changes.',
     explain: [
       'Sound is a pressure wave. Each bit of water pushes the next, so the push travels a long way while the water itself hardly moves. Water is much harder to squeeze than air, and that makes the push move on faster.',
       'Two speeds are used here. Air at about 15 °C carries sound at 340 m/s. Typical seawater carries it at 1,500 m/s. Both are round figures. A later lesson works out the water speed from temperature, salt and depth.',
@@ -181,8 +181,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-031', 'masc-136'],
     success: 'The same pressure gives 120 dB on the water scale and 94 dB on the air scale, and you can go from one to the other.',
-    watch: 'What does a level of 0 decibels mean, and why does the version for amplitudes have a 20 in it?',
-    after: 'The video is about sound in air, where the reference is 20 micropascals. Underwater the reference is 1 micropascal.',
+    watch: 'Which pressure is the reference for underwater sound? Why does a decibel value need a reference?',
+    after: 'Use one micropascal for water and twenty micropascals for air. Changing the reference changes the reported level even if the measured pressure stays the same.',
     explain: [
       'A decibel (dB) compares two things. It says how many times bigger one pressure is than another, on a scale that squeezes huge ratios into small numbers. Alone it means nothing. You have to say what you compared with, and that is the reference.',
       'For pressure, the level is `20 * std::log10(pressure / reference)`. log10 asks what power of ten a number is. Both pressures are RMS, a kind of average, in micropascals (µPa). One pascal is 1,000,000 µPa.',

@@ -38,6 +38,7 @@ export type LessonVideo = {
   sourceUrl: string
   fallbackExplainerId: string
   alternatives: { id: string; reason: string }[]
+  followUp?: { start: number; question: string }
   captionsAvailable: boolean | null
   embeddingVerified: boolean
   contentVerified: boolean
@@ -83,6 +84,38 @@ const alternatives: Record<string, { id: string; reason: string }[]> = {
   'masc-020': [{ id: 'vLnPwxZdW4Y', reason: 'freeCodeCamp · Review variables at 19:55.' }],
   'masc-031': [{ id: 'vLnPwxZdW4Y', reason: 'freeCodeCamp · Review function returns at 1:29:47.' }],
 }
+// Optional reading companions open the creator's site. They have no player
+// state, playback credit or effect on the end of the assigned interval.
+const chapters: Record<string, NonNullable<LessonVideo['followUp']>> = {
+  bAXveeBTZ3A: {
+    start: 71,
+    question: 'Watch the two vessels on the Charles River. Which part of the experiment is simulated? Name two quantities that the team tries to estimate.',
+  },
+  nCorGsj0lDw: {
+    start: 100,
+    question: 'Find add_executable. Which argument names the program and which arguments name the source files?',
+  },
+  Jn0j4ZriZIk: {
+    start: 52,
+    question: 'Compare the two position curves with the combined estimate. Why would a second copy of one report give you less information than a new observation?',
+  },
+  PXxveGoNRUw: {
+    start: 64,
+    question: 'Compare the first two traces with the one that keeps oscillating. Which have a final value?',
+  },
+  v4BMwZOeVmY: {
+    start: 53,
+    question: 'Compare the speed of sound in air with its speed in seawater. For a fixed range, what happens to the time between pulse and echo?',
+  },
+  CqnmYmTZDxA: {
+    start: 60,
+    question: 'Identify the numerator and denominator of the pressure ratio. What level do you get when the pressures are equal?',
+  },
+  gNLNhT8c9O4: {
+    start: 52,
+    question: 'If a timer expires, can the sender tell a lost packet from a slow acknowledgement?',
+  },
+}
 export const intros: Record<string, LessonVideo> = {}
 export const originals: Record<string, { id: string; reason: string }> = {}
 for (const [i, r] of rows.entries()) {
@@ -125,6 +158,7 @@ for (const [i, r] of rows.entries()) {
     sourceUrl: sourceUrl(c.v!),
     fallbackExplainerId: r.id,
     alternatives: alternatives[r.id] || [],
+    followUp: gap ? undefined : chapters[c.v!],
     captionsAvailable: c.review === 'captions' ? true : null,
     embeddingVerified: !!observation?.ok,
     contentVerified: reviewed,

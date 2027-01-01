@@ -108,6 +108,10 @@ for (const [i, l] of authored.entries()) {
       id,
     )
     assert.equal(v.embeddingVerified, !!a?.ok)
+    if (v.followUp) {
+      assert(!originals[id] && v.followUp.question.includes('?'), id + ' invalid follow-up')
+      assert(Number.isInteger(v.followUp.start) && v.followUp.start >= c.end && v.followUp.start < v.runtime, id + ' chapter outside source')
+    }
     for (const alt of v.alternatives) assert(alt.id !== v.youtubeId && idPattern.test(alt.id) && alt.reason.length > 24, id)
     if (!originals[id])
       assert(
@@ -318,6 +322,8 @@ emit('VIDEO_VERIFICATION', [
   'Numbers after a pass are source seconds at first movement, later playback, the pause hold, the endpoint and replay. The offline column requires a fresh installation, offline reload and wrong then correct quiz choices in both viewports. A sampled seek or a simulated player cannot earn a pass.',
   '[HTTP observations](../src/core/verification.json) · [Published observations](checks/production.json) · [Route evidence](checks/routes.json). Run `FULL=1 ROUTE=learn BASE=https://benhaddley.github.io/MASC/ node scripts/check-video.mjs --assigned`. The test uses a fresh context and records results in test-results/results.jsonl.',
   all('HTTP verified introductions', (r) => !pending(r)),
+  all('Assigned lessons sharing a source for review', (r) =>
+    !pending(r) && online.some((other) => r.id !== other.id && clips[r.n - 1].v === clips[other.n - 1].v)),
   all('Pages verified introductions', (r) => !pending(r) && live(r)?.ok),
   all('Assigned with no complete Pages pass', (r) => !pending(r) && !live(r)?.ok),
   all('Assigned without a measured normal-speed Pages pass', (r) => !pending(r) && !live(r)?.normalPasses),
@@ -363,6 +369,15 @@ emit('VIDEO_LIBRARY', [
   aggregate,
   evidence,
   'The [typed manifest](../src/core/videos.ts) joins sources to stable course IDs. The queue below includes rejected and contextual material. Only rows labelled YouTube open the player by default. All times use the original source clock. No two registered cuts overlap. The local clips use no third-party video assets.',
+  '## Optional chapters',
+  'These links open the original source in Further learning. The questions use reviewed captions. The optional chapters carry no credit and do not count as playback checks.',
+  table(
+    ['Lesson', 'Original source', 'Question'],
+    rows.filter((r) => intros[r.id]?.followUp).map((r) => {
+      const { creator, youtubeId, followUp: part } = intros[r.id]
+      return [link(r), '[' + creator + ' · ' + stamp(part.start) + '](' + sourceUrl(youtubeId, part.start) + ')', part.question]
+    }),
+  ),
   '## Earlier MASC explainers',
   Object.entries(explainers)
     .map(([id, e]) => '- ' + id + ' · ' + e.title)

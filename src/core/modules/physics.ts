@@ -442,8 +442,8 @@ int main() {
     minutes: '10–15',
     needs: ['l2', 'masc-034', 'f3'],
     success: 'The ground velocity includes the current, and the predicted position is right after any time.',
-    watch: 'How does the video get 5 m/s from a boat at 4 m/s and a river at 3 m/s?',
-    after: 'The video gives the direction as an angle. You’ll keep the east and north parts, because the next position comes straight from them.',
+    watch: 'The boat needs to arrive directly opposite its start. Which way will it drift if it points straight across?',
+    after: 'The boat moves through the water while the water moves over the ground. Add those two velocities. Keeping a straight ground track requires a component of velocity against the current.',
     explain: [
       'Nautilus moves through the water, and the water moves over the seabed. To find where it really goes, add the two velocities. Each is a vector, which has a size and a direction. Here that means an east part and a north part, in m/s.',
       'Add east to east and north to north. Do not add the speeds. Take 1.5 m/s north with a current of 0.5 m/s east. The result is 0.5 east and 1.5 north. Its speed is the long side of the triangle, 1.58 m/s, not 2.',
@@ -583,8 +583,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-051', 'masc-053'],
     success: 'Velocities are right at every heading, going ahead, going astern and slipping sideways.',
-    watch: 'In the reference frame, which way do the x and y axes point?',
-    after: 'The cut stops as the speaker brings in a moving vehicle with its own axes. Your task starts there. The video points its third axis up, while Nautilus measures depth down.',
+    watch: 'When you describe the same point using a different pair of axes, what actually moves?',
+    after: 'The point stays put. Rotate the axes and its two numbers can change. A velocity rotates the same way, but its components describe a change in position per second.',
     explain: [
       'Nautilus measures speed along its own axes. Forward is positive towards the bow. Starboard is positive to the right. These are body coordinates, and they turn with the vehicle. The chart uses north and east, which never turn. These are world coordinates.',
       'The heading h links them. For a forward speed, the north part is forward × cos(h) and the east part is forward × sin(h). Check it in your head. At 0° the cosine is 1, so all of it goes north. At 90° the sine is 1, so all of it goes east.',
@@ -779,8 +779,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-028', 'masc-029', 'masc-031'],
     success: 'Acceleration is right for any list of forces and any mass, and a mass of zero is refused.',
-    watch: 'What happens to the acceleration when the push on the same object goes from 2 N to 4 N?',
-    after: 'The video has one push on 1 kg. Nautilus has thrust one way, drag the other way, and 120 kg to move.',
+    watch: 'With no net force, will the moving object stop? What about the one already at rest?',
+    after: 'Zero net force preserves velocity. A nonzero net force changes it. Try doubling the net push on Nautilus with the mass fixed and compare the two accelerations.',
     explain: [
       'The net force is what is left when every force is added with its sign. Along the hull, positive pushes Nautilus forward and negative pushes it back. Thrust of 150 N with drag of −54 N leaves 96 N.',
       'Newton’s second law says acceleration is net force divided by mass. 96 N on 120 kg gives 0.8 m/s². Every second, the speed grows by 0.8 m/s.',
@@ -1096,8 +1096,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-051', 'masc-056', 'masc-057'],
     success: 'The moment follows the place and direction of the push, and the heading change is right in degrees.',
-    watch: 'The force stays at 10 N. What does the torque become when the push moves from 3 m to 2 m?',
-    after: 'The video turns a lever about one end. Nautilus turns about its centre of mass, so a push can land on either side of it.',
+    watch: 'Which motion would you look for to tell whether a force has turned the body?',
+    after: 'A force can move Nautilus sideways and turn it at the same time. At the same force, increasing the perpendicular distance from the centre gives a larger turning moment.',
     explain: [
       'A moment is the turning effect of a force, which the video calls torque. It is the force times the lever arm, the distance from the turning point to where the force acts. Its unit is the newton metre.',
       'Measure the arm from the centre of mass, positive towards the bow and negative towards the stern. A sideways force is positive to starboard. A positive moment swings the bow to starboard.',

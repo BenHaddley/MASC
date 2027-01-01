@@ -1,6 +1,28 @@
 import { test, expect } from '@playwright/test'
 import { playerErrors } from '../src/core/segment'
 test.use({ serviceWorkers: 'block', launchOptions: { args: ['--disable-audio-output'] } })
+test('Optional chapters keep the student in the lesson and point to the reviewed question', async ({ page }) => {
+  for (const [id, time, source] of [
+    ['l22', '01:11', 'bAXveeBTZ3A'],
+    ['fuse', '00:52', 'Jn0j4ZriZIk'],
+    ['masc-017', '01:40', 'nCorGsj0lDw'],
+    ['masc-101', '01:04', 'PXxveGoNRUw'],
+    ['masc-135', '00:53', 'v4BMwZOeVmY'],
+    ['masc-137', '01:00', 'CqnmYmTZDxA'],
+    ['masc-153', '00:52', 'gNLNhT8c9O4'],
+  ]) {
+    await page.goto('#/learn/' + id)
+    const details = page.locator('details').filter({ hasText: 'Further learning' })
+    await details.locator('summary').click()
+    const link = details.getByRole('link', { name: 'Open on YouTube at ' + time })
+    await expect(link).toBeVisible()
+    const [minutes, seconds] = time.split(':').map(Number)
+    await expect(link).toHaveAttribute('href', 'https://www.youtube.com/watch?v=' + source + '&t=' + (minutes * 60 + seconds) + 's')
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(details).toContainText('?')
+    await expect(page.locator('.intro iframe')).toHaveCount(0)
+  }
+})
 // These are state-machine tests only. The external player results come from
 // scripts/check-video.mjs in independent, unmodified browser contexts.
 for (const reason of [2, 5, 100, 101, 150, 153, 'unreachable', 'slow'] as const) {

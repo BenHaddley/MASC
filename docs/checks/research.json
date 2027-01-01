@@ -27,7 +27,7 @@
  },
  "masc-008": {
   "query": "autonomous underwater vehicle battery endurance",
-  "outcome": "At 10–53 s the interview covers the company’s origins. No reserve or runtime calculation in that interval.",
+  "outcome": "At 10–53 s the interview covers the company’s origins. No reserve or runtime calculation in that interval. The alternate 6–39 s cut played but overlaps the 0–32 s example in masc-058. Keep the original battery simulator here.",
   "id": "rTdNeRMOiPE",
   "title": "Hugin Endurance Stretches the Boundaries",
   "channel": "Marine Technology TV"
@@ -42,7 +42,7 @@
  },
  "l1": {
   "query": "MIT Missing Semester Linux terminal",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 52 s introduce the course and its history. The student needs to distinguish an editor from a compiler.",
   "id": "MSgoeuMqUmU",
   "title": "Lecture 1: Course Overview + Introduction to the Shell",
   "channel": "Missing Semester"
@@ -63,7 +63,7 @@
  },
  "masc-014": {
   "query": "Linux diff files shell",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The diff syntax at 20–49 s compares file contents. It does not teach how a file reference is resolved. A new interval from the first source passed.",
   "id": "cvuzGLSN5PA",
   "title": "Linux diff & patch Commands: Compare & Update Files Like a Pro!",
   "channel": "CodeLucky"
@@ -77,21 +77,22 @@
  },
  "bench": {
   "query": "g++ compile link terminal C++",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Terminal and tool installation at 0–52 s. Compiling to an object file and linking it are separate skills.",
   "id": "4e7pa6Pf3VQ",
   "title": "Super Easy C / C++ Tools Install on Linux - Create and Compile Your First Program with GCC / G++.",
   "channel": "SavvyNik"
  },
  "masc-017": {
   "query": "CMake build C++ tutorial",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "nCorGsj0lDw",
-  "title": "CMake Crash Course for People Who Hate CMake",
-  "channel": "constref"
+  "outcome": "The earlier selection at 315–433 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "IC4RY-MMPVs",
+  "title": "How to Use CMake for C++ with GCC and Visual Studio Code | Build Your First C++ Project with CMake",
+  "channel": "Programming With Berns",
+  "selectedFromSearch": "nCorGsj0lDw"
  },
  "masc-018": {
   "query": "git restore checkout commit university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first minute locates the working directory and introduces storage. A recovery exercise needs the source and destination of restore.",
   "id": "e9lnsKot_SQ",
   "title": "How Git Works: Explained in 4 Minutes",
   "channel": "ByteByteGo"
@@ -105,14 +106,14 @@
  },
  "masc-036": {
   "query": "C++ header files Cherno",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Caption review at 84–118 s. Declarations of functions and types at 84–103 s. End with the example of a second file trying to call an unknown function. The full player test failed. Keep the MASC activity.",
   "id": "9RJTQmK0YPI",
   "title": "C++ Header Files",
   "channel": "The Cherno"
  },
  "objects": {
   "query": "C++ debugging classes this pointer",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The 0–33 s outline covers pointers. It does not show a breakpoint or inspection of object state.",
   "id": "2ybLD6_2gKM",
   "title": "you will never ask about pointers again after watching this video",
   "channel": "Low Level"
@@ -138,42 +139,44 @@
  },
  "masc-043": {
   "query": "python CSV datetime tutorial",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "q5uM4VKywbA",
-  "title": "Python Tutorial: CSV Module - How to Read, Parse, and Write CSV Files",
-  "channel": "Corey Schafer"
+  "outcome": "The earlier selection at 1219–1348 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "bLDbzcHwxM4",
+  "title": "Data Analysis with Python Full Course Tutorial",
+  "channel": "Learn Skills Daily",
+  "selectedFromSearch": "q5uM4VKywbA"
  },
  "masc-045": {
   "query": "matplotlib plot data python",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 45 s introduce a notebook, including an email promotion. Keep the local axes and units exercise.",
   "id": "7Lc2AxiM17o",
   "title": "Learn Matplotlib in 30 Minutes - Python Matplotlib Tutorial",
   "channel": "Tech With Tim"
  },
  "masc-046": {
   "query": "pandas rolling mean python",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "Ogd02qCVsnw",
-  "title": "Rolling Window Features in Python | pandas Rolling Explained",
-  "channel": "Sam Whitby Coding"
+  "outcome": "The earlier selection at 167–311 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "FYji-5S8D2s",
+  "title": "Moving Average (Rolling Average) in Pandas and Python - Set Window Size, Change Center of Data",
+  "channel": "datagy",
+  "selectedFromSearch": "Ogd02qCVsnw"
  },
  "masc-047": {
   "query": "python data comparison pandas merge",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Inner and outer joins at 15–35 s describe which rows survive. Joining tables by key is different from normalising energy by survey length.",
   "id": "TPivN7tpdwc",
   "title": "Merging DataFrames in Pandas | Python Pandas Tutorials",
   "channel": "Alex The Analyst"
  },
  "masc-048": {
   "query": "university scientific reproducibility workflow Python",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 52 s introduce the host and webinar, without a worked example of sharing an analysis.",
   "id": "VnLX63yXbJU",
   "title": "Portable, reproducible and scalable bioinformatics workflows using Nextflow and Pawsey Nimbus Cloud",
   "channel": "Australian BioCommons"
  },
  "masc-049": {
   "query": "marine knots speed metres per second",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 45 s list audiences and introduce a converter. There is no numerical check in that interval.",
   "id": "funSmtA0kn4",
   "title": "Master Meters per Second to Knots Conversion A Comprehensive Guide for Pilots, Sailors & Meteorologi",
   "channel": "Amazing Converter"
@@ -191,56 +194,60 @@
  },
  "masc-053": {
   "query": "university relative velocity boat river crossing",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "bUfXCh0xBzg",
-  "title": "Boat Crossing River",
-  "channel": "Physics with Professor Matt Anderson"
+  "outcome": "The earlier selection at 197–318 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "UGTmOCJ0NKI",
+  "title": "Relative Velocity and River Boat Problems",
+  "channel": "The Physics Classroom",
+  "selectedFromSearch": "bUfXCh0xBzg"
  },
  "masc-054": {
   "query": "robotics coordinate transformations body frame university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "H_94DTWd8ck",
-  "title": "Coordinate Transformations in 2D | Mapping | Robotics 101",
-  "channel": "Engineering Simplified"
+  "outcome": "The earlier selection at 84–238 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "LftL6dA6tzE",
+  "title": "Using a Homogeneous Transformation Matrix to Combine Rotation and Translation",
+  "channel": "Christopher Lum",
+  "selectedFromSearch": "H_94DTWd8ck"
  },
  "masc-056": {
   "query": "MIT force acceleration second law",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The opening requests subscriptions and refers to two earlier lessons. The zero-force comparison is self-contained in the other source. A new interval from the first source passed.",
   "id": "nR1kMuT03Wg",
   "title": "How To Calculate Force Using Newton’s 2nd Law Of Motion: Physics Made Easy | Tadashi Science",
   "channel": "Tadashi Science"
  },
  "masc-057": {
   "query": "Numerical integration Euler step university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The opening differential equation assumes a known exponential solution. It does not yet step a velocity forward.",
   "id": "q87L9R9v274",
   "title": "Euler's method | Differential equations| AP Calculus BC | Khan Academy",
   "channel": "Khan Academy"
  },
  "masc-059": {
   "query": "MIT torque lever arm example",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "ByJ0ht1_Er4",
-  "title": "MIT Physicist Explains Torque As Simply as Possible.",
-  "channel": "PhysicsIsFun"
+  "outcome": "The earlier selection at 326–446 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "AwsVBhO01dY",
+  "title": "Torque, Lever Arm, Moment Arm, Equilibrium Explained (Step-by-Step with Examples!)",
+  "channel": "Pittman Physics",
+  "selectedFromSearch": "ByJ0ht1_Er4"
  },
  "masc-063": {
   "query": "ship stability righting moment metacentre university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "njcYFf1zkKE",
-  "title": "How a Ship Rights Itself, and When It Can't",
-  "channel": "Partwise"
+  "outcome": "The earlier selection at 178–315 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "wem3Hr96IVA",
+  "title": "Center of Buoyancy Example Problem – Stability and Metacentric Height",
+  "channel": "Brian Bernard",
+  "selectedFromSearch": "njcYFf1zkKE"
  },
  "masc-064": {
   "query": "added mass hydrodynamics experiment university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 51 s continue an earlier discussion about jet flow. The listener has to know the system before the question makes sense.",
   "id": "ZFWeoCDr5J0",
   "title": "Added Mass Recovery",
   "channel": "Delyle Polet"
  },
  "masc-065": {
   "query": "quadratic hydrodynamic drag university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The upward throw starts well, but the explanation switches to analytical solvability in two dimensions. The other source retains the sign of drag in one dimension. A new interval from the first source passed.",
   "id": "1g6X1IjSgsE",
   "title": "Quadratic drag I: particle launched upwards",
   "channel": "Dr Ben Yelverton"
@@ -254,14 +261,15 @@
  },
  "masc-067": {
   "query": "marine steering rudder lift ship speed",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "ddfW2j_JPH0",
-  "title": "How a Giant Ship's Rudder Works (400 m Container Ship)",
-  "channel": "How Machines Move"
+  "outcome": "The earlier selection at 77–114 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "EhqxmbCnGFo",
+  "title": "How Ship Rudders Work: Steering Gear & Hydrodynamic Forces Explained (Marine Engineering) | VEED",
+  "channel": "Ocean Journey Vlog",
+  "selectedFromSearch": "ddfW2j_JPH0"
  },
  "masc-068": {
   "query": "submarine hydroplanes depth pitch",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The buoyancy explanation at 30–49 s gives a static condition. Pitch authority depends on flow over the fins.",
   "id": "cjWe0nXxs9A",
   "title": "How Submarines Actually Control Depth (3D Animation)",
   "channel": "Fleetfrontier"
@@ -275,7 +283,7 @@
  },
  "masc-070": {
   "query": "turning circle ship advance transfer",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "This first minute covers oral exam preparation and a list of topics. There is no measurement of tactical diameter yet.",
   "id": "duv4NhRJYis",
   "title": "TURNING CIRCLE OF A SHIP ⚓ | Advance, Transfer & Tactical Diameter | 2nd Mate",
   "channel": "Saswat Logs"
@@ -345,24 +353,26 @@
  },
  "masc-087": {
   "query": "ROS2 nodes rqt graph tutorial",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "oVOR74D8A3U",
-  "title": "ROS2 GUI Interface using RQt",
-  "channel": "Kevin Wood | Robotics & AI"
+  "outcome": "The earlier selection at 587–686 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "HJAE5Pk8Nyw",
+  "title": "Learn ROS 2: Beginner to Advanced Course (Concepts and Code)",
+  "channel": "Kevin Wood | Robotics & AI",
+  "selectedFromSearch": "oVOR74D8A3U"
  },
  "masc-088": {
   "query": "ROS2 colcon build package C++",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 45 s contain channel promotion. By 78 s the build workspace is introduced but there is no package selection yet.",
   "id": "KLvUMtYI_Ag",
   "title": "ROS2 Build Packages With Colcon",
   "channel": "Kevin Wood | Robotics & AI"
  },
  "masc-089": {
   "query": "ROS2 topics message types",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "50d_jMa6fEw",
-  "title": "#12 ROS2 Topics Explained | Write a Python Publisher, ros2 topic echo | Episode 12",
-  "channel": "[Robotics] [AI] [ML] RAM"
+  "outcome": "The earlier selection at 156–217 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "WzOopOkrowA",
+  "title": "ROS/ROS 2 - What are messages, services and actions?",
+  "channel": "Hummingbird",
+  "selectedFromSearch": "50d_jMa6fEw"
  },
  "masc-090": {
   "query": "ROS2 C++ publisher",
@@ -373,28 +383,29 @@
  },
  "masc-091": {
   "query": "ROS2 subscriber C++ callback",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The first 52 s provide no intelligible explanation of a subscription in the English transcript. Requires visual review.",
   "id": "csRiu24Tmiw",
   "title": "How to Teach ROS 2 Multithreaded Executors and Callback Groups",
   "channel": "The Construct Robotics Institute"
  },
  "masc-092": {
   "query": "ROS2 actions services difference",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "NurWZbpJBes",
-  "title": "ROS 2 Topics vs Services vs Actions — Clear & Simple Guide",
-  "channel": "Techlab"
+  "outcome": "The earlier selection at 1464–1610 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "HJAE5Pk8Nyw",
+  "title": "Learn ROS 2: Beginner to Advanced Course (Concepts and Code)",
+  "channel": "Kevin Wood | Robotics & AI",
+  "selectedFromSearch": "NurWZbpJBes"
  },
  "masc-094": {
   "query": "ROS2 parameters launch file",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The 11–30 s introduction previews nested launch files and leads into promotion. No function definition yet.",
   "id": "aL_oM8QhTVI",
   "title": "ROS2 Launch File Tutorial - Large Projects (remapping, namespaces, parameters)",
   "channel": "Kevin Wood | Robotics & AI"
  },
  "masc-095": {
   "query": "ROS2 bag record play tutorial",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "No usable English captions for the example in this check. The other source explains the need for a publisher. A new interval from the first source passed.",
   "id": "tj7DloBYVCg",
   "title": "[EXAMPLE] How to use ros2 bag record and play",
   "channel": "PCH"
@@ -412,7 +423,7 @@
  },
  "masc-098": {
   "query": "feedback control summing junction error university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Reducing a transfer diagram assumes Laplace notation and does not teach the error sign.",
   "id": "7a2pyG1JkHQ",
   "title": "Problem 1 on Block Diagram Reduction",
   "channel": "TutorialsPoint"
@@ -433,38 +444,41 @@
  },
  "masc-101": {
   "query": "steady state error disturbance controller",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "PXxveGoNRUw",
-  "title": "Final Value Theorem and Steady State Error",
-  "channel": "Brian Douglas"
+  "outcome": "The earlier selection at 77–208 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "vbW3SROtZ9s",
+  "title": "Steady State Error with Unit Step Input: Type 0, 1, and 2 Systems Explained",
+  "channel": "Engineering Funda",
+  "selectedFromSearch": "PXxveGoNRUw"
  },
  "masc-102": {
   "query": "MATLAB integral control steady state error",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The introduction to the final value theorem does not show adding an integral to remove the residual.",
   "id": "PXxveGoNRUw",
   "title": "Final Value Theorem and Steady State Error",
   "channel": "Brian Douglas"
  },
  "masc-103": {
   "query": "MATLAB anti windup saturation",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "NVLXCwc8HzM",
-  "title": "Anti-windup for PID control | Understanding PID Control, Part 2",
-  "channel": "MATLAB"
+  "outcome": "The earlier selection at 1694–1849 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "0nS2YBCtBYM",
+  "title": "#29 - Introduction to PID control [F21]",
+  "channel": "V. Hunter Adams",
+  "selectedFromSearch": "NVLXCwc8HzM"
  },
  "masc-104": {
   "query": "derivative control damping MATLAB",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The 17–50 s model introduces mechanical damping. That is different from damping produced by the derivative term of a controller.",
   "id": "zt1LOwFoOOw",
   "title": "Understanding PID via Suspension Control: MATLAB/Simulink Modeling & Simulation Tutorial",
   "channel": "MetaLogic"
  },
  "masc-105": {
   "query": "derivative filtering noise PID MATLAB",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "7dUVdrs1e18",
-  "title": "Noise Filtering in PID Control | Understanding PID Control, Part 3",
-  "channel": "MATLAB"
+  "outcome": "The earlier selection at 560–707 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "yr6om0e0oAQ",
+  "title": "Practical Implementation Issues with a PID Controller",
+  "channel": "Christopher Lum",
+  "selectedFromSearch": "7dUVdrs1e18"
  },
  "masc-106": {
   "query": "ROV depth hold PID university",
@@ -475,10 +489,11 @@
  },
  "masc-107": {
   "query": "DC motor speed control feedback university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "bg3Ra0B3cUc",
-  "title": "DC Motor Control 01 | Feedback, Hardware, MATLAB and PID",
-  "channel": "Adaptive AgroTech"
+  "outcome": "The earlier selection at 127–238 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "QpqczRkkfB0",
+  "title": "Speed & Position Control – DC Gear Motor with Encoder | MOT 6",
+  "channel": "EEforEveryone",
+  "selectedFromSearch": "bg3Ra0B3cUc"
  },
  "masc-108": {
   "query": "AUV heading controller experiment NTNU",
@@ -493,35 +508,36 @@
  },
  "masc-110": {
   "query": "magnetic compass hard iron calibration",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "No usable English cues explaining a compass calibration in this check. A visual review is needed.",
   "id": "XnCHCXkKOfk",
   "title": "HCM505B High Accuracy 3D Digital Compass 3D calibration video",
   "channel": "Tina"
  },
  "masc-111": {
   "query": "gyro drift IMU university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "C4TmeaIP9eU",
-  "title": "IMU Sensor Fusion Explained: Accelerometer + Gyroscope",
-  "channel": "VIZZYBEES"
+  "outcome": "The earlier selection at 588–714 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "RZd6XDx5VXo",
+  "title": "(Sponsored) Accelerometers and Gyroscopes - Sensor Fusion #1 - Phil's Lab #33",
+  "channel": "Phil’s Lab",
+  "selectedFromSearch": "C4TmeaIP9eU"
  },
  "masc-112": {
   "query": "accelerometer integration velocity university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Wiring a data logger at 17–50 s does not show how to separate gravity from acceleration.",
   "id": "N_waeNpBsTk",
   "title": "3-axis Accelerometers Instructions - Bryce DeFigueiredo",
   "channel": "byusplashlab"
  },
  "masc-113": {
   "query": "pressure sensor calibration zero span",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "No usable English cues for the calibration example in this check. The zero and range settings must be visible.",
   "id": "5t9mhpA60vM",
   "title": "Pressure Transmitter calibration| Transmitter zero span adjustment| instrumentation basics",
   "channel": "Learn Instrumentation"
  },
  "masc-114": {
   "query": "Doppler velocity log bottom tracking ocean",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Bottom track and current profiling are named at 26–44 s, followed by contact information. The distinction is not explained in this opening.",
   "id": "jCqlpWZV2JA",
   "title": "Bottom Tracking and Water Profiling with your DVL",
   "channel": "Margo Newcombe"
@@ -539,14 +555,14 @@
  },
  "masc-117": {
   "query": "ROS timestamp sensor synchronization",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "A course outline and ROS workspace recap. No acquisition and arrival timestamps are compared in the first 52 s.",
   "id": "02tHsEMA0yY",
   "title": "Using ROS2 Part 3: Sensors and Sensor Messages",
   "channel": "UMD ISC Intelligent Systems Club"
  },
  "masc-118": {
   "query": "measurement uncertainty standard deviation university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Repeated volumes illustrate variation, but no measure of spread appears in the opening. Compare uncertainty in a moving estimate with a fresh observation. A new interval from the first source passed.",
   "id": "ND3iryaVQ68",
   "title": "3.2 Mean, standard deviation and standard uncertainty",
   "channel": "ESTIMATION OF MEASUREMENT UNCERTAINTY IN CHEMICAL ANALYSIS"
@@ -567,14 +583,15 @@
  },
  "masc-121": {
   "query": "outliers median filter university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "lUVuZoL1JvY",
-  "title": "Robust Kalman Filter for Outliers | One Bad Reading No Longer Wins",
-  "channel": "Tech Dive Simplified"
+  "outcome": "The earlier selection at 231–280 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "7X2WMMh9Ow8",
+  "title": "How Airplanes Tackle GPS Spoofing Attacks: RAIM, Ring-Laser Gyros, DME & Kalman Gating",
+  "channel": "HexNode",
+  "selectedFromSearch": "lUVuZoL1JvY"
  },
  "masc-122": {
   "query": "AUV inertial navigation GPS DVL experiment",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "No usable English captions in this check. The visual trial still needs an identifiable error and a confidence estimate.",
   "id": "w28bDrbpMR4",
   "title": "Robust Model-Aided Inertial Localization for Autonomous Underwater Vehicles",
   "channel": "ICRA 2018"
@@ -613,7 +630,7 @@
  },
  "masc-131": {
   "query": "cross track error current marine navigation",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "A GPS-only example introduces a shipping lane. The opening does not show the correction of a cross-track error.",
   "id": "zXsg36ohk4E",
   "title": "Using Cross Track Error (XTE) to Detect Shipping Lanes",
   "channel": "David Burch"
@@ -624,7 +641,7 @@
  },
  "masc-133": {
   "query": "MOOS IvP custom behavior example",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The fragments of commentary at 12–49 s do not identify the rules that switch the boat between behaviours.",
   "id": "hiJdUtHbYaY",
   "title": "UNH ASV Test - May 10, 2015",
   "channel": "Damian Manda"
@@ -638,21 +655,22 @@
  },
  "masc-135": {
   "query": "WHOI sound propagation underwater",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The opening concerns distance of propagation. Range of audibility alone cannot establish sound speed. A new interval from the first source passed.",
   "id": "ccpOyZm96fA",
   "title": "The Ocean Has a Secret Sound Highway",
   "channel": "Voxzani"
  },
  "masc-137": {
   "query": "underwater decibel reference pressure",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "CqnmYmTZDxA",
-  "title": "dB-Decibel SONAR sound pressure level logarithmic unit -conversion",
-  "channel": "Gottapu Sasibhushana Rao"
+  "outcome": "The earlier selection at 113–214 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "ERMrgyIMxdg",
+  "title": "The decibel explained! dB SPL (sound pressure level) and dBFS - Ep. 02",
+  "channel": "AwesomeAcoustics in English",
+  "selectedFromSearch": "CqnmYmTZDxA"
  },
  "masc-138": {
   "query": "WHOI hydrophone how it works",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The source is public but the uploader has disabled embedding.",
   "id": "yv_CUb0SVHA",
   "title": "What an Underwater Microphone Hears (Hydrophone Explained)",
   "channel": "Shallowing The Sea"
@@ -667,7 +685,7 @@
  },
  "ray": {
   "query": "acoustic ray tracing sound speed depth",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The opening describes named sound profiles in a game. It does not give the geometry for a direct arrival.",
   "id": "Euy8U763N4I",
   "title": "Dangerous Waters Concepts: Sound Speed Profile",
   "channel": "FPSchazly"
@@ -685,7 +703,7 @@
  },
  "l13": {
   "query": "CTD transmitted sample underwater sensor data",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Detection and processing on a remote device at 19–49 s. No CTD value is quantised or reconstructed.",
   "id": "62MN0QhqpWI",
   "title": "Echoes From The Deep - futuris",
   "channel": "euronews"
@@ -703,10 +721,11 @@
  },
  "masc-153": {
   "query": "networking ARQ retransmission packet timeout",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "gNLNhT8c9O4",
-  "title": "Computer Networks 6 7  Retransmission Timeouts   YouTube 360p",
-  "channel": "Zufolo Zufoli"
+  "outcome": "The earlier selection at 34–205 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "clsLOgarPwM",
+  "title": "Retransmission in TCP | Computer Networks",
+  "channel": "Engineering Funda",
+  "selectedFromSearch": "gNLNhT8c9O4"
  },
  "policy": {
   "query": "underwater acoustic communications sensors data rate",
@@ -740,7 +759,7 @@
  },
  "share": {
   "query": "AUV cooperative observations data sharing",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Loop closures at 35–46 s give a cooperative localisation example. The student needs to identify a duplicate observation.",
   "id": "Y3RhRc-iG1M",
   "title": "Bounding Drift in Cooperative Localisation Through the Sharing of Local Loop Closures",
   "channel": "ICRA 2018"
@@ -769,21 +788,21 @@
  },
  "field": {
   "query": "ocean eddies motion Rhode Island oceanography",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The internal wave between layers at 10–34 s is interesting context, but does not show two crossings of a moving horizontal front.",
   "id": "AhYGoxkUHKY",
   "title": "The Unseen Waves",
   "channel": "Coastal Institute"
  },
  "l20": {
   "query": "ocean feature estimation filtering robot university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "Tracking three drifting patches in simulation at 7–36 s is a different task from quantifying the shift introduced by smoothing.",
   "id": "a6BVAeGMyvU",
   "title": "One Robot Boat, Three Drifting Pollution Patches: How It Decides Where to Go Next (Frontiers 2026)",
   "channel": "Paper Dimension"
  },
  "l14": {
   "query": "StatQuest confusion matrix",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The speaker explicitly assumes an earlier lesson on the confusion matrix. The student needs to learn to populate its cells first.",
   "id": "vP06aMoz4v8",
   "title": "Machine Learning Fundamentals: Sensitivity and Specificity",
   "channel": "StatQuest with Josh Starmer"
@@ -798,45 +817,48 @@
  },
  "l17": {
   "query": "classification similarity distance features machine learning",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "The opening discusses proximity and promises formulas, but has no measurement in two different units.",
   "id": "oookg4nvI24",
   "title": "Distance Measures in Machine Learning || Euclidean, Manhattan & Cosine || Machine Learning",
   "channel": "Sundeep Saradhi Kanthety"
  },
  "fuse": {
   "query": "Kalman fusion independent sensors covariance",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "Jn0j4ZriZIk",
-  "title": "Kalman Filter Explained: The Full Picture (KF, EKF, UKF, ESKF)",
-  "channel": "Engineering Intuition"
+  "outcome": "The earlier selection at 36–182 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "6qV3YjFppuc",
+  "title": "Understanding Sensor Fusion and Tracking, Part 1: What Is Sensor Fusion?",
+  "channel": "MATLAB",
+  "selectedFromSearch": "Jn0j4ZriZIk"
  },
  "anneal": {
   "query": "NPTEL simulated annealing example",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "At 22–52 s the lecturer identifies random moves and downward steps. The other candidate gives the temperature rule within the first minute. A new interval from the first source passed.",
   "id": "TC9WNwM2noM",
   "title": "Lecture 36: Simulated Annealing",
   "channel": "NPTEL IIT Kharagpur"
  },
  "adapt": {
   "query": "AUV adaptive sampling ocean glider university",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
+  "outcome": "A glider dives and transmits measurements at 22–48 s. The report does not establish that any new sample is chosen from earlier readings.",
   "id": "LhjbfrqAoHU",
   "title": "Glider Provides UMass Researchers with Ocean Data",
   "channel": "WPRI"
  },
  "l22": {
   "query": "MIT 2.680 marine robotics Charles River",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "bAXveeBTZ3A",
-  "title": "Using AI to Explore Oceans",
-  "channel": "MIT Mechanical Engineering"
+  "outcome": "The earlier selection at 75–160 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "lQ1uSTYIetg",
+  "title": "Goals and SMART Objectives: Writing Objectives That Work (4.1)",
+  "channel": "Angel Reyes DrPH (c), MCHES, PMP, ACP",
+  "selectedFromSearch": "bAXveeBTZ3A"
  },
  "l24": {
   "query": "GPS dropout inertial navigation",
-  "outcome": "Search lead only. A complete example and playback have not been verified.",
-  "id": "MesFiHtxH-8",
-  "title": "Navigating through GPS dropouts",
-  "channel": "UNSW"
+  "outcome": "The earlier selection at 0–141 s did not pass the content and playback checks. Switched after reviewing the captions and measuring normal-speed playback.",
+  "id": "WroIS3pPfjM",
+  "title": "4.3.3 Kalman filter tuning and consistency - Motion and measurement models",
+  "channel": "Lars Hammarstrand",
+  "selectedFromSearch": "MesFiHtxH-8"
  },
  "l25": {
   "query": "RMSE MAE model evaluation university",

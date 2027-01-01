@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { clip } from './catalogue'
 import type { CoreLesson } from './lessons'
 import { intros, originals, specialist } from './videos'
-import { sourceUrl } from './segment'
+import { sourceUrl, stamp } from './segment'
 import { ClipPlayer } from './ClipPlayer'
 import { Walkthrough } from './Walkthrough'
 import { DepthReplay } from './DepthReplay'
@@ -83,14 +83,26 @@ export function Introduction({ l, advance }: { l: CoreLesson; advance: () => voi
 }
 export function Further({ l }: { l: CoreLesson }) {
   const v = intros[l.id]
-  if (!v || !(v.alternatives.length || (originals[l.id] && v.contentVerified))) return null
+  if (!v || !(v.followUp || v.alternatives.length || (originals[l.id] && v.contentVerified))) return null
+  const pause = () => {
+    signal('pause')
+    signal('unload-video')
+  }
   return (
     <details>
       <summary>Further learning</summary>
+      {v.followUp && (
+        <p>
+          {v.followUp.question}{' '}
+          <a href={sourceUrl(v.youtubeId, v.followUp.start)} target="_blank" rel="noopener" onClick={pause}>
+            {v.creator} · Open on YouTube at {stamp(v.followUp.start).replace(/^00:/, '')}
+          </a>
+        </p>
+      )}
       {originals[l.id] && v.contentVerified && (
         <p>
           Optional background ·{' '}
-          <a href={sourceUrl(v.youtubeId, v.startSeconds)} target="_blank" rel="noopener">
+          <a href={sourceUrl(v.youtubeId, v.startSeconds)} target="_blank" rel="noopener" onClick={pause}>
             {v.creator} — {v.title}
           </a>
           . {l.after}
@@ -98,7 +110,7 @@ export function Further({ l }: { l: CoreLesson }) {
       )}
       {v.alternatives.map((v) => (
         <p key={v.id}>
-          <a href={sourceUrl(v.id)} target="_blank" rel="noopener">
+          <a href={sourceUrl(v.id)} target="_blank" rel="noopener" onClick={pause}>
             {v.reason}
           </a>
         </p>

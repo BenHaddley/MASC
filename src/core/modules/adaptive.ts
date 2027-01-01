@@ -49,8 +49,8 @@ export const adaptive: CoreLesson[] = [
     minutes: '20–25',
     needs: ['l20', 'masc-118'],
     success: 'Worse guesses are accepted less often as the heat falls, and your schedule beats the grid in most runs.',
-    watch: 'The temperature T starts at 80 and is multiplied by 0.9 each time. What goes wrong if you cool too fast, and what if you cool too slowly?',
-    after: 'The video calls its search setting temperature. Nautilus already measures a temperature, so here it is called heat. The video cools once each epoch. You’ll cool after every try.',
+    watch: 'Why would a search ever accept a worse answer? Which number controls the chance?',
+    after: 'Getting over a ridge can require an initially worse fit. Here a smaller error is better, so accepting a worse candidate means occasionally moving to a larger error.',
     explain: [
       'This fit has three unknowns, the position of the front and the temperature on each side. The misfit is the root mean square gap between the readings and a guess, in °C. Smaller is better.',
       'A search that accepts only better guesses stops at the first low point. Here a warm patch near 700 m looks a little like a front. A search that starts at 0 m gets stuck just before it. The real front is at 2,630 m.',
@@ -462,8 +462,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-041', 'masc-047', 'competition'],
     success: 'Each of the six measures has a limit. A good run misses nothing, and each faulty run is caught for the right reason.',
-    watch: 'What does an objective have that a goal does not?',
-    after: 'The examples are about public health. A survey needs the same thing, a number that shows whether you succeeded. Read the brief at the top of the file, which is all you need.',
+    watch: 'Which observation is difficult to make without a robot? Where do the students run their software first?',
+    after: 'Testing in simulation makes a mistake easier to investigate. Later in the film, two actual vessels on the Charles River estimate a simulated temperature front. Write a measurable objective before launching the MASC survey.',
     explain: [
       'The brief follows a class exercise from MIT on the Charles River. Two surface boats look for a temperature front. Only the boats were real. A computer on shore made up the front. Here the boats are simulated as well, and the limits are ours.',
       'A brief says what someone wants. An objective says how you will know. It needs a quantity, a limit, a unit and a side. Take “find the front accurately”. As an objective it is “the front position error is at most 10 m”.',
@@ -947,8 +947,8 @@ if submitting():
     minutes: '15–20',
     needs: ['masc-035', 'masc-120', 'l14'],
     success: 'A missing reading never changes the temperature, the doubt grows with time, and a real 0 °C is still believed.',
-    watch: 'Which two noise settings does he usually tune, and what does the process noise describe?',
-    after: 'The video estimates the position of a vehicle. You’ll estimate a temperature with the same sums. The clip does not cover missing readings, so watch what the process noise does when there are none.',
+    watch: 'Which signal disappears in a tunnel? What could help a vehicle keep moving without a new fix?',
+    after: 'Dead reckoning can bridge a position outage. In this exercise it is temperature that goes missing. Keep predicting, let uncertainty grow and distinguish a missing value from a real zero.',
     explain: [
       'A reading has two parts here, a value and a flag called valid. When the thermometer fails, valid is false and this driver leaves 0 in value. That 0 is not a temperature. Blend it in, and the estimate dives towards 0 °C and Nautilus sees a front that is not there.',
       'A Kalman filter handles a gap well. Each step has two halves. First add process noise to the variance, because the water may have changed since the last step. Then correct with the reading. If there is no reading, skip the second half. The temperature stays where it was and the doubt grows.',

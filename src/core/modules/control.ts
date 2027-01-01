@@ -407,8 +407,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-029', 'masc-030', 'masc-099'],
     success: 'Your measured error ignores the turn and the waves, and your prediction matches it for pushes to either side.',
-    watch: 'Look for a graph or a line of working on the screen. Can you find the error that is left once the output has settled?',
-    after: 'We could not check the words in this clip, so go by the pictures. Its title is about a step input. Nautilus gets a step in heading and a steady push as well.',
+    watch: 'A score changes throughout the match. Which number would you use if you wanted only the final result?',
+    after: 'For heading, inspect what remains after the turn. If the error still fluctuates, estimate its average over a settled interval. A single last sample could catch the top of a wave.',
     explain: [
       'A disturbance is anything that moves the vehicle without being asked. A steady one is called a bias. Here a slightly bent fin turns Nautilus to port at 4.2° per second.',
       'To stop that turn, the rudder has to push back with the same strength. Full rudder turns Nautilus at 42° per second, so it needs 4.2 ÷ 42 = 0.1 rudder to starboard, all the time.',
@@ -673,8 +673,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-025', 'masc-102'],
     success: 'The demand stays between −1 and 1, Nautilus goes less than 35° past after being held, and it still cancels a steady push.',
-    watch: 'While the arm is held down, which term keeps growing? When does it start to shrink?',
-    after: 'The video shows the fault and the cut ends before the cure. You’ll make the same fault on Nautilus, then fix it.',
+    watch: 'Which term removes persistent error? Which physical part must actually deliver the correction?',
+    after: 'An integral can keep accumulating error even when the rudder is hard over. Let the controller remember an error only when that memory will not push it further into the limit.',
     explain: [
       'An actuator is a part that moves the vehicle, such as the rudder. It has limits. The rudder runs from −1 to 1. A demand of 1.8 gets you 1, and the other 0.8 does nothing. The rudder is then saturated.',
       'The integral does not know that. In this trial the recovery line holds Nautilus 40° off course for 15 seconds. The total grows by 40 every second, to 600 degree seconds. With a gain of 0.004 that is 2.4 rudder, more than twice what the fin can give. This is integrator windup.',
@@ -964,8 +964,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-029', 'masc-104'],
     success: 'The wobble is under 2° per second, the delay is under 0.5 s, and your function measures that delay correctly.',
-    watch: 'When noise is added to the error, what two parts does the difference split into?',
-    after: 'The video works with the error. You’ll use the heading itself. In both, the noise is divided by the time step.',
+    watch: 'Where can noise enter between the actual motion and the controller? Which branch is the speaker concerned about?',
+    after: 'Differencing two angular measurements also differences their errors. Smoothing makes the result steadier but can make a turn look late. Measure both effects.',
     explain: [
       'Noise is a small random wobble on a measurement. This compass is wrong by up to 0.5° either way. That hardly matters to the proportional term. The derivative divides by the time step, and 0.05 s is small. A false jump of 0.5° looks like 0.5 ÷ 0.05 = 10° per second.',
       'A low-pass filter keeps slow changes and removes fast ones. You have used them in radio. This one does the same job as a resistor and a capacitor. Each update moves the filtered rate part of the way towards the new raw rate. The part is dt ÷ (smoothing + dt), where smoothing is a time in seconds.',
@@ -1300,8 +1300,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-058', 'masc-065', 'masc-103'],
     success: 'Speed returns to 1.5 m/s after the drag rises, power never passes the limit, and Nautilus recovers cleanly afterwards.',
-    watch: 'Which controller runs underneath the position controller, and what kind of loop is it?',
-    after: 'The video’s motor turns a shaft. Nautilus’s propeller pushes water, so the load grows with the square of speed. You also have a power limit to keep.',
+    watch: 'What happens when the load increases but the motor command stays fixed? What could prevent recovery?',
+    after: 'An extra load slows the shaft. A controller can request more drive until it reaches the available limit. Use metres per second for Nautilus and watch the power as well as the speed.',
     explain: [
       'To hold a steady speed, thrust has to equal drag. Drag on Nautilus is 24 × speed², in newtons. At 1.5 m/s that is 54 N. Full throttle gives 150 N, so it needs 0.36 throttle, and the motor draws about 97 W.',
       'Now weed catches on the hull and drag rises by half, to 81 N. The same speed needs 0.54 throttle and about 179 W. Nobody tells the controller. It only sees the speed fall, and it has to find the new throttle.',

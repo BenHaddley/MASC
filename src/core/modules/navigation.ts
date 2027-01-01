@@ -275,8 +275,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-028', 'masc-052', 'masc-057', 'masc-110'],
     success: 'You measure the bias while Nautilus is still, remove it, and keep the heading within 5° for two minutes.',
-    watch: 'We could not get captions for this clip. Look for an equation or drawing that links turn rate to angle. Which of the two does a gyro measure?',
-    after: 'The clip covers the sensors in general. You’ll use one gyro axis, the one that measures how fast Nautilus turns left or right.',
+    watch: 'Which second measurement helps when the phone cannot tell its tilt reliably from acceleration alone?',
+    after: 'The gyro measures a rate. Multiply it by elapsed time to estimate a change in angle. Even a tiny constant error accumulates during a long dive, so estimate it at rest first.',
     explain: [
       'A gyro measures angular rate, which is how fast something turns, in degrees per second. Positive means turning to starboard. It does not know which way north is. You start from a known heading and add rate × time at every step.',
       'A gyro also has a bias. It reports a small turn when nothing is moving. The error looks harmless, but you add it at every step. A bias of 0.5°/s becomes 30° of heading error in one minute and 60° in two. This growing error is called drift.',
@@ -1163,8 +1163,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-028', 'masc-046', 'l21'],
     success: 'Your spread is right for any list of numbers, and about 95% of the tracks end within two spreads of the average.',
-    watch: 'How does the error in the model behave over time, and how is the error in the sensor different?',
-    after: 'The video uses a car. You’ll look at the first half of the problem, the model that drifts when nothing corrects it.',
+    watch: 'Which error is carried into the next calculation? What happens if you repeat that step many times?',
+    after: 'Position predictions can drift. A new observation has its own error. Repeat the dive with different errors and measure how far the resulting positions spread.',
     explain: [
       'Each simulated track below has the same plan, but every second its speed is wrong by a small random amount. No track is the right one. What you can describe is how widely they scatter.',
       'The usual measure is the standard deviation, and we will call it the spread. Find the average. For each value, take how far it is from the average and square that. Average the squares, then take the square root.',
@@ -1576,8 +1576,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-033', 'masc-118', 'masc-120'],
     success: 'An 80 m jump is refused and changes nothing, and a good fix is accepted even after a long gap.',
-    watch: 'What does the filter work out before it accepts a GPS update?',
-    after: 'The clip is about false GPS signals sent to airliners. Nautilus has false echoes instead, and the same kind of gate. Three sigma means three standard deviations. You’ll add yours to the Kalman filter you have already built, so it uses the filter’s own idea of how sure it is.',
+    watch: 'Which two uncertainties affect the weight given to the next position fix?',
+    after: 'A tight cluster of ordinary fixes does not rule out an occasional large error. Compare the disagreement with the expected spread before allowing a fix to move the estimate.',
     explain: [
       'An outlier is a measurement that does not fit what you know. In acoustic positioning the pulse may bounce off a wall and take a longer path. The fix looks normal, and the filter would pull Nautilus towards it.',
       'Before you correct, look at the surprise, which is fix minus predicted position. How large is too large? The prediction and the fix are both unsure, so a fair surprise has a variance of both added together.',

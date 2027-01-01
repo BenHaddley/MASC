@@ -275,8 +275,8 @@ int main() {
     minutes: '15–20',
     needs: ['masc-030', 'masc-059', 'masc-062'],
     success: 'The moment always turns Nautilus back to level, and the recovery time ignores a brief pass through zero.',
-    watch: 'What happens to an object whose centre of gravity is above its centre of buoyancy?',
-    after: 'Most of the cut is about floating ships, whose centre of buoyancy moves as they lean. Nautilus is fully under water, so its centre of buoyancy stays in one place in the hull.',
+    watch: 'Which dot marks the centre of gravity? Why is this floating ship a surprising example?',
+    after: 'As a surface ship heels, the shape of its submerged volume changes and its centre of buoyancy can shift sideways. Our completely submerged rigid hull keeps the same displaced shape. Test its balance by moving the weight.',
     explain: [
       'Weight pulls down through the centre of gravity. Buoyancy pushes up through the centre of buoyancy, the middle of the displaced water. When Nautilus is level they line up. When it pitches they move apart, and the pair makes a moment.',
       'With the centre of buoyancy on top, the moment turns the hull back to level. This is a righting moment. With it underneath, the moment tips the hull further over.',
@@ -505,8 +505,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-031', 'masc-056'],
     success: 'Drag always points against the motion, and the ratio is right for any two speeds.',
-    watch: 'Why does the equation in the video stop working when the object moves to the left?',
-    after: 'The video keeps to one direction to avoid the problem. Nautilus goes astern as well, so your function has to handle both.',
+    watch: 'Squaring the speed loses its sign. Which part of the drag expression gives the force a direction?',
+    after: 'Drag points against motion relative to the water. In one dimension, multiplying velocity by its absolute value keeps the sign. Put a minus in front to oppose the motion.',
     explain: [
       'Drag is the force of the water against a moving hull. At the speeds Nautilus uses, it grows with the square of the speed. Twice the speed gives four times the drag. Three times the speed gives nine times.',
       'In this model the constant k is 24, in newtons for each (m/s)². At 1 m/s the drag is 24 N. At 2 m/s it is 24 × 2 × 2 = 96 N.',
@@ -721,8 +721,8 @@ int main() {
     minutes: '10–15',
     needs: ['masc-029', 'masc-059', 'masc-065'],
     success: 'The turn rate is zero at rest, grows with the square of speed, then levels off.',
-    watch: 'Where does the turning force of the rudder come from?',
-    after: 'The cut then moves on to how the wheel moves the rudder. You’ll stay with the water, and find out how much speed the rudder needs.',
+    watch: 'Why can the rudder still feel moving water when the hull is barely moving?',
+    after: 'A propeller can drive water past the rudder even at low boat speed. In the exercise, use the speed of the flow at the fin. Check the result when that speed is zero.',
     explain: [
       'A rudder does not push by itself. Water flowing past it makes a sideways force at the stern, and that force turns the hull. With no flow there is no force. At rest, full rudder does nothing.',
       'Like drag, the force grows with the square of speed. Twice the speed gives four times the force. How much the rudder can do at a given speed is called its authority. Here it runs from 0, no effect, to 1, full effect.',
