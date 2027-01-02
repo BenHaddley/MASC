@@ -1,6 +1,6 @@
 # Teaching a mission one decision at a time
 
-See the [current lesson and source matrix](RECONCILIATION.md) for the reconciliation and [updated playback evidence](VIDEO_VERIFICATION.md) for current media counts.
+[Mission practice and delayed review](TEACHING_RELEASE.md) · [Lesson activities and fault measurements](TEACHING_MATRIX.md) · [Original course crosswalk](RECONCILIATION.md) · [Playback and editorial checks](ASSIGNMENT_AUDIT.md)
 
 ## How to use the path
 

@@ -69,12 +69,23 @@ try {
     const observed = await measurement(true)
     await close()
     await click('Try a change', card)
-    const trial = practiceTrial({ id, stage: 'change' })
-    if (trial.alternative) await choose(trial.answer)
-    else await dialog.getByLabel('Result in').fill(String(trial.answer))
-    await click('Check result')
-    assert.match(await result(), /Matched · independent/, id)
-    const overflow = await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)
+    const queries = []
+    let overflow = 0
+    for (const seed of [0, 1]) {
+      if (seed) await click('Fresh conditions')
+      const trial = practiceTrial({ id, stage: 'change' }, seed)
+      assert.ok(!queries.includes(trial.query), id + ' duplicate question')
+      queries.push(trial.query)
+      assert.ok(
+        await dialog.locator('.sample').evaluate((el, query) => el.textContent.includes(query), trial.query),
+        id + ' wrong problem',
+      )
+      if (trial.alternative) await choose(trial.answer)
+      else await dialog.getByLabel('Result in').fill(String(trial.answer))
+      await click('Check result')
+      assert.match(await result(), /Matched · independent/, id)
+      overflow = Math.max(overflow, await dialog.evaluate((el) => el.scrollWidth - el.clientWidth))
+    }
     await close()
     const state = await page.evaluate((id) => {
       const c = JSON.parse(localStorage.getItem('masc-core-2'))
@@ -93,13 +104,14 @@ try {
           ['repair', false, false],
           ['repair', true, true],
           ['change', true, false],
+          ['change', true, false],
         ],
       },
       id,
     )
     assert.deepEqual(errors, [], id)
     assert.ok(overflow <= 1, id + ' horizontal overflow ' + overflow)
-    checks.push({ id, mod: p.module, overflow, wrong: true, repair: true, changed: true, observed })
+    checks.push({ id, mod: p.module, overflow, wrong: true, repair: true, changed: true, queries, observed })
     if (p.number % 20 === 0) console.log(p.number, id)
   }
 } finally {

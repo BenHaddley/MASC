@@ -1,0 +1,3618 @@
+{
+ "base": "https://benhaddley.github.io/MASC/",
+ "mobile": true,
+ "checked": "2027-01-02T00:29:36.217Z",
+ "checks": [
+  {
+   "id": "f1",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "A tether carries live video. Select platform and return path.",
+    "A tether carries live sonar. Select platform and return path."
+   ],
+   "observed": {
+    "measure": "Samples returned after a 20 m dive and surfacing",
+    "unit": "",
+    "goal": 2,
+    "before": 0,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-002",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "At speed a positive yaw pulse appears. Inspect which surface?",
+    "At speed a negative yaw pulse appears. Inspect which surface?"
+   ],
+   "observed": {
+    "measure": "Rudder mesh channel",
+    "unit": "",
+    "goal": "yaw",
+    "before": "temperature",
+    "after": "yaw"
+   }
+  },
+  {
+   "id": "masc-003",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Remove 0.2 kg from neutral at fixed volume. Initial motion?",
+    "Remove 0.3 kg from neutral at fixed volume. Initial motion?"
+   ],
+   "observed": {
+    "measure": "Net upward force after adding 0.2 kg from neutral",
+    "unit": "N",
+    "goal": -1.962,
+    "before": 1.962,
+    "after": -1.962
+   }
+  },
+  {
+   "id": "masc-004",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Thrust 16 N. Increase drag to 4v² N. Terminal speed in m/s?",
+    "Thrust 16 N. Increase drag to 16v² N. Terminal speed in m/s?"
+   ],
+   "observed": {
+    "measure": "Net force at 3 m/s",
+    "unit": "N",
+    "goal": -10,
+    "before": 26,
+    "after": -10
+   }
+  },
+  {
+   "id": "masc-005",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reverse a starboard pulse at 2 m/s. Direction?",
+    "Reverse a port pulse at 2 m/s. Direction?"
+   ],
+   "observed": {
+    "measure": "Normalised moment at rest, deflection 5°",
+    "unit": "",
+    "goal": 0,
+    "before": 5,
+    "after": 0
+   }
+  },
+  {
+   "id": "f2",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Target 90°, measured 105°. Signed error?",
+    "Target 90°, measured 115°. Signed error?"
+   ],
+   "observed": {
+    "measure": "Second steering error",
+    "unit": "°",
+    "goal": 6,
+    "before": 20,
+    "after": 6
+   }
+  },
+  {
+   "id": "masc-007",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Last fix at 6 s. Surface at 20 s and wait 3 s for a new one. Age just before receipt?",
+    "Last fix at 6 s. Surface at 20 s and wait 7 s for a new one. Age just before receipt?"
+   ],
+   "observed": {
+    "measure": "GNSS age five seconds into the dive",
+    "unit": "s",
+    "goal": 5,
+    "before": 0,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-008",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "100 Wh pack, 20 Wh reserve. At 80 W, usable hours?",
+    "100 Wh pack, 20 Wh reserve. At 160 W, usable hours?"
+   ],
+   "observed": {
+    "measure": "Charge after planned run",
+    "unit": "Wh",
+    "goal": 20,
+    "before": 0,
+    "after": 20
+   }
+  },
+  {
+   "id": "masc-009",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reserve breached halfway out. Next phase?",
+    "Reserve breached before the first waypoint. Next phase?"
+   ],
+   "observed": {
+    "measure": "Can sample after recovery without a reset?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "masc-010",
+   "mod": 0,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "B shifts east. Route crosses A then the old B position. Next action?",
+    "B shifts west. Route crosses A then the old B position. Next action?"
+   ],
+   "observed": {
+    "measure": "Valid visits in replay B, B",
+    "unit": "",
+    "goal": 0,
+    "before": 2,
+    "after": 0
+   }
+  },
+  {
+   "id": "l1",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "CMake absent. A direct compiler probe exits zero. What works?",
+    "CMake absent. A direct compiler probe fails to link. What works?"
+   ],
+   "observed": {
+    "measure": "Ready with a banner but no executable?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "f5",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "From missions/test, stage missions/tank.moos.",
+    "From missions/test/deep, stage missions/tank.moos."
+   ],
+   "observed": {
+    "measure": "Files in index",
+    "unit": "",
+    "goal": 1,
+    "before": 20,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-013",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Events are INFO and DEPTH_OK. Count exact DEPTH_WARN events.",
+    "Events are INFO and WARN_END. Count exact DEPTH_WARN events."
+   ],
+   "observed": {
+    "measure": "Warning events",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-014",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "From missions/tank/a, locate configs/base.ini at root.",
+    "From missions/tank/a/b, locate configs/base.ini at root."
+   ],
+   "observed": {
+    "measure": "Resolved from a shell in /tmp",
+    "unit": "",
+    "goal": "/project/configs/base.ini",
+    "before": "/configs/base.ini",
+    "after": "/project/configs/base.ini"
+   }
+  },
+  {
+   "id": "masc-015",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Two settings changed in separate files. Stage only gain.",
+    "Two settings changed in one file, separate hunks. Stage only gain."
+   ],
+   "observed": {
+    "measure": "Committed paths",
+    "unit": "",
+    "goal": "gain.ini",
+    "before": "gain.ini, run.log",
+    "after": "gain.ini"
+   }
+  },
+  {
+   "id": "bench",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Only the definition is absent. First failing phase?",
+    "Only the declaration is absent. First failing phase?"
+   ],
+   "observed": {
+    "measure": "Failure phase with main.o built",
+    "unit": "",
+    "goal": "link",
+    "before": "compile",
+    "after": "link"
+   }
+  },
+  {
+   "id": "masc-017",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Configure -B fresh. Which command builds this tree?",
+    "Configure -B build2. Which command builds this tree?"
+   ],
+   "observed": {
+    "measure": "Can the clean build supply both objects?",
+    "unit": "",
+    "goal": "yes",
+    "before": "no",
+    "after": "yes"
+   }
+  },
+  {
+   "id": "masc-018",
+   "mod": 1,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Old name fin.cpp, commit good. Inspect without overwriting.",
+    "Old name helm.cpp, commit good. Inspect without overwriting."
+   ],
+   "observed": {
+    "measure": "New log samples kept",
+    "unit": "",
+    "goal": 3,
+    "before": 0,
+    "after": 3
+   }
+  },
+  {
+   "id": "masc-019",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Paused vehicle N7. Select output.",
+    "Paused vehicle Q4. Select output."
+   ],
+   "observed": {
+    "measure": "Second vehicle ID",
+    "unit": "",
+    "goal": "M09",
+    "before": "M01",
+    "after": "M09"
+   }
+  },
+  {
+   "id": "masc-020",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Preserve the fractional depth 0.125 m. Display value?",
+    "Preserve the fractional depth 0.375 m. Display value?"
+   ],
+   "observed": {
+    "measure": "Displayed depth",
+    "unit": "m",
+    "goal": 2.75,
+    "before": 2,
+    "after": 2.75
+   }
+  },
+  {
+   "id": "masc-021",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "At dt = 0.1 s how long do 4 ticks take?",
+    "At dt = 0.1 s how long do 7 ticks take?"
+   ],
+   "observed": {
+    "measure": "Tick duration after 4 m sample",
+    "unit": "s",
+    "goal": 0.05,
+    "before": 4,
+    "after": 0.05
+   }
+  },
+  {
+   "id": "masc-022",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Speed over 1 m in 4 s?",
+    "Speed over 3 m in 4 s?"
+   ],
+   "observed": {
+    "measure": "Average speed for 7 m over 2 s",
+    "unit": "m/s",
+    "goal": 3.5,
+    "before": 3,
+    "after": 3.5
+   }
+  },
+  {
+   "id": "masc-023",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Input stream contains nothing. Response?",
+    "Input stream contains only distance. Response?"
+   ],
+   "observed": {
+    "measure": "Division attempted for time zero?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "l2",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "From Nautilus to the target · east -6 m, north +8 m. How long is the direct route? Which path would adding both legs measure?",
+    "From Nautilus to the target · east 7 m, north -24 m. How long is the direct route? Which path would adding both legs measure?"
+   ],
+   "observed": {
+    "before": 7,
+    "after": 5,
+    "goal": 5,
+    "measure": "Direct distance",
+    "unit": "m"
+   }
+  },
+  {
+   "id": "masc-025",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Threshold 15 percent, charge 15 percent. Warning?",
+    "Threshold 15 percent, charge 16 percent. Warning?"
+   ],
+   "observed": {
+    "measure": "Low-energy alarm at the 20% limit",
+    "unit": "",
+    "goal": "yes",
+    "before": "no",
+    "after": "yes"
+   }
+  },
+  {
+   "id": "masc-026",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Depth 50 m, age 1 s. Require age under 2 s and inclusive 0–50 m.",
+    "Depth 50 m, age 2 s. Require age under 2 s and inclusive 0–50 m."
+   ],
+   "observed": {
+    "measure": "Depth 8 m, age 6 s. Accept?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "masc-027",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Arrival repeats during Sample with no completion. Next mode?",
+    "Arrival repeats during Sample with no new data. Next mode?"
+   ],
+   "observed": {
+    "measure": "State after one arrival",
+    "unit": "",
+    "goal": "Sample",
+    "before": "Return",
+    "after": "Sample"
+   }
+  },
+  {
+   "id": "masc-028",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "For 17 zero-based ticks, last index?",
+    "For 21 zero-based ticks, last index?"
+   ],
+   "observed": {
+    "measure": "Iterations with N = 3",
+    "unit": "",
+    "goal": 3,
+    "before": 4,
+    "after": 3
+   }
+  },
+  {
+   "id": "masc-029",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "IDs 7,7,9. First ID?",
+    "IDs 3,4,3. First ID?"
+   ],
+   "observed": {
+    "measure": "Preview of an empty route",
+    "unit": "",
+    "goal": "empty",
+    "before": "invalid read",
+    "after": "empty"
+   }
+  },
+  {
+   "id": "masc-030",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Temperatures 12,15,16°C. First zero-based index above 15°C?",
+    "Temperatures 10,14,15,16°C. First zero-based index above 15°C?"
+   ],
+   "observed": {
+    "measure": "First zero-based index above 15°C",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-031",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "From (2,3) to (5,7) in metres. Range?",
+    "From (2,3) to (8,11) in metres. Range?"
+   ],
+   "observed": {
+    "measure": "Range received by caller",
+    "unit": "m",
+    "goal": 5,
+    "before": 0,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-032",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "A has 5 ticks. Reset only B then tick A once. A count?",
+    "A has 7 ticks. Reset only B then tick A once. A count?"
+   ],
+   "observed": {
+    "measure": "A counter after resetting B",
+    "unit": "",
+    "goal": 4,
+    "before": 0,
+    "after": 4
+   }
+  },
+  {
+   "id": "masc-033",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Throttle 0.2 plus 0.1 by reference. Caller sees?",
+    "Throttle 0.4 plus 0.1 by reference. Caller sees?"
+   ],
+   "observed": {
+    "measure": "Fin at caller",
+    "unit": "°",
+    "goal": 6,
+    "before": 0,
+    "after": 6
+   }
+  },
+  {
+   "id": "masc-034",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Round trip a 0 m sample acquired at 4 s and sent at 9 s. Time field?",
+    "Round trip a 0 m sample acquired at 7 s and sent at 9 s. Time field?"
+   ],
+   "observed": {
+    "measure": "Acquisition time in packet",
+    "unit": "s",
+    "goal": 7,
+    "before": 11,
+    "after": 7
+   }
+  },
+  {
+   "id": "masc-035",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Raw 10°C, bias −1°C. Corrected value?",
+    "Raw 10°C, bias −2°C. Corrected value?"
+   ],
+   "observed": {
+    "measure": "Corrected probe A",
+    "unit": "",
+    "goal": 9,
+    "before": 8,
+    "after": 9
+   }
+  },
+  {
+   "id": "masc-036",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Two clients include a header and call range. Where does its ordinary non-inline definition go?",
+    "Two clients include a header and call depth. Where does its ordinary non-inline definition go?"
+   ],
+   "observed": {
+    "measure": "Resolved symbol?",
+    "unit": "",
+    "goal": "yes",
+    "before": "no",
+    "after": "yes"
+   }
+  },
+  {
+   "id": "objects",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reset demand to zero after 4 ticks. Add 2 next tick. Result?",
+    "Reset demand to zero after 9 ticks. Add 3 next tick. Result?"
+   ],
+   "observed": {
+    "measure": "Member on the next tick",
+    "unit": "",
+    "goal": 7,
+    "before": 0,
+    "after": 7
+   }
+  },
+  {
+   "id": "masc-038",
+   "mod": 2,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "First wins ties. Depths 3 then 5 m at t = 7. Retain?",
+    "First wins ties. Depths 6 then 2 m at t = 7. Retain?"
+   ],
+   "observed": {
+    "measure": "Retained sample stamp",
+    "unit": "s",
+    "goal": 9,
+    "before": 5,
+    "after": 9
+   }
+  },
+  {
+   "id": "masc-039",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Depth 4 m then temperature 9°C. Print latest.",
+    "Depth 4 m then temperature 11°C. Print latest."
+   ],
+   "observed": {
+    "measure": "Unit attached to the second observation",
+    "unit": "",
+    "goal": "°C",
+    "before": "m",
+    "after": "°C"
+   }
+  },
+  {
+   "id": "masc-040",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Read 1,2,3,4,5,gap,6. Oldest of last five valid values?",
+    "Read 1,2,3,gap,4,5. Oldest of last five valid values?"
+   ],
+   "observed": {
+    "measure": "Valid values returned",
+    "unit": "",
+    "goal": 5,
+    "before": 4,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-041",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Record has time only. Report depth as?",
+    "Record has temperature only. Report depth as?"
+   ],
+   "observed": {
+    "measure": "Surface values retained",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-042",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Temperature −273.15°C. Kelvin?",
+    "Temperature −272.15°C. Kelvin?"
+   ],
+   "observed": {
+    "measure": "Temperature reported for −10°C",
+    "unit": "K",
+    "goal": 263.15,
+    "before": "rejected",
+    "after": 263.15
+   }
+  },
+  {
+   "id": "masc-043",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Row 4,\"east,bank\",9. Number of CSV fields?",
+    "Row 8,\"east,bank\",9. Number of CSV fields?"
+   ],
+   "observed": {
+    "measure": "Sorted times",
+    "unit": "s",
+    "goal": "1, 2, 10",
+    "before": "1, 10, 2",
+    "after": "1, 2, 10"
+   }
+  },
+  {
+   "id": "masc-044",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Same sensor and time. Readings missing then 4 m. Prefer complete record. Keep?",
+    "Same sensor and time. Readings 9 then missing m. Prefer complete record. Keep?"
+   ],
+   "observed": {
+    "measure": "Raw rows left after deduplication",
+    "unit": "",
+    "goal": 3,
+    "before": 2,
+    "after": 3
+   }
+  },
+  {
+   "id": "masc-045",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Travel 10 m out then 4 m back. Cumulative distance?",
+    "Travel 10 m out then 8 m back. Cumulative distance?"
+   ],
+   "observed": {
+    "measure": "Ratio of second plot interval to first",
+    "unit": "",
+    "goal": 3.5,
+    "before": 1,
+    "after": 3.5
+   }
+  },
+  {
+   "id": "masc-046",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Window of five. Step at tick 6. First full-height tick?",
+    "Window of five. Step at tick 11. First full-height tick?"
+   ],
+   "observed": {
+    "measure": "Mean immediately before a 0 to 9 step",
+    "unit": "",
+    "goal": 0,
+    "before": 3,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-047",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Same route, 20 Wh down to 15 Wh. Reduction?",
+    "Same route, 20 Wh down to 12 Wh. Reduction?"
+   ],
+   "observed": {
+    "measure": "Saving for a cost drop from 10 to 8",
+    "unit": "%",
+    "goal": 20,
+    "before": 25,
+    "after": 20
+   }
+  },
+  {
+   "id": "masc-048",
+   "mod": 3,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Append 3 valid rows to a 10-row log. New count?",
+    "Append 7 valid rows to a 10-row log. New count?"
+   ],
+   "observed": {
+    "measure": "Samples plotted for run C",
+    "unit": "",
+    "goal": 8,
+    "before": 20,
+    "after": 8
+   }
+  },
+  {
+   "id": "masc-049",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Convert 2 m/s to knots and back without rounding. Final m/s?",
+    "Convert 3 m/s to knots and back without rounding. Final m/s?"
+   ],
+   "observed": {
+    "measure": "One knot",
+    "unit": "m/s",
+    "goal": 0.5144,
+    "before": 0.2778,
+    "after": 0.5144
+   }
+  },
+  {
+   "id": "f3",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Bearing for due west?",
+    "Bearing for zero displacement?"
+   ],
+   "observed": {
+    "measure": "Eastward bearing",
+    "unit": "°",
+    "goal": 90,
+    "before": 0,
+    "after": 90
+   }
+  },
+  {
+   "id": "masc-051",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Unit heading 270°. East component?",
+    "Unit heading 90°. East component?"
+   ],
+   "observed": {
+    "measure": "Unit east component at 90°",
+    "unit": "",
+    "goal": 1,
+    "before": 0.0274,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-052",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Compass 5° → target 355°. Give the shortest signed turn. Clockwise is positive. At exactly half a turn keep the sign of target minus reading.",
+    "Compass 6° → target 354°. Give the shortest signed turn. Clockwise is positive. At exactly half a turn keep the sign of target minus reading."
+   ],
+   "observed": {
+    "before": -358,
+    "after": 2,
+    "goal": 2,
+    "measure": "Shortest turn",
+    "unit": "°"
+   }
+  },
+  {
+   "id": "masc-053",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Current 1 m/s north and equal speed south. Ground speed?",
+    "Current 2 m/s north and equal speed south. Ground speed?"
+   ],
+   "observed": {
+    "measure": "Ground velocity north",
+    "unit": "m/s",
+    "goal": 2,
+    "before": 3,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-054",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "At 45°, speed 2 m/s. North component?",
+    "At 45°, speed 4 m/s. North component?"
+   ],
+   "observed": {
+    "measure": "East velocity for 2 m/s due north",
+    "unit": "m/s",
+    "goal": 0,
+    "before": 2,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-055",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Density 1025 kg/m³, gravity 9.81 m/s², gauge 10055.25 Pa. Depth?",
+    "Density 1025 kg/m³, gravity 9.81 m/s², gauge 20110.5 Pa. Depth?"
+   ],
+   "observed": {
+    "measure": "Freshwater depth",
+    "unit": "m",
+    "goal": 10,
+    "before": 0.01,
+    "after": 10
+   }
+  },
+  {
+   "id": "masc-056",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "20 kg vehicle. 10 N thrust, 20 N opposing drag. Acceleration?",
+    "20 kg vehicle. 10 N thrust, 30 N opposing drag. Acceleration?"
+   ],
+   "observed": {
+    "measure": "Resultant thrust",
+    "unit": "N",
+    "goal": 6,
+    "before": 14,
+    "after": 6
+   }
+  },
+  {
+   "id": "masc-057",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Run 2 s at dt 0.25 s. Steps?",
+    "Run 2 s at dt 0.125 s. Steps?"
+   ],
+   "observed": {
+    "measure": "Elapsed time, dt = 0.5 s",
+    "unit": "s",
+    "goal": 2,
+    "before": 1,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-058",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "After 10 Wh insert 30 min drift at 0 W. New total?",
+    "After 12 Wh insert 30 min drift at 0 W. New total?"
+   ],
+   "observed": {
+    "measure": "Battery draw for a minute at 60 W",
+    "unit": "Wh",
+    "goal": 1,
+    "before": 3600,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-059",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Apply 10 N through the pivot. Moment?",
+    "Apply 25 N through the pivot. Moment?"
+   ],
+   "observed": {
+    "measure": "Aft moment at −0.5 m and 10 N",
+    "unit": "N m",
+    "goal": -5,
+    "before": 5,
+    "after": -5
+   }
+  },
+  {
+   "id": "masc-060",
+   "mod": 4,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Initial 2 m/s, acceleration 1 m/s² for 2 s. Exact distance?",
+    "Initial 4 m/s, acceleration 1 m/s² for 2 s. Exact distance?"
+   ],
+   "observed": {
+    "measure": "Start misalignment for a 0.25 s tick",
+    "unit": "s",
+    "goal": 0,
+    "before": 0.25,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-061",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Vehicle slides sideways at fixed heading. Identify motion.",
+    "Vehicle rotates at fixed position. Identify motion."
+   ],
+   "observed": {
+    "measure": "Yaw channel after a unit pulse",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-062",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "48 kg hull, volume 0.05 m³. Density 1025 kg/m³. Neutral ballast?",
+    "48 kg hull, volume 0.05 m³. Density 1020 kg/m³. Neutral ballast?"
+   ],
+   "observed": {
+    "measure": "Displaced freshwater mass",
+    "unit": "kg",
+    "goal": 50,
+    "before": 51.25,
+    "after": 50
+   }
+  },
+  {
+   "id": "masc-063",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Stable trim. Initial pitch −3°, zero rate. Initial restoring moment?",
+    "Stable trim. Initial pitch −6°, zero rate. Initial restoring moment?"
+   ],
+   "observed": {
+    "measure": "Restoring moment, stiffness 1 N m per degree, +2° tilt",
+    "unit": "N m",
+    "goal": -2,
+    "before": 2,
+    "after": -2
+   }
+  },
+  {
+   "id": "masc-064",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Remove added mass. Drag 8 N on 20 kg while coasting. Acceleration?",
+    "Remove added mass. Drag 12 N on 20 kg while coasting. Acceleration?"
+   ],
+   "observed": {
+    "measure": "Weight of 20 kg with 20 kg added inertia",
+    "unit": "N",
+    "goal": 196.2,
+    "before": 392.4,
+    "after": 196.2
+   }
+  },
+  {
+   "id": "masc-065",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Coefficient 2 kg/m. Velocity 0 m/s. Signed drag?",
+    "Coefficient 2 kg/m. Velocity −1 m/s. Signed drag?"
+   ],
+   "observed": {
+    "measure": "Drag at −2 m/s with coefficient 1 kg/m",
+    "unit": "N",
+    "goal": 4,
+    "before": -4,
+    "after": 4
+   }
+  },
+  {
+   "id": "masc-066",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Step 200 to 300 rpm. Reading after 63.2 percent of change?",
+    "Step 300 to 400 rpm. Reading after 63.2 percent of change?"
+   ],
+   "observed": {
+    "measure": "63.2% threshold for 200 to 300 rpm",
+    "unit": "rpm",
+    "goal": 263.2,
+    "before": 189.6,
+    "after": 263.2
+   }
+  },
+  {
+   "id": "masc-067",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reverse a 2° deflection at constant forward speed. Small-angle moment?",
+    "Reverse a 4° deflection at constant forward speed. Small-angle moment?"
+   ],
+   "observed": {
+    "measure": "Difference in commanded angle between trials",
+    "unit": "°",
+    "goal": 0,
+    "before": 3,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-068",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reverse a small dive pulse. First attitude change?",
+    "Reverse a small climb pulse. First attitude change?"
+   ],
+   "observed": {
+    "measure": "Comparison time offset",
+    "unit": "s",
+    "goal": 0,
+    "before": 2,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-069",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Equal 20 s legs at opposite 0.3 m/s currents. Net east offset?",
+    "Equal 30 s legs at opposite 0.3 m/s currents. Net east offset?"
+   ],
+   "observed": {
+    "measure": "East displacement in 100 s",
+    "unit": "m",
+    "goal": 30,
+    "before": 60,
+    "after": 30
+   }
+  },
+  {
+   "id": "masc-070",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Clockwise fitted radii 9,10,11 m. Diameter from median radius?",
+    "Clockwise fitted radii 11,12,13 m. Diameter from median radius?"
+   ],
+   "observed": {
+    "measure": "Diameter from 12 m radius with a 6 m straight entry",
+    "unit": "m",
+    "goal": 24,
+    "before": 25.9099,
+    "after": 24
+   }
+  },
+  {
+   "id": "masc-071",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Model 2v² N. At 2 m/s measured drag 9 N. Measured minus model?",
+    "Model 2v² N. At 3 m/s measured drag 16 N. Measured minus model?"
+   ],
+   "observed": {
+    "measure": "Usable coefficients at 0, 1 and 2 m/s with a 0.1 m/s cutoff",
+    "unit": "",
+    "goal": 2,
+    "before": 3,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-072",
+   "mod": 5,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Added mass rises by 5 kg. Same force and drag law. Initial acceleration?",
+    "Added mass rises by 10 kg. Same force and drag law. Initial acceleration?"
+   ],
+   "observed": {
+    "measure": "Validation IDs also in training",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "l3",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Add a logger subscribing to NAV_X. What changes?",
+    "Add a logger subscribing to NAV_Y. What changes?"
+   ],
+   "observed": {
+    "measure": "Source recorded at helm",
+    "unit": "",
+    "goal": "sensor",
+    "before": "MOOSDB",
+    "after": "sensor"
+   }
+  },
+  {
+   "id": "b1",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Move server to port 9011. Required client port?",
+    "Move server to port 9022. Required client port?"
+   ],
+   "observed": {
+    "measure": "Connected community",
+    "unit": "",
+    "goal": "Nautilus",
+    "before": "neighbour",
+    "after": "Nautilus"
+   }
+  },
+  {
+   "id": "b2",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Freeze speed. Depth 2→3 m keeps updating. Which stream ages?",
+    "Freeze speed. Depth 5→6 m keeps updating. Which stream ages?"
+   ],
+   "observed": {
+    "measure": "Publisher of the recorded NAV_DEPTH sample",
+    "unit": "",
+    "goal": "pSim",
+    "before": "uXMS",
+    "after": "pSim"
+   }
+  },
+  {
+   "id": "b3",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Publish 3 m then 0 m to the subscribed key. Latest value?",
+    "Publish 7 m then 0 m to the subscribed key. Latest value?"
+   ],
+   "observed": {
+    "measure": "Deliveries of NAV_DEPTH",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "b4",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Monitor starts 2 s late. Before connection what proves readiness?",
+    "Monitor starts 5 s late. Before connection what proves readiness?"
+   ],
+   "observed": {
+    "measure": "Monitor on client list?",
+    "unit": "",
+    "goal": "yes",
+    "before": "no",
+    "after": "yes"
+   }
+  },
+  {
+   "id": "b5",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Equal source stamps. Break ties by lower sequence. IDs 8 and 4. First?",
+    "Equal source stamps. Break ties by lower sequence. IDs 9 and 6. First?"
+   ],
+   "observed": {
+    "measure": "Replayed source times",
+    "unit": "s",
+    "goal": "3, 5, 8",
+    "before": "3, 8, 5",
+    "after": "3, 5, 8"
+   }
+  },
+  {
+   "id": "b6",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "B listens on BLUE. Start with B. Which key?",
+    "B listens on GO_B. Start with B. Which key?"
+   ],
+   "observed": {
+    "measure": "Relays before the two-hop stop",
+    "unit": "",
+    "goal": 2,
+    "before": 0,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-080",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Two restarts then one new posts. Expected deliveries without duplicates?",
+    "Two restarts then three new posts. Expected deliveries without duplicates?"
+   ],
+   "observed": {
+    "measure": "Post-reconnect depth deliveries",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "l4",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Change desired depth to 10 m. Measured 6 m. Error?",
+    "Change desired depth to 4 m. Measured 6 m. Error?"
+   ],
+   "observed": {
+    "measure": "Depth commands from temperature-only mail",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-082",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Sample time 4 s. No new mail by tick 6 s. Age?",
+    "Sample time 4 s. No new mail by tick 8 s. Age?"
+   ],
+   "observed": {
+    "measure": "Publications at one tick",
+    "unit": "",
+    "goal": 1,
+    "before": 5,
+    "after": 1
+   }
+  },
+  {
+   "id": "tester",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "10 ms callback at 20 Hz reads 3 s old data. Limit 2 s. Fault?",
+    "10 ms callback at 20 Hz reads 6 s old data. Limit 2 s. Fault?"
+   ],
+   "observed": {
+    "measure": "60 ms callback, sample age 0.1 s",
+    "unit": "",
+    "goal": "overrun",
+    "before": "stale",
+    "after": "overrun"
+   }
+  },
+  {
+   "id": "masc-084",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Required gain key absent. Action?",
+    "Required depth key absent. Action?"
+   ],
+   "observed": {
+    "measure": "Accept 5metres as one number?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "masc-085",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Only temperature stops for 4 s, limit 2 s. Which expires?",
+    "Only temperature stops for 8 s, limit 2 s. Which expires?"
+   ],
+   "observed": {
+    "measure": "Reported age at 3 s for four identical fresh values",
+    "unit": "s",
+    "goal": 0,
+    "before": 3,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-086",
+   "mod": 6,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reconnect 1 s into dropout with no mail. Can depth be renewed?",
+    "Reconnect 2 s into dropout with no mail. Can depth be renewed?"
+   ],
+   "observed": {
+    "measure": "Fresh immediately after a 3 s dropout, age limit 2 s?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "masc-087",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Remove plotter from depth topic. Who still receives?",
+    "Remove plotter from temperature topic. Who still receives?"
+   ],
+   "observed": {
+    "measure": "Subscribers reachable from sensor",
+    "unit": "",
+    "goal": 2,
+    "before": 0,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-088",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Rename executable to depth_watch. Name to launch?",
+    "Rename executable to depth_status. Name to launch?"
+   ],
+   "observed": {
+    "measure": "Installed executable count",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-089",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Frame changes to bow. Which frame should the subscriber see?",
+    "Frame changes to stern. Which frame should the subscriber see?"
+   ],
+   "observed": {
+    "measure": "Absolute pressure",
+    "unit": "Pa",
+    "goal": 101325,
+    "before": 101.325,
+    "after": 101325
+   }
+  },
+  {
+   "id": "masc-090",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Halve period to 0.1 s. Count events over (0,2] seconds.",
+    "Halve period to 0.1 s. Count events over (0,3] seconds."
+   ],
+   "observed": {
+    "measure": "Samples over 2 simulated seconds at 2× with 0.2 s period",
+    "unit": "",
+    "goal": 10,
+    "before": 5,
+    "after": 10
+   }
+  },
+  {
+   "id": "masc-091",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Restart publishes t = 11 s after stored t = 10 s. Latest stamp?",
+    "Restart publishes t = 13 s after stored t = 10 s. Latest stamp?"
+   ],
+   "observed": {
+    "measure": "Displayed sample time",
+    "unit": "s",
+    "goal": 8,
+    "before": 6,
+    "after": 8
+   }
+  },
+  {
+   "id": "masc-092",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Cancel before final waypoint of 4 legs. New legs allowed?",
+    "Cancel before final waypoint of 6 legs. New legs allowed?"
+   ],
+   "observed": {
+    "measure": "New legs after cancellation",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-093",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Keep best-effort publisher at 2 Hz. Compatible request?",
+    "Keep best-effort publisher at 5 Hz. Compatible request?"
+   ],
+   "observed": {
+    "measure": "Compatible with best-effort writer?",
+    "unit": "",
+    "goal": "yes",
+    "before": "no",
+    "after": "yes"
+   }
+  },
+  {
+   "id": "masc-094",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Requested period 0 s. Response?",
+    "Requested period −0.1 s. Response?"
+   ],
+   "observed": {
+    "measure": "Timer rate after changing 0.1 s to 0.2 s",
+    "unit": "Hz",
+    "goal": 5,
+    "before": 10,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-095",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Start at 5 s in a gap ending at 10 s. Simulation time until next record?",
+    "Start at 7 s in a gap ending at 10 s. Simulation time until next record?"
+   ],
+   "observed": {
+    "measure": "Replayed gap from 3 s to 8 s at 2×",
+    "unit": "s",
+    "goal": 5,
+    "before": 2.5,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-096",
+   "mod": 7,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Depth 3 m appears as 300 cm. Compare after converting cm to metres.",
+    "Depth 6 m appears as 600 cm. Compare after converting cm to metres."
+   ],
+   "observed": {
+    "measure": "Active actuator writers",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "f4",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Hold 90°. First reading 70°, then a gust pushes the compass to 92°. What signed error should drive the second command?",
+    "Hold 90°. First reading 70°, then a gust pushes the compass to 94°. What signed error should drive the second command?"
+   ],
+   "observed": {
+    "before": 20,
+    "after": 6,
+    "goal": 6,
+    "measure": "Current heading error",
+    "unit": "°"
+   }
+  },
+  {
+   "id": "masc-098",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Compass 20° → target 200°. Give the shortest signed turn. Clockwise is positive. At exactly half a turn keep the sign of target minus reading.",
+    "Compass 200° → target 20°. Give the shortest signed turn. Clockwise is positive. At exactly half a turn keep the sign of target minus reading."
+   ],
+   "observed": {
+    "before": -5,
+    "after": 5,
+    "goal": 5,
+    "measure": "Signed error",
+    "unit": "°"
+   }
+  },
+  {
+   "id": "masc-099",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "The compass now reads 355°. The target jumps to 345°. Gain 0.5 degrees of rudder per degree of error, limit ±30°. What rudder angle follows?",
+    "The compass now reads 355°. The target jumps to 344°. Gain 0.5 degrees of rudder per degree of error, limit ±30°. What rudder angle follows?"
+   ],
+   "observed": {
+    "before": 5,
+    "after": 0,
+    "goal": 0,
+    "measure": "Rudder at zero gain",
+    "unit": "°"
+   }
+  },
+  {
+   "id": "masc-100",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Double step to 40°. Peak 45°. Overshoot?",
+    "Double step to 40°. Peak 48°. Overshoot?"
+   ],
+   "observed": {
+    "measure": "Overshoot for target 30°",
+    "unit": "°",
+    "goal": 2,
+    "before": 30,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-101",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Bias reverses. Final signed errors −2,−4°. Mean?",
+    "Bias reverses. Final signed errors +2,+6°. Mean?"
+   ],
+   "observed": {
+    "measure": "Mean signed error in the settled pair, trace 60°, 4°, 4°",
+    "unit": "°",
+    "goal": 4,
+    "before": 22.6667,
+    "after": 4
+   }
+  },
+  {
+   "id": "masc-102",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "After bias removal, error zero for 3 s. Integral starts at 5. Final value without leakage?",
+    "After bias removal, error zero for 6 s. Integral starts at 5. Final value without leakage?"
+   ],
+   "observed": {
+    "measure": "Constant 2° error over 3 s at 2 Hz",
+    "unit": "degree-seconds",
+    "goal": 6,
+    "before": 12,
+    "after": 6
+   }
+  },
+  {
+   "id": "masc-103",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "At lower limit for 5 s a positive error arrives. Integrate?",
+    "At lower limit for 8 s a positive error arrives. Integrate?"
+   ],
+   "observed": {
+    "measure": "Integral after a −2° error for 1 s at the upper limit 10",
+    "unit": "degree-seconds",
+    "goal": 8,
+    "before": 10,
+    "after": 8
+   }
+  },
+  {
+   "id": "masc-104",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Compass 359→1° over 0.5 s. Wrapped rate?",
+    "Compass 1→359° over 0.5 s. Wrapped rate?"
+   ],
+   "observed": {
+    "measure": "Rate for a 10° setpoint step, steady compass over 1 s",
+    "unit": "°/s",
+    "goal": 0,
+    "before": 10,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-105",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Double noise with seed 4. Isolate filter effect by using which input?",
+    "Double noise with seed 9. Isolate filter effect by using which input?"
+   ],
+   "observed": {
+    "measure": "Settled within 5% of the target 10 in four samples?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "masc-106",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reduced flow at 8 m, target 7 m. Depth error target minus actual?",
+    "Reduced flow at 9 m, target 7 m. Depth error target minus actual?"
+   ],
+   "observed": {
+    "measure": "Signed depth correction at unity gain",
+    "unit": "m",
+    "goal": -1,
+    "before": 1,
+    "after": -1
+   }
+  },
+  {
+   "id": "masc-107",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Target and actual water speed 2 m/s. Following current 0.4 m/s. Ground speed?",
+    "Target and actual water speed 2 m/s. Following current 0.8 m/s. Ground speed?"
+   ],
+   "observed": {
+    "measure": "Through-water estimate at 2 m/s over ground and +0.5 m/s current",
+    "unit": "m/s",
+    "goal": 1.5,
+    "before": 2,
+    "after": 1.5
+   }
+  },
+  {
+   "id": "masc-108",
+   "mod": 8,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Speed drops from 2 to 1 m/s in a turn. With no wash, fin authority?",
+    "Speed drops from 2 to 0.5 m/s in a turn. With no wash, fin authority?"
+   ],
+   "observed": {
+    "measure": "Distinct actuator channels for speed and depth",
+    "unit": "",
+    "goal": 2,
+    "before": 1,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-109",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Last fix at 4 s, surface at 14 s. Wait 2 s. Age before fresh fix?",
+    "Last fix at 4 s, surface at 14 s. Wait 5 s. Age before fresh fix?"
+   ],
+   "observed": {
+    "measure": "Age of last surface fix after 10 s without reception",
+    "unit": "s",
+    "goal": 10,
+    "before": 0,
+    "after": 10
+   }
+  },
+  {
+   "id": "masc-110",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Measured 2°, bias −4°. Corrected heading?",
+    "Measured 2°, bias −7°. Corrected heading?"
+   ],
+   "observed": {
+    "measure": "Inferred bias from 358° reference to 2° measured",
+    "unit": "°",
+    "goal": 4,
+    "before": -356,
+    "after": 4
+   }
+  },
+  {
+   "id": "masc-111",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "0.2°/s bias over intervals 1, 3 and 6 s. Drift?",
+    "0.2°/s bias over intervals 1, 3 and 11 s. Drift?"
+   ],
+   "observed": {
+    "measure": "Corrected stationary drift, bias 0.2°/s over 60 s",
+    "unit": "°",
+    "goal": 0,
+    "before": 24,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-112",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Static acceleration and measured bias both 0.1 m/s². Corrected velocity gain over 10 s?",
+    "Static acceleration and measured bias both 0.3 m/s². Corrected velocity gain over 10 s?"
+   ],
+   "observed": {
+    "measure": "Velocity drift for 0.1 m/s² over 20 s at 2 Hz",
+    "unit": "m/s",
+    "goal": 2,
+    "before": 4,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-113",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Absolute 120 kPa. New surface 99 kPa. Gauge pressure?",
+    "Absolute 120 kPa. New surface 102 kPa. Gauge pressure?"
+   ],
+   "observed": {
+    "measure": "Surface gauge pressure",
+    "unit": "kPa",
+    "goal": 0,
+    "before": -101,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-114",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Water track 1 m/s plus following current 0.2 m/s. Ground speed?",
+    "Water track 1 m/s plus following current 0.6 m/s. Ground speed?"
+   ],
+   "observed": {
+    "measure": "Valid bottom-track readings in lock, gap, lock",
+    "unit": "",
+    "goal": 2,
+    "before": 3,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-115",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Synchronised clocks show a one-way travel time of 1 s. At 1,500 m/s, what is the range?",
+    "Synchronised clocks show a one-way travel time of 1.2 s. At 1,500 m/s, what is the range?"
+   ],
+   "observed": {
+    "before": 825,
+    "after": 750,
+    "goal": 750,
+    "measure": "One-way range",
+    "unit": "m"
+   }
+  },
+  {
+   "id": "l21",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "An unmodelled current has shifted the surfacing fix from the predicted point · east 3 m, north +4 m. How large is the error? What if the east sign flips?",
+    "An unmodelled current has shifted the surfacing fix from the predicted point · east 4 m, north +6 m. How large is the error? What if the east sign flips?"
+   ],
+   "observed": {
+    "before": 10,
+    "after": 8,
+    "goal": 8,
+    "measure": "Residual distance",
+    "unit": "m"
+   }
+  },
+  {
+   "id": "masc-117",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Position 0 to 12 m over 2 s. Packet for t = 1 arrives at 4 s. Position at acquisition?",
+    "Position 0 to 16 m over 2 s. Packet for t = 1 arrives at 4 s. Position at acquisition?"
+   ],
+   "observed": {
+    "measure": "Interpolated position for stamp 1 s delivered at 2 s on a 0–10 m, 2 s track",
+    "unit": "m",
+    "goal": 5,
+    "before": 10,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-118",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Prior variance 9 m². Add zero noise. New deviation?",
+    "Prior variance 25 m². Add zero noise. New deviation?"
+   ],
+   "observed": {
+    "measure": "Combined independent deviation",
+    "unit": "m",
+    "goal": 5,
+    "before": 7,
+    "after": 5
+   }
+  },
+  {
+   "id": "masc-119",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Positions 10 and 20 m, variances 4 and 1. Fused position?",
+    "Positions 10 and 20 m, variances 9 and 1. Fused position?"
+   ],
+   "observed": {
+    "measure": "Fused position for 10 m and 20 m, variances 1 and 4",
+    "unit": "m",
+    "goal": 12,
+    "before": 18,
+    "after": 12
+   }
+  },
+  {
+   "id": "masc-120",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "P = 4, R = 16, prior 10 m, observation 15 m. Posterior position?",
+    "P = 4, R = 16, prior 10 m, observation 20 m. Posterior position?"
+   ],
+   "observed": {
+    "measure": "Posterior variance for prior 4 and measurement variance 2",
+    "unit": "m²",
+    "goal": 1.3333,
+    "before": 6,
+    "after": 1.3333
+   }
+  },
+  {
+   "id": "masc-121",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Keep 5 m residual. Combined deviation rises to 2 m. Three-sigma gate?",
+    "Keep 5 m residual. Combined deviation rises to 3 m. Three-sigma gate?"
+   ],
+   "observed": {
+    "measure": "Accept 4 m innovation with combined σ = 5 m at a three-sigma gate?",
+    "unit": "",
+    "goal": "yes",
+    "before": "no",
+    "after": "yes"
+   }
+  },
+  {
+   "id": "masc-122",
+   "mod": 9,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Second seed adds 0.1°/s gyro bias. Fair comparison?",
+    "Second seed adds 0.3°/s gyro bias. Fair comparison?"
+   ],
+   "observed": {
+    "measure": "Use of hidden truth during an outage",
+    "unit": "reads",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "l6",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Disable winner. Only remaining active choice scores 4. Inactive choice scores 9. Winner score?",
+    "Disable winner. Only remaining active choice scores 7. Inactive choice scores 9. Winner score?"
+   ],
+   "observed": {
+    "measure": "Winning heading with the 90° behaviour disabled",
+    "unit": "°",
+    "goal": 45,
+    "before": 90,
+    "after": 45
+   }
+  },
+  {
+   "id": "l16",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Choose between 358°, 0° and 12° for a target of 359°. Score = 180 minus absolute shortest turn in degrees. Which heading wins?",
+    "Choose between 358°, 0° and 12° for a target of 358°. Score = 180 minus absolute shortest turn in degrees. Which heading wins?"
+   ],
+   "observed": {
+    "before": 357,
+    "after": 3,
+    "goal": 3,
+    "measure": "Heading gap",
+    "unit": "°"
+   }
+  },
+  {
+   "id": "l15",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Both totals 12. Tie policy chooses lower ID. IDs 2 and 7. Winner?",
+    "Both totals 18. Tie policy chooses lower ID. IDs 2 and 7. Winner?"
+   ],
+   "observed": {
+    "measure": "Score of a candidate with utilities 2 and 4 and weights 3 and 1",
+    "unit": "",
+    "goal": 10,
+    "before": 6,
+    "after": 10
+   }
+  },
+  {
+   "id": "alpha",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reverse A B C. New start?",
+    "Reverse P Q R. New start?"
+   ],
+   "observed": {
+    "measure": "Final easting after a 5 m edit to waypoint 2",
+    "unit": "m",
+    "goal": 20,
+    "before": 25,
+    "after": 20
+   }
+  },
+  {
+   "id": "bravo",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Loiter elapsed 3 s. Pause for 5 wall seconds. Elapsed simulation time?",
+    "Loiter elapsed 3 s. Pause for 15 wall seconds. Elapsed simulation time?"
+   ],
+   "observed": {
+    "measure": "Elapsed time on the third loiter tick",
+    "unit": "s",
+    "goal": 20,
+    "before": 0,
+    "after": 20
+   }
+  },
+  {
+   "id": "l18",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Enter at 5 m, exit beyond 7 m. After entry jitter reaches 5.5 m then returns. Total visits?",
+    "Enter at 5 m, exit beyond 7 m. After entry jitter reaches 6.8 m then returns. Total visits?"
+   ],
+   "observed": {
+    "measure": "Arrival messages during ten consecutive inside ticks",
+    "unit": "",
+    "goal": 1,
+    "before": 10,
+    "after": 1
+   }
+  },
+  {
+   "id": "zig",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Start 5°. Offset −20°. Wrapped course?",
+    "Start 10°. Offset −20°. Wrapped course?"
+   ],
+   "observed": {
+    "measure": "Expiry for one event at 0 s repeated at 3 s, lifetime 5 s",
+    "unit": "s",
+    "goal": 5,
+    "before": 8,
+    "after": 5
+   }
+  },
+  {
+   "id": "l11",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "A age 1 s, B age 7 s. Limit 5 s. Active track count?",
+    "A age 1 s, B age 12 s. Limit 5 s. Active track count?"
+   ],
+   "observed": {
+    "measure": "Active peers after stamp 2 arrives at 12 s, lifetime 5 s",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-131",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reversed current places vehicle 3 m west of northbound track. Correct towards?",
+    "Reversed current places vehicle 6 m west of northbound track. Correct towards?"
+   ],
+   "observed": {
+    "measure": "Residual for a vehicle 6 m east with a half-error correction",
+    "unit": "m east",
+    "goal": 3,
+    "before": 9,
+    "after": 3
+   }
+  },
+  {
+   "id": "recovery",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Recovery triggered early in loiter. Next mode?",
+    "Recovery triggered late in loiter. Next mode?"
+   ],
+   "observed": {
+    "measure": "Mode at 8% battery after a new request, recovery threshold 10%",
+    "unit": "",
+    "goal": "recover",
+    "before": "sample",
+    "after": "recover"
+   }
+  },
+  {
+   "id": "masc-133",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Complete station 3, interrupt, then re-enter it. Total bottles for this station?",
+    "Complete station 8, interrupt, then re-enter it. Total bottles for this station?"
+   ],
+   "observed": {
+    "measure": "Bottles used on visits to 7, 8 and 7",
+    "unit": "",
+    "goal": 2,
+    "before": 3,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-134",
+   "mod": 10,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Return requested during transit before sampling. Next owner?",
+    "Return requested in loiter before sampling. Next owner?"
+   ],
+   "observed": {
+    "measure": "Active heading commands while loitering",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-135",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Halve original 1500 m range. Speed 1500 m/s. Underwater delay?",
+    "Halve original 900 m range. Speed 1500 m/s. Underwater delay?"
+   ],
+   "observed": {
+    "measure": "Travel time over 1500 m",
+    "unit": "s",
+    "goal": 1,
+    "before": 4.3732,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-136",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Speed 1480 m/s at 2 kHz. Wavelength?",
+    "Speed 1520 m/s at 2 kHz. Wavelength?"
+   ],
+   "observed": {
+    "measure": "Wavelength for 1 kHz at 1500 m/s",
+    "unit": "m",
+    "goal": 1.5,
+    "before": 1500,
+    "after": 1.5
+   }
+  },
+  {
+   "id": "masc-137",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Pressure halves from 4 Pa. Level change?",
+    "Pressure halves from 8 Pa. Level change?"
+   ],
+   "observed": {
+    "measure": "Level change for doubled pressure",
+    "unit": "dB",
+    "goal": 6.0206,
+    "before": 3.0103,
+    "after": 6.0206
+   }
+  },
+  {
+   "id": "masc-138",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Double rate from 1 kHz. New sample spacing in ms?",
+    "Double rate from 2 kHz. New sample spacing in ms?"
+   ],
+   "observed": {
+    "measure": "Pressure at 0.2 V for a 0.1 V/Pa sensor",
+    "unit": "Pa",
+    "goal": 2,
+    "before": 0.02,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-139",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Multiply signal and noise by 2. SNR change?",
+    "Multiply signal and noise by 3. SNR change?"
+   ],
+   "observed": {
+    "measure": "Noise RMS after doubling ±1 V",
+    "unit": "V",
+    "goal": 2,
+    "before": 1,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-140",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reference 10 m, range 100 m. Spherical spreading loss?",
+    "Reference 10 m, range 1000 m. Spherical spreading loss?"
+   ],
+   "observed": {
+    "measure": "Number of finite log-loss readings in the plotted series",
+    "unit": "",
+    "goal": 3,
+    "before": 2,
+    "after": 3
+   }
+  },
+  {
+   "id": "masc-141",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "At 500 m and 4 dB/km, absorption alone?",
+    "At 500 m and 6 dB/km, absorption alone?"
+   ],
+   "observed": {
+    "measure": "Absorption at 1 dB/km over 500 m",
+    "unit": "dB",
+    "goal": 0.5,
+    "before": 500,
+    "after": 0.5
+   }
+  },
+  {
+   "id": "masc-142",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Warm the top 5 m. To isolate temperature what stays fixed?",
+    "Warm the top 8 m. To isolate temperature what stays fixed?"
+   ],
+   "observed": {
+    "measure": "Variables changed in temperature sweep",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "l5",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Oblique ray enters slower water at 20° from normal. Bend?",
+    "Oblique ray enters slower water at 30° from normal. Bend?"
+   ],
+   "observed": {
+    "measure": "Angle for a ray normal to a horizontal surface",
+    "unit": "°",
+    "goal": 0,
+    "before": 90,
+    "after": 0
+   }
+  },
+  {
+   "id": "ray",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Receiver directly 10 m above. Positive down angle?",
+    "Receiver directly 20 m above. Positive down angle?"
+   ],
+   "observed": {
+    "measure": "Signed inclination after reversing vertical component",
+    "unit": "°",
+    "goal": -45,
+    "before": 45,
+    "after": -45
+   }
+  },
+  {
+   "id": "masc-145",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "IDs A and B generate 3 peaks in total. Distinct pings?",
+    "IDs A and B generate 5 peaks in total. Distinct pings?"
+   ],
+   "observed": {
+    "measure": "Distinct sends in direct and reflected paths of packet 7",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-146",
+   "mod": 11,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Measured delay 20 ms includes a positive 2 ms clock offset. True delay?",
+    "Measured delay 20 ms includes a positive 5 ms clock offset. True delay?"
+   ],
+   "observed": {
+    "measure": "Detected arrival above 0.5 amplitude",
+    "unit": "ms",
+    "goal": 20,
+    "before": 50,
+    "after": 20
+   }
+  },
+  {
+   "id": "l12",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Fixed 1,500 m at 1,500 m/s. Send 800 bits at 800 bit/s. Wait 0.25 s after full receipt. Return 200 bits at the same rate. No losses, contention or overhead. When does the last reply bit arrive?",
+    "Fixed 1,500 m at 1,500 m/s. Send 800 bits at 1000 bit/s. Wait 0.25 s after full receipt. Return 200 bits at the same rate. No losses, contention or overhead. When does the last reply bit arrive?"
+   ],
+   "observed": {
+    "before": 4.25,
+    "after": 4.75,
+    "goal": 4.75,
+    "measure": "Last reply bit",
+    "unit": "s"
+   }
+  },
+  {
+   "id": "masc-148",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Split 80 bits across two frames each with 20 header bits at 500 bit/s. Useful rate?",
+    "Split 80 bits across two frames each with 10 header bits at 500 bit/s. Useful rate?"
+   ],
+   "observed": {
+    "measure": "Payload rate for 100 bits in 1 s with 20 header bits",
+    "unit": "bit/s",
+    "goal": 80,
+    "before": 100,
+    "after": 80
+   }
+  },
+  {
+   "id": "modem",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Acquire and enqueue at 1 s. Send at 7 s. Queue time?",
+    "Acquire and enqueue at 1 s. Send at 9 s. Queue time?"
+   ],
+   "observed": {
+    "measure": "Origin ID after relays 43 and 44",
+    "unit": "",
+    "goal": 42,
+    "before": 44,
+    "after": 42
+   }
+  },
+  {
+   "id": "l13",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Unsigned temperature range 0–40°C. Input −0.1°C. Action?",
+    "Unsigned temperature range 0–40°C. Input −2°C. Action?"
+   ],
+   "observed": {
+    "measure": "Unique codes for 401 levels",
+    "unit": "",
+    "goal": 401,
+    "before": 256,
+    "after": 401
+   }
+  },
+  {
+   "id": "codec",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Give C one bit and A,B two each. Length of CCCAB?",
+    "Give C one bit and A,B two each. Length of CCCCAB?"
+   ],
+   "observed": {
+    "measure": "Complete two-bit words only in 00111?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "goby",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Sound travels at 1,500 m/s. One receiver, one-second packets. A at 1,500 m sends at 0 s. B at 750 m sends at 1 s. How early can B start to arrive after A with a 0.2 s guard? Touching endpoints are safe.",
+    "Sound travels at 1,500 m/s. One receiver, one-second packets. A at 1,500 m sends at 0 s. B at 750 m sends at 1 s. How early can B start to arrive after A with a 0.25 s guard? Touching endpoints are safe."
+   ],
+   "observed": {
+    "before": 0,
+    "after": 0.5,
+    "goal": 0.5,
+    "measure": "Reception overlap",
+    "unit": "s"
+   }
+  },
+  {
+   "id": "masc-153",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "ID 9 already acknowledged. Duplicate ACK after 6 s. Extra retries?",
+    "ID 9 already acknowledged. Duplicate ACK after 9 s. Extra retries?"
+   ],
+   "observed": {
+    "measure": "Extra sends before the 4.75 s response with 0.25 s margin",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-154",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "12 temperature reports follow one unexpired pressure update. What should remain?",
+    "40 temperature reports follow one unexpired pressure update. What should remain?"
+   ],
+   "observed": {
+    "measure": "Retained acquisition after stamps 7 then 4 arrive",
+    "unit": "s",
+    "goal": 7,
+    "before": 4,
+    "after": 7
+   }
+  },
+  {
+   "id": "policy",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Framed rates 60,50,40. Budget 90 bit/s. Largest feasible pair?",
+    "Framed rates 60,50,40. Budget 100 bit/s. Largest feasible pair?"
+   ],
+   "observed": {
+    "measure": "Capacity left after 95 bit/s payload and 10 bit/s headers",
+    "unit": "bit/s",
+    "goal": -5,
+    "before": 5,
+    "after": -5
+   }
+  },
+  {
+   "id": "masc-156",
+   "mod": 12,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Burst loses 3 of 12 unique observations. No retries. Delivered?",
+    "Burst loses 5 of 12 unique observations. No retries. Delivered?"
+   ],
+   "observed": {
+    "measure": "Deliveries for report IDs 1, 2, 2 and 3",
+    "unit": "",
+    "goal": 3,
+    "before": 4,
+    "after": 3
+   }
+  },
+  {
+   "id": "l7",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Two vehicles both named Tern. Launch decision?",
+    "Two vehicles both named Kelp. Launch decision?"
+   ],
+   "observed": {
+    "measure": "Retained depth channels at shore",
+    "unit": "",
+    "goal": 2,
+    "before": 1,
+    "after": 2
+   }
+  },
+  {
+   "id": "l8",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Port moves from 9000 to 9100. Matching port?",
+    "Port moves from 9000 to 9200. Matching port?"
+   ],
+   "observed": {
+    "measure": "Database reached by peer A",
+    "unit": "",
+    "goal": "shore",
+    "before": "A",
+    "after": "shore"
+   }
+  },
+  {
+   "id": "l9",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Destination changes to B. Only permitted receiver?",
+    "Destination changes to C. Only permitted receiver?"
+   ],
+   "observed": {
+    "measure": "Recipients of a unicast to B",
+    "unit": "",
+    "goal": 1,
+    "before": 3,
+    "after": 1
+   }
+  },
+  {
+   "id": "bridge",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Disable B→A only. Working direction?",
+    "Disable A→B only. Working direction?"
+   ],
+   "observed": {
+    "measure": "Matched consumer subscriptions for NAV_DEPTH",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "paths",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Station equidistant from A and B. Lower letter wins. Owner?",
+    "Station equidistant from B and C. Lower letter wins. Owner?"
+   ],
+   "observed": {
+    "measure": "Owner of station 3 after sorting the route",
+    "unit": "",
+    "goal": "A",
+    "before": "B",
+    "after": "A"
+   }
+  },
+  {
+   "id": "replan",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Stations A–D. Visit reports A,A,C. Still outstanding?",
+    "Stations A–D. Visit reports B,B,C. Still outstanding?"
+   ],
+   "observed": {
+    "measure": "Outstanding after issuing a command and receiving no arrival",
+    "unit": "",
+    "goal": 1,
+    "before": 0,
+    "after": 1
+   }
+  },
+  {
+   "id": "l10",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "At 50 percent overlap and swath 20 m, spacing?",
+    "At 50 percent overlap and swath 30 m, spacing?"
+   ],
+   "observed": {
+    "measure": "Separation of 20 m passes with 25% overlap",
+    "unit": "m",
+    "goal": 15,
+    "before": 5,
+    "after": 15
+   }
+  },
+  {
+   "id": "share",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Arrival order B7,A7,B7. Unique records?",
+    "Arrival order A7,A7,B7,B8. Unique records?"
+   ],
+   "observed": {
+    "measure": "Reports retained for B7 then A7",
+    "unit": "",
+    "goal": 2,
+    "before": 1,
+    "after": 2
+   }
+  },
+  {
+   "id": "masc-165",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Both vehicles returning with 2 stations unvisited. New task allocations allowed?",
+    "Both vehicles returning with 4 stations unvisited. New task allocations allowed?"
+   ],
+   "observed": {
+    "measure": "Energy on return with 15 Wh, 10 Wh home cost and optional 5 Wh job, reserve 5 Wh",
+    "unit": "Wh",
+    "goal": 5,
+    "before": 0,
+    "after": 5
+   }
+  },
+  {
+   "id": "competition",
+   "mod": 13,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Repeat pair on seed 17. Seed for second policy?",
+    "Repeat pair on seed 29. Seed for second policy?"
+   ],
+   "observed": {
+    "measure": "Ratio of evaluated areas for two search strategies",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "masc-167",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Pressure missing, temperature 7°C. For a formula requiring pressure what survives?",
+    "Pressure missing, temperature 9°C. For a formula requiring pressure what survives?"
+   ],
+   "observed": {
+    "measure": "Salinity provenance from conductivity, temperature and pressure",
+    "unit": "",
+    "goal": "derived",
+    "before": "direct",
+    "after": "derived"
+   }
+  },
+  {
+   "id": "l19",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reverse from x = 4 to 2 m, temperature 14 to 10°C. Signed slope?",
+    "Reverse from x = 4 to 2 m, temperature 12 to 10°C. Signed slope?"
+   ],
+   "observed": {
+    "measure": "Steepest section for 3°C over 10 m then 2°C over 1 m",
+    "unit": "",
+    "goal": 2,
+    "before": 1,
+    "after": 2
+   }
+  },
+  {
+   "id": "field",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Front moves 160 to 100 m in 30 s. Velocity?",
+    "Front moves 130 to 100 m in 30 s. Velocity?"
+   ],
+   "observed": {
+    "measure": "Station 6 m east after reversing a 10 m line",
+    "unit": "m east",
+    "goal": 6,
+    "before": -6,
+    "after": 6
+   }
+  },
+  {
+   "id": "l20",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Double centred window width. Baseline 20 m, new estimate 23 m. Shift?",
+    "Double centred window width. Baseline 20 m, new estimate 18 m. Shift?"
+   ],
+   "observed": {
+    "measure": "Held-out residual for observed 12 and predicted 10",
+    "unit": "",
+    "goal": 2,
+    "before": 0,
+    "after": 2
+   }
+  },
+  {
+   "id": "l14",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Signal 8 exceeds threshold 5. No class fits. Outcome?",
+    "Signal 12 exceeds threshold 5. No class fits. Outcome?"
+   ],
+   "observed": {
+    "measure": "Confident decision for a tie at 0.5 with required gap 0.1?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "queue",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Burst of 4 jobs into idle server at one per second. No more arrivals. Drain time?",
+    "Burst of 7 jobs into idle server at one per second. No more arrivals. Drain time?"
+   ],
+   "observed": {
+    "measure": "Waiting time for an idle server with 1 s service",
+    "unit": "s",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "roc",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Score equals threshold 0.65. Rule uses greater than or equal. Decision?",
+    "Score equals threshold 0.8. Rule uses greater than or equal. Decision?"
+   ],
+   "observed": {
+    "measure": "False positive rate for one false alarm among two negatives and eight positives",
+    "unit": "%",
+    "goal": 50,
+    "before": 10,
+    "after": 50
+   }
+  },
+  {
+   "id": "threshold",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reverse penalties. Miss costs 1, false alarm 5. Two misses and one false alarm. Cost?",
+    "Reverse penalties. Miss costs 1, false alarm 5. Three misses and one false alarm. Cost?"
+   ],
+   "observed": {
+    "measure": "Cost of one miss at 5 and one false alarm at 1",
+    "unit": "",
+    "goal": 6,
+    "before": 2,
+    "after": 6
+   }
+  },
+  {
+   "id": "l17",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Constant feature 4 has zero spread. Action?",
+    "Constant feature 12 has zero spread. Action?"
+   ],
+   "observed": {
+    "measure": "Distance in standard deviations for 50 cm error with 0.25 m spread",
+    "unit": "",
+    "goal": 2,
+    "before": 200,
+    "after": 2
+   }
+  },
+  {
+   "id": "fuse",
+   "mod": 14,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Pair shares a clock error. Can you assume half variance?",
+    "Pair shares a calibration error. Can you assume half variance?"
+   ],
+   "observed": {
+    "measure": "Variance after receiving the same unit-variance observation twice",
+    "unit": "",
+    "goal": 1,
+    "before": 0.5,
+    "after": 1
+   }
+  },
+  {
+   "id": "anneal",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Initial estimate displaced 5 m. What makes the comparison fair?",
+    "Initial estimate displaced 10 m. What makes the comparison fair?"
+   ],
+   "observed": {
+    "measure": "Excess evaluations in a 200-proposal trial with a warm start",
+    "unit": "",
+    "goal": 0,
+    "before": 200,
+    "after": 0
+   }
+  },
+  {
+   "id": "adapt",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Remove the upper bracketing observation. Next action?",
+    "Remove the lower bracketing observation. Next action?"
+   ],
+   "observed": {
+    "measure": "Distinct next stations across identical observations with different hidden peaks",
+    "unit": "",
+    "goal": 1,
+    "before": 2,
+    "after": 1
+   }
+  },
+  {
+   "id": "l22",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Halve a 40 minute mission. New time limit?",
+    "Halve a 60 minute mission. New time limit?"
+   ],
+   "observed": {
+    "measure": "Threshold drift across runs covering 81% and 88%",
+    "unit": "percentage points",
+    "goal": 0,
+    "before": 7,
+    "after": 0
+   }
+  },
+  {
+   "id": "region",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Reserve reached and next leg exceeds edge by 1 m. Response?",
+    "Reserve reached and next leg exceeds edge by 3 m. Response?"
+   ],
+   "observed": {
+    "measure": "Allow a move from 9 to 11 m inside a 10 m bound?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "l23",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Return track x = 12 m at t = 0 and 6 m at t = 3 s. Linear position at 1 s?",
+    "Return track x = 12 m at t = 0 and 3 m at t = 3 s. Linear position at 1 s?"
+   ],
+   "observed": {
+    "measure": "Shift between copies of a sample at 3 s with delays of 1 and 4 s",
+    "unit": "s",
+    "goal": 0,
+    "before": 3,
+    "after": 0
+   }
+  },
+  {
+   "id": "l24",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Abort threshold 5 s. Gap reaches 6 s. Action?",
+    "Abort threshold 5 s. Gap reaches 9 s. Action?"
+   ],
+   "observed": {
+    "measure": "Changes greater than 2°C across 12°C, dropout, 12°C",
+    "unit": "",
+    "goal": 0,
+    "before": 2,
+    "after": 0
+   }
+  },
+  {
+   "id": "l25",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Errors −3 m and one missing. MAE on observed data?",
+    "Errors +5 m and one missing. MAE on observed data?"
+   ],
+   "observed": {
+    "measure": "Coverage reported for one valid estimate over ten planned observations",
+    "unit": "%",
+    "goal": 10,
+    "before": 100,
+    "after": 10
+   }
+  },
+  {
+   "id": "logs",
+   "mod": 15,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Same values, all stamps shift by 2 s before divergence. Inspect?",
+    "Same values, all stamps shift by 4 s before divergence. Inspect?"
+   ],
+   "observed": {
+    "measure": "First deviation on the timeline",
+    "unit": "",
+    "goal": "heading",
+    "before": "energy",
+    "after": "heading"
+   }
+  },
+  {
+   "id": "l26",
+   "mod": 16,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "One calibration offset changes by 0.1 m. Is this an exact replay?",
+    "One calibration offset changes by 0.2 m. Is this an exact replay?"
+   ],
+   "observed": {
+    "measure": "Gain used by replay after live tuning from 0.4 to 0.8",
+    "unit": "",
+    "goal": 0.4,
+    "before": 0.8,
+    "after": 0.4
+   }
+  },
+  {
+   "id": "masc-186",
+   "mod": 16,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Clock and reserve both fail. Fix only clock. Launch?",
+    "Clock and reserve both fail. Fix only reserve. Launch?"
+   ],
+   "observed": {
+    "measure": "Ready with failed calibration and passing energy?",
+    "unit": "",
+    "goal": "no",
+    "before": "yes",
+    "after": "no"
+   }
+  },
+  {
+   "id": "masc-187",
+   "mod": 16,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Repeat on seed 19. Which seed for the paired adaptive run?",
+    "Repeat on seed 31. Which seed for the paired adaptive run?"
+   ],
+   "observed": {
+    "measure": "Diversions from a fixed line when one peak exceeds 16°C",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-188",
+   "mod": 16,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Break the link at 60 s in baseline. When in the adaptive run?",
+    "Break the link at 90 s in baseline. When in the adaptive run?"
+   ],
+   "observed": {
+    "measure": "Extra vehicles assigned to adaptive policy",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  },
+  {
+   "id": "masc-189",
+   "mod": 16,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Remove one of 6 complete pairs. How many remain?",
+    "Remove one of 9 complete pairs. How many remain?"
+   ],
+   "observed": {
+    "measure": "Mean gain across paired runs A and B with incomplete C",
+    "unit": "",
+    "goal": 3,
+    "before": 5,
+    "after": 3
+   }
+  },
+  {
+   "id": "defence",
+   "mod": 16,
+   "overflow": 0,
+   "wrong": true,
+   "repair": true,
+   "changed": true,
+   "queries": [
+    "Replay A shows constant depth with fresh timestamps. First check?",
+    "Replay B shows changing depth with frozen timestamps. First check?"
+   ],
+   "observed": {
+    "measure": "Missing files after importing an archive on an empty machine",
+    "unit": "",
+    "goal": 0,
+    "before": 1,
+    "after": 0
+   }
+  }
+ ],
+ "errors": []
+}

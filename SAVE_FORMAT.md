@@ -1,5 +1,13 @@
 # Student project storage
 
+## Optional lesson practice
+
+The local `masc-core-2` project accepts an optional `practice` object. Old projects can omit it. Stable lesson IDs identify predictions and observations. Draft keys include the activity, the review or extra practice choice and any destination. Each recorded attempt keeps a unique ID, local calendar day, timestamp, question, response, reference, feedback, use of help and any associated saved revision or replay. The practice copy of a file is distinct from both the main draft and the passing checkpoint.
+
+Only a core pass changes the course credit. Review dates, today's offers and deferrals stay with the browser project. A calendar day uses the local year, month and date, independent of hours elapsed in the simulator. Export practice saves this optional object. Use the main project backup when transferring a complete project. Reset practice drops its history and disables new reminders. Existing exported backups remain separate.
+
+On startup the browser validates the optional section. When only this section is damaged, it tries to keep a recovery copy in `masc-core-2-practice-unreadable` and opens the valid course work. It warns if storage prevents making that copy. [Schema and validation](src/core/calendar.ts) · [Recovery](src/core/progress.ts) · [Walkthrough](docs/TEACHING_RELEASE.md).
+
 ## Optional river survey
 
 The path data in `masc-core-2` accepts an optional `riverCode` string for your Python draft. It uses the same project backup as the other path data. `studies.river` holds the last two saved comparisons with their inputs, prediction summary, decision and key results. Restore a comparison in the survey, predict again and run both routes to regenerate the traces. Download the full JSON run for a permanent copy before older comparisons roll off. These records do not change lessons, checkpoints or XP. Projects without river records open with the default virtual trial.

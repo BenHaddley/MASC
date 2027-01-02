@@ -1,6 +1,10 @@
 # MASC · Marine Autonomy, Sensing and Communications
 
-[Start or resume a lesson](https://benhaddley.github.io/MASC/#/learn) · [Review the 190 proposed video cuts](https://benhaddley.github.io/MASC/#/review) · [Playback results by lesson](docs/ASSIGNMENT_AUDIT.md) · [Release checks and screenshots](docs/TIMED_RELEASE.md)
+[Start or resume a lesson](https://benhaddley.github.io/MASC/#/learn) · [Review the 190 proposed video cuts](https://benhaddley.github.io/MASC/#/review) · [Playback results by lesson](docs/ASSIGNMENT_AUDIT.md) · [Release checks and screenshots](docs/TEACHING_RELEASE.md)
+
+[Practise a skill on Nautilus](docs/TEACHING_RELEASE.md#try-a-mission) · [All 17 modules and 190 lesson checks](docs/TEACHING_MATRIX.md)
+
+Try [range to a waypoint](https://benhaddley.github.io/MASC/#/learn/l2). Predict a path, run your C++ function and take it to a later navigation problem. **Inspect a fault** lets you test a repair in a copy. The course map offers short reviews after a pass. You can postpone or disable these and continue the course.
 
 Try [the baseline survey](https://benhaddley.github.io/MASC/#/learn/masc-187) and [the two-vehicle survey](https://benhaddley.github.io/MASC/#/learn/masc-188). Choose **Use MASC demo** when a video is offered. Step through a sensor outage, then reveal the reference front to judge the routes. The review page keeps proposed videos and the current student introductions separate.
 

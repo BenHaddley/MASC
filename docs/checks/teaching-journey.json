@@ -1,0 +1,57 @@
+{
+  "base": "https://benhaddley.github.io/MASC/",
+  "engine": "161.0.8219.4",
+  "at": "2027-01-02T00:28:41.781Z",
+  "coldLessonMs": 1951,
+  "asset": "/MASC/assets/index-D15DT5PY.js",
+  "firstCompileAndRunMs": 6418,
+  "progress": {
+    "xp": 10,
+    "revision": "09d1e7b7d613",
+    "firstPrediction": {
+      "first": 0,
+      "right": false
+    },
+    "observations": [
+      {
+        "id": "l2",
+        "stage": "change",
+        "ok": true,
+        "assisted": false
+      },
+      {
+        "id": "l21",
+        "stage": "mission",
+        "ok": true,
+        "assisted": false,
+        "replay": "Checkpoint 09d1e7b7d613 · original and reflected distances (m) · 10, 10. Both agree."
+      },
+      {
+        "id": "l12",
+        "stage": "mission",
+        "ok": false,
+        "assisted": false
+      }
+    ]
+  },
+  "labStartMs": 8049,
+  "lab": {
+    "heading": "84.80712357932293",
+    "depth": "6.4",
+    "speed": "1.5",
+    "rudder": "3.5990691258836724",
+    "command": "3.436353449013336",
+    "time": "4.6000000000000005",
+    "physics": "beginner",
+    "buildMs": "7000.20000000298",
+    "memory": "262144",
+    "calls": "92",
+    "runtimeMs": "9.899999976158142"
+  },
+  "heapMiB": 37,
+  "depthCheck": {
+    "set": "6",
+    "observed": "Last run · Depth 0 m\n\nSettings changed. Press Run to update the result below.",
+    "task": "Nautilus is at 12 m."
+  }
+}

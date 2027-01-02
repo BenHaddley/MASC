@@ -1,0 +1,12 @@
+http://127.0.0.1:4198/MASC/ module 0 rate 1.25 prior credits in test profile 9
+f1 17 expected 17 moved 59 s
+masc-002 18 expected 18 moved 110 s
+masc-003 20 expected 20 moved 165 s
+masc-004 22 expected 22 moved 233 s
+masc-005 18 expected 18 moved 285 s
+f2 22 expected 22 moved 353 s
+masc-007 19 expected 19 moved 409 s
+masc-008 19 expected 19 moved 474 s
+masc-009 21 expected 21 moved 529 s
+masc-010 19 expected 19 moved 586 s
+195 passages, one Play gesture, stopped for activity [ '#/learn/masc-010', 0, 0 ]
