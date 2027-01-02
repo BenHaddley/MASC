@@ -29,17 +29,27 @@ const defaults = (list: Control[]): Settings => Object.fromEntries(list.map((c) 
 export function Rig({ t, attempt, onResult,...notebook }: Notebook & { t: RigTask; attempt: number; onResult: (c: Check[]) => void }) {
   const [{s,runs,answers},save] = useExperiment(notebook,{s:defaults(t.controls),runs:[] as Settings[],answers:{} as Record<number,Settings>},
    o=>Array.isArray(o.runs)&&!!o.answers&&[o.s,...o.runs].every(set=>t.controls.every(c=>typeof set?.[c.id]===typeof defaults(t.controls)[c.id])))
-  const trial=runs.length?t.run(runs[runs.length-1]):undefined
+  const last = runs.at(-1)
+  const trial = last && t.run(last)
+  const changed = last && t.controls.some((c) => last[c.id] !== s[c.id])
+  const inputs = last && t.controls.map((c) => c.label + ' ' + last[c.id] + ('unit' in c ? c.unit ?? '' : '')).join(' · ')
   const q=t.ask(attempt)
   const mine = { ...defaults(q.items), ...answers[attempt] }
   return (
     <>
+      <strong>Your experiment</strong>
       <div className="controls">
         {t.controls.map((c) => <Field key={c.id} c={c} v={s[c.id]} on={(v) => save({s:{...s,[c.id]:v}})} />)}
       </div>
       <button className="start" onClick={() => save({runs:[...runs,s]})}>
         <Play /> Run
       </button>
+      {last && (
+        <div role="status">
+          <strong>Last run</strong> · {inputs}
+          {changed && <p>Settings changed. Press Run to update the result below.</p>}
+        </div>
+      )}
       {t.plot && <LineChart graph={t.plot} report={trial && { series: trial.rows ?? [], say: trial.say, checks: [], values: {}, text: '' }} idle="Press Run to draw the chart." />}
       {!t.plot && <p role="status">{trial?.say ?? 'Press Run to see what happens.'}</p>}
       {trial?.facts && (
@@ -47,7 +57,8 @@ export function Rig({ t, attempt, onResult,...notebook }: Notebook & { t: RigTas
           {trial.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
       )}
-      <form className="linkTest" onSubmit={(e) => (e.preventDefault(), onResult(t.judge(runs, mine, attempt)))}>
+      <form className="linkTest" aria-label="Separate assessment case" onSubmit={(e) => (e.preventDefault(), onResult(t.judge(runs, mine, attempt)))}>
+        <div className="muted"><strong>Separate case</strong> · Use the conditions below for your answers.</div>
         <h3>{q.text}</h3>
         {q.items.map((c) => <Field key={attempt + c.id} c={c} v={mine[c.id]} on={(v) => save({answers:{ ...answers,[attempt]:{...mine,[c.id]:v}}})} />)}
         <p className="muted">The questions change each time you submit.</p>
