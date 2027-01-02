@@ -3,6 +3,7 @@
 import { chromium } from 'playwright'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
+import { faultTrace } from '../src/core/flight.ts'
 import { plans } from '../src/core/calendar.ts'
 import { example, practiceTrial } from '../src/core/teaching.ts'
 const { BASE = 'http://127.0.0.1:4198/MASC/', OUT = 'test-results/practice', MOBILE } = process.env
@@ -37,8 +38,21 @@ try {
     await click('Fold example', card)
     await click('Inspect a fault', card)
     const choose = async (value) => dialog.getByLabel(value, { exact: true }).evaluate((b) => b.click())
-    const submit = () =>
-      dialog.getByRole('button', { name: /^(Check correction|Rerun copy)$/ }).evaluate((b) => b.click())
+    const submit = () => click('Rerun copy')
+    const measurement = async (fixed) => {
+      const probe = faultTrace(p.number, fixed)
+      const fmt = (v) => String(v) + (probe.unit ? ' ' + probe.unit : '')
+      const description =
+        probe.measure +
+        ' · Before ' +
+        fmt(probe.before) +
+        ' → after ' +
+        fmt(probe.after) +
+        '. Expected ' +
+        fmt(probe.goal)
+      assert.ok((await result()).includes(description), id + ' missing measurement ' + description)
+      return probe
+    }
     assert.equal(
       await dialog.locator('.sample').evaluate((el, fault) => el.textContent.includes(fault), p.fault),
       false,
@@ -47,10 +61,12 @@ try {
     await choose(fixture.wrong)
     await submit()
     assert.match(await result(), /Try again/, id)
+    await measurement(false)
     await click('Retry this case')
     await choose(fixture.repair)
     await submit()
     assert.match(await result(), /Matched/, id)
+    const observed = await measurement(true)
     await close()
     await click('Try a change', card)
     const trial = practiceTrial({ id, stage: 'change' })
@@ -83,7 +99,7 @@ try {
     )
     assert.deepEqual(errors, [], id)
     assert.ok(overflow <= 1, id + ' horizontal overflow ' + overflow)
-    checks.push({ id, mod: p.module, overflow, wrong: true, repair: true, changed: true })
+    checks.push({ id, mod: p.module, overflow, wrong: true, repair: true, changed: true, observed })
     if (p.number % 20 === 0) console.log(p.number, id)
   }
 } finally {

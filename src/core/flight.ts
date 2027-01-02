@@ -1,3 +1,4 @@
+import { smallExperiment } from './repairs.ts'
 // Local analytical fixtures for the short instrument trials. Simulation seconds only.
 import { adapter } from './controller.ts'
 import type { Files } from './lessons.ts'
@@ -295,10 +296,23 @@ export function faultTrace(n: number, corrected: boolean) {
         return fix ? windows().overlap : Math.max(0, 1 - 1)
     }
   }
+  const known: Record<number, [string, number]> = {
+    24: ['Direct distance', 5],
+    52: ['Shortest turn', 2],
+    97: ['Current heading error', 6],
+    98: ['Signed error', 5],
+    99: ['Rudder at zero gain', 0],
+    115: ['One-way range', 750],
+    116: ['Residual distance', 8],
+    124: ['Heading gap', 3],
+    147: ['Last reply bit', 4.75],
+    152: ['Reception overlap', 0.5],
+  }
   const before = simulate(false),
     after = simulate(corrected),
-    goal = simulate(true)
-  if (before === undefined || after === undefined || goal === undefined) return
+    reference = known[n]
+  if (before === undefined || after === undefined || !reference) return smallExperiment(n, corrected)
+  const [measure, goal] = reference
   const unit = n >= 147 ? 's' : [24, 115, 116].includes(n) ? 'm' : '°'
-  return { before: +before.toFixed(4), after: +after.toFixed(4), goal: +goal.toFixed(4), unit }
+  return { before: +before.toFixed(4), after: +after.toFixed(4), goal, measure, unit }
 }

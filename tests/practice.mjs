@@ -182,13 +182,18 @@ test('learner report • first change, late transfer, assisted run and missing o
   })
   assert.equal(c.xp, 40)
 })
-test('all ten pilot fault models change their own measurement after repair', async () => {
+test('all 190 fault models change their own measurement after repair', async () => {
   const { faultTrace } = await import('../src/core/flight.ts')
-  for (const n of [24, 52, 97, 98, 99, 115, 116, 124, 147, 152]) {
+  for (const { number: n } of plans) {
     const broken = faultTrace(n, false),
       fixed = faultTrace(n, true)
+    assert.ok(broken?.measure && fixed?.measure, n + ' missing diagnostic')
+    assert.equal(broken.before, broken.after, n + ' spurious change')
+    for (const value of [broken.before, fixed.after, fixed.goal]) {
+      assert.ok(typeof value === 'string' ? value.length > 0 : Number.isFinite(value), n + ' invalid measurement')
+    }
     assert.notEqual(broken.after, broken.goal, n + ' unchanged fault')
-    assert.equal(fixed.after, fixed.goal)
+    assert.equal(fixed.after, fixed.goal, n + ' repair output')
     assert.equal(fixed.before, broken.before)
   }
 })

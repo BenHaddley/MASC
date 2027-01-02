@@ -64,5 +64,16 @@
   "last": "After introducing the acoustic modem, the presenter holds a pressure enclosure and describes its pressure rating.",
   "question": "What communication method still works after the vehicle submerges?",
   "notes": "An introductory example of why the medium matters. It ends on housing pressure. The assignment requires reliable delivery through three patterns of packet loss. Keep the packet delivery introduction and require an example with a missing acknowledgement before replacing it."
+ },
+ "masc-058@b_AlFtX4TdI@0@36": {
+  "reviewer": "Codex · MASC teaching review",
+  "date": "2027-01-02",
+  "verdict": "wrong",
+  "role": "Primary introduction to the assessed task",
+  "basis": "Opening, middle and closing frames with captions in the official player on Pages",
+  "first": "The presenter introduces power and energy before a lamp example.",
+  "last": "The heater calculation is printed while the explanation is still starting the second example.",
+  "question": "How much energy does a 10 W lamp use in five hours?",
+  "notes": "Keep the 32 s excerpt covering the complete lamp example. The longer cut interrupts the next explanation."
  }
 }

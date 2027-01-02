@@ -787,9 +787,9 @@
   "video": "b_AlFtX4TdI",
   "start": 0,
   "end": 36,
-  "basis": "cue samples",
+  "basis": "visual samples",
   "question": "How long must a load draw power to use a specified amount of energy?",
-  "check": "The clip starts describing a 100 W device but stops before the duration. Keep the full worked example."
+  "check": "The 10 W lamp example finishes before 32 s. At 34.8 s the presenter introduces a second 100 W example whose result is displayed before the spoken calculation ends. Retain the complete first example."
  },
  "masc-059": {
   "video": "AwsVBhO01dY",

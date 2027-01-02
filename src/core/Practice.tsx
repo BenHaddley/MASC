@@ -309,21 +309,17 @@ function TrialPanel({ d, close, open }: { d: Draft; close: () => void; open: (t:
                   return
                 }
                 const { ok, clue } = assess(trial, d.answer)
+                const fmt = (value: string | number) => String(value) + (probe?.unit ? ' ' + probe.unit : '')
                 submit(
                   probe ? probe.after === probe.goal : ok,
                   probe
-                    ? 'Before ' +
-                        probe.before +
-                        ' ' +
-                        probe.unit +
+                    ? probe.measure +
+                        ' · Before ' +
+                        fmt(probe.before) +
                         ' → after ' +
-                        probe.after +
-                        ' ' +
-                        probe.unit +
+                        fmt(probe.after) +
                         '. Expected ' +
-                        probe.goal +
-                        ' ' +
-                        probe.unit +
+                        fmt(probe.goal) +
                         '. ' +
                         clue
                     : clue,
